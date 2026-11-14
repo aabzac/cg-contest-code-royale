@@ -9,8 +9,8 @@
   "evaluation": "closed 2026-11-05 by PV3 (as the screen pool); was block k = seeds 400000 + 2000 k .. + 1999; its verdicts stand"
  },
  "next": {
-  "screen-pv3": 9,
-  "evaluation-pv3": 5,
+  "screen-pv3": 10,
+  "evaluation-pv3": 6,
   "screen": null,
   "evaluation": null
  },
@@ -366,6 +366,28 @@
    "control": "v14 (the selected version)",
    "series": "direct and mirror on 2000 maps; v15 and v14 against field and rival on 2000 maps (G4, G5); v15 and v14 against boss on the first 500 maps (3 threads, 200 ms); the direct and the field series of v15 repeated at 2 threads for G0 (the same 4000 games each, no slow turn)",
    "verdict": "S 0.5510 (CI 0.5377-0.5643) against v14, 1723 of 2000 maps changed; G2 boss delta 0.0000 (1.000 against 1.000); G4 field delta +0.0039 (CI -0.0004..+0.0081); G5 rival delta +0.0251 (CI +0.0119..+0.0383); G0 by the quiet repeats (2 slow turns of v15 in the first direct run and 9 in its first field run at 8 threads; v14 had 9 as the opponent and 13 in its own rival series); G3 skipped (no old). The block was reserved before the run. G0-G2, G4 and G5 pass; S < 0.60: no upload recommendation; any upload is the user's decision"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 9,
+   "seeds": "1009000000 + 397 i, i < 2000",
+   "date": "2026-11-14",
+   "experiment": "docs/data/exp-2026-11-14-dead-turns",
+   "candidate": "current?DEAD_MINE=400,DEAD_CLEAR_HP=11 (a top-up of the touched tower at 700+ HP with no knight above 11 HP within 500 becomes a walk to a gold site or an own mine below its maximum under cover within 400)",
+   "control": "v15 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v15 against field and rival1 (R1, G5 since PV6) on 2000 maps (G4, G5); candidate and v15 against boss on the first 500 maps (3 threads, 200 ms)",
+   "verdict": "pass: S 0.5413 (CI 0.5295-0.5530) against v15, 1554 of 2000 maps changed; G2 boss delta 0.0000 (1.0000 against 1.0000); G4 field delta +0.0009 (CI -0.0027..+0.0044); G5 rival1 delta +0.0051 (CI -0.0050..+0.0153); G0: no error, timeout or extra line in 13000 games, the field series' 2 slow turns at 8 threads repeated at 2 threads with the same 4000 games and none; G3 skipped (no old). The block was reserved before the run. The local champion by P2; the default and the freeze await the user's decision"
+  },
+  {
+   "pool": "evaluation-pv3",
+   "k": 5,
+   "seeds": "2005000000 + 397 i, i < 2000",
+   "date": "2026-11-14",
+   "experiment": "docs/data/exp-2026-11-14-dead-turns",
+   "candidate": "v16 (DEAD_MINE=400, DEAD_CLEAR_HP=11: the queen's dead turns spent on mines under cover while the knights within 500 are dying), the local champion",
+   "control": "v15 (the selected version)",
+   "series": "direct and mirror on 2000 maps; v16 and v15 against field and rival1 on 2000 maps (G4, G5); v16 and v15 against boss on the first 500 maps (3 threads, 200 ms)",
+   "verdict": "G0-G5 pass (G3 skipped, no old): S 0.5376 (CI 0.5260-0.5493) against v15, 1518 of 2000 maps changed, no candidate failure in any series; G2 boss delta 0.0000 (1.0000 against 1.0000); G4 field delta +0.0064 (CI +0.0031..+0.0097); G5 rival1 delta +0.0182 (CI +0.0078..+0.0287). S < 0.60, below the upload recommendation; the upload is the user's decision. The block was reserved before the run"
   }
  ]
 }

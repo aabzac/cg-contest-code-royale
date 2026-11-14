@@ -4784,3 +4784,204 @@ the arena entry, the margins, the Gold boss, "v15 in Gold", the waiting list), S
 `docs/rules/inferred.md`, the architecture page (three placements; two passages that still said "not measured"), the
 experiment README, the study's README (the addendum). Not committed: the main checkout holds the tool's uncommitted
 copies of the same four data files.
+
+## 2026-11-13 — The rival R1: the knight barracks forward; the calibration, the version ladder and the PV6 proposal
+
+The user asked for the next step ("Предложи следующий шаг по улучшению бота"). The proposal of this session, from the
+v15 measurement (the cover line closed: its class holds 1.0 HP a game, two thirds of the knights' damage lie outside
+it) and the v13 study's sections 7-8 (every economy flag level or losing locally because the local opponents' waves do
+not hurt: Gold releases from 991 away for 5.86 HP, R0 from 1,228 for 2.90): the economy from the queen's dead turns
+(50 top-ups of a full tower a game), judged by a rival whose barracks stand forward, built first. The user's "Да,
+начинай R1". Everything below is on the development seeds 1 + 397 k, both seats; no P2 block was used.
+- **Code** (`cr.bot.field`, both knobs 0 by default): `FieldParams.BARRACKS_FORWARD=F` (the knight barracks on the free
+  site nearest the point F % of the way from the home corner to the enemy's; a touched free site that is not that site
+  gets no barracks while one is wanted), `FieldParams.BARRACKS_SECOND=F` (once TOWERS towers stand, a second knight
+  barracks there, before the giant barracks and the income mines; the knights train from the barracks nearer the enemy
+  queen first). `FieldBot.play` (the forward sites, the plan, the touch rule's `wantFree`), `forwardSite`,
+  `knightBarracksByEnemyDistance`, `train`. Test `FieldBotTest.forwardBarracksAndSecondBarracks`.
+- **Identity** (`identity.sh`): v15 against `rival` and against `field` on 500 maps before the change (22:58, commit
+  edb3fd9 with nothing edited) and after: 0 of 1,000 games differ in either pair; S 0.873 ± 0.022 and 0.985 ± 0.009.
+- **Calibration** (`calib.sh`, `table.py` → `calib.txt`, `releases.py` → `releases.txt`): seven arms over R0, each with
+  v15's bench S on 500 maps, its own `LocalProfile` on 500 maps and the study probe on 200 maps, beside the probes of
+  the mirror, `field`, R0 and the arena (v13's 180 Gold games; v15's uploads 1-2 and upload 3 from the main checkout's
+  `replays/study/gold-v15-2026-11-11/`). A correction to the bar: it quoted v13's arena numbers (5.86 HP a release,
+  13.8 HP over turns 50-199, 7.2 before turn 50); v15's own Gold games, the like-for-like reference, give 4.20, 8.9 and
+  8.0 (uploads 1-2) and 6.79, 13.4 and 8.3 (upload 3).
+  - `BARRACKS_FORWARD=35`: releases from 954 away (58 % below 1,000, 9 % from 1,200 or more), 3.77 HP a release, 7.4 HP
+    over turns 50-199, the first wave 8.2 HP; our deaths 14 %, theirs 18 %, v15 ahead on HP in 63 % and S 0.587 ±
+    0.034; income 5.1 / 6.0, 7.8 mines, 3.6 towers at 596 HP at turn 100. The arm nearest Gold on every measure; the
+    bar's 4 HP and 8 HP (v13's) missed by 0.23 and 0.6.
+  - `BARRACKS_FORWARD=40` / `45`: 836 / 814 away, 6.0-6.5 HP a release, 11.7-12.0 HP over turns 50-199 (upload 3's
+    pressure), but the first wave 11 HP, our deaths 27-29 % and v15 loses the series (0.437 / 0.438).
+  - `BARRACKS_FORWARD=50`: the barracks at the centre; the rival's queen walks there in the opening and loses 28 HP to
+    our first wave, 32 % of its queens die, games end at turn 183: S 0.600, not Gold's game.
+  - `BARRACKS_SECOND=35` / `50`: Gold's geography to the digit (1,015 / 995 away, 44-47 % below 1,000) and R0's
+    pressure (2.78 / 3.06 HP a release, 3.9 / 4.3 HP over turns 50-199; S 0.813 / 0.793): the second barracks comes
+    after the tower line and its waves meet v15's finished line. `BARRACKS_FORWARD=35,BARRACKS_SECOND=50`: as the
+    first alone (860 away, 3.82, 7.5, S 0.597).
+  - At the same distance the field's knights hurt as much as their player is strong: from 800-1,000 away a release
+    costs v15 3.25 HP in its uploads 1-2 and 7.71 in upload 3, the arm's 3.14 (contact turns alike, 10-12 a release;
+    the HP a contact turn 0.31 against 0.40 and 0.74).
+  - No rival failed a game; one slow turn of `BARRACKS_SECOND=35` and one of v15 against `BARRACKS_FORWARD=50` at 8
+    threads.
+- **The ladder** (`ladder.sh`, `ladder.txt`: `bench_pair.py common` on each step, paired by map): v11-v15 score 0.362,
+  0.403, 0.502, 0.539, 0.587 against `BARRACKS_FORWARD=35` with every step off zero (+0.041 (+0.012..+0.070), +0.099,
+  +0.037 (+0.008..+0.066), +0.048); against R0 0.757, 0.761, 0.828, 0.849, 0.873, where v12 over v11 is +0.004
+  (−0.024..+0.032), the arena's largest step, and v14 over v13 and v15 over v14 cross zero; against
+  `BARRACKS_FORWARD=40` 0.240-0.437, v14 over v13 crossing zero. The sizes are not the arena's for any rival: the
+  first-wave anchor's step is the smallest locally (0.17 logits; the arena's +3.28 points, about 1.1 logits), the
+  ladder gate's the largest (0.40).
+- **The level flags against R1** (`flags.sh`, `flags.txt`; information, not a gate): over v15, paired with its control
+  on the same maps, `INCOME_LATE=4,LATE_COVER=1` +0.65 pp (−0.05..+1.35), `INCOME_LATE=6,LATE_COVER=1` +0.85 (−0.24..
+  +1.94), `PUMP_LOW=600` +0.10, `CLEAR_HP=8` +0.45; no candidate failure. The small plus R0 gave the late income, not
+  resolved on 500 maps.
+- **Verdict and proposal (PV6, not decided):** R1 = `rival?BARRACKS_FORWARD=35` passes the strength, the order and the
+  legality bars and the geography, misses the v13-based damage and pressure bars narrowly, and is within 17 % of
+  v15's own Gold games on them (half of the strong field's). Proposed: R1 in R0's place as gate G5 (R0 is saturated at
+  0.873 and blind to two of the four steps), spec `rival1` (`FieldParams.RIVAL1` = `RIVAL` + `BARRACKS_FORWARD=35`) on
+  the decision, `rival` kept as R0 for the earlier reports; the alternative, R1 beside R0 as G6. Not represented:
+  the strong field's pressure, the arena's step sizes, R0's giants (85 %), the far releases (9 % against 21 %). Then
+  the economy candidate from the dead turns, swept against the v15 mirror, R1, R0 and `field`.
+- Files: `docs/data/exp-2026-11-13-rival-forward/` (README with the bar written before the runs, `identity.sh`,
+  `calib.sh`, `ladder.sh`, `flags.sh`, `table.py`, `releases.py`, `calib.txt`, `releases.txt`, `ladder.txt`). Raw
+  (gitignored): `replays/bench/exp-2026-11-13-rival-forward/` (32 bench reports, 10 probes, 7 profiles, the logs; 285
+  MB), copied to the main checkout's `replays/bench/` by robocopy.
+- Checks: `./gradlew test` in the worktree: 189 tests, 0 failures, 3 skipped (`CgAttributeTest`, `CgStudyTest`,
+  `CgViewReplayTest`: they need the recorded arena games of the main checkout's gitignored `replays/`);
+  `FieldBotTest` and `BotFactoryTest` before the identity benches; `table.py` and `releases.py` reproduce their saved
+  outputs. Nothing committed (the user's call).
+
+Records: PLAN (the R1 item and the economy candidate), STATUS (the date, the next-step line), SUMMARY (Сейчас, a
+decision entry), `docs/local-screen.md` (PV6, proposed and not decided), the experiment README; `.ai/project.md`
+unchanged (`rival?K=v` already reaches the knobs).
+
+## 2026-11-14 — PV6: the rival R1 (`rival1`) in R0's place as gate G5
+
+The user's decision on the proposal of 2026-11-13 ("Да, вместо R0"): R1 replaces R0 as P2's gate G5.
+- **Code:** `FieldParams.RIVAL1` = `RIVAL` + `BARRACKS_FORWARD=35` (R0's javadoc now dates its gate 2026-11-06 to
+  2026-11-14); `BotFactory` creates and describes the spec `rival1` (R0 stays `rival`); the test
+  `BotFactoryTest.rival1IsR0WithTheForwardBarracks` (the description equals `rival?BARRACKS_FORWARD=35`'s but for the
+  name; the same games on three seeds against v15).
+- **Checks:** `rival1` against v15 on the 500 development maps 1 + 397 k, both seats: S 0.587 ± 0.034 and 0 of 1,000
+  games differ from the calibration's `rival?BARRACKS_FORWARD=35` series (`identity-rival1.json`, `same_games.py`; no
+  slow turn on either side); `./gradlew test` in the worktree: 190 tests, 0 failures, 3 skipped (the arena-replay tests
+  that need the main checkout's gitignored `replays/`). `python .ai/sync.py sync . --source ../cg-agent-kit` rebuilt
+  AGENTS.md from `.ai/project.md` (only the edited rows differ; the lock's AGENTS.md hash changed).
+- **Policy:** `docs/local-screen.md` (the PV summary, the opponents table: `rival` dated, `rival1` added; PV5's
+  "not represented" points to PV6; PV6 adopted; the gates table G5 = `rival1` since 2026-11-14; the command examples
+  use `rival1`); `.ai/project.md` (the spec lists of `run` and `bench`, the opponents' panel with PV6, G5, the proxy
+  row's PV6 paragraph with what it does and does not represent, the reserve protocol PV1-PV6).
+- Records: STATUS (PV6 in the gates line and the next-step line), SUMMARY (Сейчас, a decision entry), PLAN (the R1
+  item closed), the experiment README (the decision line), the memory note. Raw: `identity-rival1.json` and the test
+  logs beside the experiment's reports, copied to the main checkout. Nothing committed (the user's call).
+- Next: the economy candidate from the queen's dead turns, swept against the v15 mirror, `rival1`, `rival` and `field`
+  on the development seeds with the mechanism measures, then the P2 screen with G5 against `rival1`.
+
+## 2026-11-14 — The economy from the queen's dead turns: DEAD_MINE with the dying-knight filter passes the P2 screen
+
+The user's "Да, начинай" on the proposal of 2026-11-13, after PV6 put R1 into the panel. Everything is in
+`docs/data/exp-2026-11-14-dead-turns/` (the README has the bar written before the runs).
+- **Code:** `Params.DEAD_MINE` (the reach, 0 off), `DEAD_HP` (700), `DEAD_CLEAR` (500), `DEAD_CLEAR_HP` (0); `MainBot`:
+  the errand's arrival before the touch rule (the mine before the touch rule's other builds), its continuation before
+  the flight (while no threat, no knight above `DEAD_CLEAR_HP` within `DEAD_CLEAR`, the site still worth it, at most 12
+  turns), its start after the rule in force (a top-up of the touched tower at `DEAD_HP` or more becomes the walk to the
+  nearest free gold site or own mine below its maximum under an own tower's cover and outside the enemy towers' ranges
+  within `DEAD_MINE`); `deadMineSite`, `deadSite` / `deadSince` / `DEAD_WALK`. The snapshots `versions/v01-v15.properties`
+  list the four parameters at their off values. Test `StrategyParamsTest.deadMineTurnsFullTowerTopUpsIntoMines` (two
+  scenarios were corrected while writing it: an enemy tower of range 400 covered the target too, and under a threat the
+  queen kites rather than stands). `current` at its defaults repeats v15's mirror on the 500 development maps (0 of 1,000
+  games differ).
+- **The sweep** (`sweep.sh`, development set 1 + 397 k, k < 500, both seats; v15's series as the controls; 14 arms in
+  three passes, `dev-1/sweep.txt`):
+  - the plain reach (`DEAD_CLEAR` 500) hardly fires: 3, 30 and 101 maps of 500 change at 200, 300 and 400, S 0.50;
+  - the gate's state at any knight HP (`DEAD_CLEAR=250`) fires in 398 maps and loses: S 0.4885 against v15, −3.9 pp
+    (−6.7..−1.1) against `rival1`; `DEAD_CLEAR=350` and the short errand (200 at 250) do not pass either;
+  - the dying-knight filter works: `DEAD_MINE=300,DEAD_CLEAR_HP=11` 0.5285 (0.5121..0.5449), `400` 0.5330
+    (0.5095..0.5565), `500` 0.5335 (0.5090..0.5580), `400` at 8 HP 0.5250; at 15 HP 0.5110-0.5165 (fails bar 1).
+    `DEAD_MINE=400,DEAD_CLEAR_HP=11`: +1.1 pp (−0.9..+3.1) against `rival1`, +3.0 pp (+1.2..+4.8) against R0, 0.0
+    against `field`; the arm taken further by the bar's rule.
+  - why (the probe of v15's games): the dead top-ups with no knight within 500 come at turn 197-222 with 4-6 towers and
+    a covered free site within 300 of her in 18-30 % of them; the gate's at turn 92-104 with a site in 43-50 %; the
+    dying-knight state (the v13 study, section 2) is where the errand is safe.
+- **The mechanism** (`profile.sh`, `measures.py` → `measures.txt`; 200 maps): the chosen arm minus v15: dead top-ups
+  −4.0 / −4.9 / −9.4 / −11.4 a game against the mirror / `rival1` / `rival` / `field`, upgrades +0.8 / +0.7 / +1.6 /
+  +1.7, mines built +0.6 / +0.5 / +1.1 / +1.1, income at turn 100 +0.8 / +0.4 / +0.7 / +0.8, at turn 150 +0.1 / +0.0 /
+  +0.1 / +0.3; against `rival1` the HP lost to knights on turns 50-199 7.4 → 7.5, the deaths 13.5 → 11.8 %, the contact
+  episodes begun on a walk 2.6 → 2.7 a game (HP 4.3 → 3.8). The gate-state arm at any HP had +1.6 walking-caught
+  episodes (+2.1 HP), +1.7 HP on turns 50-199 and the deaths 13.5 → 16.5 % against `rival1`.
+- **G0 of the development series:** the arm's direct and `rival1` series had 2 and 11 slow turns at 8 threads; at 2
+  threads the same 1,000 games each and none (`quiet/`).
+- **The P2 screen** on screen-pv3 block 9 (seeds 1009000000 + 397 i, reserved in `docs/data/seed-ledger.json` before the
+  run; `screen.sh`, `screen-9/screen.txt`, `g1.json`-`g5.json`): G1 S 0.5413 (CI 0.5295..0.5530) against v15, 1,554 of
+  2,000 maps changed (by seat 992/304/704 and 870/302/828); G2 boss 1.0000 against 1.0000, Δ 0.0000; G4 field 0.9905
+  against 0.9896, Δ +0.0009 (−0.0027..+0.0044); G5 rival1 0.6109 against 0.6058, Δ +0.0051 (−0.0050..+0.0153); G0: no
+  error, timeout or extra line in 13,000 games, the field series' 2 slow turns at 8 threads repeated at 2 threads with
+  the same 4,000 games and none; G3 skipped. **Pass: the local champion by P2**, off by default until the user decides.
+- **The artifact:** `./gradlew submit` with the flags off builds 99,942 of 100,000 characters (v15: 97,864; build
+  e244d439, config 5baeca1e): 58 left, so the retired flags must leave the artifact before the next change.
+- Files: `docs/data/exp-2026-11-14-dead-turns/` (README, `sweep.sh`, `profile.sh`, `screen.sh`, `measures.py`,
+  `measures.txt`, `g1.json`-`g5.json`); raw (gitignored): `replays/bench/exp-2026-11-14-dead-turns/` (`dev-1/` with
+  `sweep.txt` and `runs.txt`, `quiet/`, `profiles/` (24 probes), `screen-9/`, the logs), copied to the main checkout.
+- Checks: `./gradlew test` in the worktree: 191 tests, 0 failures, 3 skipped (the arena-replay tests that need the main
+  checkout's gitignored `replays/`); the targeted tests before
+  the identity bench; `measures.py` reproduces `measures.txt`. Nothing committed (the user's call).
+- Next: the user's decision on the default and the freeze (v16); then the final evaluation against v15 on
+  evaluation-pv3 block 5, `submit` and both `procCheck` series; the upload is the user's.
+
+Records: PLAN (the candidate item closed, the final evaluation item), STATUS (the next-step line), SUMMARY (Сейчас, a
+decision entry), `docs/data/seed-ledger.json` (block 9's verdict), the experiment README.
+
+## 2026-11-14 — Freeze v16: the queen's dead turns spent on mines (DEAD_MINE=400, DEAD_CLEAR_HP=11); the final evaluation and the artifact
+
+The user's decision ("Да, v16") on the verdict of the entry above. The freeze follows v15's (commit 03a16bc) step for
+step; the experiment's README has the sections v16, Final evaluation and Artifact.
+- **The default and the copy:** `Params.DEAD_MINE = 400`, `DEAD_CLEAR_HP = 11`. `cr.bot.v16.GreedyBot`, `RoutePlanner`
+  and `ApproachPlanner` are copies of `current` (the package, the class name, the frozen header, `name()`;
+  `queenSteps()` left out), written by a script that asserts every replacement; their diff against `current` is the
+  diff v15's copies had. `versions/v16.properties` is v15's snapshot with `DEAD_MINE=400` and `DEAD_CLEAR_HP=11`.
+  `BotFactory` (create, describe), `LocalGames` (the choice, the default opponent, the snapshot list),
+  `visualizer/local.js`, `docs/visualizer.md` and `.ai/project.md` (the three version ranges) know v16;
+  `python -I .ai/sync.py sync .` regenerated `AGENTS.md` and the lock.
+- **Tests:** `MainBotTest.withDefaultsCurrentPlaysAsV16` (new: the fixture seeds and screen block 9's first maps),
+  `withV15ParamsCurrentPlaysAsV15` (renamed, `DEAD_MINE=0,DEAD_CLEAR_HP=0`), the two fields appended to the eleven older
+  parameter strings; the chain v15 → v16, the snapshot list and the live defaults in `BotFactoryTest`; `LocalGamesTest`
+  (19 bots, v16 the default opponent). With the new default one test failed, the experiment's own
+  `deadMineTurnsFullTowerTopUpsIntoMines`: its base string now pins `DEAD_MINE=0`, as the earlier freezes pinned the
+  older flags. The full suite: see Checks.
+- **Identity** (`eval.sh identity`, 01:44): `current` at its defaults against v16 repeats v16's mirror game for game
+  (0 of 500 maps changed), and v16 against v15 repeats the 1000 games of the screened arm (`same_games.py`: 0 differ).
+- **The final evaluation** (`eval.sh eval`, 01:45-01:52; evaluation-pv3 block 5, 2005000000 + 397 i, reserved in the
+  ledger before the run), v16 against the selected version v15:
+  - G1: S 0.5376 (0.5260..0.5493), W/D/L 1816/669/1515, 1518 of 2000 maps changed;
+  - G2: boss 1.0000 against 1.0000 on 500 maps; G4: field 0.9895 against 0.9831, +0.0064 (+0.0031..+0.0097); G5:
+    rival1 0.6082 against 0.5900, +0.0182 (+0.0078..+0.0287); G3 skipped;
+  - G0: no error, timeout, slow turn or extra line of v16 in any series (13,000 games).
+  S is below the 0.60 upload recommendation, as v12-v15's were; three blocks agree (0.5330 development, 0.5413 screen,
+  0.5376 evaluation).
+- **The artifact** (`artifact.sh`, 01:52-01:57, the v01 repeat 02:01): `./gradlew submit` → 99,945 characters (55 left
+  of the 100,000: the retired flags must leave the artifact before the next change), build `0e8c725c` (turn 0: `TRAIN 0
+  14 8 12 7 2 5 12`), config `e3473d7f`, sha256 `5fe1d7c220e79afb140e0cba090f3f5e204f4a6bf81f406c403b14c1b363efeb`; a
+  second build rebuilt the same bytes; the kept copy `artifacts/5fe1d7c2/Player.java` in the main checkout. `procCheck
+  -Popp=boss -Pgames=100 -PseedBase=6000`: 200/200 identical to `current`, 200 wins, no timeout, max first turn 199.3
+  ms, later 8.7 ms. `procCheck -Popp=v01 -Pgames=100 -PseedBase=5000`: the first run 199/200 with seed 5076 seat 0 killed
+  on turn 0 by a timeout (72.6 s by the referee's clock, no SLOW report of the artifact's own); the System log has the
+  laptop entering sleep at 01:53:18 (Kernel-Power 42, resumed 01:53:20) and Modern Standby at 01:54:19 (506, 507)
+  inside that run, so the machine, not the artifact (this session's keep-awake hold prevents idle sleep only); the quiet
+  repeat of the whole series: 200/200, 200 wins, no timeout, 283.2 ms and 8.2 ms. Both results are kept. `playsAs
+  -Pas=v16`: 6 of 6 games the same, told from each of the 16 other versions.
+- **The architecture page** is v16's: the eyebrow, the lead and the state, the facts (1252 lines, 931 without comments
+  and blanks; 58 strategy parameters, 27 acting), the decision flow (the errand's node and the touch rule's first line),
+  a new item of "what is easy to miss", the pseudocode's last step, the v16 item of the target choice, the versions
+  paragraph and table, the tests named, the files map, the gaps' lead. Its markup balances as before (`html.parser`:
+  the only end-tag notes are the `<br/>` of the Mermaid text, four more than before from the two new lines).
+- Files: `docs/data/exp-2026-11-14-dead-turns/` (README, `eval.sh`, `artifact.sh`, `eval-g1.json`-`eval-g5.json`); raw
+  (gitignored) `replays/bench/exp-2026-11-14-dead-turns/freeze/`, `eval/`, `artifact/` (the two builds, the procCheck
+  and playsAs logs), copied to the main checkout.
+- Checks: `./gradlew test` in the worktree after the freeze: 192 tests, 0 failures, 3 skipped (the arena-replay tests
+  that need the main checkout's gitignored `replays/`); the freeze's targeted tests (68) before the series. Nothing committed (the user's call); nothing uploaded.
+
+Records: the experiment's README (v16, Final evaluation, Artifact), the seed ledger (evaluation-pv3 block 5; the next is
+6), BOTS (v16's row, the artifact's row, the flags' row, v15's lead), STATUS (the champion's bullet, v15 demoted, the
+candidate's bullet), SUMMARY (Сейчас, a decision entry), PLAN (the freeze item, the upload and the flag-retirement items),
+`docs/local-screen.md` (v16's row), the architecture page, `docs/visualizer.md`, `.ai/project.md` with `AGENTS.md` and
+the lock, `Params`' comment, the memory note.

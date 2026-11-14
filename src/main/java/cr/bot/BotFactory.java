@@ -25,8 +25,10 @@ import java.util.Properties;
  * referee repository's level-N default AI, compiled from refs/referee-csj; boss = boss4), "old"
  * (the code of the replaced arena entry 3315948, which the user keeps outside the project:
  * refs/old-3315948/Player.java, compiled into build/opponents/old) and "proc:&lt;command line&gt;".
- * In-process opponents: "field" ({@link cr.bot.field.FieldBot} with its defaults) and "rival" (the same bot
- * with {@link cr.bot.field.FieldParams#RIVAL} before the overrides, P2's gate G5).
+ * In-process opponents: "field" ({@link cr.bot.field.FieldBot} with its defaults), "rival" (the same bot
+ * with {@link cr.bot.field.FieldParams#RIVAL} before the overrides: R0, P2's gate G5 until PV6 of 2026-11-14) and
+ * "rival1" ({@link cr.bot.field.FieldParams#RIVAL1} before the overrides: R1, R0 with its knight barracks forward,
+ * gate G5 since PV6).
  */
 public final class BotFactory {
     static final Path OLD_SOURCE = Paths.get("refs/old-3315948/Player.java");
@@ -71,9 +73,11 @@ public final class BotFactory {
             case "v13": return new cr.bot.v13.GreedyBot(snapshot("v13").apply(overrides));
             case "v14": return new cr.bot.v14.GreedyBot(snapshot("v14").apply(overrides));
             case "v15": return new cr.bot.v15.GreedyBot(snapshot("v15").apply(overrides));
+            case "v16": return new cr.bot.v16.GreedyBot(snapshot("v16").apply(overrides));
             case "current": return new MainBot(new Params().apply(overrides));
             case "field": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(overrides));
             case "rival": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL).apply(overrides));
+            case "rival1": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL1).apply(overrides));
             default:
                 throw new IllegalArgumentException("unknown bot " + name);
         }
@@ -111,9 +115,11 @@ public final class BotFactory {
             case "v13": return "v13 " + snapshot("v13").apply(overrides);
             case "v14": return "v14 " + snapshot("v14").apply(overrides);
             case "v15": return "v15 " + snapshot("v15").apply(overrides);
+            case "v16": return "v16 " + snapshot("v16").apply(overrides);
             case "current": return "current " + new Params().apply(overrides);
             case "field": return "field " + new cr.bot.field.FieldParams().apply(overrides);
             case "rival": return "rival " + new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL).apply(overrides);
+            case "rival1": return "rival1 " + new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL1).apply(overrides);
             default:
                 throw new IllegalArgumentException("unknown bot " + name);
         }

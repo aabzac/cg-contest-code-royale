@@ -117,6 +117,10 @@ public final class MainBot implements Bot {
             int g = guardTower(s, p.GIANT_GUARD);
             if (g >= 0 && (threat == 0 || g == touched)) cmd = walkTo(s, Command.build(g, "TOWER"), g == touched, hx, hy, barracks, ladderIncome, towers);
         }
+        // DEAD_MINE: she reaches the mine site chosen instead of a dead top-up: its mine before the touch rule's other builds.
+        if (cmd == null && p.DEAD_MINE > 0 && deadSite >= 0 && touched == deadSite && threat == 0 && free(s, touched) && s.sGold[touched] > 0
+            && !underEnemyTower(s, touched))
+            cmd = Command.build(touched, "MINE");
         if (cmd == null && touched >= 0 && !underEnemyTower(s, touched)) {
             int t = touched;
             if (s.stType[t] == Const.MINE && s.stOwner[t] == 0 && s.mineRate[t] < s.sMaxMine[t] && threat == 0 && !wave)
@@ -141,6 +145,15 @@ public final class MainBot implements Bot {
                     cmd = null;
                 }
             }
+        }
+        // DEAD_MINE: the errand goes on while it is worth it (no threat, no knight within DEAD_CLEAR, the site still a free gold
+        // site or an own mine below its maximum, outside the enemy towers' ranges, at most DEAD_WALK turns), else it is over.
+        if (p.DEAD_MINE > 0 && deadSite >= 0) {
+            boolean worth = threat == 0 && clearOfKnights(s, qx, qy, p.DEAD_CLEAR, p.DEAD_CLEAR_HP) && !underEnemyTower(s, deadSite)
+                && s.turn - deadSince <= DEAD_WALK && (free(s, deadSite) ? s.sGold[deadSite] > 0
+                    : s.stType[deadSite] == Const.MINE && s.stOwner[deadSite] == 0 && s.mineRate[deadSite] < s.sMaxMine[deadSite]);
+            if (!worth) deadSite = -1;
+            else if (cmd == null) cmd = walkTo(s, Command.build(deadSite, "MINE"), touched == deadSite, hx, hy, barracks, ladderIncome, towers);
         }
         if (cmd == null && threat > 0) {
             int tw = nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0);
@@ -230,8 +243,31 @@ public final class MainBot implements Bot {
                 }
             }
         }
+        // DEAD_MINE: the rule in force tops up the tower she touches at DEAD_HP or more (100 HP at most, 10 or less from 790):
+        // with no threat and no knight within DEAD_CLEAR she sets out for a gold site or an own mine below its maximum under
+        // her towers' cover within DEAD_MINE instead, and the errand holds over the next turns (above).
+        if (p.DEAD_MINE > 0 && deadSite < 0 && touched >= 0 && cmd.queen == Command.BUILD && cmd.site == touched && "TOWER".equals(cmd.structure)
+            && s.stType[touched] == Const.TOWER && s.stOwner[touched] == 0 && s.towerHp[touched] >= p.DEAD_HP
+            && threat == 0 && clearOfKnights(s, qx, qy, p.DEAD_CLEAR, p.DEAD_CLEAR_HP)) {
+            int m = deadMineSite(s, qx, qy);
+            if (m >= 0) {
+                deadSite = m;
+                deadSince = s.turn;
+                cmd = walkTo(s, Command.build(m, "MINE"), false, hx, hy, barracks, ladderIncome, towers);
+            }
+        }
 
         return cmd.train(train(s));
+    }
+
+    /**
+     * DEAD_MINE's site: the nearest to the queen within DEAD_MINE of a free gold site or an own mine below its maximum, under an
+     * own tower's cover and outside the enemy towers' ranges; -1 when none.
+     */
+    private int deadMineSite(GameState s, double qx, double qy) {
+        double r2 = (double) p.DEAD_MINE * p.DEAD_MINE;
+        return nearest(s, qx, qy, i -> Physics.distSq(s.sx[i], s.sy[i], qx, qy) < r2 && !underEnemyTower(s, i) && coveredByOwnTower(s, s.sx[i], s.sy[i])
+            && (free(s, i) ? s.sGold[i] > 0 : s.stType[i] == Const.MINE && s.stOwner[i] == 0 && s.mineRate[i] < s.sMaxMine[i]));
     }
 
     /**
@@ -344,6 +380,9 @@ public final class MainBot implements Bot {
 
     /** Consecutive turns LADDER_CLEAR has held the queen at her tower (LADDER_CLEAR_MAX). */
     private int clearRun;
+    /** DEAD_MINE: the mine site the queen walks to instead of pumping a full tower (-1: none) and the turn she set out; the walk's limit in turns. */
+    private int deadSite = -1, deadSince;
+    private static final int DEAD_WALK = 12;
 
     /**
      * LADDER_CLEAR's state: after the first-wave window and with two own towers, an enemy knight (above CLEAR_HP) within

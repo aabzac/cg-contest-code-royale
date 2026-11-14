@@ -5,7 +5,7 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-11. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+- Date: 2026-11-13. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
   1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
@@ -18,8 +18,42 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   block plays all 16 starting HPs. Giants and the late game of strong economies are recorded as
   unrepresented, and candidates that depend on them are judged by the arena (`docs/local-screen.md`, PV3).
   **PV4** (2026-11-06, the user's decision) adds the rival R0 as gate G5 (spec `rival`). P2's gates are
-  G0-G5, kept for Gold by PV5 (2026-11-07).
-- Local champion and `current` defaults: **v15** = v14 with the ladder's tower sites chosen beside the towers that
+  G0-G5, kept for Gold by PV5 (2026-11-07); **PV6** (2026-11-14, the user's decision) puts the rival R1 (`rival1`) in
+  R0's place as G5.
+- Next step (2026-11-13, the user's "Да, начинай R1" on the proposal of that day: the economy from the queen's dead
+  turns, judged by a rival with a forward barracks): **R1 = `rival?BARRACKS_FORWARD=35`** built and calibrated
+  (`docs/data/exp-2026-11-13-rival-forward/`): R0's ladder with the knight barracks 35 % of the way to the enemy's
+  corner; releases from 954 away (R0 1,209; Gold 984), v15 0.587 against it (R0 0.873), v11-v15 ordered with every
+  step off zero (R0 cannot tell v11 from v12); pressure as Gold's median field (3.77 HP a release, 7.4 HP on turns
+  50-199; v15's own Gold games 4.20 and 8.9, its strong-field upload 6.79 and 13.4), the bar's v13-based 4 and 8
+  missed narrowly. `field` and `rival` unchanged (0 of 2,000 games differ). **PV6 adopted (2026-11-14, the user's "Да,
+  вместо R0"):** R1 is gate G5 in R0's place, spec `rival1` (`FieldParams.RIVAL1`); `rival` stays R0 for the earlier
+  reports. **The candidate `current?DEAD_MINE=400,DEAD_CLEAR_HP=11`** (2026-11-14, `docs/data/exp-2026-11-14-dead-turns/`:
+  a top-up of the touched tower at 700+ HP with no enemy knight above 11 HP within 500 becomes a walk to a gold site or
+  an own mine below its maximum under her towers' cover within 400, and back) **passed the P2 screen on screen-pv3
+  block 9**: S 0.5413 (CI 0.5295..0.5530) against v15, 1554 of 2000 maps changed, boss 0.0000, field +0.0009, rival1
+  +0.0051, G0 by a quiet repeat of the field series, G3 skipped: **the local champion by P2**; frozen as **v16** by the user's decision of 2026-11-14 ("Да, v16"), evaluated on
+  evaluation-pv3 block 5 (S 0.5376 against v15) and built as artifact `5fe1d7c2…` (the champion's bullet above). On the
+  development set 0.5330 against v15, +1.1 pp against `rival1`, +3.0 pp against R0; 4-11 dead top-ups a game become 0.5-1.1
+  mines and +0.4..+0.8 income at turn 100, with no more HP lost to knights against `rival1`. The upload is the user's
+  decision (an exception below 0.60, as v12-v15 were); `tools/arena.py follow v16 --selected v15` needs v16 in the main
+  checkout, so it waits for the merge. Code and records uncommitted in the worktree `bot-improvement-next-step-016678`.
+- Local champion and `current` defaults: **v16** = v15 with the queen's dead turns spent on mines (DEAD_MINE=400, DEAD_CLEAR_HP=11:
+  when the rule in force tops up the own tower she touches at 700 HP or more, with no enemy knight within 250 and none above 11 HP
+  within 500, she walks to the nearest free gold site or own mine below its maximum under an own tower's cover and outside the
+  enemy towers' ranges within 400, builds or upgrades it and comes back; the errand holds at most 12 turns and ends on a threat, a
+  knight above 11 HP within 500, an enemy tower over the site or a full mine), frozen 2026-11-14 by the user's decision ("Да, v16";
+  `cr.bot.v16.GreedyBot`, `versions/v16.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV16`). P2 strategy screen on PV3 screen
+  block 9: S 0.5413 (CI 0.5295..0.5530) against v15, boss delta 0.0000, field +0.0009, rival1 +0.0051, G0 by a quiet repeat of the
+  field series, G3 skipped (`docs/data/exp-2026-11-14-dead-turns/`). Final evaluation against v15 on PV3 evaluation block 5: S
+  0.5376 (CI 0.5260..0.5493), boss 0.0000, field +0.0064 (+0.0031..+0.0097), rival1 +0.0182 (+0.0078..+0.0287), no failure of v16
+  in any series; below the 0.60 recommendation, so an upload is an exception. Artifact `5fe1d7c2…` (99,945 chars, 55 left of the
+  limit: the retired flags must leave the artifact before the next change; build `0e8c725c`, config `e3473d7f`; a second build the
+  same bytes; kept copy `artifacts/5fe1d7c2/Player.java`), procCheck 200/200 against `boss` and, on the quiet repeat, against v01
+  (the first run lost one game to the laptop's sleep at 01:53, Kernel-Power 42/506), later turns at most 8.7 ms; it plays as v16
+  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). **Not uploaded**; the code and records are
+  uncommitted in the worktree `bot-improvement-next-step-016678`. The next P2 candidates are screened against v16.
+- Previous local champion: v15 (2026-11-11 to 2026-11-14) = v14 with the ladder's tower sites chosen beside the towers that
   stand (SITE_NEAR=50: from the second tower on, the free site with the smallest distance to the ladder's point plus
   half its distance to the second-nearest own tower, the nearest while one stands; the first tower, the mines, the
   barracks, the touch rule and the defence rule's towers as in v14), frozen 2026-11-11 by the user's decision of

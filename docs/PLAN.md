@@ -258,6 +258,29 @@
   (`docs/data/exp-2026-11-10-tower-sites/`)
 - [x] Commit the v15 freeze, the tower-sites experiment and the records (2026-11-11, the user's request; the freeze
   commit, `git log`)
+- [x] A rival whose knight barracks stands forward, for the Gold midgame (2026-11-13, the user's "Да, начинай R1" on the
+  proposal of that day; `docs/data/exp-2026-11-13-rival-forward/`): `FieldParams.BARRACKS_FORWARD` and
+  `BARRACKS_SECOND`, `field` and `rival` unchanged (0 of 2,000 games differ); of seven arms `rival?BARRACKS_FORWARD=35`
+  is nearest Gold (releases from 954 away, 58 % from below 1,000; v15 scores 0.587; v11-v15 ordered with every step
+  off zero, where R0 cannot tell v11 from v12); its pressure is Gold's median field (3.77 HP a release, 7.4 HP on turns
+  50-199 against v15's own 4.20 and 8.9), half the strong field's. **PV6 adopted 2026-11-14 (the user's "Да, вместо R0"):
+  R1 is gate G5 in R0's place, spec `rival1`** (`docs/local-screen.md`, PV6)
+- [x] The economy from the queen's dead turns (2026-11-14, the user's "Да, начинай"; `docs/data/exp-2026-11-14-dead-turns/`):
+  `DEAD_MINE` with `DEAD_HP`, `DEAD_CLEAR` and `DEAD_CLEAR_HP` (a top-up of the touched tower at 700+ HP becomes a walk to
+  a gold site or an own mine below its maximum under cover within reach). The plain reach hardly fires (3-101 maps of
+  500), the gate's state at any knight HP loses (−3.9 pp against `rival1`); with the dying-knight filter
+  `DEAD_MINE=400,DEAD_CLEAR_HP=11` scores 0.5330 against v15 on the development set (+1.1 pp against `rival1`, +3.0 pp
+  against R0) and **passes the P2 screen on screen-pv3 block 9** (S 0.5413, boss 0.0000, field +0.09 pp, rival1 +0.51 pp,
+  G0 by a quiet repeat, G3 skipped): the local champion by P2; the mechanism as predicted (4-11 dead top-ups a game
+  become 0.5-1.1 mines, +0.4..+0.8 income at turn 100, no more HP lost against `rival1`). **The default and the freeze
+  (v16) await the user's decision**; the artifact has 58 characters left before the next change
+- [x] `DEAD_MINE=400,DEAD_CLEAR_HP=11` the `current` default and frozen as v16 (2026-11-14, the user's "Да, v16"), the
+  architecture page rewritten; the final evaluation against v15 on evaluation-pv3 block 5 passed (S 0.5376, CI 0.5260-0.5493,
+  boss 0.0000, field +0.64 pp, rival1 +1.82 pp, no failure of v16); artifact `5fe1d7c2` (99,945 chars, 55 left) checked by both
+  `procCheck` series (v01 on the quiet repeat: the first run lost one game to the laptop's sleep) and `playsAs`
+  (`docs/data/exp-2026-11-14-dead-turns/`)
+- [ ] v16 on the arena, if the user decides: the merge into master, the paste, two Gold placements and P1 against v15
+- [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left)
 - [x] Merge the branch `claude/happy-northcutt-76f8b5` into master (2026-11-11, the user's "Да, влей"; fast-forward
   to 03a16bc) and check the main checkout for v15's upload (the tests, the artifact rebuilt from master, the tool's
   steps before the paste)

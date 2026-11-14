@@ -325,6 +325,23 @@ public final class Params {
      */
     public int SITE_COVER = 0;
     public int SITE_NEAR = 50;
+    /**
+     * DEAD_MINE=R &gt; 0: when the rule in force tops up the own tower she touches at DEAD_HP HP or more (a top-up adds 100 HP
+     * to the 800 cap: 10 or less from 790), with no enemy knight within THREAT_RANGE and none within DEAD_CLEAR (knights with
+     * DEAD_CLEAR_HP HP or less not counted), the queen walks instead to the nearest site within R of her that is a free gold
+     * site or an own mine below its maximum, under an own tower's cover and outside the enemy towers' ranges, builds the mine
+     * or upgrades it (the touch rule then upgrades it to its maximum), and comes back to the rule in force; the walk goes on
+     * while those conditions hold and at most 12 turns. 0: off, as v01-v15 (she pumps the full tower). DEAD_MINE=400 with
+     * DEAD_CLEAR_HP=11 by default since v16 (2026-11-14: P2 on PV3 screen block 9, S 0.5413 against v15, boss delta 0.0000,
+     * field +0.0009, rival1 +0.0051; the user's decision). From the v13 study
+     * (docs/data/study-2026-11-09-v13-gold, section 5: 49.9 top-ups a game of a tower at 700 or more, 42.5 of them adding
+     * 10 HP or less, with a free gold site under cover in 63-84 % of them) and the v15 measurement (the economy under
+     * pressure is what the cover rules do not reach); experiment docs/data/exp-2026-11-14-dead-turns.
+     */
+    public int DEAD_MINE = 400;
+    public int DEAD_HP = 700;
+    public int DEAD_CLEAR = 500;
+    public int DEAD_CLEAR_HP = 11;
     public long SEED = 1;
     public int DEBUG = 0;
 

@@ -41,9 +41,11 @@ class BotFactoryTest {
         assertEquals(v13.toString().replace("HOLD_OVERLAP=0", "HOLD_OVERLAP=300").replace("IDLE_OVERLAP=0", "IDLE_OVERLAP=1"), v14.toString());
         Params v15 = BotFactory.snapshot("v15");
         assertEquals(v14.toString().replace("SITE_NEAR=0", "SITE_NEAR=50"), v15.toString());
-        assertEquals(new Params().toString(), v15.toString(), "the live defaults are v15's until the next champion");
+        Params v16 = BotFactory.snapshot("v16");
+        assertEquals(v15.toString().replace("DEAD_MINE=0", "DEAD_MINE=400").replace("DEAD_CLEAR_HP=0", "DEAD_CLEAR_HP=11"), v16.toString());
+        assertEquals(new Params().toString(), v16.toString(), "the live defaults are v16's until the next champion");
         // every Params field must be present in each snapshot, so new live defaults cannot leak in silently
-        for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15"}) {
+        for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"}) {
             String spec = new java.util.Properties() {{
                 try (java.io.InputStream in = BotFactory.class.getResourceAsStream("versions/" + version + ".properties")) { load(in); }
                 catch (java.io.IOException e) { throw new IllegalStateException(e); }
@@ -89,6 +91,26 @@ class BotFactoryTest {
         for (long seed = 1; seed <= 3; seed++) {
             cr.referee.Referee.Result a = cr.referee.Referee.play(seed, BotFactory.create("rival"), BotFactory.create("v09"), false, 50);
             cr.referee.Referee.Result b = cr.referee.Referee.play(seed, BotFactory.create("field?" + cr.bot.field.FieldParams.RIVAL), BotFactory.create("v09"), false, 50);
+            assertEquals(b.winner, a.winner, "seed " + seed);
+            assertEquals(b.turns, a.turns, "seed " + seed);
+            assertArrayEquals(b.score, a.score, "seed " + seed);
+        }
+    }
+
+    /**
+     * The rival R1 (P2's gate G5 since PV6, 2026-11-14): FieldParams.RIVAL1 is R0 with BARRACKS_FORWARD=35 before the
+     * overrides; it describes itself as the spelled-out rival spec does and plays the same games.
+     */
+    @Test
+    void rival1IsR0WithTheForwardBarracks() {
+        cr.bot.field.FieldParams r1 = new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL1);
+        assertEquals("rival1 " + r1, BotFactory.describe("rival1"));
+        assertEquals("rival1 " + new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL1).apply("TOWERS=3"), BotFactory.describe("rival1?TOWERS=3"));
+        assertTrue(BotFactory.describe("rival1").contains("BARRACKS_FORWARD=35") && BotFactory.describe("rival1").contains("GIANTS_MAX=2"));
+        assertEquals(BotFactory.describe("rival?BARRACKS_FORWARD=35").replace("rival ", "rival1 "), BotFactory.describe("rival1"), "the same parameters as the arm of the calibration");
+        for (long seed = 1; seed <= 3; seed++) {
+            cr.referee.Referee.Result a = cr.referee.Referee.play(seed, BotFactory.create("rival1"), BotFactory.create("v15"), false, 50);
+            cr.referee.Referee.Result b = cr.referee.Referee.play(seed, BotFactory.create("rival?BARRACKS_FORWARD=35"), BotFactory.create("v15"), false, 50);
             assertEquals(b.winner, a.winner, "seed " + seed);
             assertEquals(b.turns, a.turns, "seed " + seed);
             assertArrayEquals(b.score, a.score, "seed " + seed);

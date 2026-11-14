@@ -1125,6 +1125,84 @@ class StrategyParamsTest {
     }
 
     /** The forced step's MOVE moves the queen 40 or more and ends within an own tower's range. */
+    /**
+     * DEAD_MINE (2026-11-14): the top-up of a full tower (800 HP at A, the idle rule's) becomes a walk to the gold site D
+     * within reach under A's cover; not from a tower below DEAD_HP (the touch rule's real top-up), not with a knight within
+     * DEAD_CLEAR (the hold stands) unless DEAD_CLEAR is lowered or the knight is dying (DEAD_CLEAR_HP), never under a threat.
+     * The bot keeps the site: on the way the walk goes on, on arrival the mine is built before the touch rule's tower, an own
+     * mine below its maximum is upgraded, and a full mine ends the errand.
+     */
+    @Test
+    void deadMineTurnsFullTowerTopUpsIntoMines() {
+        String base = "ROUTE=0,UNSTICK=0,IDLE_OVERLAP=0,HOLD_OVERLAP=0,MINES_FIRST=0,BARRACKS=0,INCOME_TARGET=0,MAX_TOWERS=2,DEAD_MINE=0,DEAD_CLEAR_HP=0";   // v15: no errand
+        GameState s = position();
+        s.turn = 60;
+        site(s, 3, 600, 500, 300, 3);   // D: a gold site 211 from the queen at A's touch point, 292 from A
+        for (int i : new int[]{0, 1}) { s.stType[i] = Const.TOWER; s.stOwner[i] = 0; s.towerHp[i] = 800; s.towerRange[i] = 400; }
+        s.qx[0] = 350 + 70 + Const.QUEEN_RADIUS + 2; s.qy[0] = 350;   // touching A from the east
+        assertEquals(0, Protocol.touchedSite(s, 0));
+        assertEquals("BUILD 0 TOWER", queen(s, base), "v15: the idle queen pumps the full tower");
+        assertEquals("BUILD 3 MINE", queen(s, base + ",DEAD_MINE=300"), "the gold site under cover within 300 instead");
+        assertEquals("BUILD 0 TOWER", queen(s, base + ",DEAD_MINE=150"), "no site within 150");
+        GameState low = s.copy();
+        low.towerHp[0] = 600;
+        assertEquals("BUILD 0 TOWER", queen(low, base + ",DEAD_MINE=300"), "a tower below 700: the touch rule's real top-up");
+        low.towerHp[0] = 780;
+        assertEquals("BUILD 0 TOWER", queen(low, base + ",DEAD_MINE=300,DEAD_HP=790"), "780 is below DEAD_HP=790");
+        low.towerHp[0] = 795;
+        assertEquals("BUILD 3 MINE", queen(low, base + ",DEAD_MINE=300,DEAD_HP=790"), "795 is a dead top-up at DEAD_HP=790");
+        GameState own = s.copy();
+        own.stType[3] = Const.MINE; own.stOwner[3] = 0; own.mineRate[3] = 1;
+        assertEquals("BUILD 3 MINE", queen(own, base + ",DEAD_MINE=300"), "an own mine below its maximum is a target too");
+        own.mineRate[3] = 3;
+        assertEquals("BUILD 0 TOWER", queen(own, base + ",DEAD_MINE=300"), "a full mine is not");
+        GameState far = s.copy();
+        site(far, 4, 650, 330, 300, 3);   // E: 199 from the queen (nearer than D), 301 from A (covered), 173 from B
+        assertEquals("BUILD 4 MINE", queen(far, base + ",DEAD_MINE=300"), "the nearest gold site, E");
+        far.stOwner[1] = 1; far.towerHp[1] = 200; far.towerRange[1] = 200;   // B is the enemy's tower of range 200: E lies in it, D and A do not
+        assertEquals("BUILD 3 MINE", queen(far, base + ",DEAD_MINE=300,MAX_TOWERS=1"), "E lies under the enemy tower B: D instead (the ladder complete with one tower)");
+        // The gate's state: a knight within 500 (none within 250) keeps her at the tower unless DEAD_CLEAR allows it.
+        GameState gate = s.copy();
+        gate.nCreeps = 1; gate.cOwner[0] = 1; gate.cType[0] = Const.KNIGHT; gate.cHp[0] = 25; gate.cx[0] = 900; gate.cy[0] = 450;   // 459 from her
+        assertEquals("BUILD 0 TOWER", queen(gate, base + ",DEAD_MINE=300"), "a knight within DEAD_CLEAR=500: the hold's top-up stands");
+        assertEquals("BUILD 3 MINE", queen(gate, base + ",DEAD_MINE=300,DEAD_CLEAR=250"), "DEAD_CLEAR=250: the mine");
+        gate.cHp[0] = 8;
+        assertEquals("BUILD 3 MINE", queen(gate, base + ",DEAD_MINE=300,DEAD_CLEAR_HP=11"), "a dying knight does not count");
+        gate.cHp[0] = 25; gate.cx[0] = 650; gate.cy[0] = 350;   // 198 from her: a threat
+        String threatened = queen(gate, base + ",DEAD_MINE=300,DEAD_CLEAR=250");
+        assertTrue(threatened.startsWith("MOVE") || threatened.equals("BUILD 0 TOWER"), "under a threat: the kiting step or the flight, no errand: " + threatened);
+
+        // The errand over turns, one bot: set out from A (the hold, a knight within 500, DEAD_CLEAR=250, the ladder wanting a
+        // third tower), the walk goes on between the sites, on arrival the mine comes before the touch rule's tower, then the
+        // upgrade, and the full mine ends it.
+        GameState run = s.copy();
+        run.nCreeps = 1; run.cOwner[0] = 1; run.cType[0] = Const.KNIGHT; run.cHp[0] = 25; run.cx[0] = 900; run.cy[0] = 450;
+        Params p = new Params().apply(base + ",DEAD_MINE=300,DEAD_CLEAR=250,MAX_TOWERS=3");
+        MainBot bot = new MainBot(p);
+        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply(base + ",MAX_TOWERS=3")).play(run, 0, Long.MAX_VALUE).queenLine(), "v15 in the gate's state: the hold at A");
+        assertEquals("BUILD 3 MINE", bot.play(run, 0, Long.MAX_VALUE).queenLine(), "sets out for D");
+        run.qx[0] = 520; run.qy[0] = 420;   // between A and D, touching neither
+        assertEquals(-1, Protocol.touchedSite(run, 0));
+        assertEquals("BUILD 3 MINE", bot.play(run, -1, Long.MAX_VALUE).queenLine(), "the walk goes on");
+        run.qx[0] = 600 - 70 - Const.QUEEN_RADIUS - 2; run.qy[0] = 500;   // touching D from the west
+        assertEquals(3, Protocol.touchedSite(run, 0));
+        assertEquals("BUILD 3 TOWER", new MainBot(new Params().apply(base + ",MAX_TOWERS=3")).play(run, 3, Long.MAX_VALUE).queenLine(), "a fresh bot: the touch rule's third tower on D");
+        assertEquals("BUILD 3 MINE", bot.play(run, 3, Long.MAX_VALUE).queenLine(), "the errand's mine first");
+        run.stType[3] = Const.MINE; run.stOwner[3] = 0; run.mineRate[3] = 1;
+        assertEquals("BUILD 3 MINE", bot.play(run, 3, Long.MAX_VALUE).queenLine(), "the touch rule upgrades it");
+        run.mineRate[3] = 3;
+        assertEquals("BUILD 0 TOWER", bot.play(run, 3, Long.MAX_VALUE).queenLine(), "full: the errand ends, the hold's walk back to A");
+        // A threat ends the errand too.
+        MainBot fled = new MainBot(p);
+        run.stType[3] = Const.NONE; run.stOwner[3] = -1; run.mineRate[3] = 0; run.qx[0] = 452; run.qy[0] = 350;
+        assertEquals("BUILD 3 MINE", fled.play(run, 0, Long.MAX_VALUE).queenLine());
+        run.qx[0] = 520; run.qy[0] = 420; run.cx[0] = 650; run.cy[0] = 350;   // the knight 148 from her
+        String flight = fled.play(run, -1, Long.MAX_VALUE).queenLine();
+        assertTrue(flight.startsWith("MOVE") || flight.equals("BUILD 0 TOWER"), "under a threat: the kiting step or the flight, the errand dropped: " + flight);
+        run.cx[0] = 900;
+        assertEquals("BUILD 0 TOWER", fled.play(run, -1, Long.MAX_VALUE).queenLine(), "the errand is over: the hold's walk to A, no new errand off a walk");
+    }
+
     private static void assertForcedStep(GameState s, String line) {
         assertTrue(line.startsWith("MOVE "), line);
         String[] m = line.split(" ");

@@ -93,6 +93,41 @@ class FieldBotTest {
         assertArrayEquals(new int[]{1}, capped.play(s, -1, Long.MAX_VALUE).train, "the cap reached: knights, not a second giant");
     }
 
+    /**
+     * The rival R1's knobs (2026-11-13): BARRACKS_FORWARD puts the knight barracks on the free site nearest the point F %
+     * of the way to the enemy's corner (50: the centre, 960,500, so D) instead of the plan's B, and the touch rule builds
+     * it nowhere else; BARRACKS_SECOND adds a second knight barracks there once the tower line stands, and the knights
+     * then train from the barracks nearer the enemy queen first.
+     */
+    @Test
+    void forwardBarracksAndSecondBarracks() {
+        GameState s = position();
+        s.stType[0] = Const.MINE; s.stOwner[0] = 0; s.mineRate[0] = 3;   // a full mine at A: MINES_FIRST=1 met
+        assertEquals("BUILD 1 BARRACKS-KNIGHT", new FieldBot(new FieldParams()).play(s, -1, Long.MAX_VALUE).queenLine(), "default: the barracks at B, nearest the midpoint");
+        assertEquals("BUILD 3 BARRACKS-KNIGHT", new FieldBot(new FieldParams().apply("BARRACKS_FORWARD=50")).play(s, -1, Long.MAX_VALUE).queenLine(), "forward: at D, nearest the centre");
+        // touching B, a free site that is not the forward one: no barracks there, the walk to D goes on
+        s.qx[0] = 680 + 70 + Const.QUEEN_RADIUS + 2; s.qy[0] = 160;
+        int touched = Protocol.touchedSite(s, 0);
+        assertEquals(1, touched);
+        assertEquals("BUILD 1 BARRACKS-KNIGHT", new FieldBot(new FieldParams()).play(s, touched, Long.MAX_VALUE).queenLine(), "default: the touch rule builds the barracks at B");
+        Command c = new FieldBot(new FieldParams().apply("BARRACKS_FORWARD=50")).play(s, touched, Long.MAX_VALUE);
+        assertTrue(c.queen == Command.BUILD && c.site == 3 || c.queen == Command.MOVE, "forward: no barracks at B, the walk to D: " + c.queenLine());
+        // the second barracks: the line stands (TOWERS=1 at C, MINES=1 at A, income 3 = INCOME), one knight barracks at B
+        s.qx[0] = 600; s.qy[0] = 350;
+        s.stType[1] = Const.BARRACKS; s.stOwner[1] = 0; s.barrType[1] = Const.KNIGHT;
+        s.stType[2] = Const.TOWER; s.stOwner[2] = 0; s.towerHp[2] = 500; s.towerRange[2] = 300;
+        String small = "TOWERS=1,MINES=1,INCOME=3";
+        assertEquals("BUILD 2 TOWER", new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE).queenLine(), "one barracks: the ladder is complete, the idle top-up");
+        assertEquals("BUILD 3 BARRACKS-KNIGHT", new FieldBot(new FieldParams().apply(small + ",BARRACKS_SECOND=50")).play(s, -1, Long.MAX_VALUE).queenLine(), "the second knight barracks at D");
+        // two knight barracks, B (680,160) and D (1100,600), the enemy queen at 1800,900: D trains first with the knob, B (id order) without
+        s.stType[3] = Const.BARRACKS; s.stOwner[3] = 0; s.barrType[3] = Const.KNIGHT;
+        s.gold[0] = 80;
+        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE).train, "id order: B");
+        assertArrayEquals(new int[]{3}, new FieldBot(new FieldParams().apply(small + ",BARRACKS_SECOND=50")).play(s, -1, Long.MAX_VALUE).train, "the barracks nearer the enemy queen first: D");
+        s.gold[0] = 160;
+        assertArrayEquals(new int[]{3, 1}, new FieldBot(new FieldParams().apply(small + ",BARRACKS_SECOND=50")).play(s, -1, Long.MAX_VALUE).train, "both, D first");
+    }
+
     /** Ten maps on both seats against v06 with GIANTS=1: no error, kill, timeout or extra line; giants trained in at least one game; the spec describes itself. */
     @Test
     void playsLegallyAgainstV06AndTrainsGiants() {

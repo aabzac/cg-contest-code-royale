@@ -6,7 +6,8 @@ policy. The arena step stays P1 (`docs/arena-uploads.md`). A candidate first pas
 checks (`submit`, both `procCheck` runs), then P1 on the arena. Proxy validation: PV1 (2026-10-30), PV2
 (2026-11-03, `field`), **PV3 (2026-11-05, Silver; the user's decision)**: strided seed blocks and a record of
 what the panel represents; **PV4 (2026-11-06; the user's decision)**: the rival R0 as gate G5; **PV5 (2026-11-07,
-Gold; the user's decision)**: the panel and the gates kept for Gold (below).
+Gold; the user's decision)**: the panel and the gates kept for Gold (below); **PV6 (2026-11-14; the user's decision)**:
+the rival R1 (`rival1`, the knight barracks forward) in R0's place as gate G5 (below).
 
 ## Why
 
@@ -38,7 +39,8 @@ Gold; the user's decision)**: the panel and the gates kept for Gold (below).
 | `boss` | G2, floor | the referee repository's Default AI (`refs/referee-csj/config/level4/Boss.java`, csj/code-royale@349924a): one knight barracks, mines to income 10, then towers, no evasion. v01 wins 95 % of games against it. It is not a model of the live boss "Princess Boss", which stands above about 27.1 |
 | `old` | G3, stronger reference | the code of the replaced entry 3315948 (long-run 19.64 in Bronze), which the user keeps from the IDE at `refs/old-3315948/Player.java` (gitignored). It is compiled into `build/opponents/old` and runs as a process. It is not part of our bot. Pending: the code is not in place yet |
 | `field` | G4, the field's balance (since 2026-11-03, PV2) | `cr.bot.field.FieldBot` (in-process, `field?K=v`): a greedy ladder with the arena field's balance — a mine first, 3 mines upgraded to income 8, 4 towers at 600, v06's defence, 17 knight waves; giants optional and off. Its play is not our ladder (income 7 against 3, 4 towers at 600 against 6 at 700). S 0.255 against v06, 0.735 against v03, 60/60 against `boss` (`docs/data/exp-2026-11-03-field-opponent/`). Not the arena's strong players, who beat v06 |
-| `rival` | G5, the strongest Silver players' build (since 2026-11-06, PV4) | the rival R0: `FieldBot` with `FieldParams.RIVAL` = `KITE=1,MINES_FIRST=2,TOWER_HP=700,GIANTS=1,GIANT_TURN=80,GIANTS_MAX=2` (in-process, `rival?K=v`): two mines first, income 5, 13 knight and 2 giant trainings, v08's kiting. v09 scores 0.703 against it (`field` 0.93); the versions v05-v09 score 0.27, 0.37, 0.41, 0.65, 0.70 (`docs/data/exp-2026-11-06-rival/`). Far weaker than the strongest Silver players, who score 70 % against v08 |
+| `rival` | G5 from 2026-11-06 (PV4) to 2026-11-14 (PV6), the strongest Silver players' build; kept as a spec for the earlier reports | the rival R0: `FieldBot` with `FieldParams.RIVAL` = `KITE=1,MINES_FIRST=2,TOWER_HP=700,GIANTS=1,GIANT_TURN=80,GIANTS_MAX=2` (in-process, `rival?K=v`): two mines first, income 5, 13 knight and 2 giant trainings, v08's kiting. v09 scores 0.703 against it (`field` 0.93); the versions v05-v09 score 0.27, 0.37, 0.41, 0.65, 0.70 (`docs/data/exp-2026-11-06-rival/`). Far weaker than the strongest Silver players, who score 70 % against v08 |
+| `rival1` | G5, the Gold field's midgame pressure (since 2026-11-14, PV6) | the rival R1: `FieldBot` with `FieldParams.RIVAL1` = R0's parameters + `BARRACKS_FORWARD=35` (in-process, `rival1?K=v`): the knight barracks on the free site nearest the point 35 % of the way from its corner to the enemy's, so its waves come from 954 away (R0 1,209; the Gold field 984). v15 scores 0.587 against it (0.873 against R0); v11-v15 score 0.362, 0.403, 0.502, 0.539, 0.587, every paired step off zero. Its pressure is Gold's median field (3.77 HP a release, 7.4 HP on turns 50-199; v15's own Gold games 4.20 and 8.9 in uploads 1-2, 6.79 and 13.4 in upload 3), its first wave, economy and line the Gold field's (`docs/data/exp-2026-11-13-rival-forward/`) |
 
 Process opponents run with `-Pthreads=3 -PturnMs=200`, which avoids timeouts from CPU contention.
 
@@ -136,10 +138,30 @@ joins the panel as gate G5.
   - Gold's mix of opponents of very different strength, from 11.88 to 24.99;
   - the Gold field's midgame pressure (found 2026-11-09 on v13's games: the field's barracks stand nearer our queen than
     the local opponents', and its waves hurt two to seven times more; `docs/data/study-2026-11-09-v13-gold/`, section 8,
-    with the proposal of a rival whose barracks stand forward, not decided).
+    with the proposal of a rival whose barracks stand forward; represented since 2026-11-14 by PV6's R1, below).
 - **Not decided by PV5:** Gold's noise margin for P1. The user chose Bronze's 2.46 on 2026-11-07 (Gold's own M is
   2.97 on 1 df; `docs/arena-uploads.md`, Gold noise margin).
 - PV5 lapses as PV1 does.
+
+**PV6** (2026-11-14, the user's decision "Да, вместо R0" on the proposal of 2026-11-13,
+`docs/data/exp-2026-11-13-rival-forward/`): the rival R1 = `rival1` (`FieldParams.RIVAL1`: R0 with its knight barracks
+on the free site nearest the point 35 % of the way to the enemy's corner) in R0's place as gate G5; `rival` stays a spec
+for the earlier reports. The alternative, R1 beside R0 as G6 at one more 2000-map series per candidate, was not taken.
+- **Built for** what PV5 lists as unrepresented: the Gold field's midgame pressure. Its releases come from 954 away (R0
+  1,209; Gold 984-991), 58 % from below 1,000 (Gold 51-52 %); a release costs v15 3.77 HP and turns 50-199 cost her 7.4
+  HP (v15's own Gold games: 4.20 and 8.9 in uploads 1-2, 6.79 and 13.4 in upload 3; R0: 1.40 and 2.9); the first wave
+  8.2 HP (the arena 8.0-8.3); its economy and line are the Gold field's (income 5.1 / 6.0 at turns 100 / 150, 7.8 mines,
+  3.6 towers at 596 HP at turn 100).
+- **The check:** v11-v15 score 0.362, 0.403, 0.502, 0.539, 0.587 against it, every paired step off zero (+0.041, +0.099,
+  +0.037, +0.048); against R0 they score 0.757, 0.761, 0.828, 0.849, 0.873, and R0 cannot tell v11 from v12 (the
+  arena's largest step), nor v13 from v14 or v14 from v15. v15 scores 0.587 against R1 (0.873 against R0, 0.985
+  against `field`).
+- **Not represented:** the strong field's pressure (upload 3's 0.74 HP a contact turn against 0.31); the arena's step
+  sizes (the first-wave anchor's gain at a fifth of its arena size, as with every local opponent); giants in 85 % of its
+  games (R0's; Gold 17 %); far releases (9 % from 1,200 or more; Gold 21 %).
+- The experiment's bar, written before the runs with v13's arena numbers (4 HP a release, 8 HP on turns 50-199), was
+  missed by 0.2 and 0.6 HP; against v15's own games the arm is within 17 %.
+- PV6 lapses as PV1 does.
 
 ## Seeds
 
@@ -174,7 +196,7 @@ block's use; a used block becomes development data. Since PV3 (2026-11-05) a blo
 | G2 | `boss`, 500 maps of the block: Δ ≥ −2 pp |
 | G3 | `old` (once present), 500 maps of the block: Δ ≥ −2 pp. Until then G3 is skipped, and the record says so |
 | G4 | `field` (in-process), the 2000 maps of the block: Δ ≥ −2 pp (since 2026-11-03, PV2) |
-| G5 | `rival` (in-process), the 2000 maps of the block: Δ ≥ −2 pp (since 2026-11-06, PV4) |
+| G5 | `rival1` (in-process), the 2000 maps of the block: Δ ≥ −2 pp (since 2026-11-14, PV6; `rival`, R0, from 2026-11-06 to 2026-11-14, PV4) |
 
 - **Replication** is needed only when several arms were screened on one block: the chosen arm repeats
   G0-G4 on a new screen block.
@@ -235,9 +257,9 @@ python -I tools/bench_pair.py common replays/bench/<exp>/boss-cand.json replays/
 ./gradlew bench "-Pbot1=current?FLAG=1" -Pbot2=field -Pmaps=2000 -Pthreads=8 -PseedBase=1000000000 -PseedStride=397 -Pout=replays/bench/<exp>/field-cand.json
 ./gradlew bench -Pbot1=v10 -Pbot2=field -Pmaps=2000 -Pthreads=8 -PseedBase=1000000000 -PseedStride=397 -Pout=replays/bench/<exp>/field-ctrl.json
 python -I tools/bench_pair.py common replays/bench/<exp>/field-cand.json replays/bench/<exp>/field-ctrl.json --min-delta -0.02 --out docs/data/<exp>/g4.json
-./gradlew bench "-Pbot1=current?FLAG=1" -Pbot2=rival -Pmaps=2000 -Pthreads=8 -PseedBase=1000000000 -PseedStride=397 -Pout=replays/bench/<exp>/rival-cand.json
-./gradlew bench -Pbot1=v10 -Pbot2=rival -Pmaps=2000 -Pthreads=8 -PseedBase=1000000000 -PseedStride=397 -Pout=replays/bench/<exp>/rival-ctrl.json
-python -I tools/bench_pair.py common replays/bench/<exp>/rival-cand.json replays/bench/<exp>/rival-ctrl.json --min-delta -0.02 --out docs/data/<exp>/g5.json
+./gradlew bench "-Pbot1=current?FLAG=1" -Pbot2=rival1 -Pmaps=2000 -Pthreads=8 -PseedBase=1000000000 -PseedStride=397 -Pout=replays/bench/<exp>/rival1-cand.json
+./gradlew bench -Pbot1=v10 -Pbot2=rival1 -Pmaps=2000 -Pthreads=8 -PseedBase=1000000000 -PseedStride=397 -Pout=replays/bench/<exp>/rival1-ctrl.json
+python -I tools/bench_pair.py common replays/bench/<exp>/rival1-cand.json replays/bench/<exp>/rival1-ctrl.json --min-delta -0.02 --out docs/data/<exp>/g5.json
 ```
 
 `bench_pair.py` refuses to pair reports whose seeds differ in base, stride or count; a report written
@@ -266,3 +288,4 @@ Each uploaded candidate is listed here: its local S against the selected version
 | v13 (`LADDER_CLEAR=500`, no ladder walk while an enemy knight is within 500 after the first-wave window) | 0.5958 (CI 0.5819-0.6096) against v12, PV3 evaluation block 2 (2002000000 + 397 i); the screen on block 6: 0.5960; field +4.34 pp, rival +6.61 pp, boss 0; G0 by a quiet repeat of the field series (5 slow turns at 8 threads, none at 2 threads, the same games); below the 0.60 recommendation by 0.004 (`docs/data/exp-2026-11-09-meet-waves/`) | uploads 1 and 2 (2026-11-09, Gold, an exception): 21.95 and 21.65, mean 21.80 against v12's Gold mean 20.36 (+1.44, M 2.46); performance 21.75 ± 0.43 against 20.27 ± 0.45 (+1.48 ± 0.62). P1: not clearly worse, selected 2026-11-09. The panel's S 0.596 turned into +1.4 points (v12's 0.572 into +3.3) |
 | v14 (`HOLD_OVERLAP=300,IDLE_OVERLAP=1`, the hold and the flight on the spot the most own towers cover within five steps, the idle queen at the best-covered tower) | 0.5533 (CI 0.5404-0.5661) against v13, PV3 evaluation block 3 (2003000000 + 397 i); the screen on block 7: 0.5473; field +1.51 pp, rival +2.45 pp, boss 0 on 499 maps; no failure of v14; below the 0.60 recommendation (`docs/data/exp-2026-11-10-overlap/`) | uploads 1 and 2 (2026-11-10, Gold, an exception): 23.11 and 22.10, mean 22.61 against v13's Gold mean 21.80 (+0.81, M 2.46); performance 22.34 ± 0.51 against 21.84 ± 0.48 (+0.50 ± 0.69). P1: not clearly worse, selected 2026-11-10. The panel's S 0.553 turned into +0.8 points (v13's 0.596 into +1.4, v12's 0.572 into +3.3): the direction agrees, the size is inside the arena's noise. On the arena the rule acts as locally: three or more own towers over the queen on 54 % of her contact turns against v13's 39 % (the mirror's profile 53 % → 66 %; `docs/data/study-2026-11-10-v14-cover/`). The paste of 02:23 that day was v12's file by mistake, v12 upload 3 |
 | v15 (`SITE_NEAR=50`, the ladder's tower sites from the second tower on by the distance to the ladder's point plus half the distance to the second-nearest own tower) | 0.5510 (CI 0.5377-0.5643) against v14, PV3 evaluation block 4 (2004000000 + 397 i); the screen on block 8: 0.5425; field +0.39 pp, rival +2.51 pp, boss 0; G0 by quiet repeats of the direct and the field series (2 and 9 slow turns at 8 threads, none at 2 threads, the same games); below the 0.60 recommendation (`docs/data/exp-2026-11-10-tower-sites/`) | uploads 1 and 2 (2026-11-11, Gold, an exception): 21.87 and 21.05, mean 21.46 against v14's Gold mean 22.61 (−1.14, M 2.46); performance 21.31 ± 0.54 against 22.48 ± 0.54 (−1.17 ± 0.76). P1: not clearly worse, selected 2026-11-11. **The arena does not show the local gain**: the panel's S 0.551 turned into −1.1 points, inside the arena's noise and about 1.5 SE of the rating difference (v14's 0.553 into +0.8, v13's 0.596 into +1.4, v12's 0.572 into +3.3). v15 won 121 of its 180 games (v14 120) against a weaker field (opponents' medians 19.98 and 17.74 against 21.18 and 19.79). The second candidate, after v07 (−0.71), whose placement mean fell more than half a point below the version it replaced. **Upload 3 the same evening: 23.76**, the best of our Gold placements, against the strongest field met (opponents' median 22.61); on three placements the mean is 22.23, −0.38 against v14, and the performance 22.15 ± 0.43 against 22.41 ± 0.52 (−0.26 ± 0.68): the arena shows neither the gain nor a loss, and the one artifact's placements span 2.71 points. What the rule did on the arena is measured (`docs/data/study-2026-11-11-v15-sites/`): the sites and the ladder's pace are the local ones, the cover on contact turns and the HP did not move beyond noise |
+| v16 (`DEAD_MINE=400,DEAD_CLEAR_HP=11`, the queen's dead turns spent on mines under cover while every knight within 500 is dying) | 0.5376 (CI 0.5260-0.5493) against v15, PV3 evaluation block 5 (2005000000 + 397 i); the screen on block 9: 0.5413; field +0.64 pp, rival1 +1.82 pp, boss 0; no failure of v16 in any series; below the 0.60 recommendation (`docs/data/exp-2026-11-14-dead-turns/`) | not uploaded; the upload is the user's decision |

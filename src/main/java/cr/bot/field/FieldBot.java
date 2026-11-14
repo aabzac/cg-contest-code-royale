@@ -21,9 +21,11 @@ import java.util.function.IntPredicate;
  * barracks, tower, mines up to MINES, towers up to TOWERS, a giant barracks once the enemy holds
  * GIANT_TOWERS towers, then upgrades and new mines up to INCOME; idle: top up the tower nearest home.
  * Sites are taken nearest to the midpoint of the queen and her home corner, never under an enemy
- * tower. The walk is a straight BUILD; when the predicted step leaves her standing, a MOVE on the
- * heading that gets closest to the site. Training: giants first while the enemy has towers, then
- * knights, each wave within the live creep cap.
+ * tower (BARRACKS_FORWARD and BARRACKS_SECOND, the rival R1's knobs of 2026-11-13: a knight barracks nearest a
+ * point toward the enemy's corner instead, the second one after the tower line). The walk is a straight BUILD;
+ * when the predicted step leaves her standing, a MOVE on the heading that gets closest to the site. Training:
+ * giants first while the enemy has towers, then knights, each wave within the live creep cap (with
+ * BARRACKS_SECOND from the knight barracks nearer the enemy queen first, else in id order).
  */
 public final class FieldBot implements Bot {
     private static final int PASSES = 5;
@@ -82,6 +84,10 @@ public final class FieldBot implements Bot {
         for (int i = 0; i < s.nCreeps; i++)
             if (s.cOwner[i] == 1 && s.cType[i] == Const.KNIGHT && Physics.distSq(s.cx[i], s.cy[i], qx, qy) < (double) p.THREAT_RANGE * p.THREAT_RANGE) threat++;
         final int fIncome = income, fMines = mines, fTowers = towers, fK = kBarracks, fG = gBarracks, fEnemyTowers = enemyTowers, fThreat = threat;
+        IntPredicate ok = i -> free(s, i) && !underEnemyTower(s, i);
+        // BARRACKS_FORWARD, BARRACKS_SECOND: the knight barracks' site toward the enemy's corner, while one is wanted (else -1).
+        final int fwd1 = p.BARRACKS_FORWARD > 0 && kBarracks < 1 ? forwardSite(s, hx, hy, p.BARRACKS_FORWARD, ok) : -1;
+        final int fwd2 = p.BARRACKS_SECOND > 0 && kBarracks == 1 && towers >= p.TOWERS ? forwardSite(s, hx, hy, p.BARRACKS_SECOND, ok) : -1;
 
         Command cmd = null;
         if (threat > 0 && p.THREAT_TOWERS_NEAR > 0) {
@@ -100,7 +106,7 @@ public final class FieldBot implements Bot {
             if (s.stType[t] == Const.MINE && s.stOwner[t] == 0 && s.mineRate[t] < s.sMaxMine[t] && threat == 0) cmd = Command.build(t, "MINE");
             else if (s.stType[t] == Const.TOWER && s.stOwner[t] == 0 && s.towerHp[t] < p.TOWER_HP) cmd = Command.build(t, "TOWER");
             else if (free(s, t)) {
-                String what = wantFree(s, t, fIncome, fMines, fTowers, fK, fG, fEnemyTowers, fThreat);
+                String what = wantFree(s, t, fIncome, fMines, fTowers, fK, fG, fEnemyTowers, fThreat, fwd1, fwd2);
                 if (what != null) cmd = Command.build(t, what);
             }
         }
@@ -109,15 +115,15 @@ public final class FieldBot implements Bot {
             cmd = tw >= 0 ? Command.build(tw, "TOWER") : Command.move((int) hx, (int) hy);
         }
         if (cmd == null) {
-            IntPredicate ok = i -> free(s, i) && !underEnemyTower(s, i);
             IntPredicate gold = i -> ok.test(i) && s.sGold[i] > 0;
             int target = -1;
             String what = null;
             if (mines < p.MINES_FIRST && (target = nearest(s, cx, cy, gold)) >= 0) what = "MINE";
-            else if (kBarracks < 1 && (target = nearest(s, cx, cy, ok)) >= 0) what = "BARRACKS-KNIGHT";
+            else if (kBarracks < 1 && (target = p.BARRACKS_FORWARD > 0 ? fwd1 : nearest(s, cx, cy, ok)) >= 0) what = "BARRACKS-KNIGHT";
             else if (towers < 1 && (target = nearest(s, cx, cy, ok)) >= 0) what = "TOWER";
             else if (mines < p.MINES && (target = nearest(s, cx, cy, gold)) >= 0) what = "MINE";
             else if (towers < p.TOWERS && (target = nearest(s, cx, cy, ok)) >= 0) what = "TOWER";
+            else if (fwd2 >= 0) { target = fwd2; what = "BARRACKS-KNIGHT"; }
             else if (wantsGiantBarracks(s, gBarracks, enemyTowers) && (target = nearest(s, cx, cy, ok)) >= 0) what = "BARRACKS-GIANT";
             else if (income < p.INCOME && (target = nearest(s, cx, cy, i -> !underEnemyTower(s, i)
                 && (free(s, i) ? s.sGold[i] > 0 : s.stType[i] == Const.MINE && s.stOwner[i] == 0 && s.mineRate[i] < s.sMaxMine[i]))) >= 0) what = "MINE";
@@ -192,17 +198,36 @@ public final class FieldBot implements Bot {
         return p.GIANTS == 1 && gBarracks < 1 && enemyTowers >= p.GIANT_TOWERS && s.turn >= p.GIANT_TURN && (p.GIANTS_MAX == 0 || giantsTrained < p.GIANTS_MAX);
     }
 
-    /** What the plan builds on the free site t the queen touches, or null when it wants nothing there. */
-    private String wantFree(GameState s, int t, int income, int mines, int towers, int kBarracks, int gBarracks, int enemyTowers, int threat) {
+    /**
+     * What the plan builds on the free site t the queen touches, or null when it wants nothing there. With
+     * BARRACKS_FORWARD the knight barracks goes nowhere but its forward site (fwd1); with BARRACKS_SECOND the second one
+     * is built on its site (fwd2) and any other touched site gets what the plan's later items want.
+     */
+    private String wantFree(GameState s, int t, int income, int mines, int towers, int kBarracks, int gBarracks, int enemyTowers, int threat, int fwd1, int fwd2) {
         boolean gold = s.sGold[t] > 0;
         if (mines < p.MINES_FIRST && gold && threat == 0) return "MINE";
-        if (kBarracks < 1) return "BARRACKS-KNIGHT";
+        if (kBarracks < 1) return p.BARRACKS_FORWARD > 0 && t != fwd1 ? null : "BARRACKS-KNIGHT";
         if (towers < 1) return "TOWER";
         if (mines < p.MINES && gold && threat == 0) return "MINE";
         if (towers < p.TOWERS) return "TOWER";
+        if (fwd2 >= 0 && t == fwd2) return "BARRACKS-KNIGHT";
         if (wantsGiantBarracks(s, gBarracks, enemyTowers)) return "BARRACKS-GIANT";
         if (income < p.INCOME && gold && threat == 0) return "MINE";
         return null;
+    }
+
+    /** The free site (not under an enemy tower) nearest the point f % of the way from the home corner (hx, hy) to the enemy's. */
+    private static int forwardSite(GameState s, double hx, double hy, int f, IntPredicate ok) {
+        double fx = hx + f / 100.0 * (Const.WIDTH - 2 * hx), fy = hy + f / 100.0 * (Const.HEIGHT - 2 * hy);
+        return nearest(s, fx, fy, ok);
+    }
+
+    /** BARRACKS_SECOND: the own knight barracks, the nearest to the enemy queen first, ties by id. */
+    private static int[] knightBarracksByEnemyDistance(GameState s) {
+        return java.util.stream.IntStream.range(0, s.nSites)
+            .filter(i -> s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && s.barrType[i] == Const.KNIGHT).boxed()
+            .sorted(java.util.Comparator.comparingDouble((Integer i) -> Physics.distSq(s.sx[i], s.sy[i], s.qx[1], s.qy[1])).thenComparingInt(i -> i))
+            .mapToInt(Integer::intValue).toArray();
     }
 
     /** The BUILD walk, or a MOVE around whatever leaves the queen standing on the straight line. */
@@ -247,7 +272,10 @@ public final class FieldBot implements Bot {
         for (int pass = 0; pass < 2; pass++) {
             int type = pass == 0 ? Const.GIANT : Const.KNIGHT;
             if (type == Const.KNIGHT && saveForGiant) break;
-            for (int i = 0; i < s.nSites; i++) {
+            // BARRACKS_SECOND: the knight barracks nearer the enemy queen trains first; otherwise the sites in id order.
+            int[] order = type == Const.KNIGHT && p.BARRACKS_SECOND > 0 ? knightBarracksByEnemyDistance(s) : null;
+            for (int k = 0, count = order == null ? s.nSites : order.length; k < count; k++) {
+                int i = order == null ? k : order[k];
                 if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrTraining[i] || s.barrType[i] != type) continue;
                 if (type == Const.GIANT && (enemyTowers == 0 || !giantsLeft())) continue;
                 int c = Const.CREEP_COST[type], u = Const.CREEP_COUNT[type];
