@@ -272,16 +272,19 @@
   `DEAD_MINE=400,DEAD_CLEAR_HP=11` scores 0.5330 against v15 on the development set (+1.1 pp against `rival1`, +3.0 pp
   against R0) and **passes the P2 screen on screen-pv3 block 9** (S 0.5413, boss 0.0000, field +0.09 pp, rival1 +0.51 pp,
   G0 by a quiet repeat, G3 skipped): the local champion by P2; the mechanism as predicted (4-11 dead top-ups a game
-  become 0.5-1.1 mines, +0.4..+0.8 income at turn 100, no more HP lost against `rival1`). **The default and the freeze
-  (v16) await the user's decision**; the artifact has 58 characters left before the next change
+  become 0.5-1.1 mines, +0.4..+0.8 income at turn 100, no more HP lost against `rival1`). The default and the freeze
+  (v16) followed the same day (the next item); the artifact had 58 characters left before the freeze
 - [x] `DEAD_MINE=400,DEAD_CLEAR_HP=11` the `current` default and frozen as v16 (2026-11-14, the user's "Да, v16"), the
   architecture page rewritten; the final evaluation against v15 on evaluation-pv3 block 5 passed (S 0.5376, CI 0.5260-0.5493,
   boss 0.0000, field +0.64 pp, rival1 +1.82 pp, no failure of v16); artifact `5fe1d7c2` (99,945 chars, 55 left) checked by both
   `procCheck` series (v01 on the quiet repeat: the first run lost one game to the laptop's sleep) and `playsAs`
   (`docs/data/exp-2026-11-14-dead-turns/`); committed on the branch 2026-11-14 (02365d5), not merged
-- [ ] v16 on the arena: merged into master 2026-11-14; upload 1 (agent 6881398, the user's paste at 02:16): placement 20.94,
-  rank 33/349, 90 games, 54 won, SAME 90/90, −1.29 against v15's mean (no early rollback); the second upload and P1 against
-  v15 are pending (`docs/arena-uploads.md`)
+- [x] v16 on the arena: merged into master 2026-11-14; three placements the same day (agents 6881398, 6881967 and 6882053:
+  20.94, 22.07 and 21.98, mean 21.66, SAME 90/90 each) against v15's 22.23: not clearly worse, **v16 selected by P1**
+  (2026-11-14; `docs/arena-uploads.md`); the arena shows neither the local gain nor a loss
+- [ ] What the rule of v16 did on the arena (as measured for v14 and v15): the dead-turn errands, the mines they built, the
+  income at turn 100 and the HP lost to knights in the 270 Gold games against v15's (the probe of
+  `docs/data/study-2026-11-09-v13-gold/` and `docs/data/exp-2026-11-14-dead-turns/measures.py`)
 - [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left; no
   `submit -Pparams` string over 55 characters can be built, and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`
   is skipped until then)

@@ -5092,3 +5092,48 @@ v15` ran in the main checkout (its log: `replays/arena/v16/gold/upload-01/checks
 - Records: `docs/arena-uploads.md` (the fourteenth candidate's section), BOTS (the Uploads row, the artifact's row),
   STATUS (the arena entry, the candidate under P1, the champion's line), SUMMARY (Сейчас, an entry), PLAN. The main
   checkout's copies of the data files are dropped once the branch is committed and master fast-forwarded.
+
+## 2026-11-14 — v16 uploads 2 and 3 in Gold: 22.07 and 21.98; P1 against v15: not clearly worse, v16 selected
+
+The user pasted `5fe1d7c2` twice more ("можешь закоммитить. И я сделал 3 загрузки для v16"); `tools/arena.py follow v16
+--selected v15` ran in the main checkout for each (logs `replays/arena/v16/gold/upload-0{2,3}/checks/arena.log`).
+- **Upload 2 (agent 6881967, submission 41712497):** the paste at 09:54:48, the tool started at 10:22: it saved what was
+  left of upload 1 (its manifest re-fetched: the same 90 games, 76 saved lists), found the agent at 33 % and registered
+  it at 10:22:55 on game 921456721's marker. CG's services timed out repeatedly between 11:05 and 11:27 (retries at 5, 20
+  and 60 s; one game's fetch failed in the cycle of 11:27:12 and succeeded on the next); the System log has no sleep
+  event in that span (only a power-source change at 11:28:57). Complete 11:27:13: 22.07, rank 16/348 (global 139); 90
+  games, 53 won (seat 0 25 of 46, seat 1 28 of 44); opponents' median 21.36 (57 players; 22 and up 10 of 32, 20-22 25
+  of 36, 17-20 13 of 16, below 17 5 of 6); 55 games at turn 250 (19 lost races, 11 within 10 HP), 35 before it (17
+  kills, 18 deaths); the opponent removed in 921456733 (amurushkin, turn 0); one equal score, 921463673 (39:39, we
+  player 0, ranked a win); SAME 90/90 (18,852 turns). The tool's P1 verdict on two placements: mean 21.51 against 22.23
+  (−0.72 against −2.46), performance 21.69 ± 0.47 (−0.20 against −1.21), Gold's own M 2.06 on 8 df: not clearly worse,
+  v16 selected.
+- **Upload 3 (agent 6882053, submission 41712753):** the tool named the kept copy at 11:30:20, the paste at 11:30:46, the
+  agent registered at 11:31:32 at 10 % on game 921472335's marker; the laptop's standby (Kernel-Power 506/507 between
+  11:39 and 11:51) stalled the follow for two minutes at 11:46 and lost nothing. Complete 12:09:43: 21.98, rank 16/348
+  (global 139); 90 games, 54 won (seat 0 31 of 49, seat 1 23 of 41); opponents' median 21.07 (52 players; 22 and up 8
+  of 16, 20-22 33 of 58, 17-20 10 of 12, below 17 3 of 4); 60 games at turn 250 (22 lost races, 9 within 10 HP), 30
+  before it (16 kills, 14 deaths); the opponent removed in 921472346 (BeeGee, turn 1); two equal scores, 921474921
+  (84:84) and 921481455 (25:25), both with us as player 0 and ranked wins; SAME 90/90 (19,456 turns).
+- **P1 with three placements:** mean 21.66 (SD 0.63) against v15's 22.23, −0.56 against −M −2.46; performance 21.82 ± 0.38
+  against 21.88 ± 0.38 at Gold's scale refitted at 2.89 on fifteen uploads, -0.06 ± 0.54 against −2 SE -1.07:
+  neither rollback condition holds, **v16 is the selected version**; `5fe1d7c2` is the rollback artifact, the next
+  candidate's early-rollback line 16.74. Gold's own M 1.96 on 9 df (pooled SD 0.98); the verdicts keep Bronze's
+  2.46. The arena shows neither the local gain (S 0.5376) nor a loss: 161 wins of 270 against v15's 175 of its 270
+  placement games, a field with half as many players below 17, no band of opponents differing by more than about one
+  SE, 52 deaths against 44. The three ratings of the one artifact (21.14, 22.19, 22.07) agree within their SE,
+  unlike v15's. Placement speed 54, 92 and 39 minutes.
+- **Corrections to upload 1's record** (the morning's): the referee removed the opponent in two of its games, 921353537
+  (Snowbart, turn 0) and 921356452 (Bep, turn 106, we player 1), not one; below 17 it met 17 games and won 13 (not 16
+  and 12: the 3-frame win against Snowbart was not counted); 8 of its 16 lost races were within 10 HP (not 9: the
+  ninth was by 11). `docs/arena-uploads.md` and BOTS corrected.
+- **Equal scores:** the twenty-fifth to twenty-seventh of `docs/rules/inferred.md`, all with us as player 0 and ranked
+  wins; their saved battle lists (28, 39 and 9) give both players position 0; the lists' summaries count 52 wins in
+  each upload where the manifests have 53 and 54.
+- Records: `docs/arena-uploads.md` (uploads 2 and 3 and the verdict; upload 1's section corrected), BOTS (two Uploads
+  rows, upload 1's row corrected, the version rows of v15 and v16, both artifact rows), STATUS (the selected version,
+  the arena entries, the noise line, the candidate judged, the next step, the Date), SUMMARY (Сейчас, an entry), PLAN
+  (the arena item closed; the measurement of the rule on the arena opened), `docs/local-screen.md` (v16's P1 outcome),
+  `docs/rules/inferred.md`, `docs/bot-architecture.html` (the status sentences: v16 selected). The data files (the
+  registry, the manifests and placement snapshots of uploads 1-3) copied byte for byte from the main checkout. Not done:
+  the measurement of what the rule did on the arena (PLAN).
