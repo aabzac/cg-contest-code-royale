@@ -278,7 +278,7 @@
   architecture page rewritten; the final evaluation against v15 on evaluation-pv3 block 5 passed (S 0.5376, CI 0.5260-0.5493,
   boss 0.0000, field +0.64 pp, rival1 +1.82 pp, no failure of v16); artifact `5fe1d7c2` (99,945 chars, 55 left) checked by both
   `procCheck` series (v01 on the quiet repeat: the first run lost one game to the laptop's sleep) and `playsAs`
-  (`docs/data/exp-2026-11-14-dead-turns/`)
+  (`docs/data/exp-2026-11-14-dead-turns/`); committed on the branch 2026-11-14 (02365d5), not merged
 - [ ] v16 on the arena, if the user decides: the merge into master, the paste, two Gold placements and P1 against v15
 - [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left)
 - [x] Merge the branch `claude/happy-northcutt-76f8b5` into master (2026-11-11, the user's "Да, влей"; fast-forward

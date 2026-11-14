@@ -4985,3 +4985,11 @@ Records: the experiment's README (v16, Final evaluation, Artifact), the seed led
 candidate's bullet), SUMMARY (Сейчас, a decision entry), PLAN (the freeze item, the upload and the flag-retirement items),
 `docs/local-screen.md` (v16's row), the architecture page, `docs/visualizer.md`, `.ai/project.md` with `AGENTS.md` and
 the lock, `Params`' comment, the memory note.
+
+Committed on the user's request ("Сделай коммит изменений рабочего дерева с осмысленным сообщением.") as 02365d5, in one
+commit with the rival R1 experiment, PV6 and the dead-turns experiment of the entries above; before the commit a clean export
+of the staged tree (a0a15433) rebuilt the artifact's bytes (`5fe1d7c2…`), and two stray `__pycache__` files of the study
+scripts were dropped from the index. The branch `claude/bot-improvement-next-step-016678` is not merged into master, and
+nothing is pushed or uploaded: `tools/arena.py follow v16 --selected v15` needs v16 in the main checkout, so the upload
+waits for the merge, on the user's request. The commit lines of STATUS, PLAN, SUMMARY and this entry follow in a second
+commit of records (the script that adds them stopped on this file's mixed line endings before the first commit).
