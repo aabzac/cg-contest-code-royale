@@ -5351,3 +5351,16 @@ The user's decision. `tools/freeze.py v17 "KITE_SIM=3" --block 10` (experiment d
   identical to current, 60 wins, 0 timeouts, max first turn 363.7 ms, later 12.1 ms; playsAs v17: 6 of 6 games the
   same, told from 17 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/80e4081d/Player.java`.
+- **After the freeze (the same day, uncommitted):** the freeze's first run stopped at the targeted tests in 0.1 s: from Python,
+  `cmd /c gradlew.bat` did not find the wrapper (the agent shell sets `NoDefaultCurrentDirectoryInExePath`); `tools/freeze.py`
+  now calls the wrapper by its absolute path. Its dry run also showed the chain test would fail on parameters added since
+  v16 and left at their defaults (`KITE_SIM_W`, `KITE_SIM_PLAN`, `KITE_SIM_TOP`): `factory_test` now gives every live key the
+  previous snapshot lacks its value from before the freeze (a unit test added; 9 tests pass). The written files were restored
+  to the state before the freeze and the second run went through (91 s). Before it, `StrategyParamsTest`'s two kiting tests
+  were pinned to v08's step (`KITE_SIM=0`). The whole suite in the main checkout after the fast-forward: 167 tests, 2
+  failures, both in tests the worktree skips: `StallScanTest.routeEndsTheAuditsStalls` (the ROUTE=0 audit game at today's
+  defaults: v17's rollout changes it, 26 stall turns where v08's kiting gave 15; now pinned to `KITE_SIM=0`) and
+  `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker` (today's sources no longer play as v16: the artifact now spells
+  out `KITE_SIM=0`; and its pattern expected a line break where `cgAttribute` prints `; marker 0e8c725c`, a defect since
+  d145ca7 hidden by the skip in worktrees). With two of v16's games copied into the worktree's `replays/`: 167 tests, 0
+  failures, 2 skipped; the tools' tests 80 of 80. The freeze commit's attribution line is the tool's fixed text.

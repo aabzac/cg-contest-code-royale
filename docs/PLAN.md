@@ -310,7 +310,9 @@
 - [x] `KITE_SIM` (2026-11-14, the user's "Да, KITE_SIM"; `docs/data/exp-2026-11-14-kite-sim/`): the kiting step by a 3-turn
   `Rules` rollout; `KITE_SIM=3` passes the development bar and the proxy and the P2 screen on screen-pv3 block 10: the local
   champion by P2
-- [ ] `KITE_SIM=3` the default and frozen as v17 (`tools/freeze.py`), then the upload, if the user decides
+- [x] `KITE_SIM=3` the default and frozen as v17 (2026-11-14, the user's "Да, v17"; `tools/freeze.py`, commit f415b14, master
+  fast-forwarded; artifact `80e4081d`)
+- [ ] v17 on the arena, if the user decides: two Gold placements and P1 against v16 (`tools/arena.py follow v17 --selected v16`)
 - [x] P2 amended (2026-11-14, the user's decision): the final evaluation on a fresh block only when several arms were
   screened on one block; otherwise the screen is the evaluation (`.ai/project.md`, `docs/local-screen.md`)
 - [x] The freeze in one command, `tools/freeze.py` (2026-11-14, the user's decision): the copy, the snapshot, the factory

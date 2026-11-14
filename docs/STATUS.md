@@ -20,14 +20,14 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV4** (2026-11-06, the user's decision) adds the rival R0 as gate G5 (spec `rival`). P2's gates are
   G0-G5, kept for Gold by PV5 (2026-11-07); **PV6** (2026-11-14, the user's decision) puts the rival R1 (`rival1`) in
   R0's place as G5. Since 2026-11-14 (the user's decision) the final evaluation runs only when several arms were screened on one block, a freeze is one command (`tools/freeze.py`), and BOTS' version row and the architecture page follow the selection by P1.
-- Next step: the user's decision on `KITE_SIM=3` (the default and the freeze as v17, `tools/freeze.py`; then the upload) and
-  on PV7. **`KITE_SIM=3` passes the P2 screen on screen-pv3 block 10 and is the local champion by P2** (2026-11-14,
+- Next step: the user's decision on v17's upload (S 0.555 < 0.60: an exception, as v12-v16; `tools/arena.py follow v17 --selected v16`
+  from the main checkout before the paste) and on PV7. **v17 = v16 + `KITE_SIM=3`, frozen 2026-11-14 (the champion's block below; commit f415b14, master fast-forwarded); it passed the P2 screen on screen-pv3 block 10** (2026-11-14,
   `docs/data/exp-2026-11-14-kite-sim/`): the kiting step chosen by a 3-turn rollout through `Rules` (the 8 headings best by
   v08's static score and standing played out, the knights moving and the towers firing). S 0.5551 (0.5412..0.5691) against
   v16, boss +0.20 pp, field +0.49 pp, rival1 +6.21 pp (+4.59..+7.84), G0 by repeats at 2 threads, G3 skipped; one arm on the
   block, so the screen is the evaluation; S < 0.60. On the replay proxy −1.12 HP to knights on turns 0-49 and −1.79 on 0-99
   against the real Gold field (v14's step −0.44, v15's and v16's none); deaths against `rival1` 18.0 → 11.6 %. The flags are
-  in `current`, off; the artifact with them 87,385 characters; `procCheck -Pparams=KITE_SIM=3` 120/120, later turns ≤ 10.5 ms.
+  `current`'s defaults since the freeze; the artifact `80e4081d` 87,385 characters; `procCheck` 120/120 before the freeze and 60/60 in it.
   The next screen block is 11, the next evaluation block 6. The arena replay proxy `cgCounter` is built and validated
   (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot live in its seat against the recorded commands of the real
   Gold opponents, 1,368 scripts of v11-v16; V1 identity, V3 (v12 − v11 −4.6 / −5.5 HP to knights on turns 0-49 on the two eras of
@@ -51,7 +51,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   points as the mirror alone predicted). The step of 2026-11-13 is done: R1 built and calibrated (`docs/data/exp-2026-11-13-rival-forward/`;
   PV6, G5 = `rival1`), the dead-turns economy screened, evaluated and frozen as v16
   (`docs/data/exp-2026-11-14-dead-turns/`), uploaded three times and selected by P1 on 2026-11-14.
-- Local champion and `current` defaults: **v17** = v16 with v16 with the kiting step chosen by a 3-turn rollout
+- Local champion and `current` defaults: **v17** = v16 with the kiting step chosen by a 3-turn rollout
   through Rules (the 8 headings best by v08's static score and standing still played out with the knights moving and
   the towers firing; v08's binding kept) (KITE_SIM=3), frozen 2026-11-14 by the user's decision
   (`cr.bot.v17.GreedyBot`, `versions/v17.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV17`). P2: S 0.5551 (CI
@@ -572,8 +572,8 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   - nothing P1 requires: v16 is the selected version (three placements, mean 21.66 against v15's 22.23: not clearly
     worse; the arena gives no sign of its local gain, S 0.5376, and none of a loss). Whether v15 goes back on the arena
     is open to the user: a decision outside P1's rollback rule;
-  - `KITE_SIM=3`, the local champion by P2 (`docs/data/exp-2026-11-14-kite-sim/`): the default and the freeze as v17, then
-    the upload (S 0.555 < 0.60: an exception, as v12-v16); PV7 (the replay proxy as a P2 check, judged at turns 0-49;
+  - v17's upload (`docs/data/exp-2026-11-14-kite-sim/`; frozen 2026-11-14, artifact `80e4081d`; S 0.555 < 0.60: an exception,
+    as v12-v16); PV7 (the replay proxy as a P2 check, judged at turns 0-49;
     `docs/data/study-2026-11-14-replay-proxy/`). Done since 2026-11-13: the rival with the forward barracks (R1, gate G5) and the economy with the
     dead turns (v16). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of

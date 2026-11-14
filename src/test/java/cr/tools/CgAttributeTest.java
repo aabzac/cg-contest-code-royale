@@ -201,8 +201,9 @@ class CgAttributeTest {
     }
 
     /**
-     * An artifact of today's sources with an explicit parameter (ROUTE=1, the default spelled out: another config id, the
-     * same play) prints its own marker on turn 0, where the recorded v16 build printed its marker `0e8c725c`: it differs
+     * An artifact of today's sources with an explicit parameter (KITE_SIM=0: v16's rules spelled out since v17 made the rollout
+     * the default; another config id, v16's play) prints its own marker on turn 0, where the recorded v16 build printed its
+     * marker `0e8c725c`: it differs
      * from two of v16's placement games at turn 0 only, matches once the replay carries the new marker and the referee's
      * warning about it, and on another seed validates nothing and still reports the marker. Gitignored replays of
      * `replays/arena/v16/gold/upload-01/games` (the main checkout); skipped without them.
@@ -213,7 +214,7 @@ class CgAttributeTest {
         assumeTrue(Files.exists(games.resolve("921353520.json")) && Files.exists(games.resolve("921353522.json")), "no local replays");
         Path two = Files.createDirectories(tmp.resolve("two"));
         for (String id : List.of("921353520", "921353522")) Files.copy(games.resolve(id + ".json"), two.resolve(id + ".json"));
-        String artifact = cr.submit.FileMerger.run(new String[]{"ROUTE=1"}, tmp.resolve("submit"));
+        String artifact = cr.submit.FileMerger.run(new String[]{"KITE_SIM=0"}, tmp.resolve("submit"));
         assertTrue(artifact.contains("sha256="), artifact);
         String id = cr.submit.Build.of(Files.readString(tmp.resolve("submit/Player.java"), StandardCharsets.US_ASCII));
         assertNotEquals("0e8c725c", id, "today's sources are not v16's artifact");
@@ -223,7 +224,7 @@ class CgAttributeTest {
         String text = log.toString(StandardCharsets.UTF_8);
         assertTrue(text.contains(" build=" + id) && text.contains("same=0 differ=2 partial=0 error=0") && text.contains("markers={0e8c725c=2}"), text);
         assertTrue(text.matches("(?s).*DIFF 921353522 seat 0 vs Johny10: compared 161 of 161 turns \\(validated 161\\), diffs 1, first at turn 0: "
-            + "recorded \\[[A-Z0-9 -]+ \\| " + recorded + "\\] bot \\[[A-Z0-9 -]+ \\| " + marker + "\\]\\R.*"), text);
+            + "recorded \\[[A-Z0-9 -]+ \\| " + recorded + "\\] bot \\[[A-Z0-9 -]+ \\| " + marker + "\\]; marker 0e8c725c\\R.*"), text);
 
         // the same game as that build would have played it: its marker and the referee's warning about it in place of v16's
         JsonObject withMarker = JsonParser.parseString(Files.readString(games.resolve("921353522.json"))).getAsJsonObject();
