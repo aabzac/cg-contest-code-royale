@@ -37,7 +37,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   development set 0.5330 against v15, +1.1 pp against `rival1`, +3.0 pp against R0; 4-11 dead top-ups a game become 0.5-1.1
   mines and +0.4..+0.8 income at turn 100, with no more HP lost to knights against `rival1`. The upload is the user's
   decision (an exception below 0.60, as v12-v15 were); `tools/arena.py follow v16 --selected v15` needs v16 in the main
-  checkout, so it waits for the merge. Code and records committed on the branch `claude/bot-improvement-next-step-016678` (the freeze commit of 2026-11-14, `git log`), not merged into master.
+  checkout, so it waits for the merge. Code and records committed (02365d5, 7701f6f) and merged into master on 2026-11-14 (a fast-forward; `./gradlew submit` there rebuilds the artifact byte for byte).
 - Local champion and `current` defaults: **v16** = v15 with the queen's dead turns spent on mines (DEAD_MINE=400, DEAD_CLEAR_HP=11:
   when the rule in force tops up the own tower she touches at 700 HP or more, with no enemy knight within 250 and none above 11 HP
   within 500, she walks to the nearest free gold site or own mine below its maximum under an own tower's cover and outside the
@@ -51,8 +51,10 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   limit: the retired flags must leave the artifact before the next change; build `0e8c725c`, config `e3473d7f`; a second build the
   same bytes; kept copy `artifacts/5fe1d7c2/Player.java`), procCheck 200/200 against `boss` and, on the quiet repeat, against v01
   (the first run lost one game to the laptop's sleep at 01:53, Kernel-Power 42/506), later turns at most 8.7 ms; it plays as v16
-  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). **Not uploaded**; the code and records are
-  committed on the branch `claude/bot-improvement-next-step-016678` (the freeze commit of 2026-11-14, `git log`), not merged into master. The next P2 candidates are screened against v16.
+  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). **v16 upload 1 is under way** (the user's paste
+  of 2026-11-14 02:16; `tools/arena.py follow v16 --selected v15` registered agent 6881398 at 02:16:53, every game so far
+  with the marker `0e8c725c`; its placement goes into BOTS and `docs/arena-uploads.md` when complete). The code and records are
+  committed (02365d5, 7701f6f) and merged into master on 2026-11-14 (a fast-forward; `./gradlew submit` there rebuilds the artifact byte for byte). The next P2 candidates are screened against v16.
 - Previous local champion: v15 (2026-11-11 to 2026-11-14) = v14 with the ladder's tower sites chosen beside the towers that
   stand (SITE_NEAR=50: from the second tower on, the free site with the smallest distance to the ladder's point plus
   half its distance to the second-nearest own tower, the nearest while one stands; the first tower, the mines, the
@@ -205,9 +207,13 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   `docs/arena-uploads.md`); artifact `13b3ec0c…` (commit 496bcc5, kept in `artifacts/13b3ec0c/`;
   `docs/BOTS.md`, Artifacts). The rollback artifact for the next candidate is `13b3ec0c`. Previous: v04 (the
   `route` configuration, artifact `da914c4c…`), selected 2026-11-02 to 2026-11-03; v03, 2026-10-30 to 2026-11-02.
-- Arena entry: `aabzac`, agent 6873629 = **v15 upload 3**, **Gold**, pasted 2026-11-11 20:03 local: the artifact
+- Arena entry: `aabzac`, agent 6881398 = **v16 upload 1**, **Gold**, pasted 2026-11-14 about 02:16 local (the artifact
+  `5fe1d7c2`; `tools/arena.py follow v16 --selected v15` registered it at 02:16:53, submission 41711041): **the placement is
+  in progress** (14 % at 02:20, 14 games, 11 won, every marker `0e8c725c`); its score, rank and P1 verdict against v15
+  follow when complete. It replaced agent 6873629 = v15 upload 3, whose remaining games the tool saved (124 in its manifest).
+- Previous arena entry: agent 6873629 = **v15 upload 3**, **Gold**, pasted 2026-11-11 20:03 local: the artifact
   `7a5b28c4` a third time (the paste's file is not recorded; `tools/arena.py follow v15 --selected v14` was started
-  after it and found the agent by the build marker). The arena entry is the selected version.
+  after it and found the agent by the build marker). It was the arena entry until 2026-11-14 02:16; the selected version is still v15 until P1 judges v16.
   - The placement completed at 20:32: score 23.76, local rank 8/350 (global 123), `eligibleForPromotion` false. It is
     the best Gold placement so far (v14 upload 1's 23.11, rank 9/348, before).
   - 90 games, 54 wins; opponents' median 22.61, 54 games against players rated 22 or more. Every game is identical to

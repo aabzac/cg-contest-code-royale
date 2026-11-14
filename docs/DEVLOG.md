@@ -4993,3 +4993,38 @@ scripts were dropped from the index. The branch `claude/bot-improvement-next-ste
 nothing is pushed or uploaded: `tools/arena.py follow v16 --selected v15` needs v16 in the main checkout, so the upload
 waits for the merge, on the user's request. The commit lines of STATUS, PLAN, SUMMARY and this entry follow in a second
 commit of records (the script that adds them stopped on this file's mixed line endings before the first commit).
+
+## 2026-11-14 — The v16 freeze merged into master; the main checkout rebuilds the artifact; the user's first upload under way
+
+The user's "Да, влей" (to the question whether to merge the branch into master to prepare v16's upload).
+- **Before:** the main checkout on master at edb3fd9, clean; the branch two commits ahead (02365d5, the freeze with both
+  experiments; 7701f6f, the records' commit lines) and master with nothing the branch lacks.
+- **Merge.** `git -C <main checkout> merge --ff-only claude/bot-improvement-next-step-016678`: master edb3fd9 → 7701f6f
+  (tree 1d4edd5). Not pushed.
+- **Checks in the main checkout** (02:11-02:15):
+  - `./gradlew test`: 192 tests, none skipped (the corpus tests run there), **1 failure**:
+    `CgAttributeTest.realPlacementGamesAreAttributedToTheBotThatPlayedThem` builds an artifact of today's sources with
+    v01's full snapshot parameters (some 820 characters of PARAMS) and `FileMerger` refuses it, "source too large:
+    100761". The attribution itself, in process with `current?<v01's PARAMS>`, passed; what fails is any artifact with
+    explicit parameters: since the v16 freeze the artifact has 99,945 characters with empty PARAMS, so no parameter
+    string over 55 characters can be built until the off flags are retired (PLAN). The test is split: the in-process
+    checks stay in `realPlacementGamesAreAttributedToTheBotThatPlayedThem`; the artifact's marker checks move to
+    `anArtifactOfTodaysSourcesIsToldByItsMarker`, which `FileMerger`'s refusal turns into a skip with that message. In
+    the worktree both are skipped without the replays, the class compiles and its other seven tests pass; the run in the
+    main checkout waits for the user's upload (a gradle run there would sit beside the tool's `cgAttribute`).
+  - The tools' tests: 71, OK; the visualizer's: 18 of 18.
+  - `./gradlew submit` there: 99,945 characters, build `0e8c725c`, config `e3473d7f`, sha256 `5fe1d7c2…`, byte for byte
+    the kept copy: master rebuilds the artifact. `playsAs -Pfile=artifacts/5fe1d7c2/Player.java -Pas=v16`: 6 of 6 games
+    the same, told from each of the 16 other versions.
+  - A `tools/__pycache__` left in the main checkout by a Python run (the arena tool's, most likely) was removed.
+- **The user's upload**, seen while reading the main checkout's state: `tools/arena.py follow v16 --selected v15`
+  registered **v16 upload 1** at 02:16:53 (agent 6881398, submission 41711041, Gold; the artifact's sha256, build and
+  config in the registry; the leaderboard and the battle lists fetched from 02:14:51; the rest of v15 upload 3's games
+  saved first, its manifest now 124 games). At 02:20:47 the tool had 14 games, 11 won, every marker `0e8c725c`, the
+  placement at 14 %. The tool writes the registry, the manifests and the snapshots in the main checkout while it runs;
+  nothing of this session touches them, and master's next fast-forward waits for the placement's end. Its result goes
+  into BOTS (Uploads), `docs/arena-uploads.md`, STATUS and SUMMARY when complete.
+
+Records: STATUS (merged; the live entry and the upload under way), SUMMARY, PLAN (the flag retirement now also unblocks
+`submit -Pparams` and the attribution test's artifact part). Committed on the branch (`git log`); master's fast-forward to
+it after the placement.

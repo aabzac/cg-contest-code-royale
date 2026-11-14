@@ -279,8 +279,11 @@
   boss 0.0000, field +0.64 pp, rival1 +1.82 pp, no failure of v16); artifact `5fe1d7c2` (99,945 chars, 55 left) checked by both
   `procCheck` series (v01 on the quiet repeat: the first run lost one game to the laptop's sleep) and `playsAs`
   (`docs/data/exp-2026-11-14-dead-turns/`); committed on the branch 2026-11-14 (02365d5), not merged
-- [ ] v16 on the arena, if the user decides: the merge into master, the paste, two Gold placements and P1 against v15
-- [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left)
+- [ ] v16 on the arena: merged into master 2026-11-14 (fast-forward to 7701f6f); upload 1 pasted by the user at 02:16 (agent
+  6881398, `follow v16 --selected v15` running); the placement's result, the second upload and P1 against v15 are pending
+- [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left; no
+  `submit -Pparams` string over 55 characters can be built, and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`
+  is skipped until then)
 - [x] Merge the branch `claude/happy-northcutt-76f8b5` into master (2026-11-11, the user's "Да, влей"; fast-forward
   to 03a16bc) and check the main checkout for v15's upload (the tests, the artifact rebuilt from master, the tool's
   steps before the paste)
