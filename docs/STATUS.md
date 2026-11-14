@@ -21,10 +21,16 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   G0-G5, kept for Gold by PV5 (2026-11-07); **PV6** (2026-11-14, the user's decision) puts the rival R1 (`rival1`) in
   R0's place as G5. Since 2026-11-14 (the user's decision) the final evaluation runs only when several arms were screened on one block, a freeze is one command (`tools/freeze.py`), and BOTS' version row and the architecture page follow the selection by P1.
 - Next step: the user's decision; v16 is on the arena and selected (below), and the next P2 candidates are screened
-  against v16. Open before the next change to `current`: the off flags must leave the artifact (55 of its 100,000
-  characters are left; `docs/PLAN.md`). Candidates on record (`docs/PLAN.md`, phase 3; Waiting on the user, below):
-  the first 50 turns, which hold 8.0 of the 19.5 HP a game the queen loses to knights, and the turns with two own
-  towers or fewer standing (5.1); what the tower-sites experiment left untried; the hold's spot after an errand (the
+  against v16. The off flags left `current` and the artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`): the artifact of
+  today's sources has 82,190 of 100,000 characters, so a candidate has room again. The first candidate after v16, the hold at her tower
+  against the first wave (2026-11-14, `docs/data/exp-2026-11-14-first-wave-hold/`; the study `docs/data/study-2026-11-14-first-wave/`),
+  is refuted on the development seeds: the hold from the first tower 0.28-0.40 against v16 and down to −17 pp against `rival1`, the
+  hold from the second tower inside the window level (12 % of the maps), the kiting from 350-400 0.36-0.41; the flags left `current`
+  the same day (`flags.patch`), no screen block was used. The wave meets the queen with one tower because the contact comes before
+  the first tower's pump to 700 and the walk to the second are over, the pattern `WAVE_TOWER_HP` addressed on 2026-11-09 (level);
+  the one variant not run is that cap triggered by the knights' distance. Candidates on record (`docs/PLAN.md`, phase 3; Waiting on the user, below):
+  the first 50 turns (8.0 of the 19.5 HP a game the queen loses to knights; the hold and the kiting range are out, above) and the turns
+  with two own towers or fewer standing (5.1); what the tower-sites experiment left untried; the hold's spot after an errand (the
   measurement of v16's games, `docs/data/study-2026-11-14-v16-mines/`: the contact turns under four towers or more fell 5.4
   points as the mirror alone predicted). The step of 2026-11-13 is done: R1 built and calibrated (`docs/data/exp-2026-11-13-rival-forward/`;
   PV6, G5 = `rival1`), the dead-turns economy screened, evaluated and frozen as v16
@@ -39,10 +45,13 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   field series, G3 skipped (`docs/data/exp-2026-11-14-dead-turns/`). Final evaluation against v15 on PV3 evaluation block 5: S
   0.5376 (CI 0.5260..0.5493), boss 0.0000, field +0.0064 (+0.0031..+0.0097), rival1 +0.0182 (+0.0078..+0.0287), no failure of v16
   in any series; below the 0.60 recommendation, so an upload is an exception. Artifact `5fe1d7c2…` (99,945 chars, 55 left of the
-  limit: the retired flags must leave the artifact before the next change; build `0e8c725c`, config `e3473d7f`; a second build the
-  same bytes; kept copy `artifacts/5fe1d7c2/Player.java`), procCheck 200/200 against `boss` and, on the quiet repeat, against v01
+  limit at the freeze; build `0e8c725c`, config `e3473d7f`; a second build the same bytes; kept copy `artifacts/5fe1d7c2/Player.java`), procCheck 200/200 against `boss` and, on the quiet repeat, against v01
   (the first run lost one game to the laptop's sleep at 01:53, Kernel-Power 42/506), later turns at most 8.7 ms; it plays as v16
-  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). **Uploaded three times on 2026-11-14, as an exception
+  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). Since the retirement of 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`; the
+  user's decision) `current` holds v16's rules only: the 26 flags of the experiments that were not adopted left with their code and
+  `cr.bot.current.Params` has the 25 parameters the rules use (v01-v16 keep the shared `cr.bot.Params`); `current` repeats v16 game for
+  game on 2000 development maps, and the artifact of its sources has 82,190 characters (build `f549127b`, config `ddbfa5d3`; playsAs
+  v16 6 of 6, procCheck 60/60 against v01 and `boss`), not uploaded: v16's `5fe1d7c2` is on the arena. **Uploaded three times on 2026-11-14, as an exception
   (agents 6881398, 6881967 and 6882053, placements 20.94, 22.07 and 21.98, every game with the marker `0e8c725c` and
   identical to the artifact; `docs/arena-uploads.md`), and the selected version since 2026-11-14 (below).** The code and records are
   committed (02365d5, 7701f6f) and merged into master on 2026-11-14 (a fast-forward; `./gradlew submit` there rebuilds the artifact byte for byte). The next P2 candidates are screened against v16.
@@ -530,7 +539,8 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   - on the arena (three Gold uploads, 2026-11-11): 21.87, 21.05 and 23.76, mean 22.23 against v14's 22.61; selected
     by P1 on the first two, with no sign of the local gain and none of a loss, and replaced by v16 on 2026-11-14 (the
     previous selected version's block above);
-  - `SITE_COVER` is in `current`, off. The next screen block is 9, the next evaluation block 5.
+  - `SITE_COVER` left `current` with the retirement of 2026-11-14 (its record stays in `cr.bot.Params`). The next screen block is 10, the
+    next evaluation block 6 (`docs/data/seed-ledger.json`).
 - Waiting on the user:
   - nothing P1 requires: v16 is the selected version (three placements, mean 21.66 against v15's 22.23: not clearly
     worse; the arena gives no sign of its local gain, S 0.5376, and none of a loss). Whether v15 goes back on the arena
@@ -539,12 +549,15 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
     dead turns (v16). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of
     the 19.5 HP a game the queen loses to knights, and the turns with two own towers or fewer standing (5.1), while the
-    class the sites act on holds 1.0 (the measurement of v15's games); the cover after an errand (the measurement of
+    class the sites act on holds 1.0 (the measurement of v15's games) — explored on 2026-11-14 (`docs/data/study-2026-11-14-first-wave/`,
+    `docs/data/exp-2026-11-14-first-wave-hold/`): the hold at her tower inside the first-wave window or with one tower loses 0.28-0.40
+    against v16, the kiting from 350-400 0.36-0.41, the hold from the second tower is level; what remains of the line is the first
+    tower's pump capped by the knights' distance (the `WAVE_TOWER_HP` family, level on 2026-11-09 with the whole-window trigger); the cover after an errand (the measurement of
     v16's games, `docs/data/study-2026-11-14-v16-mines/`: the contact turns under four towers or more fell 5.4 points as the
     mirror alone predicted, the HP and the deaths rose inside their intervals; a candidate would return the queen to
     the spot she held, judged on the mirror). The two narrow follow-ups of the measurement of v14's games are tested and not adopted (the
-    open-ground and gate-touch experiments above). The artifact has 55 characters left of its 100,000: the flags that
-    are off must leave it before the next change (`docs/PLAN.md`). The Gold ladder on 2026-11-08: 347 agents, none
+    open-ground and gate-touch experiments above). The off flags left the artifact on 2026-11-14 (82,190 characters of 100,000;
+    `docs/data/exp-2026-11-14-retire-flags/`). The Gold ladder on 2026-11-08: 347 agents, none
     eligible, top 26.54 (`docs/data/leaderboard-gold-2026-11-08.json`); the boss's own score was 27.37 on 2026-11-11
     (Gold boss, above): v16's mean is 5.7 below it, v15's 5.1, v14's 4.8;
   - the code of 3315948 in `refs/old-3315948/Player.java` (opponent `old`, gate G3 of P2).

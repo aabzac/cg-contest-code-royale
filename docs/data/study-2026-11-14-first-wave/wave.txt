@@ -1,0 +1,92 @@
+games: 540 (v15 270, v16 270); 'us' is our queen, 'them' the opponents' queens in the same games
+
+## 1. The first 50 turns: the HP, the releases, the contact
+
+
+
+
+|  | games | HP to knights by t50, a game | games with 0 | 10+ | 20+ | our 1st release (median turn) | their 1st release | their release's distance to our queen | 1st contact (median turn) | games with a contact by t50 | towers at the 1st contact | covering her | 1st episode: turns, HP | contact turns by t50, HP | HP off contact turns |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| us, both versions | 540 | 8.1 | 28 % | 34 % | 13 % | 9.0 | 13.0 | 1013.8 | 26.0 | 95 % | 1.62 | 1.62 | 9.2, 7.7 | 12.4, 8.1 | 0.0 |
+| us, v15 | 270 | 8.1 | 30 % | 34 % | 14 % | 9.0 | 13.0 | 1030.6 | 25.0 | 96 % | 1.64 | 1.64 | 9.1, 7.6 | 12.2, 8.1 | 0.0 |
+| us, v16 | 270 | 8.1 | 26 % | 34 % | 12 % | 9.0 | 14.0 | 997.1 | 26.0 | 95 % | 1.60 | 1.60 | 9.4, 7.8 | 12.5, 8.1 | 0.0 |
+| them | 540 | 14.9 | 14 % | 58 % | 31 % | 13.0 | 9.0 | 1209.4 | 23.0 | 97 % | 1.25 | 1.17 | 9.8, 13.6 | 12.9, 14.9 | 0.0 |
+
+## 2. Where the HP goes on the contact turns before turn 50 (a game)
+
+- us: by the turn's class: standing 1.4 HP on 1.4 turns (0.97 a turn), walking 1.6 HP on 1.3 turns (1.20 a turn), kiting 5.1 HP on 9.6 turns (0.53 a turn); by the own towers covering her: 0: 0.0 HP on 0.0 turns (0.33 a turn), 1: 2.7 HP on 3.1 turns (0.89 a turn), 2: 5.3 HP on 8.9 turns (0.60 a turn), 3+: 0.0 HP on 0.3 turns (0.11 a turn); by the own towers standing: 0: 0.0 HP, 1: 1.2 HP, 2: 6.5 HP, 3+: 0.5 HP
+- them: by the turn's class: standing 6.2 HP on 4.4 turns (1.43 a turn), walking 3.3 HP on 2.4 turns (1.37 a turn), kiting 5.4 HP on 6.1 turns (0.89 a turn); by the own towers covering her: 0: 1.1 HP on 0.9 turns (1.19 a turn), 1: 6.2 HP on 5.1 turns (1.21 a turn), 2: 6.3 HP on 5.4 turns (1.17 a turn), 3+: 1.3 HP on 1.4 turns (0.90 a turn); by the own towers standing: 0: 0.8 HP, 1: 4.5 HP, 2: 6.5 HP, 3+: 3.1 HP
+
+## 3. The first contact: what she is doing and what stands (us, both versions)
+
+| state at the 1st contact | games | HP by t50 | 1st episode HP | 1st contact turn (median) | towers then | lost races (of the games) | deaths |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| standing at a tower (a top-up) | 1 | 0.0 | 0.0 | 30.0 | 2.00 | 0 | 0 |
+| standing at another site (a build) | 40 | 10.4 | 9.6 | 24.0 | 0.95 | 12 | 5 |
+| walking | 162 | 13.7 | 13.0 | 22.0 | 0.99 | 58 | 25 |
+| kiting or fleeing already | 312 | 5.6 | 4.8 | 27.0 | 2.03 | 38 | 62 |
+
+| own towers at the 1st contact | games | HP by t50 | 1st episode HP | 1st contact turn | 2nd tower built (median turn) | lost races | won |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 4 | 17.8 | 17.8 | 18.0 | 22.5 | 1 | 75 % |
+| 1 | 197 | 13.0 | 12.3 | 23.0 | 24.0 | 68 | 50 % |
+| 2 | 306 | 5.7 | 4.6 | 27.0 | 23.0 | 38 | 68 % |
+| 3+ | 8 | 1.6 | 11.6 | 41.5 | 23.0 | 1 | 62 % |
+
+| the 2nd tower against the 1st contact | games | HP by t50 | 1st episode HP | won |
+| --- | --- | --- | --- | --- |
+| built 3+ turns before the contact | 210 | 5.6 | 4.8 | 69 % |
+| within 2 turns either way | 230 | 9.1 | 8.3 | 59 % |
+| 3+ turns after the contact | 75 | 14.9 | 14.1 | 48 % |
+
+## 4. The timing (us): the enemy's first release, its distance, the contact turn and the HP
+
+| enemy's 1st release | games | release distance to our queen (mean) | 1st contact turn (median) | towers at contact | HP by t50 | 1st episode HP | their 2nd release by (median) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| by turn 10 | 160 | 1306.9 | 23.0 | 1.32 | 6.2 | 6.0 | 22.0 |
+| turns 11-15 | 189 | 965.9 | 25.0 | 1.59 | 8.5 | 7.3 | 20.0 |
+| turns 16-20 | 126 | 830.5 | 29.0 | 1.84 | 11.8 | 9.9 | 23.0 |
+| turns 21-30 | 35 | 749.6 | 32.0 | 2.06 | 7.7 | 8.7 | 28.0 |
+| later or none | 30 | 784.3 | 45.0 | 3.33 | 0.4 | 15.5 | 54.0 |
+
+| the release's distance to our queen | games | 1st contact turn | HP by t50 | 1st episode HP |
+| --- | --- | --- | --- | --- |
+| under 900 | 205 | 27.0 | 12.0 | 12.1 |
+| 900-1100 | 133 | 26.0 | 6.5 | 5.1 |
+| 1100-1300 | 119 | 25.0 | 5.9 | 5.7 |
+| 1300 and more | 77 | 22.0 | 4.5 | 4.4 |
+
+## 5. HP lost to knights by turn (mean over the games, both versions): us and them
+
+- us: 20:0.09 21:0.13 22:0.18 23:0.22 24:0.26 25:0.31 26:0.32 27:0.34 28:0.35 29:0.36 30:0.33 31:0.30 32:0.31 33:0.34 34:0.37 35:0.39 36:0.37 37:0.38 38:0.38 39:0.32 40:0.28 41:0.22 42:0.22 43:0.21 44:0.23 45:0.23 46:0.20 47:0.16 48:0.13 49:0.12
+  peak turn 35; HP before turn 25 0.9, turns 25-34 3.3, 35-49 3.9
+- them: 20:0.08 21:0.17 22:0.31 23:0.53 24:0.77 25:0.95 26:1.08 27:1.09 28:1.05 29:0.99 30:0.91 31:0.81 32:0.76 33:0.72 34:0.74 35:0.68 36:0.67 37:0.56 38:0.47 39:0.37 40:0.24 41:0.19 42:0.14 43:0.11 44:0.09 45:0.06 46:0.07 47:0.08 48:0.09 49:0.09
+  peak turn 27; HP before turn 25 1.9, turns 25-34 9.1, 35-49 3.9
+
+## 6. The result and the first wave (us)
+
+- won races (236): HP by t50 5.2, their queen's 13.6; behind at t50 (we lost more than they did) in 46; 1st contact at turn 26.0; towers at contact 1.70; our 1st release 9.0, theirs 13.0
+- lost races (108): HP by t50 13.0, their queen's 7.8; behind at t50 (we lost more than they did) in 68; 1st contact at turn 24.0; towers at contact 1.36; our 1st release 9.0, theirs 12.0
+- deaths (96): HP by t50 11.4, their queen's 19.4; behind at t50 (we lost more than they did) in 32; 1st contact at turn 26.0; towers at contact 1.70; our 1st release 9.5, theirs 15.0
+- kills (100): HP by t50 6.4, their queen's 21.5; behind at t50 (we lost more than they did) in 10; 1st contact at turn 26.0; towers at contact 1.65; our 1st release 9.0, theirs 14.0
+- HP by t50 against the result: games with 0-4 HP won 76 % (254), 5-14 60 % (179), 15-24 39 % (71), 25+ 22 % (36)
+
+## 7. By the opponents' rating (us): the first wave
+
+| opponents rated | games | HP by t50 | their queen's | their 1st release (median) | its distance | 1st contact | towers at contact | kiting HP | walking HP | standing HP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| below 17 | 79 | 5.7 | 18.3 | 13.0 | 1115.0 | 26.0 | 1.61 | 3.8 | 1.0 | 0.8 |
+| 17-20 | 124 | 7.7 | 13.4 | 12.0 | 1081.1 | 25.0 | 1.63 | 4.3 | 1.8 | 1.6 |
+| 20-22 | 212 | 8.3 | 16.1 | 14.5 | 942.2 | 26.0 | 1.66 | 5.4 | 1.6 | 1.3 |
+| 22 and up | 125 | 9.7 | 12.2 | 13.0 | 1009.5 | 25.0 | 1.55 | 6.3 | 1.8 | 1.7 |
+
+## 8. The opponents' queens at their first contact with our wave (them)
+
+| state | games | HP by t50 | 1st episode HP | towers then | covering |
+| --- | --- | --- | --- | --- | --- |
+| standing at a tower (a top-up) | 121 | 15.4 | 13.4 | 1.64 | 1.55 |
+| standing at another site (a build) | 53 | 17.0 | 15.0 | 0.81 | 0.75 |
+| walking | 105 | 22.1 | 20.4 | 0.85 | 0.84 |
+| kiting or fleeing already | 246 | 12.1 | 10.5 | 1.32 | 1.21 |
+- their towers at turn 25: 1.48 (us 1.63); their mines at 25: 2.01 (us 2.11); their income at 25: 4.01 (us 4.25); their 1st tower built at turn 15.0 (us 13.0), 2nd at 24.0 (us 24.0); their 1st barracks at 12.0 (us 8.0)
+- our release's distance to their queen 1209.4 against theirs to ours 1013.8; our first release at turn 9.0, theirs 13.0

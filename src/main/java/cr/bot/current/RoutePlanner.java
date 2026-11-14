@@ -1,6 +1,5 @@
 package cr.bot.current;
 
-import cr.bot.Params;
 import cr.core.Command;
 import cr.core.Const;
 import cr.core.GameState;
@@ -12,7 +11,7 @@ import cr.core.Physics;
  * no more turns than the straight bound (no slide along a site), she never stands still, no turn
  * ends inside an enemy tower's range or on a free site the touch rule would build at, and she
  * lands touching A alone. A clean walk whose landing is at most one turn from the next target B
- * ({@link ApproachPlanner#nextTarget}) stands. Otherwise the search runs: a fan of 24 headings
+ * ({@link #nextTarget}) stands. Otherwise the search runs: a fan of 24 headings
  * (15-degree steps either side of the straight line) with 1 to {@link #MAX_MOVES} MOVEs of 60 and
  * then the straight walk; and, for the straight start and every prefix, the landing point: the ring
  * point of A nearest to B, clamped to the arc she can reach in the same number of turns, walked to
@@ -23,8 +22,8 @@ import cr.core.Physics;
  * the turns until she touches A, then the turns from the landing to B, then the previous turn's
  * heading (hysteresis), then the fixed search order. The search spends at most {@link #MAX_CALLS}
  * step predictions and stops with the best complete plan found so far, so it is deterministic and
- * needs no clock. Near units (APPROACH's quiet-step guards) and when the enemy queen can contest A,
- * only the obstacle part runs. When on, it replaces UNSTICK and APPROACH.
+ * needs no clock. Near units (the quiet-step guards) and when the enemy queen can contest A,
+ * only the obstacle part runs. With ROUTE=0 the bot keeps the straight BUILD walk.
  */
 final class RoutePlanner {
     static final int PASSES = 5, HORIZON = 25, MAX_MOVES = 3, MAX_CALLS = 3000;
@@ -80,8 +79,8 @@ final class RoutePlanner {
         int bound = d < 0 ? 0 : (int) Math.floor(d / Const.QUEEN_SPEED) + 1;
         boolean clean = t0 >= 0 && t0 <= bound && lastDiverts == 0 && lastOnly;
         int b = -1, next0 = 0;
-        if (t0 >= 0 && ApproachPlanner.quietStep(s, qx, qy) && !contested(s, a)) {
-            b = ApproachPlanner.nextTarget(s, a, build.structure, lx, ly, hx, hy, p);
+        if (t0 >= 0 && quietStep(s, qx, qy) && !contested(s, a)) {
+            b = nextTarget(s, a, build.structure, lx, ly, hx, hy, p);
             if (b >= 0) next0 = nextTurns(s, b, lx, ly, HORIZON);
         }
         if (clean && next0 <= 1) {
@@ -170,7 +169,7 @@ final class RoutePlanner {
         int next = 0;
         if (b >= 0) {
             if (turns == bestTurns && bestNext == 0) return;
-            if (ApproachPlanner.nextTarget(s, a, structure, landX, landY, hx, hy, p) != b) return;
+            if (nextTarget(s, a, structure, landX, landY, hx, hy, p) != b) return;
             next = nextTurns(s, b, landX, landY, turns < bestTurns ? HORIZON : bestNext - 1);
             if (next < 0) {
                 if (turns == bestTurns) return;
@@ -238,7 +237,7 @@ final class RoutePlanner {
      * route plan decides that policy).
      */
     private boolean diverts(GameState s, int i) {
-        if (s.stType[i] != Const.NONE || ApproachPlanner.underEnemyTower(s, i)) return false;
+        if (s.stType[i] != Const.NONE || underEnemyTower(s, i)) return false;
         return MainBot.wantsBarracks(p, barracks, towers) || income < p.INCOME_TARGET && s.sGold[i] > 0 || towers < p.MAX_TOWERS;
     }
 
@@ -252,12 +251,79 @@ final class RoutePlanner {
         return Physics.lessInt(Physics.distSq(x, y, s.sx[site], s.sy[site]), s.sr[site] + Const.QUEEN_RADIUS + Const.TOUCHING_DELTA);
     }
 
-    private static boolean touchesOnly(GameState s, int a, double x, double y) {
-        return ApproachPlanner.touchesOnly(s, a, x, y);
+    /** She touches A and no other site at (x, y). */
+    static boolean touchesOnly(GameState s, int a, double x, double y) {
+        if (!touches(s, a, x, y)) return false;
+        for (int i = 0; i < s.nSites; i++) if (i != a && touches(s, i, x, y)) return false;
+        return true;
     }
 
-    private static boolean safeSegment(GameState s, double x, double y, double nx, double ny) {
-        return ApproachPlanner.safeSegment(s, x, y, nx, ny);
+    /** The segment from (x, y) to (nx, ny) stays outside every enemy tower's range (a margin of 2). */
+    static boolean safeSegment(GameState s, double x, double y, double nx, double ny) {
+        double dx = nx - x, dy = ny - y, length = dx * dx + dy * dy;
+        for (int i = 0; i < s.nSites; i++) {
+            if (s.stType[i] != Const.TOWER || s.stOwner[i] != 1) continue;
+            double t = length == 0 ? 0 : ((s.sx[i] - x) * dx + (s.sy[i] - y) * dy) / length;
+            t = Math.max(0, Math.min(1, t));
+            double margin = s.towerRange[i] + 2;
+            if (Physics.distSq(s.sx[i], s.sy[i], x + t * dx, y + t * dy) <= margin * margin) return false;
+        }
+        return true;
+    }
+
+    /** The site's centre lies inside an enemy tower's range (the integer-exact comparison of the former approach planner). */
+    static boolean underEnemyTower(GameState s, int site) {
+        for (int i = 0; i < s.nSites; i++)
+            if (s.stType[i] == Const.TOWER && s.stOwner[i] == 1
+                && Physics.lessInt(Physics.distSq(s.sx[site], s.sy[site], s.sx[i], s.sy[i]), s.towerRange[i])) return true;
+        return false;
+    }
+
+    /**
+     * No unit or training barracks near enough to change the predicted landing: no creep within 300 (an enemy knight 420,
+     * so that none enters the threat zone before the next turn's BUILD), the enemy queen beyond 200, no training barracks
+     * within its radius plus 300 (an enemy knight barracks 400).
+     */
+    static boolean quietStep(GameState s, double x, double y) {
+        for (int i = 0; i < s.nCreeps; i++) {
+            double reach = s.cOwner[i] == 1 && s.cType[i] == Const.KNIGHT ? 420 : 300;
+            if (Physics.distSq(x, y, s.cx[i], s.cy[i]) < reach * reach) return false;
+        }
+        if (Physics.distSq(x, y, s.qx[1], s.qy[1]) < 200.0 * 200) return false;
+        for (int i = 0; i < s.nSites; i++) {
+            if (s.stType[i] != Const.BARRACKS || !s.barrTraining[i]) continue;
+            double reach = s.sr[i] + (s.stOwner[i] == 1 && s.barrType[i] == Const.KNIGHT ? 400 : 300);
+            if (Physics.distSq(x, y, s.sx[i], s.sy[i]) < reach * reach) return false;
+        }
+        return true;
+    }
+
+    /**
+     * The ladder's next site after the build at A ({@link MainBot#nextSite} from (x, y) with A's structure counted): the
+     * barracks or the tower built, a new mine at its maximum rate (an unknown or soon exhausted mine gives no next target),
+     * an upgraded own mine one rate higher.
+     */
+    static int nextTarget(GameState s, int a, String structure, double x, double y, double hx, double hy, Params p) {
+        int income = 0, barracks = 0, towers = 0, mines = 0;
+        for (int i = 0; i < s.nSites; i++) {
+            if (s.stOwner[i] != 0) continue;
+            if (s.stType[i] == Const.MINE) { income += s.mineRate[i]; mines++; }
+            else if (s.stType[i] == Const.BARRACKS) barracks++;
+            else if (s.stType[i] == Const.TOWER) towers++;
+        }
+        if ("BARRACKS-KNIGHT".equals(structure)) barracks++;
+        else if ("TOWER".equals(structure)) towers++;
+        else if ("MINE".equals(structure)) {
+            if (s.stType[a] == Const.MINE && s.stOwner[a] == 0) income++;
+            else {
+                // A last-step target is within vision. Avoid an exhausted/unknown upgrade plan.
+                int rate = s.sMaxMine[a];
+                if (rate < 1 || rate > 5 || s.sGold[a] <= rate * (rate + 1) / 2) return -1;
+                income += rate;
+                mines++;
+            }
+        } else return -1;
+        return MainBot.nextSite(s, x, y, hx, hy, p, mines, barracks, income, towers, a, "TOWER".equals(structure) ? a : -1);
     }
 
     private static boolean inside(double x, double y) {

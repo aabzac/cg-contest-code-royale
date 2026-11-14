@@ -6,14 +6,15 @@ Usage (from the repository root, in the worktree or the main checkout; Python 3.
          [--opp v01] [--games 30] [--seed-base 5000] [--main <main checkout>] [--no-commit] [--no-merge] [--skip-checks] [--dry-run]
 
 What it does, each step timed and printed:
-  1. the defaults: Params.java gets the new values (the old ones go into the version-chain tests);
-  2. the frozen copy: cr.bot.vNN.GreedyBot, RoutePlanner and ApproachPlanner from cr.bot.current (the package, the class
-     name, the frozen header, name(), queenSteps() left out); versions/vNN.properties = the previous snapshot with the new
-     values; BotFactory (create, describe); LocalGames (the choice, the default opponent, the snapshot list), the
+  1. the defaults: cr/bot/current/Params.java gets the new values (the old ones go into the version-chain tests);
+  2. the frozen copy: cr.bot.vNN.GreedyBot, RoutePlanner and Params from cr.bot.current (the package, the class name, the
+     frozen header, name(), queenSteps() left out; since 2026-11-14 every frozen version from v17 on has its own Params
+     class, v01-v16 share cr.bot.Params); versions/vNN.properties = the fields of the new Params.java with their defaults;
+     BotFactory (create and describe on the version's own class); LocalGames (the choice, the default opponent, the snapshot list), the
      visualizer's fallback and docs, the version ranges of .ai/project.md; MainBotTest (the old values appended to every
      older parameter string, a constant for the previous version, its test renamed to withVPREVParams..., a new
-     withDefaultsCurrentPlaysAsVNN on the fixture seeds and the screen block's first maps), BotFactoryTest (the chain and
-     the live defaults), LocalGamesTest (the count and the default opponent);
+     withDefaultsCurrentPlaysAsVNN on the fixture seeds and the screen block's first maps), BotFactoryTest (the chain through
+     restricted(), the live defaults, the version list), LocalGamesTest (the count and the default opponent);
   3. the targeted tests (MainBotTest, BotFactoryTest, StrategyParamsTest, LocalGamesTest): a test that pins an older
      default fails here and is left to the human (the script stops and names it);
   4. the identity: current at its defaults against vNN repeats vNN's mirror on 100 development maps;
@@ -44,10 +45,9 @@ ROOT = os.getcwd()
 WIN = sys.platform.startswith("win")
 
 FILES = {
-    "params": "src/main/java/cr/bot/Params.java",
+    "params": "src/main/java/cr/bot/current/Params.java",
     "main_bot": "src/main/java/cr/bot/current/MainBot.java",
     "route": "src/main/java/cr/bot/current/RoutePlanner.java",
-    "approach": "src/main/java/cr/bot/current/ApproachPlanner.java",
     "factory": "src/main/java/cr/bot/BotFactory.java",
     "local_games": "src/main/java/cr/tools/LocalGames.java",
     "local_js": "visualizer/local.js",
@@ -134,10 +134,11 @@ def set_defaults(params_java, changes):
 
 def frozen_copy(main_bot, version, prev, today, description, params_text):
     nl = nl_of(main_bot)
-    header = (" * %s (frozen copy of current at the freeze of %s; %s: %s, over %s's rules, see cr.bot.%s.GreedyBot; the flags of the"
-              " experiments are in the code, off):" % (version, today, description, params_text, prev, prev)) + nl \
-        + " * greedy baseline: MINES_FIRST mines, a knight barracks (BARRACKS of them, the later ones once"
-    text = replace_once(main_bot, " * Greedy baseline: MINES_FIRST mines, a knight barracks (BARRACKS of them, the later ones once", header, "MainBot header")
+    i = main_bot.find("/**" + nl + " * ")
+    check(i >= 0, "MainBot: the class javadoc not found")
+    header = (" * %s (frozen copy of current at the freeze of %s; %s: %s, over %s's rules, see cr.bot.%s.GreedyBot; the parameters"
+              " in this package's Params):" % (version, today, description, params_text, prev, prev)) + nl
+    text = main_bot[:i + len("/**" + nl)] + header + main_bot[i + len("/**" + nl):]
     text = replace_once(text, "package cr.bot.current;", "package cr.bot.%s;" % version, "MainBot package")
     name = '    @Override public String name() { return "current"; }'
     i = text.find(name)
@@ -158,17 +159,27 @@ def frozen_planner(text, version, what):
     return text
 
 
-def snapshot(prev_props, version, prev, today, description, changes, experiment, screen):
-    nl = nl_of(prev_props)
-    lines = [l for l in prev_props.split(nl) if l.strip()]
-    params = [l for l in lines if l.startswith("PARAMS=")]
-    check(len(params) == 1, "%s.properties: one PARAMS line expected" % prev)
-    line = params[0]
+def frozen_params(text, version):
+    """cr.bot.current.Params as the version's own class: the package line changes, the class keeps its name."""
+    text = replace_once(text, "package cr.bot.current;", "package cr.bot.%s;" % version, "Params package")
+    check("cr.bot.current" not in text, "Params: a cr.bot.current reference is left")
+    return text
+
+
+def fields(params_java):
+    """The int and long fields of a Params class with their defaults, in declaration order: [(name, value)]."""
+    out = re.findall(r"^\s*public (?:int|long) ([A-Z][A-Z_0-9]*) = (-?\d+);", params_java, re.M)
+    check(len(out) >= 1, "Params.java: no fields found")
+    return out
+
+
+def snapshot(params_java, version, prev, today, description, changes, experiment, screen):
+    """versions/vNN.properties: the fields of the new Params.java (the defaults already set) as the PARAMS line."""
+    nl = nl_of(params_java)
+    line = "PARAMS=" + ",".join("%s=%s" % kv for kv in fields(params_java))
     for k, v in changes:
-        pat = re.compile(r"(^PARAMS=|,)%s=(-?\d+)(,|$)" % re.escape(k))
-        check(len(pat.findall(line)) == 1, "%s.properties: %s not found once in PARAMS" % (prev, k))
-        line = pat.sub(lambda m: m.group(1) + k + "=" + v + m.group(3), line)
-    header = "# %s frozen %s: %s with %s (%s); cr.bot.%s.GreedyBot, a copy of current at the freeze; P2 %s%s; the local champion by P2, the default by the user's decision" % (
+        check(("%s=%s" % (k, v)) in line.split(","), "Params.java does not hold %s=%s" % (k, v))
+    header = "# %s frozen %s: %s with %s (%s); cr.bot.%s.GreedyBot, a copy of current at the freeze, with its own Params; P2 %s%s; the local champion by P2, the default by the user's decision" % (
         version, today, prev, description, ", ".join("%s=%s" % kv for kv in changes), version, experiment or "(experiment not named)",
         (" (%s)" % screen) if screen else "")
     return header + nl + line + nl
@@ -176,10 +187,16 @@ def snapshot(prev_props, version, prev, today, description, changes, experiment,
 
 def factory_cases(text, version, prev):
     nl = nl_of(text)
-    a = '            case "%s": return new cr.bot.%s.GreedyBot(snapshot("%s").apply(overrides));' % (prev, prev, prev) + nl
-    text = replace_once(text, a, a + '            case "%s": return new cr.bot.%s.GreedyBot(snapshot("%s").apply(overrides));' % (version, version, version) + nl, "BotFactory create")
-    b = '            case "%s": return "%s " + snapshot("%s").apply(overrides);' % (prev, prev, prev) + nl
-    return replace_once(text, b, b + '            case "%s": return "%s " + snapshot("%s").apply(overrides);' % (version, version, version) + nl, "BotFactory describe")
+    create = re.compile(r'^(\s*)case "%s": return new cr\.bot\.%s\.GreedyBot\(.*\);\r?\n' % (prev, prev), re.M)
+    ms = create.findall(text)
+    check(len(ms) == 1, "BotFactory create: the case of %s found %d times" % (prev, len(ms)))
+    text = create.sub(lambda m: m.group(0) + '%scase "%s": return new cr.bot.%s.GreedyBot(new cr.bot.%s.Params().apply(params("%s")).apply(overrides));%s'
+                      % (m.group(1), version, version, version, version, nl), text)
+    describe = re.compile(r'^(\s*)case "%s": return "%s " \+ .*;\r?\n' % (prev, prev), re.M)
+    ms = describe.findall(text)
+    check(len(ms) == 1, "BotFactory describe: the case of %s found %d times" % (prev, len(ms)))
+    return describe.sub(lambda m: m.group(0) + '%scase "%s": return "%s " + new cr.bot.%s.Params().apply(params("%s")).apply(overrides);%s'
+                        % (m.group(1), version, version, version, version, nl), text)
 
 
 def local_games(text, version, prev, ru):
@@ -253,14 +270,24 @@ def main_bot_test(text, version, prev, old_values, description, block):
         + '        assertSamePlay("current", "%s", new long[]{%s});' % (version, seeds) + nl + "    }" + nl + text[end:]
 
 
-def factory_test(text, version, prev, changes, old_values):
+def factory_test(text, version, prev, changes, old_values, prev_params):
+    """The chain: the previous snapshot restricted to the live fields, with the changed values, is the new snapshot (a changed
+    key the previous snapshot lacks gets its old value through restricted's third argument); the live defaults are the new
+    snapshot; the version joins the list of versions with their own Params class."""
     nl = nl_of(text)
-    old = '        assertEquals(new Params().toString(), %s.toString(), "the live defaults are %s\'s until the next champion");' % (prev, prev) + nl
-    chain = '        Params %s = BotFactory.snapshot("%s");' % (version, version) + nl \
-        + '        assertEquals(%s.toString()%s, %s.toString());' % (prev, "".join('.replace("%s=%s", "%s=%s")' % (k, old_values[k], k, v) for k, v in changes), version) + nl \
-        + '        assertEquals(new Params().toString(), %s.toString(), "the live defaults are %s\'s until the next champion");' % (version, version) + nl
-    text = replace_once(text, old, chain, "BotFactoryTest live defaults")
-    return replace_once(text, '"%s"}' % prev, '"%s", "%s"}' % (prev, version), "BotFactoryTest version list")
+    pat = re.compile(r'^(\s*)assertEquals\((?:(?!assertEquals\()[\s\S])*?"the live defaults are %s\'s until the next champion"\);\r?\n' % prev, re.M)
+    ms = pat.findall(text)
+    check(len(ms) == 1, "BotFactoryTest: the live-defaults assertion of %s found %d times" % (prev, len(ms)))
+    prev_keys = {kv.split("=")[0] for kv in prev_params.split(",")}
+    missing = ", ".join('"%s", "%s"' % (k, old_values[k]) for k, v in changes if k not in prev_keys)
+    chain = ('        assertEquals(restricted(BotFactory.params("%s"), new cr.bot.current.Params().toString(), java.util.Map.of(%s))%s, BotFactory.params("%s"));'
+             % (prev, missing, "".join('.replace("%s=%s", "%s=%s")' % (k, old_values[k], k, v) for k, v in changes), version)) + nl \
+        + '        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("%s"), "the live defaults are %s\'s until the next champion");' % (version, version) + nl
+    text = pat.sub(lambda m: chain, text)
+    own = re.compile(r'(OWN_PARAMS = new String\[\]\{)([^}]*)\}')
+    ms = own.findall(text)
+    check(len(ms) == 1, "BotFactoryTest: OWN_PARAMS not found")
+    return own.sub(lambda m: m.group(1) + (m.group(2) + ', ' if m.group(2).strip() else '') + '"%s"}' % version, text)
 
 
 def status_update(text, version, prev, today, champion_bullet):
@@ -327,8 +354,11 @@ class Freeze:
         self.old = old
         self.new_files["src/main/java/cr/bot/%s/GreedyBot.java" % v] = frozen_copy(t["main_bot"], v, p, self.today, a.description, self.params_text)
         self.new_files["src/main/java/cr/bot/%s/RoutePlanner.java" % v] = frozen_planner(t["route"], v, "RoutePlanner")
-        self.new_files["src/main/java/cr/bot/%s/ApproachPlanner.java" % v] = frozen_planner(t["approach"], v, "ApproachPlanner")
-        self.new_files[os.path.join(VERSIONS_DIR, v + ".properties")] = snapshot(read(os.path.join(VERSIONS_DIR, p + ".properties")), v, p, self.today, a.description, self.changes, a.experiment, a.screen)
+        self.new_files["src/main/java/cr/bot/%s/Params.java" % v] = frozen_params(t["params"], v)
+        self.new_files[os.path.join(VERSIONS_DIR, v + ".properties")] = snapshot(t["params"], v, p, self.today, a.description, self.changes, a.experiment, a.screen)
+        prev_props = read(os.path.join(VERSIONS_DIR, p + ".properties"))
+        prev_params = [l for l in prev_props.splitlines() if l.startswith("PARAMS=")]
+        check(len(prev_params) == 1, "%s.properties: one PARAMS line expected" % p)
         t["factory"] = factory_cases(t["factory"], v, p)
         t["local_games"] = local_games(t["local_games"], v, p, a.ru or a.description)
         t["local_games_test"] = local_games_test(t["local_games_test"], v, p)
@@ -336,7 +366,7 @@ class Freeze:
         t["visualizer_md"] = visualizer_md(t["visualizer_md"], v, p)
         t["project_md"] = project_md(t["project_md"], v, p)
         t["main_bot_test"] = main_bot_test(t["main_bot_test"], v, p, old, a.description, a.block)
-        t["factory_test"] = factory_test(t["factory_test"], v, p, self.changes, old)
+        t["factory_test"] = factory_test(t["factory_test"], v, p, self.changes, old, prev_params[0][len("PARAMS="):])
         self.texts = {k: t[k] for k in ("params", "factory", "local_games", "local_games_test", "local_js", "visualizer_md", "project_md", "main_bot_test", "factory_test")}
         # files that change (unchanged ones are dropped)
         self.texts = {k: s for k, s in self.texts.items() if s != read(FILES[k])}
@@ -448,8 +478,8 @@ class Freeze:
         devlog = read(FILES["devlog"])
         nl = "\n"
         entry = nl + "## %s — Freeze %s: %s (%s); frozen by `tools/freeze.py`" % (self.today, v, a.description, self.params_text) + nl + nl \
-            + wrap("The user's decision. `tools/freeze.py %s \"%s\" --block %d`%s: the defaults in `Params`, the copy `cr.bot.%s` (GreedyBot, RoutePlanner, "
-                   "ApproachPlanner, the diff against `current` that every frozen copy has), `versions/%s.properties` (%s's snapshot with the new values), "
+            + wrap("The user's decision. `tools/freeze.py %s \"%s\" --block %d`%s: the defaults in `cr.bot.current.Params`, the copy `cr.bot.%s` (GreedyBot, RoutePlanner, "
+                   "Params, the diff against `current` that every frozen copy has), `versions/%s.properties` (the fields of the new Params with their defaults; %s's chain through restricted()), "
                    "`BotFactory`, `LocalGames` with the visualizer's fallback and docs, the version ranges of `.ai/project.md`, the version-chain tests "
                    "(`withDefaultsCurrentPlaysAs%s`, %s's test renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, "
                    "`LocalGamesTest`). %s. %s. %s; %s; %s. %s"

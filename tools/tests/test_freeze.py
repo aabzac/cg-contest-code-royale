@@ -15,11 +15,15 @@ def crlf(s):
     return s.replace("\n", "\r\n")
 
 
-PARAMS = """public final class Params {
+PARAMS = """package cr.bot.current;
+
+/** The parameters. */
+public final class Params {
     public int INCOME_TARGET = 3;
     /** doc */
     public int DEAD_MINE = 400;
     public int DEAD_HP = 700;
+    public static final int NOT_A_PARAM = 1;
     public long SEED = 1;
 }
 """
@@ -29,7 +33,7 @@ MAIN_BOT = """package cr.bot.current;
 import cr.bot.Bot;
 
 /**
- * Greedy baseline: MINES_FIRST mines, a knight barracks (BARRACKS of them, the later ones once
+ * The ladder bot of v16's rules: MINES_FIRST mines, a knight barracks (BARRACKS of them, the later ones once
  * BARRACKS_AFTER_TOWERS towers stand).
  */
 public final class MainBot implements Bot {
@@ -58,10 +62,16 @@ PARAMS=INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=700,DEAD_CLEAR=500,DEAD_CLEAR_HP=11
 
 FACTORY = """            case "v15": return new cr.bot.v15.GreedyBot(snapshot("v15").apply(overrides));
             case "v16": return new cr.bot.v16.GreedyBot(snapshot("v16").apply(overrides));
-            case "current": return new MainBot(new Params().apply(overrides));
+            case "current": return new MainBot(new cr.bot.current.Params().apply(overrides));
             case "v15": return "v15 " + snapshot("v15").apply(overrides);
             case "v16": return "v16 " + snapshot("v16").apply(overrides);
-            case "current": return "current " + new Params().apply(overrides);
+            case "current": return "current " + new cr.bot.current.Params().apply(overrides);
+"""
+
+FACTORY_OWN = """            case "v17": return new cr.bot.v17.GreedyBot(new cr.bot.v17.Params().apply(params("v17")).apply(overrides));
+            case "current": return new MainBot(new cr.bot.current.Params().apply(overrides));
+            case "v17": return "v17 " + new cr.bot.v17.Params().apply(params("v17")).apply(overrides);
+            case "current": return "current " + new cr.bot.current.Params().apply(overrides);
 """
 
 LOCAL_GAMES = """        new Choice("v15", "v15", "Башни рядом с башнями: выбранная на арене версия", "v15"),
@@ -100,8 +110,17 @@ MAIN_BOT_TEST = """class MainBotTest {
 
 FACTORY_TEST = """        Params v16 = BotFactory.snapshot("v16");
         assertEquals(v15.toString().replace("DEAD_MINE=0", "DEAD_MINE=400").replace("DEAD_CLEAR_HP=0", "DEAD_CLEAR_HP=11"), v16.toString());
-        assertEquals(new Params().toString(), v16.toString(), "the live defaults are v16's until the next champion");
-        for (String version : new String[]{"v01", "v15", "v16"}) {
+        assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of()), new cr.bot.current.Params().toString(),
+            "the live defaults are v16's until the next champion");
+        for (String version : new String[]{"v01", "v15", "v16"})
+            assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
+    }
+
+    static final String[] OWN_PARAMS = new String[]{};
+"""
+
+FACTORY_TEST_OWN = """        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v17"), "the live defaults are v17's until the next champion");
+    static final String[] OWN_PARAMS = new String[]{"v17"};
 """
 
 STATUS = """# Status
@@ -150,7 +169,8 @@ class TransformTest(unittest.TestCase):
             out = freeze.frozen_copy(text, "v17", "v16", "2026-11-15", "the errand off 790 HP only", "DEAD_HP=790")
             self.assertIn("package cr.bot.v17;", out)
             self.assertIn(" * v17 (frozen copy of current at the freeze of 2026-11-15; the errand off 790 HP only: DEAD_HP=790, over v16's rules", out)
-            self.assertIn(" * greedy baseline: MINES_FIRST mines", out)
+            self.assertIn(" * The ladder bot of v16's rules: MINES_FIRST mines", out)
+            self.assertLess(out.index(" * v17 (frozen copy"), out.index(" * The ladder bot"))
             self.assertIn('@Override public String name() { return "v17"; }', out)
             self.assertNotIn("queenSteps", out)
             self.assertNotIn("MainBot", out)
@@ -161,23 +181,37 @@ class TransformTest(unittest.TestCase):
         self.assertIn("package cr.bot.v17;", planner)
         self.assertIn("GreedyBot#nextSite", planner)
         self.assertNotIn("MainBot", planner)
+        for text in self.both(PARAMS):
+            params = freeze.frozen_params(text, "v17")
+            self.assertIn("package cr.bot.v17;", params)
+            self.assertIn("public final class Params {", params)
+            self.assertNotIn("cr.bot.current", params)
+            self.assertEndings(text, params)
 
-    def test_snapshot_changes_only_the_named_values(self):
-        for text in self.both(PROPS):
-            out = freeze.snapshot(text, "v17", "v16", "2026-11-15", "the errand off 790 HP only", [("DEAD_HP", "790")], "docs/data/exp-x", "S 0.51")
+    def test_snapshot_is_the_fields_of_params_with_the_new_values(self):
+        for text in self.both(PARAMS):
+            changed, _ = freeze.set_defaults(text, [("DEAD_HP", "790")])
+            out = freeze.snapshot(changed, "v17", "v16", "2026-11-15", "the errand off 790 HP only", [("DEAD_HP", "790")], "docs/data/exp-x", "S 0.51")
             lines = out.split("\r\n" if "\r" in text else "\n")
             self.assertTrue(lines[0].startswith("# v17 frozen 2026-11-15: v16 with the errand off 790 HP only (DEAD_HP=790); cr.bot.v17.GreedyBot"))
             self.assertIn("P2 docs/data/exp-x (S 0.51)", lines[0])
-            self.assertEqual("PARAMS=INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=790,DEAD_CLEAR=500,DEAD_CLEAR_HP=11,SEED=1,DEBUG=0", lines[1])
+            self.assertEqual("PARAMS=INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=790,SEED=1", lines[1], "the fields in order, the static constant left out")
         with self.assertRaises(freeze.FreezeError):
-            freeze.snapshot(PROPS, "v17", "v16", "d", "x", [("MISSING", "1")], None, None)
+            freeze.snapshot(PARAMS, "v17", "v16", "d", "x", [("DEAD_HP", "790")], None, None)   # the defaults not set
 
     def test_factory_local_games_and_their_tests(self):
         for text in self.both(FACTORY):
             out = freeze.factory_cases(text, "v17", "v16")
-            self.assertIn('case "v17": return new cr.bot.v17.GreedyBot(snapshot("v17").apply(overrides));', out)
-            self.assertIn('case "v17": return "v17 " + snapshot("v17").apply(overrides);', out)
+            self.assertIn('case "v17": return new cr.bot.v17.GreedyBot(new cr.bot.v17.Params().apply(params("v17")).apply(overrides));', out)
+            self.assertIn('case "v17": return "v17 " + new cr.bot.v17.Params().apply(params("v17")).apply(overrides);', out)
             self.assertEqual(out.count("v16"), FACTORY.count("v16"))
+            self.assertLess(out.index('case "v16": return new'), out.index('case "v17": return new'))
+            self.assertLess(out.index('case "v17": return new'), out.index('case "current": return new'))
+            self.assertEndings(text, out)
+        for text in self.both(FACTORY_OWN):
+            out = freeze.factory_cases(text, "v18", "v17")
+            self.assertIn('case "v18": return new cr.bot.v18.GreedyBot(new cr.bot.v18.Params().apply(params("v18")).apply(overrides));', out)
+            self.assertIn('case "v18": return "v18 " + new cr.bot.v18.Params().apply(params("v18")).apply(overrides);', out)
         for text in self.both(LOCAL_GAMES):
             out = freeze.local_games(text, "v17", "v16", "Описание v17")
             self.assertIn('new Choice("v17", "v17", "Описание v17", "v17"),', out)
@@ -213,13 +247,22 @@ class TransformTest(unittest.TestCase):
             self.assertEndings(text, out)
 
     def test_factory_test_chain(self):
+        prev = "INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=700,SEED=1"
         for text in self.both(FACTORY_TEST):
-            out = freeze.factory_test(text, "v17", "v16", [("DEAD_HP", "790")], {"DEAD_HP": "700"})
-            self.assertIn('Params v17 = BotFactory.snapshot("v17");', out)
-            self.assertIn('assertEquals(v16.toString().replace("DEAD_HP=700", "DEAD_HP=790"), v17.toString());', out)
-            self.assertIn('assertEquals(new Params().toString(), v17.toString(), "the live defaults are v17\'s until the next champion");', out)
+            out = freeze.factory_test(text, "v17", "v16", [("DEAD_HP", "790")], {"DEAD_HP": "700"}, prev)
+            self.assertIn('assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of()).replace("DEAD_HP=700", "DEAD_HP=790"), BotFactory.params("v17"));', out)
+            self.assertIn('assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v17"), "the live defaults are v17\'s until the next champion");', out)
             self.assertNotIn("the live defaults are v16's", out)
-            self.assertIn('new String[]{"v01", "v15", "v16", "v17"}', out)
+            self.assertIn('OWN_PARAMS = new String[]{"v17"}', out)
+            self.assertIn('new String[]{"v01", "v15", "v16"}', out, "the shared class's versions stay")
+            self.assertEndings(text, out)
+            # a key the previous snapshot lacks (added for the candidate) gets its old value through the map
+            added = freeze.factory_test(text, "v17", "v16", [("DEAD_HP", "790"), ("NEW_KEY", "5")], {"DEAD_HP": "700", "NEW_KEY": "0"}, prev)
+            self.assertIn('java.util.Map.of("NEW_KEY", "0")).replace("DEAD_HP=700", "DEAD_HP=790").replace("NEW_KEY=0", "NEW_KEY=5")', added)
+        for text in self.both(FACTORY_TEST_OWN):
+            out = freeze.factory_test(text, "v18", "v17", [("DEAD_HP", "795")], {"DEAD_HP": "790"}, "INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=790,SEED=1")
+            self.assertIn('OWN_PARAMS = new String[]{"v17", "v18"}', out)
+            self.assertIn('restricted(BotFactory.params("v17"), new cr.bot.current.Params().toString(), java.util.Map.of()).replace("DEAD_HP=790", "DEAD_HP=795"), BotFactory.params("v18")', out)
 
     def test_status_update(self):
         for text in self.both(STATUS):

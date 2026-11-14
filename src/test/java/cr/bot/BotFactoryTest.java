@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class BotFactoryTest {
     @Test
-    void frozenSnapshotIsIndependentOfLiveDefaults() {
+    void frozenSnapshotIsIndependentOfLiveDefaults() throws Exception {
         Params v01 = BotFactory.snapshot("v01");
         assertEquals(10, v01.INCOME_TARGET);
         assertEquals(4, v01.MAX_TOWERS);
@@ -43,19 +43,32 @@ class BotFactoryTest {
         assertEquals(v14.toString().replace("SITE_NEAR=0", "SITE_NEAR=50"), v15.toString());
         Params v16 = BotFactory.snapshot("v16");
         assertEquals(v15.toString().replace("DEAD_MINE=0", "DEAD_MINE=400").replace("DEAD_CLEAR_HP=0", "DEAD_CLEAR_HP=11"), v16.toString());
-        assertEquals(new Params().toString(), v16.toString(), "the live defaults are v16's until the next champion");
-        // every Params field must be present in each snapshot, so new live defaults cannot leak in silently
-        for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"}) {
-            String spec = new java.util.Properties() {{
-                try (java.io.InputStream in = BotFactory.class.getResourceAsStream("versions/" + version + ".properties")) { load(in); }
-                catch (java.io.IOException e) { throw new IllegalStateException(e); }
-            }}.getProperty("PARAMS");
-            java.util.Set<String> keys = new java.util.TreeSet<>(), fields = new java.util.TreeSet<>();
-            for (String kv : spec.split(",")) keys.add(kv.substring(0, kv.indexOf('=')).trim());
-            for (java.lang.reflect.Field f : Params.class.getFields())
-                if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())) fields.add(f.getName());
-            assertEquals(fields, keys, version);
-        }
+        // the live defaults (cr.bot.current.Params, the parameters v16's rules use since the retirement of 2026-11-14) are v16's
+        // on every field that remains, and every remaining field is one of v16's
+        assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of()), new cr.bot.current.Params().toString(),
+            "the live defaults are v16's until the next champion");
+        // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
+        for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
+            assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
+        // the versions frozen since the retirement of 2026-11-14 have their own Params class: its fields are the snapshot's keys
+        for (String version : OWN_PARAMS)
+            assertEquals(fieldsOf(Class.forName("cr.bot." + version + ".Params")), keysOf(BotFactory.params(version)), version);
+    }
+
+    /** The versions with their own Params class (tools/freeze.py appends each freeze). */
+    static final String[] OWN_PARAMS = new String[]{};
+
+    static java.util.Set<String> keysOf(String params) {
+        java.util.Set<String> keys = new java.util.TreeSet<>();
+        for (String kv : params.split(",")) keys.add(kv.substring(0, kv.indexOf('=')).trim());
+        return keys;
+    }
+
+    static java.util.Set<String> fieldsOf(Class<?> params) {
+        java.util.Set<String> fields = new java.util.TreeSet<>();
+        for (java.lang.reflect.Field f : params.getFields())
+            if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())) fields.add(f.getName());
+        return fields;
     }
 
     @Test
@@ -119,7 +132,7 @@ class BotFactoryTest {
 
     @Test
     void describeGivesTheEffectiveConfiguration() {
-        assertEquals("current " + new Params().apply("MAX_TOWERS=3"), BotFactory.describe("current?MAX_TOWERS=3"));
+        assertEquals("current " + new cr.bot.current.Params().apply("MAX_TOWERS=3"), BotFactory.describe("current?MAX_TOWERS=3"));
         assertEquals("v01 " + BotFactory.snapshot("v01").apply("MAX_TOWERS=2"), BotFactory.describe("v01?MAX_TOWERS=2"));
         assertEquals("v02 " + BotFactory.snapshot("v02"), BotFactory.describe("v02"));
         assertEquals("v03 " + BotFactory.snapshot("v03"), BotFactory.describe("v03"));
@@ -139,5 +152,21 @@ class BotFactoryTest {
         assertTrue(BotFactory.describe("boss").matches("boss sha256=([0-9a-f]{64}|missing)"));
         assertTrue(BotFactory.describe("old").matches("old sha256=([0-9a-f]{64}|missing)"));
         assertThrows(IllegalArgumentException.class, () -> BotFactory.describe("v99"));
+    }
+    /**
+     * The "K=v,..." of a snapshot restricted to the keys of the live parameters, in the live order; a live key the snapshot
+     * lacks (a parameter added since) takes its value from missing, the old value tools/freeze.py records at the freeze.
+     */
+    static String restricted(String full, String live, java.util.Map<String, String> missing) {
+        java.util.Map<String, String> values = new java.util.LinkedHashMap<>();
+        for (String kv : full.split(",")) values.put(kv.substring(0, kv.indexOf('=')), kv.substring(kv.indexOf('=') + 1));
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String kv : live.split(",")) {
+            String k = kv.substring(0, kv.indexOf('='));
+            String v = values.containsKey(k) ? values.get(k) : missing.get(k);
+            assertTrue(v != null, "a live parameter the snapshot does not know and no old value for it: " + k);
+            out.add(k + "=" + v);
+        }
+        return String.join(",", out);
     }
 }

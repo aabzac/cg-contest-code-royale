@@ -1,0 +1,57 @@
+games: 540, with a first contact before turn 50: 515
+
+## 1 own tower at the first contact: 197 games, HP by t50 13.0, won 50 %, 1st tower at turn 14.0 (median), 2nd at 24.0, contact at 23.0, income then 4.28, mines 2.22, gold 39
+
+The command on the contact turn:
+
+| command | games | HP by t50 | won | target distance (mean) | 2nd tower by (median turn) |
+| --- | --- | --- | --- | --- | --- |
+| walk to a free site for a TOWER (covered) | 153 | 13.6 | 50 % | 215 | 25.0 |
+| build on the touched site (TOWER) | 38 | 10.0 | 55 % | - | 24.0 |
+| walk to a free site for a TOWER (uncovered) | 6 | 15.3 | 17 % | 217 | 24.5 |
+
+Her commands on the turns after the first tower and before the contact (turns tower1+1 .. c1-1), summed over the games, a game:
+
+| command | turns a game | share |
+| --- | --- | --- |
+| top-up of a tower | 5.37 | 74 % |
+| walk to a free site for a TOWER (covered) | 1.50 | 21 % |
+| MOVE (a walk) | 0.37 | 5 % |
+| walk to a free site for a TOWER (uncovered) | 0.06 | 1 % |
+| walk to a free site for a MINE (covered) | 0.01 | 0 % |
+- turns between the first tower and the contact: 7.3 a game
+- income below 3 at the contact (the ladder still in its income phase): 3 games (2 %), HP by t50 16.3; income 3 or more: 194, HP 12.9
+- gold for a building at the contact (100 or more): 0 games (0 %)
+
+## 2 own towers at the first contact: 306 games, HP by t50 5.7, won 68 %, 1st tower at turn 12.5 (median), 2nd at 23.0, contact at 27.0, income then 4.25, mines 2.04, gold 39
+
+The command on the contact turn:
+
+| command | games | HP by t50 | won | target distance (mean) | 2nd tower by (median turn) |
+| --- | --- | --- | --- | --- | --- |
+| MOVE (kiting/fleeing) | 304 | 5.7 | 68 % | - | 23.0 |
+| walk to a free site for a TOWER (covered) | 1 | 6.0 | 0 % | 173 | 27.0 |
+| top-up of a tower | 1 | 0.0 | 100 % | - | 21.0 |
+
+Her commands on the turns after the first tower and before the contact (turns tower1+1 .. c1-1), summed over the games, a game:
+
+| command | turns a game | share |
+| --- | --- | --- |
+| top-up of a tower | 8.82 | 63 % |
+| walk to a free site for a TOWER (covered) | 2.97 | 21 % |
+| MOVE (a walk) | 1.02 | 7 % |
+| build on the touched site (TOWER) | 1.00 | 7 % |
+| walk to a free site for a TOWER (uncovered) | 0.17 | 1 % |
+| walk to a T site for a TOWER (covered) | 0.05 | 0 % |
+| walk to a free site for a MINE (covered) | 0.00 | 0 % |
+- turns between the first tower and the contact: 14.0 a game
+- income below 3 at the contact (the ladder still in its income phase): 0 games (0 %), HP by t50 nan; income 3 or more: 306, HP 5.7
+- gold for a building at the contact (100 or more): 0 games (0 %)
+
+## The second tower against the first contact (all 515 games with a contact)
+
+| 2nd tower | games | HP by t50 | won | income at the contact | mines |
+| --- | --- | --- | --- | --- | --- |
+| built before the contact (k250 = 0 then) | 314 | 5.6 | 68 % | 4.26 | 2.04 |
+| built on the contact turn or after | 201 | 13.1 | 51 % | 4.30 | 2.23 |
+- the second tower built after the contact: a knight within 250 the turn before in 160, no knight within 250 the turn before in 41

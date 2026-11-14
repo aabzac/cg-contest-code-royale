@@ -20,7 +20,10 @@ import java.util.Properties;
 
 /**
  * Bot specs: "name" or "name?K=v,K2=v". Frozen versions load their full parameter snapshot from
- * cr/bot/versions/&lt;name&gt;.properties (key PARAMS) before overrides; a missing snapshot fails.
+ * cr/bot/versions/&lt;name&gt;.properties (key PARAMS) before overrides; a missing snapshot fails. The versions v01-v16
+ * share the parameter class {@link Params} (every flag of 2026-10-28 to 2026-11-14); "current" has its own,
+ * {@link cr.bot.current.Params}, with the parameters v16's rules use (the retirement of 2026-11-14), and a frozen copy
+ * made since then takes that class with it (a snapshot's PARAMS line applies to the version's own class).
  * External programs: "submit" (build/submit/classes Player, run `submit` first), "bossN" (the
  * referee repository's level-N default AI, compiled from refs/referee-csj; boss = boss4), "old"
  * (the code of the replaced arena entry 3315948, which the user keeps outside the project:
@@ -74,7 +77,7 @@ public final class BotFactory {
             case "v14": return new cr.bot.v14.GreedyBot(snapshot("v14").apply(overrides));
             case "v15": return new cr.bot.v15.GreedyBot(snapshot("v15").apply(overrides));
             case "v16": return new cr.bot.v16.GreedyBot(snapshot("v16").apply(overrides));
-            case "current": return new MainBot(new Params().apply(overrides));
+            case "current": return new MainBot(new cr.bot.current.Params().apply(overrides));
             case "field": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(overrides));
             case "rival": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL).apply(overrides));
             case "rival1": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL1).apply(overrides));
@@ -116,7 +119,7 @@ public final class BotFactory {
             case "v14": return "v14 " + snapshot("v14").apply(overrides);
             case "v15": return "v15 " + snapshot("v15").apply(overrides);
             case "v16": return "v16 " + snapshot("v16").apply(overrides);
-            case "current": return "current " + new Params().apply(overrides);
+            case "current": return "current " + new cr.bot.current.Params().apply(overrides);
             case "field": return "field " + new cr.bot.field.FieldParams().apply(overrides);
             case "rival": return "rival " + new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL).apply(overrides);
             case "rival1": return "rival1 " + new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL1).apply(overrides);
@@ -156,13 +159,18 @@ public final class BotFactory {
         }
     }
 
-    /** Full parameter snapshot of a frozen version. */
+    /** Full parameter snapshot of a frozen version of v01-v16 (the shared parameter class). */
     static Params snapshot(String version) {
+        return new Params().apply(params(version));
+    }
+
+    /** The PARAMS line of a frozen version's snapshot (cr/bot/versions/&lt;version&gt;.properties), "K=v,...". */
+    public static String params(String version) {
         try (InputStream in = BotFactory.class.getResourceAsStream("versions/" + version + ".properties")) {
             if (in == null) throw new IllegalArgumentException("no parameter snapshot for " + version);
             Properties p = new Properties();
             p.load(in);
-            return new Params().apply(p.getProperty("PARAMS"));
+            return p.getProperty("PARAMS");
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }

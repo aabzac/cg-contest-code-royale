@@ -288,9 +288,19 @@
   the HP on turns 50-199 and the deaths rise inside their intervals; v16 wins what v15 would be expected to against its field
 - [ ] A candidate from that measurement, if the user decides: the hold's spot after an errand evaluated from the tower she
   left, not from the mine (or the errand's upgrades ended sooner); judged on the mirror, which alone showed the cover loss
-- [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left; no
-  `submit -Pparams` string over 55 characters can be built, and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`
-  is skipped until then)
+- [x] The off flags retired from `current` and the artifact (2026-11-14, the user's "убери все флаги которые не использует 16";
+  `docs/data/exp-2026-11-14-retire-flags/`): 26 flags and their code gone, `cr.bot.current.Params` with the 25 parameters v16's rules use
+  (v01-v16 keep `cr.bot.Params`), identity with v16 on 2000 maps, the artifact 82,190 of 100,000 characters, `tools/freeze.py`
+  copies `Params` with a frozen version; `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker` runs again on v16's games
+- [x] The first candidate after v16 — the hold at her tower against the first wave (2026-11-14, the user's "И потом 1й кандидат";
+  the study `docs/data/study-2026-11-14-first-wave/`, the experiment `docs/data/exp-2026-11-14-first-wave-hold/`): in 540 Gold games
+  the wave meets the queen with one tower in 197 (13 HP by turn 50, 50 % won) and with two in 306 (5.7 HP, 68 %), because the
+  contact (turn 23) comes before the first tower's pump to 700 and the walk to the second are over, and the "walking" contacts
+  are the defence rule's walk to the second tower; `WAVE_HOLD` 400-700 from the first tower loses 0.28-0.40 against v16 and up to
+  17 pp against `rival1` (the second tower at 26 instead of 23, the HP by turn 50 doubled), from the second tower inside the window
+  level (12 % of the maps), `WAVE_KITE` 350-400 loses 0.36-0.41; refuted, no screen; the flags left `current` (`flags.patch`).
+  Left of the line: the first tower's pump capped by the knights' distance (`WAVE_TOWER_HP` was level on 2026-11-09 with the
+  whole-window trigger), expected level rather than a gain
 - [x] P2 amended (2026-11-14, the user's decision): the final evaluation on a fresh block only when several arms were
   screened on one block; otherwise the screen is the evaluation (`.ai/project.md`, `docs/local-screen.md`)
 - [x] The freeze in one command, `tools/freeze.py` (2026-11-14, the user's decision): the copy, the snapshot, the factory

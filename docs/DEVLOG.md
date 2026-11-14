@@ -5173,3 +5173,82 @@ sha256 in the README). The probe took a minute, the measures three.
 - Records: `docs/arena-uploads.md` (the v16 verdict's section), STATUS (the selected version, the next step, Waiting
   on the user), PLAN (the item closed; the candidate opened), `docs/local-screen.md` (v16's row), SUMMARY (Сейчас, an
   entry), the study's README, `probe.sh`, `measure.py`, `measure.txt`, `footprint.py`, `footprint.txt`.
+
+## 2026-11-14 — The flags v16 does not use retired from `current` and the artifact (99,945 → 82,190 characters)
+
+The user's decision ("Влей. Потом убери все флаги которые не использует 16. И потом 1й кандидат"), after v16's selection.
+- **The code** (`docs/data/exp-2026-11-14-retire-flags/README.md` lists what left): 26 of the 60 parameters and their
+  branches, APPROACH with `ApproachPlanner` (its helpers for the route planner moved into `RoutePlanner`), UNSTICK,
+  INCOME_LATE with its safety conditions, UPGRADE, WAVE_TOWERS, TOPUP_FROM, WAVE_TOWER_HP, the giants and archers,
+  GIANT_GUARD, RELEASE_NEAR, DEFENCE_FWD, STAND_REACH, KITE's first rule with KITE_COVER, KITE_MAX, KITE_OVERLAP,
+  LADDER_CLEAR_MAX, OVERLAP_FIRST, OVERLAP_TOUCH, PUMP_LOW, CLEAR_HP, CLEAR_TOUCH, SITE_COVER, SEED and DEBUG. ROUTE stays
+  (0 is the straight BUILD walk the planner's tests compare with); the on-switches TRAIN_SYNC, SAFE_LADDER and
+  IDLE_OVERLAP stay. `current` has its own `cr.bot.current.Params` (25 fields, shipped with `cr/bot/current`); v01-v16 keep
+  the shared `cr.bot.Params` with every flag's history; a frozen copy from v17 on carries `Params` into its package
+  (`tools/freeze.py`: `frozen_params`, the snapshot from the fields of `Params.java`, `BotFactory` cases on the version's
+  own class with `BotFactory.params(version)`, the chain test through `BotFactoryTest.restricted` and `OWN_PARAMS`; 9 unit
+  tests, a dry run for a hypothetical v17). `LocalGames` offers one UI flag, ROUTE.
+- **The tests:** the version chain `current?...` reaches back to v08 (`MainBotTest`; v01-v07 are their frozen classes);
+  the tests of the retired flags, `ApproachPlannerTest` and UNSTICK's fixtures left; the kept `StrategyParamsTest` cases
+  use ROUTE=0 for the straight walk and the kiting as always on (a flight expectation becomes "the kiting step or the
+  flight"); `StallScanTest` compares ROUTE=0 with ROUTE=1 (the wedge stall is 15 turns with the kiting on, 17 in the
+  audit); `CGRunnerTest` expects no detour with ROUTE=0; `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`
+  runs again, on two of v16's Gold games with `ROUTE=1` spelled out (the main checkout has the replays). 159 tests, 0
+  failed, 4 skipped in the worktree.
+- **Identity:** `current` at its defaults repeats v16's mirror game for game on 100 and on 2000 development maps
+  (1 + 397 k; 4000 games, 0 differ, no error, timeout, extra line or slow turn).
+- **The artifact:** `./gradlew submit` 82,190 characters of 100,000 (build `f549127b`, config `ddbfa5d3`, sha256
+  `f3dc1168…`), 12 files; `playsAs -Pas=v16` 6 of 6; `procCheck` 30 maps each against v01 and `boss`: 60/60 identical to
+  current, 60 wins, 0 timeouts, max first turn 190.7 ms, later 3.5 ms. Not uploaded: v16's `5fe1d7c2` is on the arena and
+  this build plays its games; the next candidate's artifact is the first with the slim code. Raw files
+  `replays/bench/exp-2026-11-14-retire-flags/` (the worktree and the main checkout).
+- Records: STATUS (the next step, the champion's bullet, Waiting on the user), PLAN (the item closed), SUMMARY (Сейчас, an
+  entry), BOTS (the `current` row, the flags table with the retired rows marked †), `.ai/project.md` (the sources row, the
+  `serve` row's flags, the `submit` row's sizes; synced), `docs/visualizer.md` (one flag), `docs/bot-architecture.html`
+  (the state, the pseudocode, the files table, the retired rules' section).
+
+## 2026-11-14 — The first candidate after v16: the hold at her tower against the first wave, refuted on the development seeds (`docs/data/exp-2026-11-14-first-wave-hold/`)
+The user's "И потом 1й кандидат" after the retirement; the proposal was a first-wave candidate from a study of the traced games.
+- **The study** (`docs/data/study-2026-11-14-first-wave/`: `wave.py` → `wave.txt`, `walks.py` → `walks.txt`, on the probe files of
+  the v16 measurement; 540 Gold games of v15 and v16, no bot code changed): our queen loses 8.1 HP to knights by turn 50 (the
+  opponents' queens 14.9); the games with 0-4 HP by then are won in 76 %, with 25 or more in 22 %. The first contact comes at
+  turn 26 (median); with one own tower standing (197 games) it costs 13.0 HP and the game is won in 50 %, with two (306) 5.7
+  and 68 %; the second tower three or more turns before the contact 5.6 HP and 69 % won, three or more after 14.9 and 48 %.
+  Section 9: the 162 contacts met "walking" are the defence rule's walk to the second tower after the contact (153 of the 197
+  one-tower games, the site 215 away); on the 7.3 turns between her first tower (turn 14) and the contact (turn 23) she tops
+  that tower up on 5.4 (the pump to 700) and walks to the second tower's site on 1.5; income 3 or more in 98 %, gold 39. With two
+  towers the first stands at 12.5 and the contact comes at 27: 14 turns, enough for 8.8 top-ups and the second tower (23). The
+  enemy's release from under 900 away (205 games) costs 12.0 HP, from 1300 or more 4.5. The opponents' queens do not kite as
+  we do (1.43 HP a turn standing, 0.89 kiting; ours 0.97 and 0.53). This is the pattern of the study of 2026-11-08 that
+  `WAVE_TOWER_HP` addressed on 2026-11-09 (level at 500 and 600).
+- **The flags** (`cr.bot.current.Params`, off by default, `current` as v16): `WAVE_HOLD=R` with `WAVE_HOLD_TOWERS` (1) —
+  `LADDER_CLEAR`'s hold also while the first-wave window is open or with fewer than two own towers (at least `WAVE_HOLD_TOWERS`
+  standing, an enemy knight within R, none within `THREAT_RANGE`); `WAVE_KITE=D` — the kiting from D instead of 250 inside the
+  window. The unit test `StrategyParamsTest.waveHoldKeepsTheQueenAtHerFirstTowerInTheWindow`; `BotFactoryTest` pinned the live
+  defaults as v16's with the new flags at their off values. The hypothesis and the bar were written before the comparisons
+  (the README).
+- **The development sweep** (`sweep.sh`; seeds 1 + 397 k, k < 500, both seats, 1,000 games a cell; v16's controls: the mirror
+  0.500, `rival1` 0.598, `rival` 0.903, `field` 0.985): `WAVE_HOLD=500` S 0.3395 (0.3139..0.3651) against v16, `rival1` −8.4 pp,
+  `rival` −5.5, `field` −0.6; `WAVE_HOLD=400` 0.4020, −4.75 / −2.15 / −0.3; `WAVE_HOLD=700` 0.2765, −17.05 / −9.85 / −0.7;
+  `WAVE_HOLD=500,WAVE_HOLD_TOWERS=2` 0.4975 (0.4880..0.5070), 59 maps changed (12 %), −0.05 / 0.0 / 0.0; `WAVE_KITE=350` 0.4080,
+  −5.9 / −2.7 / +0.65; `WAVE_KITE=400` 0.3640, −7.95 / −2.85 / +0.45; `WAVE_HOLD=500,WAVE_KITE=350` 0.3685, −9.15 / −4.85 / +0.75.
+  No arm passes bar 1 (the lower bound above 0.50) and every arm but the two-tower hold fails bar 2 against `rival1` and `rival`.
+  The only failures are 10 slow turns in 28,000 games (3 against `rival` for `WAVE_HOLD=700`, 7 against `field` for
+  `WAVE_KITE=400`; the scheduler's at 8 threads), not repeated since the arms fail on S.
+- **The mechanism** (`profile.sh` with `OPPS="v16 rival1"`, 200 maps, both seats; `measures.py` → `measures.txt`), `WAVE_HOLD=500`
+  beside v16: in the mirror the HP by turn 50 4.4 → 8.7, the first contact met with one tower 45 → 78 % and walking 32 → 78 %, the
+  second tower at 26 instead of 23, 8.1 top-ups of the first tower before the contact instead of 6.9, deaths by turn 50 0.2 → 1.0 %,
+  deaths 1.8 → 3.2 %, the mines, the income and the towers at 50 and 100 unchanged; against `rival1` 8.2 → 14.2 HP, one tower
+  35 → 63 %, walking 22 → 63 %, deaths 11.8 → 15.2 %. The hold removes the walk that put the second tower up before the contact
+  and leaves it to the defence rule under the knights: the very state the study measured as the costly one. v16's first wave
+  against `rival1` is the arena's (8.2 HP by turn 50 against 8.1); the mirror's is half (4.4, waves from farther away).
+- **Verdict and decision:** the hypothesis is refuted on the development seeds; no arm goes to the P2 screen; no screen block was
+  used (10 stays the next). The walk to the second tower inside the window is the right move and must not be gated; the kiting
+  from farther out loses on its own. The flags left `current` the same day (the retirement's rule); their code and test are
+  `docs/data/exp-2026-11-14-first-wave-hold/flags.patch` (`git apply` over the retirement's tree re-creates the swept bot);
+  `current` plays as v16 again (`MainBotTest` 9, `StrategyParamsTest` 17, `BotFactoryTest` 7: 33 tests, 0 failed). Left of the
+  line: the first tower's pump capped by the knights' distance (within 800-1,000) instead of the whole window — a part of
+  `WAVE_TOWER_HP`'s reach, so level is the expectation. Raw files `replays/bench/exp-2026-11-14-first-wave-hold/` (`dev-1/`,
+  `profiles/`; 127 MB, the worktree and the main checkout).
+- Records: STATUS (the next step, the stale `SITE_COVER` line and the next blocks, Waiting on the user), PLAN (an item), SUMMARY
+  (Сейчас, an entry), the study's and the experiment's READMEs.

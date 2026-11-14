@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpServer;
-import cr.bot.Params;
+import cr.bot.current.Params;
 import cr.referee.Referee;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -57,19 +57,17 @@ class LocalGamesTest {
             assertEquals("current", choices.getAsJsonObject("defaults").get("bot0").getAsString());
             assertEquals("v16", choices.getAsJsonObject("defaults").get("bot1").getAsString());
             JsonArray flags = choices.getAsJsonArray("bots").get(0).getAsJsonObject().getAsJsonArray("flags");
-            assertEquals(List.of("UNSTICK", "APPROACH", "ROUTE"), flags.asList().stream()
-                .map(f -> f.getAsJsonObject().get("id").getAsString()).toList());
+            assertEquals(List.of("ROUTE"), flags.asList().stream().map(f -> f.getAsJsonObject().get("id").getAsString()).toList(),
+                "since the retirement of 2026-11-14 current has one UI flag");
             Params defaults = new Params();
-            assertEquals(defaults.UNSTICK == 1, flags.get(0).getAsJsonObject().get("default").getAsBoolean());
-            assertEquals(defaults.APPROACH == 1, flags.get(1).getAsJsonObject().get("default").getAsBoolean());
-            assertEquals(defaults.ROUTE == 1, flags.get(2).getAsJsonObject().get("default").getAsBoolean());
+            assertEquals(defaults.ROUTE == 1, flags.get(0).getAsJsonObject().get("default").getAsBoolean());
             assertTrue(choices.getAsJsonArray("bots").get(1).getAsJsonObject().getAsJsonArray("flags").isEmpty());
-            String request = "{\"bot0\":\"current\",\"flags0\":{\"UNSTICK\":false,\"APPROACH\":true},\"bot1\":\"v03\",\"seed\":\"17\"}";
+            String request = "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":false},\"bot1\":\"v03\",\"seed\":\"17\"}";
             HttpResponse<String> created = post(base, request, base);
             assertEquals(201, created.statusCode(), created.body());
             JsonObject row = object(created);
             file = row.get("file").getAsString();
-            assertTrue(file.startsWith("replays/local/current-unstick0-approach1-route1-vs-v03/"), file);
+            assertTrue(file.startsWith("replays/local/current-route0-vs-v03/"), file);
             assertEquals(17, row.get("seed").getAsInt());
             assertTrue(row.get("turns").getAsInt() > 0);
             assertEquals(2, row.getAsJsonArray("errors").size());
@@ -79,14 +77,12 @@ class LocalGamesTest {
             JsonObject saved = JsonParser.parseString(Files.readString(root.resolve(file))).getAsJsonObject();
             assertEquals("local", saved.get("format").getAsString());
             assertEquals(2, saved.get("localGameVersion").getAsInt());
-            assertEquals("current?UNSTICK=0,APPROACH=1,ROUTE=1", saved.getAsJsonArray("botSpecs").get(0).getAsString());
+            assertEquals("current?ROUTE=0", saved.getAsJsonArray("botSpecs").get(0).getAsString());
             assertEquals("current", saved.getAsJsonArray("botIds").get(0).getAsString());
-            assertFalse(saved.getAsJsonArray("botFlags").get(0).getAsJsonObject().get("UNSTICK").getAsBoolean());
-            assertTrue(saved.getAsJsonArray("botFlags").get(0).getAsJsonObject().get("APPROACH").getAsBoolean());
-            assertTrue(saved.getAsJsonArray("botFlags").get(0).getAsJsonObject().get("ROUTE").getAsBoolean());
-            assertEquals("current-unstick0-approach1-route1", row.getAsJsonArray("botConfigIds").get(0).getAsString());
-            assertTrue(saved.getAsJsonArray("effectiveParams").get(0).getAsString().contains("APPROACH=1"));
-            assertTrue(saved.getAsJsonArray("effectiveParams").get(1).getAsString().contains("APPROACH=0"));
+            assertFalse(saved.getAsJsonArray("botFlags").get(0).getAsJsonObject().get("ROUTE").getAsBoolean());
+            assertEquals("current-route0", row.getAsJsonArray("botConfigIds").get(0).getAsString());
+            assertTrue(saved.getAsJsonArray("effectiveParams").get(0).getAsString().contains("ROUTE=0"));
+            assertTrue(saved.getAsJsonArray("effectiveParams").get(1).getAsString().contains("ROUTE=0"), "v03's snapshot, the frozen versions' parameter class");
             assertEquals("server-classpath-snapshot", saved.getAsJsonObject("provenance").get("kind").getAsString());
             assertEquals(64, saved.getAsJsonObject("provenance").get("sha256").getAsString().length());
             assertTrue(saved.getAsJsonObject("provenance").getAsJsonObject("files").has("classes/cr/referee/Referee.class"));
@@ -109,7 +105,7 @@ class LocalGamesTest {
             JsonObject listed = object(get(base(server) + "/api/local/games"));
             assertEquals(file, listed.getAsJsonArray("games").get(0).getAsJsonObject().get("file").getAsString());
             byte[] before = Files.readAllBytes(root.resolve(file));
-            HttpResponse<String> second = post(base(server), "{\"bot0\":\"current\",\"flags0\":{\"APPROACH\":true},\"bot1\":\"v03\",\"seed\":17}", null);
+            HttpResponse<String> second = post(base(server), "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":false},\"bot1\":\"v03\",\"seed\":17}", null);
             assertEquals(201, second.statusCode(), second.body());
             assertNotEquals(file, object(second).get("file").getAsString());
             assertArrayEquals(before, Files.readAllBytes(root.resolve(file)));
@@ -120,47 +116,39 @@ class LocalGamesTest {
         } finally { server.stop(0); }
     }
 
-    @Test void canonicalConfigurationsIgnoreRequestOrderAndDefaultsButKeepSidesAndAllFlagCombinations() throws Exception {
+    @Test void canonicalConfigurationsIgnoreRequestOrderAndDefaultsButKeepSidesAndFlagValues() throws Exception {
         Path root = Files.createDirectory(temp.resolve("repo"));
         List<List<String>> played = new ArrayList<>();
         LocalGames local = new LocalGames(root, (seed, a, b) -> { played.add(List.of(a, b)); return recorded(seed); });
         JsonObject defaults = run(local, "{\"bot0\":\"current\",\"bot1\":\"v03\",\"seed\":1}");
-        JsonObject explicit = run(local, "{\"bot0\":\"current\",\"flags0\":{\"APPROACH\":false,\"UNSTICK\":true},\"bot1\":\"v03\",\"seed\":1}");
+        JsonObject explicit = run(local, "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":true},\"bot1\":\"v03\",\"seed\":1}");
         assertEquals(played.get(0), played.get(1));
         assertEquals(defaults.get("botConfigIds"), explicit.get("botConfigIds"));
         assertEquals(defaults.get("bots"), explicit.get("bots"));
         assertEquals(defaults.get("botFlags"), explicit.get("botFlags"));
-        assertEquals("current?UNSTICK=1,APPROACH=0,ROUTE=1", played.get(0).get(0));
+        assertEquals("current?ROUTE=1", played.get(0).get(0), "the flag's value is always spelled out in the spec");
+        assertEquals("current [ROUTE=1]", defaults.getAsJsonArray("bots").get(0).getAsString());
+        assertEquals("current-route1", defaults.getAsJsonArray("botConfigIds").get(0).getAsString());
         assertNotEquals(defaults.get("file"), explicit.get("file"));
 
-        JsonObject approach = run(local, "{\"bot0\":\"current\",\"flags0\":{\"APPROACH\":true},\"bot1\":\"v03\",\"seed\":1}");
-        assertEquals("current-unstick1-approach1-route1", approach.getAsJsonArray("botConfigIds").get(0).getAsString());
-        assertEquals("current?UNSTICK=1,APPROACH=1,ROUTE=1", played.get(2).get(0));
-        JsonObject route = run(local, "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":true},\"bot1\":\"v03\",\"seed\":1}");
-        assertEquals("current-unstick1-approach0-route1", route.getAsJsonArray("botConfigIds").get(0).getAsString());
-        assertEquals("current [UNSTICK=1, ROUTE=1]", route.getAsJsonArray("bots").get(0).getAsString());
-        assertEquals("current?UNSTICK=1,APPROACH=0,ROUTE=1", played.get(3).get(0));
+        JsonObject off = run(local, "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":false},\"bot1\":\"v03\",\"seed\":1}");
+        assertEquals("current-route0", off.getAsJsonArray("botConfigIds").get(0).getAsString());
+        assertEquals("current", off.getAsJsonArray("bots").get(0).getAsString(), "no flag on: the plain label");
+        assertEquals("current?ROUTE=0", played.get(2).get(0));
+        assertTrue(off.get("file").getAsString().startsWith("replays/local/current-route0-vs-v03/"));
 
-        java.util.Set<String> configurations = new java.util.HashSet<>();
-        for (int bits = 0; bits < 8; bits++) {
-            String flags = "{\"UNSTICK\":" + ((bits & 1) != 0) + ",\"APPROACH\":" + ((bits & 2) != 0) + ",\"ROUTE\":" + ((bits & 4) != 0) + "}";
-            JsonObject row = run(local, "{\"bot0\":\"current\",\"flags0\":" + flags + ",\"bot1\":\"v03\",\"seed\":1}");
-            String id = row.getAsJsonArray("botConfigIds").get(0).getAsString();
-            assertTrue(configurations.add(id), "Every on/off combination has its own stable storage identity");
-            assertTrue(row.get("file").getAsString().startsWith("replays/local/" + id + "-vs-v03/"));
-        }
-        JsonObject both = run(local, "{\"bot0\":\"current\",\"flags0\":{\"APPROACH\":false},\"bot1\":\"current\",\"flags1\":{\"UNSTICK\":false,\"APPROACH\":true},\"seed\":1}");
-        JsonObject swapped = run(local, "{\"bot0\":\"current\",\"flags0\":{\"UNSTICK\":false,\"APPROACH\":true},\"bot1\":\"current\",\"flags1\":{\"APPROACH\":false},\"seed\":1}");
+        JsonObject both = run(local, "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":true},\"bot1\":\"current\",\"flags1\":{\"ROUTE\":false},\"seed\":1}");
+        JsonObject swapped = run(local, "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":false},\"bot1\":\"current\",\"flags1\":{\"ROUTE\":true},\"seed\":1}");
         assertEquals(both.getAsJsonArray("botConfigIds").get(0), swapped.getAsJsonArray("botConfigIds").get(1));
         assertEquals(both.getAsJsonArray("botConfigIds").get(1), swapped.getAsJsonArray("botConfigIds").get(0));
         assertNotEquals(Path.of(both.get("file").getAsString()).getParent(), Path.of(swapped.get("file").getAsString()).getParent());
-        assertEquals(List.of("current?UNSTICK=1,APPROACH=0,ROUTE=1", "current?UNSTICK=0,APPROACH=1,ROUTE=1"), played.get(played.size() - 2));
+        assertEquals(List.of("current?ROUTE=1", "current?ROUTE=0"), played.get(played.size() - 2));
     }
 
     @Test void historyKeepsSavedConfigurationEvidenceAndLegacyLabelsWithoutCurrentCatalogDefaults() throws Exception {
         Path root = Files.createDirectory(temp.resolve("repo"));
         LocalGames local = new LocalGames(root, (seed, a, b) -> recorded(seed));
-        JsonObject row = run(local, "{\"bot0\":\"current\",\"flags0\":{\"APPROACH\":true},\"bot1\":\"v03\",\"seed\":1}");
+        JsonObject row = run(local, "{\"bot0\":\"current\",\"flags0\":{\"ROUTE\":true},\"bot1\":\"v03\",\"seed\":1}");
         Path replayFile = root.resolve(row.get("file").getAsString());
         JsonObject saved = JsonParser.parseString(Files.readString(replayFile)).getAsJsonObject();
         saved.getAsJsonArray("bots").set(0, new com.google.gson.JsonPrimitive("Saved historical label"));

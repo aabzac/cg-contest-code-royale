@@ -1,0 +1,115 @@
+The first-wave flags of the experiment of 2026-11-14 (docs/data/exp-2026-11-14-first-wave-hold): WAVE_HOLD, WAVE_HOLD_TOWERS
+and WAVE_KITE in cr.bot.current with their unit test, as the development sweep ran them, over the code of the
+retirement of 2026-11-14 (v16's rules). Apply from the repository root with: git apply docs/data/exp-2026-11-14-first-wave-hold/flags.patch
+
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -76,6 +76,19 @@
+      */
+     public int LADDER_CLEAR = 500;
+     /**
++     * The first-wave hold (an experiment of 2026-11-14, docs/data/exp-2026-11-14-first-wave-hold; 0: off, as v16). R &gt; 0:
++     * LADDER_CLEAR's hold also while the first-wave window is open or fewer than two own towers stand (LADDER_CLEAR's own
++     * hold needs the window closed and two towers): with at least WAVE_HOLD_TOWERS own towers, an enemy knight within R of
++     * the queen and none within THREAT_RANGE, no walk to a new site; her nearest own tower outside the enemy towers' ranges
++     * (a top-up when she touches it) or HOLD_OVERLAP's best-covered spot instead. From the first-wave study of 2026-11-14
++     * (docs/data/study-2026-11-14-first-wave): the wave catches the queen walking away from her only tower in 202 of 540
++     * Gold games, which cost 13 HP each against 5.6 when she is at her towers.
++     */
++    public int WAVE_HOLD = 0;
++    public int WAVE_HOLD_TOWERS = 1;
++    /** D &gt; 0: while the first-wave window is open the kiting starts at D instead of KITE_RANGE (the same experiment; 0: off). */
++    public int WAVE_KITE = 0;
++    /**
+      * R &gt; 0: the hold and the flight take the spot with the most own towers covering it within ceil(R / 60) steps (an own
+      * tower's touch point, where she stands, or a heading) instead of her nearest tower (300 since v14).
+      */
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -130,8 +130,12 @@
+         }
+         // LADDER_CLEAR: an enemy knight within reach but not yet a threat, after the first wave and with two towers up: no
+         // walk to a new site; her nearest own tower outside the enemy towers' ranges instead (a top-up when she touches it).
++        // WAVE_HOLD: the same hold while the first-wave window is open or fewer than two towers stand (WAVE_HOLD_TOWERS at least).
+         // HOLD_OVERLAP: the hold stands on the best-covered spot within reach rather than at her nearest tower.
+-        if (p.LADDER_CLEAR > 0 && cmd == null && !clearOfKnights(s, qx, qy, p.LADDER_CLEAR) && threat == 0 && towers >= 2 && !firstWaveWindow(s, p)) {
++        boolean window = firstWaveWindow(s, p);
++        boolean gate = p.LADDER_CLEAR > 0 && towers >= 2 && !window && !clearOfKnights(s, qx, qy, p.LADDER_CLEAR);
++        boolean waveHold = p.WAVE_HOLD > 0 && towers >= p.WAVE_HOLD_TOWERS && (window || towers < 2) && !clearOfKnights(s, qx, qy, p.WAVE_HOLD);
++        if (cmd == null && threat == 0 && (gate || waveHold)) {
+             int tw = nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
+             if (tw >= 0) {
+                 cmd = Command.build(tw, "TOWER");
+@@ -219,7 +223,9 @@
+      * within range or no step gains (the flight follows).
+      */
+     private Command kite(GameState s, double qx, double qy) {
+-        double r2 = (double) p.KITE_RANGE * p.KITE_RANGE, d0 = Double.MAX_VALUE;
++        // WAVE_KITE: in the first-wave window the kiting starts farther out.
++        int range = p.WAVE_KITE > 0 && firstWaveWindow(s, p) ? p.WAVE_KITE : p.KITE_RANGE;
++        double r2 = (double) range * range, d0 = Double.MAX_VALUE;
+         int n = 0;
+         for (int i = 0; i < s.nCreeps; i++) {
+             if (s.cOwner[i] != 1 || s.cType[i] != Const.KNIGHT) continue;
+diff --git a/src/test/java/cr/bot/current/StrategyParamsTest.java b/src/test/java/cr/bot/current/StrategyParamsTest.java
+--- a/src/test/java/cr/bot/current/StrategyParamsTest.java
++++ b/src/test/java/cr/bot/current/StrategyParamsTest.java
+@@ -105,6 +105,44 @@
+         assertEquals("BUILD 2 MINE", queen(s, plain + ",LADDER_CLEAR=500"), "the first-wave window: the ladder (the anchor's business)");
+         s.turn = 60;
+         assertEquals("BUILD 0 TOWER", queen(s, plain + ",LADDER_CLEAR=500"), "past the window: the hold");
++    }
++
++    /**
++     * WAVE_HOLD and WAVE_KITE (2026-11-14, docs/data/exp-2026-11-14-first-wave-hold): the LADDER_CLEAR position inside the
++     * first-wave window (turn 20, an enemy knight barracks out), where LADDER_CLEAR's hold does not apply, with the tower at
++     * A only. WAVE_HOLD=500 holds her at A with a knight 400 away, from the first tower (WAVE_HOLD_TOWERS=1) or the second
++     * (2); 300 does not see the knight; a knight within 250 is the kiting's; past the window the hold stays while she has
++     * one tower only. WAVE_KITE=450 starts the kiting at 400 inside the window and not past it.
++     */
++    @Test
++    void waveHoldKeepsTheQueenAtHerFirstTowerInTheWindow() {
++        String plain = "ROUTE=0,LADDER_CLEAR=0";
++        GameState s = position();
++        s.turn = 20;
++        site(s, 3, 1600, 800, 300, 3); s.stType[3] = Const.BARRACKS; s.stOwner[3] = 1; s.barrType[3] = Const.KNIGHT;
++        s.stType[0] = Const.TOWER; s.stOwner[0] = 0; s.towerHp[0] = 700; s.towerRange[0] = 400;
++        s.nCreeps = 1; s.cOwner[0] = 1; s.cType[0] = Const.KNIGHT; s.cHp[0] = 25; s.cx[0] = 900; s.cy[0] = 350;
++        assertEquals(-1, Protocol.touchedSite(s, 0));
++        assertEquals("BUILD 2 MINE", queen(s, plain + ",LADDER_CLEAR=500"), "v16: the window keeps the ladder");
++        assertEquals("BUILD 2 MINE", queen(s, "ROUTE=0"), "the defaults play as v16");
++        assertEquals("BUILD 0 TOWER", queen(s, plain + ",WAVE_HOLD=500"), "the hold at her only tower");
++        assertEquals("BUILD 2 MINE", queen(s, plain + ",WAVE_HOLD=300"), "the knight is beyond 300");
++        assertEquals("BUILD 2 MINE", queen(s, plain + ",WAVE_HOLD=500,WAVE_HOLD_TOWERS=2"), "one tower: not yet");
++        s.stType[1] = Const.TOWER; s.stOwner[1] = 0; s.towerHp[1] = 700; s.towerRange[1] = 400;
++        assertEquals("BUILD 0 TOWER", queen(s, plain + ",WAVE_HOLD=500,WAVE_HOLD_TOWERS=2"), "two towers: the hold");
++        s.cx[0] = 700;
++        assertTrue(queen(s, plain + ",WAVE_HOLD=500").startsWith("MOVE"), "a knight within 250 is the kiting's");
++        s.cx[0] = 900;
++        s.stType[1] = Const.NONE; s.stOwner[1] = -1;
++        s.turn = 60;
++        assertEquals("BUILD 0 TOWER", queen(s, plain + ",WAVE_HOLD=500"), "past the window with one tower: the hold");
++        assertEquals("BUILD 2 MINE", queen(s, plain + ",WAVE_HOLD=500,WAVE_HOLD_TOWERS=2"), "past the window with one tower: the ladder");
++        // WAVE_KITE: the kiting from 450 inside the window only
++        s.turn = 20;
++        assertTrue(queen(s, plain + ",WAVE_KITE=450").startsWith("MOVE"), "the window: the kiting at 400");
++        assertEquals("BUILD 2 MINE", queen(s, plain + ",WAVE_KITE=350"), "the knight is beyond 350");
++        s.turn = 60;
++        assertEquals("BUILD 2 MINE", queen(s, plain + ",WAVE_KITE=450"), "past the window: KITE_RANGE");
+     }
+ 
+     /**
+diff --git a/src/test/java/cr/bot/BotFactoryTest.java b/src/test/java/cr/bot/BotFactoryTest.java
+--- a/src/test/java/cr/bot/BotFactoryTest.java
++++ b/src/test/java/cr/bot/BotFactoryTest.java
+@@ -45,7 +45,7 @@
+         assertEquals(v15.toString().replace("DEAD_MINE=0", "DEAD_MINE=400").replace("DEAD_CLEAR_HP=0", "DEAD_CLEAR_HP=11"), v16.toString());
+         // the live defaults (cr.bot.current.Params, the parameters v16's rules use since the retirement of 2026-11-14) are v16's
+         // on every field that remains, and every remaining field is one of v16's
+-        assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of()), new cr.bot.current.Params().toString(),
++        assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of("WAVE_HOLD", "0", "WAVE_HOLD_TOWERS", "1", "WAVE_KITE", "0")), new cr.bot.current.Params().toString(),
+             "the live defaults are v16's until the next champion");
+         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
+         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})

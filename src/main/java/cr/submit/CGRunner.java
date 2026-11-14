@@ -1,8 +1,8 @@
 package cr.submit;
 
 import cr.bot.Bot;
-import cr.bot.Params;
 import cr.bot.current.MainBot;
+import cr.bot.current.Params;
 import cr.core.Command;
 import cr.core.Const;
 import cr.core.GameState;

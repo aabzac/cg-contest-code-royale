@@ -1,6 +1,6 @@
 package cr.submit;
 
-import cr.bot.Params;
+import cr.bot.current.Params;
 import cr.core.GameState;
 import cr.core.InputReader;
 import cr.core.MapGen;
@@ -16,19 +16,22 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 class CGRunnerTest {
     /**
-     * The warm-up must reach every output kind (each has its own first-use cost), including a detour
-     * around a blocking site (UNSTICK with the defaults, the heading fan with ROUTE=1), on copies only.
+     * The warm-up must reach every output kind (each has its own first-use cost), including a detour around a blocking
+     * site (the heading fan of the route planner), on copies only. With ROUTE=0 the straight BUILD walk has no detour and
+     * the warm-up's positions give no MOVE at all (the threat position builds the defence tower): BUILD and TRAIN only.
      */
     @Test
     void warmUpReachesMoveBuildTrainAndADetourOnCopies() throws IOException {
-        for (String params : new String[]{"", "ROUTE=1"}) {
+        for (String params : new String[]{"", "ROUTE=0"}) {
+            int expected = params.isEmpty() ? CGRunner.WARM_MOVE | CGRunner.WARM_BUILD | CGRunner.WARM_TRAIN | CGRunner.WARM_DETOUR
+                                            : CGRunner.WARM_BUILD | CGRunner.WARM_TRAIN;
             for (long seed = 1; seed <= 20; seed++) {
                 for (int p = 0; p < 2; p++) {
                     InputReader in = firstTurn(seed, p);
                     String before = in.state.toString();
                     int kinds = CGRunner.warmUp(in.state, new Params().apply(params), Long.MAX_VALUE);
                     String at = "params '" + params + "' seed " + seed + " player " + p;
-                    assertEquals(CGRunner.WARM_MOVE | CGRunner.WARM_BUILD | CGRunner.WARM_TRAIN | CGRunner.WARM_DETOUR, kinds, at);
+                    assertEquals(expected, kinds, at);
                     assertEquals(before, in.state.toString(), at);
                 }
             }

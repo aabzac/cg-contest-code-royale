@@ -26,6 +26,7 @@ import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -153,28 +154,16 @@ class CgAttributeTest {
     }
 
     /**
-     * v01's full parameters, from its frozen snapshot: the placement games below were played by v01, and current's
-     * defaults have moved on. The snapshot records each later flag at v01's behaviour; a hand-written subset went
-     * stale when v06-v08 changed the defaults (two barracks, the second tower, kiting) and matched 4 of 60 games.
+     * The placement games below were played by v01, whose frozen class plays them (until the retirement of 2026-11-14
+     * current with v01's full snapshot did too; the flags that made that possible left the code).
      */
-    private static final String V01_PARAMS = snapshotParams("v01");
-    private static final String V01_PLAY = "current?" + V01_PARAMS;
-
-    private static String snapshotParams(String version) {
-        try (InputStream in = BotFactory.class.getResourceAsStream("versions/" + version + ".properties")) {
-            Properties p = new Properties();
-            p.load(in);
-            return p.getProperty("PARAMS");
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
+    private static final String V01_PLAY = "v01";
 
     /**
      * Two placement games of agent 6823071 (gitignored replays; skipped without them): seat 0 in
-     * 913027389, seat 1 in 913027383, played by a build without the marker. current with v01's parameters matches both;
-     * v00 and the opponent's seat do not match; an unvalidated state stops the comparison. The artifact of today's sources
-     * with those parameters is the next test's.
+     * 913027389, seat 1 in 913027383, played by a build without the marker. The frozen v01 matches both; v00 and the
+     * opponent's seat do not match; an unvalidated state stops the comparison. The artifact of today's sources is the next
+     * test's, on v16's games.
      */
     @Test
     void realPlacementGamesAreAttributedToTheBotThatPlayedThem(@TempDir Path tmp) throws Exception {
@@ -212,63 +201,57 @@ class CgAttributeTest {
     }
 
     /**
-     * An artifact of today's sources with v01's parameters prints its marker on turn 0, which the recorded (older) build did
-     * not: it differs from the two placement games at turn 0 only, matches once the replay carries that marker and the
-     * referee's warning about it, and on another seed validates nothing and still reports the marker. Skipped while the
-     * merged source with those parameters exceeds the 100,000-character limit: since the v16 freeze the artifact has 99,945
-     * characters with empty PARAMS, so no explicit parameter string over 55 characters can be built until the off flags are
-     * retired (docs/PLAN.md).
+     * An artifact of today's sources with an explicit parameter (ROUTE=1, the default spelled out: another config id, the
+     * same play) prints its own marker on turn 0, where the recorded v16 build printed its marker `0e8c725c`: it differs
+     * from two of v16's placement games at turn 0 only, matches once the replay carries the new marker and the referee's
+     * warning about it, and on another seed validates nothing and still reports the marker. Gitignored replays of
+     * `replays/arena/v16/gold/upload-01/games` (the main checkout); skipped without them.
      */
     @Test
     void anArtifactOfTodaysSourcesIsToldByItsMarker(@TempDir Path tmp) throws Exception {
-        Path games = Path.of("replays/arena/v01/bronze/upload-01/games");
-        assumeTrue(Files.exists(games.resolve("913027389.json")) && Files.exists(games.resolve("913027383.json")), "no local replays");
+        Path games = Path.of("replays/arena/v16/gold/upload-01/games");
+        assumeTrue(Files.exists(games.resolve("921353520.json")) && Files.exists(games.resolve("921353522.json")), "no local replays");
         Path two = Files.createDirectories(tmp.resolve("two"));
-        for (String id : List.of("913027389", "913027383")) Files.copy(games.resolve(id + ".json"), two.resolve(id + ".json"));
-        String artifact;
-        try {
-            artifact = cr.submit.FileMerger.run(new String[]{V01_PARAMS}, tmp.resolve("submit"));
-        } catch (IllegalStateException e) {
-            assumeTrue(!String.valueOf(e.getMessage()).startsWith("source too large"),
-                "the artifact with v01's explicit parameters exceeds the character limit (" + e.getMessage() + "): retire the off flags first");
-            throw e;
-        }
+        for (String id : List.of("921353520", "921353522")) Files.copy(games.resolve(id + ".json"), two.resolve(id + ".json"));
+        String artifact = cr.submit.FileMerger.run(new String[]{"ROUTE=1"}, tmp.resolve("submit"));
         assertTrue(artifact.contains("sha256="), artifact);
         String id = cr.submit.Build.of(Files.readString(tmp.resolve("submit/Player.java"), StandardCharsets.US_ASCII));
-        String marker = cr.submit.CGRunner.marker(id, 24);
+        assertNotEquals("0e8c725c", id, "today's sources are not v16's artifact");
+        String marker = cr.submit.CGRunner.marker(id, 24), recorded = cr.submit.CGRunner.marker("0e8c725c", 24);
         ByteArrayOutputStream log = new ByteArrayOutputStream();
-        assertEquals(1, CgAttribute.run(two, "file:" + tmp.resolve("submit/Player.java"), "6823071", new PrintStream(log, true, StandardCharsets.UTF_8)));
+        assertEquals(1, CgAttribute.run(two, "file:" + tmp.resolve("submit/Player.java"), "6881398", new PrintStream(log, true, StandardCharsets.UTF_8)));
         String text = log.toString(StandardCharsets.UTF_8);
-        assertTrue(text.contains(" build=" + id) && text.contains("same=0 differ=2 partial=0 error=0") && text.contains("markers={none=2}"), text);
-        assertTrue(text.matches("(?s).*DIFF 913027389 seat 0 vs Brutus79: compared 35 of 35 turns \\(validated 35\\), diffs 1, first at turn 0: "
-            + "recorded \\[[A-Z0-9 -]+ \\| TRAIN\\] bot \\[[A-Z0-9 -]+ \\| " + marker + "\\]\\R.*"), text);
+        assertTrue(text.contains(" build=" + id) && text.contains("same=0 differ=2 partial=0 error=0") && text.contains("markers={0e8c725c=2}"), text);
+        assertTrue(text.matches("(?s).*DIFF 921353522 seat 0 vs Johny10: compared 161 of 161 turns \\(validated 161\\), diffs 1, first at turn 0: "
+            + "recorded \\[[A-Z0-9 -]+ \\| " + recorded + "\\] bot \\[[A-Z0-9 -]+ \\| " + marker + "\\]\\R.*"), text);
 
-        // the same game as that build would have played it: its marker and the referee's warning about it
-        JsonObject withMarker = JsonParser.parseString(Files.readString(games.resolve("913027389.json"))).getAsJsonObject();
+        // the same game as that build would have played it: its marker and the referee's warning about it in place of v16's
+        JsonObject withMarker = JsonParser.parseString(Files.readString(games.resolve("921353522.json"))).getAsJsonObject();
         JsonObject turn0 = withMarker.getAsJsonArray("frames").get(1).getAsJsonObject(), key0 = withMarker.getAsJsonArray("frames").get(2).getAsJsonObject();
         String out0 = turn0.get("stdout").getAsString();
-        assertTrue(out0.endsWith("\nTRAIN\n"), out0);
-        turn0.addProperty("stdout", out0.substring(0, out0.length() - "TRAIN\n".length()) + marker + "\n");
-        String summary = key0.has("summary") && !key0.get("summary").isJsonNull() ? key0.get("summary").getAsString() : "";
-        key0.addProperty("summary", summary + "$0: [WARNING] Cannot spawn from " + Character.digit(id.charAt(0), 16) + ": not a barracks\n");
+        assertTrue(out0.endsWith("\n" + recorded + "\n"), out0);
+        turn0.addProperty("stdout", out0.substring(0, out0.length() - (recorded + "\n").length()) + marker + "\n");
+        String summary = key0.get("summary").getAsString(), oldWarning = "Cannot spawn from " + Character.digit("0e8c725c".charAt(0), 16) + ": not a barracks";
+        assertTrue(summary.contains(oldWarning), summary);
+        key0.addProperty("summary", summary.replace(oldWarning, "Cannot spawn from " + Character.digit(id.charAt(0), 16) + ": not a barracks"));
         Path markedDir = Files.createDirectories(tmp.resolve("marked"));
-        Files.writeString(markedDir.resolve("913027389.json"), withMarker.toString());
+        Files.writeString(markedDir.resolve("921353522.json"), withMarker.toString());
         log.reset();
-        assertEquals(0, CgAttribute.run(markedDir, "file:" + tmp.resolve("submit/Player.java"), "6823071", new PrintStream(log, true, StandardCharsets.UTF_8)));
+        assertEquals(0, CgAttribute.run(markedDir, "file:" + tmp.resolve("submit/Player.java"), "6881398", new PrintStream(log, true, StandardCharsets.UTF_8)));
         assertTrue(log.toString(StandardCharsets.UTF_8).contains("diffs 0; marker " + id), log.toString(StandardCharsets.UTF_8));
         log.reset();
-        assertEquals(0, CgAttribute.run(markedDir, V01_PLAY, "6823071", new PrintStream(log, true, StandardCharsets.UTF_8)));
+        assertEquals(0, CgAttribute.run(markedDir, "v16", "6881398", new PrintStream(log, true, StandardCharsets.UTF_8)));
         assertTrue(log.toString(StandardCharsets.UTF_8).contains("markers={" + id + "=1}"), log.toString(StandardCharsets.UTF_8));
         // another seed: the map does not match, no turn is validated or compared, the marker is still reported
         String input = withMarker.get("refereeInput").getAsString();
         java.util.regex.Matcher seed = java.util.regex.Pattern.compile("seed=(-?\\d+)").matcher(input);
         assertTrue(seed.find(), input);
         withMarker.addProperty("refereeInput", input.replace(seed.group(), "seed=" + (Long.parseLong(seed.group(1)) + 1)));
-        Files.writeString(markedDir.resolve("913027389.json"), withMarker.toString());
+        Files.writeString(markedDir.resolve("921353522.json"), withMarker.toString());
         log.reset();
-        assertEquals(1, CgAttribute.run(markedDir, V01_PLAY, "6823071", new PrintStream(log, true, StandardCharsets.UTF_8)));
+        assertEquals(1, CgAttribute.run(markedDir, "v16", "6881398", new PrintStream(log, true, StandardCharsets.UTF_8)));
         text = log.toString(StandardCharsets.UTF_8);
-        assertTrue(text.contains("compared 0 of 35 turns (validated 0), diffs 0; stopped at turn 0: not validated; marker " + id)
+        assertTrue(text.contains("compared 0 of 161 turns (validated 0), diffs 0; stopped at turn 0: not validated; marker " + id)
             && text.contains("markers={" + id + "=1}"), text);
     }
 

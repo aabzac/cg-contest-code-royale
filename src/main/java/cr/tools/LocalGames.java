@@ -9,7 +9,7 @@ import com.google.gson.Strictness;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import cr.bot.BotFactory;
-import cr.bot.Params;
+import cr.bot.current.Params;
 import cr.referee.Referee;
 
 import java.io.IOException;
@@ -75,12 +75,13 @@ final class LocalGames {
     @FunctionalInterface interface MatchRunner { Referee.Result play(long seed, String bot0, String bot1); }
     static final class Conflict extends RuntimeException { Conflict(String message) { super(message); } }
 
-    /** Known UI flags that actually exist in this server's bot; unrelated Params stay private. */
+    /**
+     * Known UI flags that actually exist in this server's bot (0/1 int parameters of cr.bot.current.Params); unrelated
+     * parameters stay private. Since the retirement of 2026-11-14 current has one: ROUTE (UNSTICK and APPROACH left the code).
+     */
     private static List<Flag> availableFlags() {
         Params defaults = new Params();
         List<Flag> flags = new ArrayList<>();
-        addAvailableFlag(flags, defaults, "UNSTICK", "Обход застреваний", "Обход, когда прямое движение к площадке почти останавливается");
-        addAvailableFlag(flags, defaults, "APPROACH", "Подход к следующей цели", "Выбор точки касания на последнем шаге с учётом следующей площадки");
         addAvailableFlag(flags, defaults, "ROUTE", "Планирование маршрута", "Заблаговременный обход препятствий до выбранной площадки");
         return List.copyOf(flags);
     }
@@ -361,7 +362,7 @@ final class LocalGames {
         String enabled = flags.entrySet().stream().filter(Map.Entry::getValue).map(e -> e.getKey() + "=1")
             .collect(java.util.stream.Collectors.joining(", "));
         return new Selection("current", configId, enabled.isEmpty() ? "current" : "current [" + enabled + "]",
-            "current?" + overrides, flags);
+            overrides.isEmpty() ? "current" : "current?" + overrides, flags);
     }
 
     private static long seed(JsonElement value) {

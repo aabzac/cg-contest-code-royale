@@ -1,6 +1,6 @@
 package cr.submit;
 
-import cr.bot.Params;
+import cr.bot.current.Params;
 
 import javax.tools.JavaCompiler;
 import javax.tools.ToolProvider;
@@ -34,7 +34,7 @@ import java.util.stream.Stream;
 public final class FileMerger {
     static final Path SRC = Paths.get("src/main/java");
     /** Shipped files, relative to SRC; directories include all their direct .java files. */
-    static final String[] SHIP = {"cr/core", "cr/bot/Bot.java", "cr/bot/Params.java", "cr/bot/current", "cr/submit/CGRunner.java"};
+    static final String[] SHIP = {"cr/core", "cr/bot/Bot.java", "cr/bot/current", "cr/submit/CGRunner.java"};
     static final String[] SKIP = {"cr/core/MapGen.java"};
     public static final int MAX_CHARS = 100_000;
 
