@@ -9,7 +9,7 @@
   "evaluation": "closed 2026-11-05 by PV3 (as the screen pool); was block k = seeds 400000 + 2000 k .. + 1999; its verdicts stand"
  },
  "next": {
-  "screen-pv3": 10,
+  "screen-pv3": 11,
   "evaluation-pv3": 6,
   "screen": null,
   "evaluation": null
@@ -388,6 +388,17 @@
    "control": "v15 (the selected version)",
    "series": "direct and mirror on 2000 maps; v16 and v15 against field and rival1 on 2000 maps (G4, G5); v16 and v15 against boss on the first 500 maps (3 threads, 200 ms)",
    "verdict": "G0-G5 pass (G3 skipped, no old): S 0.5376 (CI 0.5260-0.5493) against v15, 1518 of 2000 maps changed, no candidate failure in any series; G2 boss delta 0.0000 (1.0000 against 1.0000); G4 field delta +0.0064 (CI +0.0031..+0.0097); G5 rival1 delta +0.0182 (CI +0.0078..+0.0287). S < 0.60, below the upload recommendation; the upload is the user's decision. The block was reserved before the run"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 10,
+   "seeds": "1010000000 + 397 i, i < 2000",
+   "date": "2026-11-14",
+   "experiment": "docs/data/exp-2026-11-14-kite-sim",
+   "candidate": "current?KITE_SIM=3 (the kiting step chosen by a 3-turn rollout through Rules: the 8 headings best by v08's static score and standing still played out, the knights moving and the towers firing; v08's binding kept)",
+   "control": "v16 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v16 against field and rival1 (R1, G5) on 2000 maps (G4, G5); candidate and v16 against boss on the first 500 maps (3 threads, 200 ms)",
+   "verdict": "pass: S 0.5551 (CI 0.5412-0.5691) against v16, 1974 of 2000 maps changed; G2 boss delta +0.0020 (CI -0.0008..+0.0048; 0.9990 against 0.9970); G4 field delta +0.0049 (CI +0.0013..+0.0085); G5 rival1 delta +0.0621 (CI +0.0459..+0.0784); G0: no error, timeout or extra line in 13000 games, the slow turns at 8 threads (direct 7, field 1, rival1 10) repeated at 2 threads with the same 12000 games and none; G3 skipped (no old). One arm on the block: the screen is the evaluation. The block was reserved before the run. The local champion by P2; the default and the freeze await the user's decision"
   }
  ]
 }

@@ -1,0 +1,183 @@
+Groups (player-games): us all 540, us vs 22+ 125, us vs <20 203, opp 22+ 125, opp 22+ won 75, opp 20-22 212, opp <20 203, legend 176, legend won 88, boss 1, us vs boss 1
+opp 22+: 125 games, 20 distinct opponents, our wins 50; by version Counter({'v15': 66, 'v16': 59}); ratings 22.03-27.37 (median 22.84)
+opp 22+ by opponent (games, our wins): Cadmiom 5/15, Donrico79 10/15, cdurbin 6/12, PACO_SponQy 2/9, TetraktysPhi 3/8, Temba 3/8, yoyo_305 1/7, YALOKGAR 2/6, Aiwa 2/6, Petras 2/6, sayelr 2/6, _proton 3/5, 40R15T3 1/5, ChuOkupai 2/4, Konstanta 3/3, NitMpez 1/3, matsu7874 1/2, PRO_G_r_A_m_MER 0/2, Nagatsuka_Akiya 1/2, 1886843 0/1
+
+                                        us all   us vs 22+   us vs <20     opp 22+ opp 22+ won   opp 20-22     opp <20      legend  legend won        boss  us vs boss
+--- results
+won (this side)                            62%         40%         78%         60%        100%         40%         22%         50%        100%        100%          0%
+died                                       18%         32%         10%         10%          0%         17%         23%         36%          0%          0%          0%
+killed the other queen                     17%         10%         23%         32%         53%         17%         10%         36%         73%          0%          0%
+game length (mean)                       213.8       213.1       213.2       213.1       207.7       214.9       213.2       166.1       166.1       250.0       250.0
+reached turn 250                           64%         58%         65%         58%         47%         67%         65%         27%         27%        100%        100%
+--- opening
+first mine turn (median)                     0           0           0           0           0           0           0           0           0           0           0
+first knight barracks (median)               8           8           8          12          13          13          11          12          13          10          11
+first tower turn (median)                   13          13          13          13          15          16          15          16          17          16          17
+second tower turn (median)                  24          24          24          26          26          24          24          23          24          23          29
+third tower turn (median)                   46          46          45          37          36          35          34          37          41          32          93
+second mine turn (median)                    4           4           4           4           4           4           4           6           5           7           6
+third mine turn (median)                    96          96         100          49          49          56          44          31          26          82          54
+no tower by turn 50                         1%          0%          2%          0%          0%          0%          3%          0%          0%          0%          0%
+barracks first                              0%          0%          0%          4%          3%          5%          8%         11%          5%          0%          0%
+mine first                                100%        100%        100%         96%         97%         95%         88%         89%         95%        100%        100%
+tower first                                 0%          0%          0%          0%          0%          0%          1%          0%          0%          0%          0%
+   openings us all       M M BK 535, M 4,  1
+   openings us vs 22+    M M BK 125
+   openings opp 22+      M M BK 75, M M T 19, M BK T 11, M M M 11, M BK M 4
+   openings opp 20-22    M M BK 140, M M M 21, M M T 20, M BK T 17, BK M M 6
+   openings opp <20      M M BK 87, M M M 55, M BK M 13, M BK T 12, M M T 11
+   openings legend       M M BK 83, M M M 33, M BK T 25, BK M M 13, M BK M 10
+   openings boss         M M BK 1
+--- towers (count, mean HP per tower)
+towers at t25 (mean)                       1.6         1.6         1.7         1.4         1.4         1.5         1.5         1.6         1.5         2.0         1.0
+towers at t50 (mean)                       2.7         2.8         2.8         2.6         2.7         2.9         3.1         2.9         2.8         4.0         2.0
+towers at t75 (mean)                       3.6         3.6         3.6         2.9         3.0         3.3         3.8         3.7         3.4         5.0         2.0
+towers at t100 (mean)                      3.9         3.8         4.0         3.3         3.3         3.7         4.2         3.9         3.6         3.0         3.0
+towers at t150 (mean)                      4.5         4.4         4.5         4.0         3.9         4.3         4.8         4.3         4.1         5.0         4.0
+towers at t200 (mean)                      5.0         5.1         4.7         4.7         4.9         4.8         5.3         4.9         5.0         5.0         6.0
+HP per tower t25 (mean)                    582         574         574         463         449         413         447         442         433         378         768
+HP per tower t50 (mean)                    613         606         620         497         482         473         488         489         488         542         724
+HP per tower t75 (mean)                    632         631         629         506         493         522         515         494         494         509         682
+HP per tower t100 (mean)                   613         619         609         525         514         525         488         495         513         484         655
+HP per tower t150 (mean)                   561         556         569         545         556         517         475         467         485         480         590
+HP per tower t200 (mean)                   520         512         529         584         579         523         464         457         440         518         544
+tower HP sum t50 (mean)                   1660        1659        1711        1257        1255        1338        1493        1405        1341        2168        1448
+tower HP sum t100 (mean)                  2382        2341        2414        1664        1658        1921        2060        1897        1821        1452        1964
+tower HP sum t150 (mean)                  2511        2470        2519        2105        2100        2181        2278        2028        2020        2400        2360
+tower HP sum t200 (mean)                  2553        2609        2433        2604        2696        2477        2477        2278        2321        2588        3264
+towers built                               5.6         6.2         5.1         6.8         6.7         6.8         7.9         6.9         6.5        11.0         6.0
+towers lost                                1.3         2.0         1.0         0.7         0.6         1.0         1.5         1.1         0.9         1.0         1.0
+tower homeDist (mean)                      722         722         721         720         731         726         781         765         812         724         629
+--- mines and economy
+income at t25 (mean)                       4.3         4.2         4.3         3.8         3.9         3.9         4.3         4.7         4.9         5.0         5.0
+income at t50 (mean)                       4.3         4.2         4.3         4.6         4.9         4.3         4.5         6.9         8.2         5.0         3.0
+income at t75 (mean)                       3.7         3.6         3.7         5.1         5.8         4.7         4.6         7.6         9.5         5.0         5.0
+income at t100 (mean)                      3.0         3.1         3.0         5.5         6.2         4.8         4.5         6.8         9.2         4.0         1.0
+income at t150 (mean)                      3.1         3.0         2.9         5.8         6.2         5.6         5.3         5.7         7.1         3.0         3.0
+income at t200 (mean)                      2.7         2.6         2.3         5.8         6.2         4.5         4.3         5.1         4.8         7.0         1.0
+mines at t50 (mean)                        2.1         2.1         2.1         2.4         2.5         2.2         2.2         3.1         3.7         2.0         1.0
+mines at t100 (mean)                       1.8         1.9         1.7         2.9         3.2         2.6         2.5         3.3         4.3         3.0         1.0
+mines at t150 (mean)                       1.6         1.6         1.5         3.0         3.1         2.9         2.7         2.8         3.5         2.0         2.0
+mines at t200 (mean)                       1.5         1.6         1.4         3.0         3.1         2.6         2.3         2.6         2.6         3.0         1.0
+max income (mean)                          5.0         4.9         4.9        10.5        11.3         8.8         8.1        10.1        11.9         7.0         6.0
+gold earned by t50 (mean)                  194         190         195         179         185         175         189         225         248         227         185
+gold earned by t100 (mean)                 373         371         371         431         464         404         415         597         708         452         371
+gold earned by t150 (mean)                 515         514         511         681         730         655         661         886        1041         658         510
+gold earned by t200 (mean)                 668         672         649         923         978         858         895        1108        1111         942         612
+gold earned per 100 turns                  319         317         308         529         577         456         440         575         703         468         285
+gold banked per turn (mean)                 63          62          63          68          68          71          73          96         109          49          61
+mines built                                4.0         4.0         3.8         7.9         7.9         6.8         6.8         6.6         7.6         9.0         7.0
+mine upgrades (BUILD on own mine)          5.2         5.1         5.0        10.5        10.8         8.6         8.9         8.6        10.2        10.0         8.0
+mines lost (not rebuilt)                   3.0         3.0         2.8         4.2         3.9         4.1         4.0         3.5         3.7         6.0         5.0
+mine homeDist (mean of mines)              561         559         552         693         716         660         651         607         648         699         676
+mine fwd (mean of mines)                 0.234       0.234       0.230       0.286       0.296       0.269       0.270       0.246       0.265       0.276       0.261
+share of mines within 500 of home         0.55        0.55        0.56        0.31        0.29        0.36        0.37        0.40        0.36        0.11        0.14
+mine maxMine (mean of mines)              2.28        2.22        2.29        2.42        2.45        2.30        2.37        2.39        2.47        2.11        2.14
+mines built under own tower               0.36        0.36        0.34        0.56        0.55        0.49        0.47        0.48        0.51        0.78        0.71
+last new structure turn (median)           169         170         164         212         202         216         222         131         132         240         236
+--- barracks and army
+knight barracks built                      1.7         1.8         1.7         1.7         1.7         1.7         1.8         2.2         2.6         1.0         2.0
+first BK homeDist (median)                 527         522         526         736         810         794         673         761         786         543         516
+first BK fwd (median)                    0.228       0.227       0.227       0.336       0.365       0.364       0.290       0.347       0.360       0.249       0.168
+barracks standing t50                      1.0         1.0         1.0         1.0         1.0         1.0         1.0         1.1         1.3         1.0         1.0
+barracks standing t100                     1.4         1.4         1.4         1.4         1.4         1.4         1.3         1.8         2.1         1.0         1.0
+barracks standing t150                     1.6         1.6         1.6         1.5         1.6         1.6         1.5         1.8         2.1         1.0         1.0
+first knight release (median)                9           9           9          13          14          14          12          13          14          11          12
+second knight release (median)              18          18          18          22          22          22          22          21          21          16          17
+first release dist to queen (med)         1205        1203        1224         999         892         899        1088         790         750        1256        1360
+release dist to queen (mean)              1059        1070        1057         913         874         879        1023         848         806        1114        1385
+knight releases                            7.5         7.4         7.4        12.3        13.0        10.8        11.2        11.1        12.9        15.0         9.0
+knight releases per 100 turns              3.7         3.6         3.6         5.9         6.5         5.2         5.3         6.8         8.1         6.0         3.6
+knight batches per 100 turns               4.3         4.3         4.2         6.2         6.8         5.7         5.6         7.3         8.9         6.0         4.0
+releases before t50                        3.2         3.2         3.2         2.8         2.8         2.8         2.9         2.8         2.6         4.0         3.0
+releases before t100                       5.0         5.0         4.9         5.4         5.7         5.1         5.2         6.6         7.6         6.0         5.0
+double releases (2 barracks at once)         1.4         1.4         1.3         0.5         0.6         1.2         0.6         0.8         1.2         0.0         1.0
+gold left after release (mean)              13          13          13          24          27          27          33          57          71          11          13
+own knights alive t100 (mean)              1.0         1.3         0.9         2.0         2.3         1.8         1.7         3.8         5.1         0.0         0.0
+trains giants                               0%          0%          0%         38%         43%         14%         17%         10%          8%          0%          0%
+trains archers                              0%          0%          0%          0%          0%          0%          1%          0%          0%          0%          0%
+giant releases                             0.0         0.0         0.0         0.8         0.8         0.3         0.3         0.2         0.2         0.0         0.0
+--- their release's effect: HP the OTHER queen loses in 35 turns after the release (contact turns)
+first release: damage to other queen        14.8        12.1        15.4        10.4        14.3         8.8         8.3        19.1        17.2        24.0         0.0
+first release: contact turns              12.4        11.4        12.6        13.4        15.3        13.5        12.6        14.2        14.3        14.0         0.0
+all releases: damage per release           7.8         6.5         8.2         8.1        11.8         6.4         4.6        14.6        17.7         4.1         0.0
+first release: other side towers           0.1         0.1         0.1         0.5         0.5         0.7         0.7         0.4         0.6         0.0         0.0
+--- the queen's HP
+HP lost to knights / game                 22.9        30.4        16.5        25.2        23.5        28.9        30.2        44.3        34.6         0.0        26.0
+  to knights t0-49                         8.1         9.7         6.9        12.2        12.7        16.1        15.3        19.2        21.9         0.0        24.0
+  to knights t50-99                        2.5         2.4         2.3         4.7         4.0         4.9         4.8        12.4         7.1         0.0         1.0
+  to knights t100-149                      4.5         7.5         1.6         4.2         3.8         2.9         4.1         8.7         4.0         0.0         0.0
+  to knights t150-199                      5.1         6.6         3.5         2.6         1.5         2.7         3.8         2.8         1.0         0.0         1.0
+  to knights t200-249                      2.8         4.1         2.2         1.6         1.5         2.2         2.3         1.2         0.6         0.0         0.0
+HP lost to towers / game                   0.4         0.2         0.8         0.8         0.6         1.2         1.4         2.9         2.5         0.0         0.0
+contact turns / game (k250>0)             47.6        51.3        43.1        33.6        30.7        34.6        34.3        41.7        34.6         2.0        58.0
+contact share of turns                   0.229       0.254       0.204       0.171       0.160       0.181       0.174       0.270       0.220       0.008       0.232
+HP per contact turn (pooled)              0.48        0.59        0.38        0.75        0.76        0.84        0.88        1.06        1.00        0.00        0.45
+  contact turns t0-49                     12.4        13.1        11.4        12.0        11.8        13.4        12.9        14.3        15.0         0.0        17.0
+  contact turns t50-99                    10.8        11.0        10.3         9.0         8.3         8.4         8.6        13.1        10.1         0.0        11.0
+  contact turns t100-149                   9.9        12.0         7.7         5.6         4.9         4.9         5.2         8.6         5.4         0.0         9.0
+  contact turns t150-199                   8.8         8.9         8.1         4.5         3.4         4.4         4.6         3.8         2.6         2.0         7.0
+  contact turns t200-249                   5.8         6.4         5.5         2.6         2.2         3.6         3.0         1.8         1.5         0.0        14.0
+  contact under 0 towers: share/HP     1%/1.97     1%/1.81     0%/2.05     4%/1.03     3%/0.95     5%/1.28     4%/1.16     5%/1.38     4%/1.25     0%/0.00     0%/0.00
+  contact under 1 towers: share/HP    15%/1.04    18%/1.20    13%/0.94    30%/0.87    31%/0.87    25%/1.10    23%/1.11    21%/1.26    22%/1.37     0%/0.00     9%/2.40
+  contact under 2 towers: share/HP    45%/0.54    45%/0.62    47%/0.44    40%/0.73    39%/0.78    35%/0.86    38%/0.98    37%/1.16    39%/1.11     0%/0.00    52%/0.43
+  contact under 3+ towers: share/HP    40%/0.18    37%/0.23    40%/0.12    26%/0.61    27%/0.60    35%/0.56    35%/0.60    37%/0.80    35%/0.63   100%/0.00    40%/0.04
+--- where the queen stands (turns 50+)
+queen fwd share (0 home, 1 enemy)        0.279       0.281       0.277       0.306       0.318       0.302       0.321       0.302       0.335       0.261       0.273
+turns uncovered by own tower              0.01        0.01        0.01        0.06        0.06        0.04        0.05        0.06        0.08        0.00        0.00
+turns under 2+ own towers                 0.92        0.90        0.93        0.77        0.77        0.83        0.79        0.76        0.75        0.96        0.97
+MOVE away from towers (share)            0.034       0.034       0.034       0.085       0.078       0.075       0.080       0.072       0.074       0.168       0.060
+--- the queen's turns (share of all turns)
+  topup<700                              0.194       0.205       0.183       0.162       0.160       0.166       0.164       0.142       0.130       0.252       0.180
+  pump>=700                              0.130       0.101       0.156       0.025       0.025       0.021       0.025       0.014       0.017       0.012       0.056
+  topup-under-knights                    0.015       0.015       0.015       0.030       0.033       0.030       0.036       0.054       0.059       0.000       0.008
+  upgrade                                0.027       0.024       0.027       0.052       0.055       0.044       0.042       0.054       0.066       0.040       0.032
+  build-on-touch                         0.064       0.061       0.070       0.085       0.087       0.080       0.093       0.106       0.113       0.084       0.060
+  walk-to-build                          0.231       0.232       0.233       0.176       0.204       0.200       0.153       0.146       0.171       0.000       0.268
+  walk-under-knights                     0.016       0.021       0.013       0.034       0.040       0.032       0.021       0.042       0.042       0.000       0.016
+  kite                                   0.193       0.211       0.172       0.094       0.075       0.100       0.100       0.148       0.089       0.008       0.204
+  move                                   0.129       0.130       0.130       0.322       0.310       0.319       0.325       0.286       0.301       0.604       0.176
+  wait                                   0.000       0.000       0.000       0.020       0.011       0.008       0.041       0.008       0.013       0.000       0.000
+--- the queen's turns, turns 0-49
+  topup<700                              0.257       0.257       0.259       0.153       0.145       0.154       0.159       0.137       0.111       0.340       0.240
+  pump>=700                              0.023       0.021       0.026       0.009       0.008       0.005       0.004       0.002       0.003       0.000       0.040
+  topup-under-knights                    0.020       0.020       0.024       0.049       0.056       0.053       0.072       0.087       0.102       0.000       0.000
+  upgrade                                0.045       0.043       0.047       0.052       0.054       0.050       0.053       0.080       0.093       0.060       0.060
+  build-on-touch                         0.124       0.119       0.132       0.132       0.134       0.133       0.136       0.156       0.164       0.140       0.100
+  walk-to-build                          0.196       0.194       0.198       0.171       0.195       0.158       0.128       0.137       0.152       0.000       0.200
+  walk-under-knights                     0.027       0.028       0.026       0.055       0.064       0.049       0.039       0.059       0.063       0.000       0.080
+  kite                                   0.193       0.204       0.173       0.109       0.090       0.134       0.119       0.102       0.089       0.000       0.240
+  move                                   0.116       0.115       0.117       0.251       0.244       0.259       0.264       0.240       0.222       0.460       0.040
+  wait                                   0.000       0.000       0.000       0.020       0.010       0.004       0.027       0.000       0.000       0.000       0.000
+--- the queen's turns, turns 50+
+  topup<700                              0.176       0.188       0.168       0.166       0.165       0.175       0.175       0.150       0.144       0.230       0.165
+  pump>=700                              0.167       0.128       0.203       0.031       0.031       0.027       0.032       0.018       0.021       0.015       0.060
+  topup-under-knights                    0.015       0.014       0.014       0.023       0.022       0.021       0.027       0.034       0.034       0.000       0.010
+  upgrade                                0.018       0.017       0.017       0.051       0.054       0.040       0.039       0.040       0.053       0.035       0.025
+  build-on-touch                         0.035       0.040       0.030       0.067       0.069       0.060       0.076       0.080       0.088       0.070       0.050
+  walk-to-build                          0.242       0.242       0.245       0.175       0.204       0.212       0.163       0.153       0.182       0.000       0.285
+  walk-under-knights                     0.012       0.018       0.009       0.024       0.025       0.021       0.016       0.030       0.028       0.000       0.000
+  kite                                   0.200       0.219       0.179       0.094       0.077       0.093       0.099       0.177       0.088       0.010       0.195
+  move                                   0.136       0.134       0.136       0.349       0.343       0.345       0.349       0.306       0.343       0.640       0.210
+  wait                                   0.000       0.000       0.000       0.020       0.011       0.006       0.024       0.012       0.020       0.000       0.000
+tower top-ups / game                      75.2        70.1        79.5        47.6        46.3        48.3        50.7        36.1        35.2        66.0        61.0
+--- meeting the OTHER side's first knight release (35 turns after it)
+other side's first release (median)          13          13          12           9           9           9           9          13          11          12          11
+own towers when it is released             0.6         0.5         0.6         0.1         0.1         0.0         0.1         0.3         0.1         0.0         0.0
+own towers at first contact                1.7         1.6         1.8         1.2         1.2         1.2         1.3         1.5         1.2         0.0         1.0
+own tower HP sum at first contact         1068         972        1106         522         492         507         575         606         444           0         768
+first contact turn (median)                 26          25          26          23          23          22          23          23          21           -          25
+HP lost to it (contact turns)              9.0        10.4         8.3        12.1        12.4        15.8        15.4        19.1        21.0         0.0        24.0
+contact turns in window                   13.1        13.4        12.6        11.4        11.3        12.7        12.6        14.2        14.0         0.0        14.0
+towers covering her on contact            1.83        1.75        1.86        1.47        1.49        1.62        1.75        1.75        1.62           -        1.64
+own releases before it                     1.2         1.1         1.2         0.3         0.3         0.2         0.3         0.6         0.5         1.0         0.0
+  window: topup<700                      0.289       0.289       0.294       0.192       0.182       0.182       0.192       0.151       0.128       0.457       0.343
+  window: pump>=700                      0.037       0.029       0.042       0.007       0.006       0.006       0.003       0.003       0.003       0.000       0.057
+  window: topup-under-knights            0.031       0.028       0.038       0.066       0.074       0.072       0.101       0.122       0.136       0.000       0.000
+  window: upgrade                        0.005       0.006       0.007       0.015       0.018       0.014       0.018       0.048       0.065       0.000       0.000
+  window: build-on-touch                 0.065       0.066       0.067       0.109       0.112       0.116       0.113       0.136       0.149       0.114       0.057
+  window: walk-to-build                  0.150       0.155       0.153       0.141       0.164       0.130       0.109       0.116       0.133       0.000       0.114
+  window: walk-under-knights             0.040       0.042       0.039       0.076       0.088       0.068       0.056       0.080       0.082       0.000       0.114
+  window: kite                           0.298       0.303       0.277       0.147       0.124       0.181       0.165       0.151       0.122       0.000       0.257
+  window: move                           0.085       0.082       0.084       0.227       0.221       0.226       0.238       0.192       0.182       0.429       0.057
+  window: wait                           0.000       0.000       0.000       0.021       0.012       0.006       0.005       0.000       0.000       0.000       0.000

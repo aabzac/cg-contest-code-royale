@@ -1,0 +1,28 @@
+our first barracks: site distance to the enemy corner: mean 1691 sd 84, q10 1592 q90 1826; turn median 8; fwd 0.225
+their first barracks: site distance to our corner: mean 1471 sd 215; turn median 12; fwd 0.325
+
+By quartile of our first barracks' distance to the enemy corner (map geometry):
+                        n  rating   won  rel1dist  rel1dmg    sdist  sdmg  dealt50  dealtL  taken50  takenL     kn  killed  died  inc100
+band                                                                                                                                    
+(1503.093, 1627.067]  134   20.01  0.69   1108.28    20.31  1114.04  4.94    20.58   17.69     8.14   16.60  35.73    0.23  0.16    2.89
+(1627.067, 1676.057]  133   20.22  0.62   1174.41    16.69  1144.03  3.75    17.05   12.17     8.29   14.83  35.58    0.24  0.14    3.23
+(1676.057, 1740.227]  133   20.38  0.65   1212.70    12.82  1188.62  3.67    13.20   14.35     7.35   13.67  35.97    0.17  0.19    2.91
+(1740.227, 1860.693]  134   20.09  0.51   1342.20     9.41  1306.19  2.24     9.51   10.74     8.88   14.91  36.72    0.07  0.22    3.18
+
+OLS per 100 units of our first barracks' distance to the enemy corner (controls: rating, opponent first barracks distance to our corner):
+  knsdist    b1edist/100 +93.36 (se 8.19) | ob1edist/100 +10.35 (se 3.34) | rating +10.15  n=524
+  rel1dmg    b1edist/100 -4.92 (se 0.58) | ob1edist/100 -2.57 (se 0.23) | rating -0.93  n=524
+  knsdmg     b1edist/100 -1.18 (se 0.24) | ob1edist/100 +0.03 (se 0.10) | rating -0.07  n=524
+  kdDealt50  b1edist/100 -5.01 (se 0.58) | ob1edist/100 -2.59 (se 0.24) | rating -0.95  n=524
+  kdDealtL   b1edist/100 -3.11 (se 0.70) | ob1edist/100 +0.10 (se 0.29) | rating -0.54  n=524
+  kdTaken50  b1edist/100 +0.21 (se 0.46) | ob1edist/100 -1.17 (se 0.19) | rating +0.25  n=524
+  kdTakenL   b1edist/100 -1.00 (se 1.14) | ob1edist/100 -2.27 (se 0.46) | rating +1.14  n=524
+  logit won: const +9.803 (se 2.322), rating -0.252 (se 0.043), b1edist100 -0.332 (se 0.113), ob1edist100 +0.098 (se 0.046)
+
+Their first barracks distance to our corner, by quartile:
+                        n  rating   won  orel1dmg  taken50  takenL    okn  died
+oband                                                                          
+(980.23, 1309.967]    134   21.24  0.50     13.84    11.71   22.33  46.15  0.29
+(1309.967, 1453.777]  133   20.45  0.59     10.92    10.05   16.11  48.42  0.20
+(1453.777, 1621.005]  133   19.34  0.71      6.07     5.84   13.07  51.85  0.11
+(1621.005, 1963.517]  133   19.82  0.67      5.05     5.10    8.57  50.20  0.11

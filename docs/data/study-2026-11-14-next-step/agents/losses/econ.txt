@@ -1,0 +1,67 @@
+A. The first turn >= 50 with our income <= 1 (the collapse): when, what is free to mine, threats, and the next 30 turns' commands
+  v16    won race    98 of 109 games collapse; turn median 121; at it: T 4.2 M 0.62 covFree 4.24 covFreeGold 2.84 nearFree 270 k500 0.96; enemy income 3.8; income 30 turns later 2.66 (n 90)
+         next 30 turns: k500 mean 0.99; commands tower top-up 27%, move 18%, kite/move 17%, walk to mine 16%, walk to tower 12%, mine upgrade 5%, mine new 3%, walk to barracks-knight 1%
+  v16    lost race   48 of  57 games collapse; turn median 114; at it: T 4.5 M 0.69 covFree 4.15 covFreeGold 2.81 nearFree 296 k500 0.69; enemy income 3.5; income 30 turns later 2.41 (n 44)
+         next 30 turns: k500 mean 0.85; commands tower top-up 25%, walk to mine 21%, move 19%, kite/move 14%, walk to tower 11%, mine upgrade 5%, mine new 3%, walk to barracks-knight 2%
+  v16    lost death  39 of  52 games collapse; turn median 101; at it: T 3.0 M 0.54 covFree 3.72 covFreeGold 2.69 nearFree 298 k500 2.03; enemy income 5.8; income 30 turns later 1.44 (n 36)
+         next 30 turns: k500 mean 2.27; commands kite/move 29%, tower top-up 19%, walk to mine 15%, move 15%, walk to tower 13%, mine upgrade 3%, tower new 3%, mine new 2%
+  v15    won race   120 of 127 games collapse; turn median 110; at it: T 4.4 M 0.64 covFree 3.98 covFreeGold 2.73 nearFree 282 k500 0.97; enemy income 3.5; income 30 turns later 2.64 (n 114)
+         next 30 turns: k500 mean 0.95; commands tower top-up 28%, walk to mine 18%, move 17%, kite/move 15%, walk to tower 11%, mine upgrade 5%, mine new 3%, walk to barracks-knight 2%
+  v15    lost race   46 of  51 games collapse; turn median 113; at it: T 4.5 M 0.65 covFree 4.11 covFreeGold 2.89 nearFree 262 k500 1.57; enemy income 3.2; income 30 turns later 2.63 (n 41)
+         next 30 turns: k500 mean 0.91; commands tower top-up 22%, walk to mine 21%, move 17%, kite/move 14%, walk to tower 12%, mine upgrade 6%, mine new 3%, walk to barracks-knight 3%
+  v15    lost death  35 of  44 games collapse; turn median 107; at it: T 3.4 M 0.49 covFree 4.49 covFreeGold 3.14 nearFree 254 k500 2.14; enemy income 6.0; income 30 turns later 1.45 (n 31)
+         next 30 turns: k500 mean 1.73; commands kite/move 30%, tower top-up 21%, walk to mine 18%, move 13%, walk to tower 10%, mine upgrade 3%, walk to barracks-knight 2%, mine new 2%
+  pooled won race   218 of 236 games collapse; turn median 117; at it: T 4.3 M 0.63 covFree 4.10 covFreeGold 2.78 nearFree 277 k500 0.96; enemy income 3.7; income 30 turns later 2.65 (n 204)
+         next 30 turns: k500 mean 0.97; commands tower top-up 27%, move 18%, walk to mine 17%, kite/move 16%, walk to tower 11%, mine upgrade 5%, mine new 3%, walk to barracks-knight 2%
+  pooled lost race   94 of 108 games collapse; turn median 113; at it: T 4.5 M 0.67 covFree 4.13 covFreeGold 2.85 nearFree 279 k500 1.12; enemy income 3.4; income 30 turns later 2.52 (n 85)
+         next 30 turns: k500 mean 0.88; commands tower top-up 24%, walk to mine 21%, move 18%, kite/move 14%, walk to tower 11%, mine upgrade 5%, mine new 3%, walk to barracks-knight 3%
+  pooled lost death  74 of  96 games collapse; turn median 104; at it: T 3.2 M 0.51 covFree 4.08 covFreeGold 2.91 nearFree 277 k500 2.08; enemy income 5.9; income 30 turns later 1.45 (n 67)
+         next 30 turns: k500 mean 2.01; commands kite/move 29%, tower top-up 20%, walk to mine 17%, move 14%, walk to tower 11%, mine upgrade 3%, tower new 2%, mine new 2%
+B. Queen command mix from turn 50 to the end (share of turns) by class, pooled; and with no enemy knight within 500
+  won race   all: tower top-up 40%, kite/move 16%, walk to tower 15%, move 14%, walk to mine 7%, walk to barracks-knight 3%, mine upgrade 2%
+             free (k500=0, 65% of turns): tower top-up 45%, move 17%, walk to tower 17%, walk to mine 10%, walk to barracks-knight 5%, mine upgrade 2%, tower new 2%
+  won kill   all: tower top-up 36%, kite/move 18%, walk to tower 16%, move 14%, walk to mine 7%, walk to barracks-knight 4%, tower new 2%
+             free (k500=0, 65% of turns): tower top-up 38%, walk to tower 18%, move 18%, walk to mine 10%, walk to barracks-knight 7%, tower new 3%, mine upgrade 3%
+  lost race  all: tower top-up 36%, kite/move 17%, walk to tower 16%, move 13%, walk to mine 10%, walk to barracks-knight 3%, mine upgrade 2%
+             free (k500=0, 68% of turns): tower top-up 40%, walk to tower 18%, move 16%, walk to mine 14%, walk to barracks-knight 4%, mine upgrade 3%, tower new 2%
+  lost death all: kite/move 35%, tower top-up 24%, walk to tower 13%, move 12%, walk to mine 7%, tower new 3%, walk to barracks-knight 3%
+             free (k500=0, 38% of turns): tower top-up 28%, move 26%, walk to mine 17%, walk to tower 13%, walk to barracks-knight 7%, mine upgrade 3%, tower new 3%
+C. Turtles: opponents whose queen loses <= 5 HP in the whole game; and opponents with >= 6 towers at t100
+  v16    enemy loses <=5 HP: 29 games, won 10 (exp 16.8), lost races 16 deaths 3; enemy T at t100 4.2, enemy income t100 3.9, our HP lost 9.6
+  v16    enemy T>=6 at t100: 19 games, won 14 (exp 13.2), lost races 3 deaths 2; enemy HP lost 31.1, ours 17.1
+  v15    enemy loses <=5 HP: 29 games, won 8 (exp 17.7), lost races 19 deaths 2; enemy T at t100 3.9, enemy income t100 3.6, our HP lost 14.2
+  v15    enemy T>=6 at t100: 35 games, won 24 (exp 26.1), lost races 8 deaths 3; enemy HP lost 23.7, ours 15.6
+  pooled enemy loses <=5 HP: 58 games, won 18 (exp 34.6), lost races 35 deaths 5; enemy T at t100 4.0, enemy income t100 3.7, our HP lost 11.9
+  pooled enemy T>=6 at t100: 54 games, won 38 (exp 39.4), lost races 11 deaths 5; enemy HP lost 26.3, ours 16.1
+D. Economic blowout (enemy income - ours >= 5 at t100, or enemy gold earned >= 2x ours): share, result, by band; first turn the gap reaches 3
+  v16    85 games (31%): won 34 (exp 49.9, -15.9), deaths 37, lost races 14; elsewhere won 127 of 185 (exp 111.1, +15.9)
+         <17     10 games, won 7 (exp 9.0)
+         17-20   11 games, won 8 (exp 8.2)
+         20-22   44 games, won 15 (exp 24.3)
+         22+     20 games, won 4 (exp 8.5)
+         first turn the income gap reaches 3: median 62, quartiles 44 / 78
+         at t100: our M 1.65 income 2.64 (rate/mine 1.60); their M 4.05 income 8.26 (rate/mine 2.04); our mines built by t100 2.40 theirs 5.69; our mines exhausted by t100 0.62 theirs 0.58; mines lost to enemy creeps by t100 ours 0.13 theirs 0.71
+         others at t100: our M 1.95 income 3.52; their M 1.95 income 3.32; our mines built by t100 2.85 theirs 3.18
+  v15    95 games (35%): won 52 (exp 58.9, -6.9), deaths 30, lost races 13; elsewhere won 123 of 175 (exp 116.1, +6.9)
+         <17     15 games, won 8 (exp 13.5)
+         17-20   30 games, won 22 (exp 22.5)
+         20-22   21 games, won 13 (exp 12.4)
+         22+     29 games, won 9 (exp 10.5)
+         first turn the income gap reaches 3: median 72, quartiles 52 / 85
+         at t100: our M 1.62 income 2.55 (rate/mine 1.57); their M 3.63 income 7.05 (rate/mine 1.94); our mines built by t100 2.32 theirs 4.97; our mines exhausted by t100 0.62 theirs 0.53; mines lost to enemy creeps by t100 ours 0.07 theirs 0.49
+         others at t100: our M 1.82 income 3.11; their M 2.03 income 3.27; our mines built by t100 2.54 theirs 3.29
+  pooled 180 games (33%): won 86 (exp 108.9, -22.9), deaths 67, lost races 27; elsewhere won 250 of 360 (exp 227.1, +22.9)
+         <17     25 games, won 15 (exp 22.5)
+         17-20   41 games, won 30 (exp 30.7)
+         20-22   65 games, won 28 (exp 36.7)
+         22+     49 games, won 13 (exp 19.0)
+         first turn the income gap reaches 3: median 70, quartiles 49 / 82
+         at t100: our M 1.63 income 2.59 (rate/mine 1.59); their M 3.83 income 7.62 (rate/mine 1.99); our mines built by t100 2.36 theirs 5.31; our mines exhausted by t100 0.62 theirs 0.55; mines lost to enemy creeps by t100 ours 0.10 theirs 0.59
+         others at t100: our M 1.88 income 3.31; their M 1.99 income 3.29; our mines built by t100 2.69 theirs 3.24
+E. Built mines: the gold in the site at build (events 'gold'), maxMine, distance from home, ours vs theirs (pooled; all games)
+  ours   2139 mines (4.0/game): site gold at build 236, maxMine 2.37, homeDist 599, fwd 0.25, covered 43%, built before t50 54%
+  theirs 3802 mines (7.0/game): site gold at build 235, maxMine 2.42, homeDist 714, fwd 0.30, covered 55%, built before t50 36%
+F. The death class decomposed: economic blowout deaths vs other deaths (pooled)
+  v16    deaths 52: economic blowout 37 (giants in 22), early (by t100) 7, other 8 (giants in 3; inc gap t100 +1.4; their K rel 8.2 ours 6.8; death turn median 155)
+  v15    deaths 44: economic blowout 30 (giants in 18), early (by t100) 4, other 10 (giants in 3; inc gap t100 +1.2; their K rel 8.7 ours 7.1; death turn median 187)
+  pooled deaths 96: economic blowout 67 (giants in 40), early (by t100) 11, other 18 (giants in 6; inc gap t100 +1.3; their K rel 8.5 ours 6.9; death turn median 164)

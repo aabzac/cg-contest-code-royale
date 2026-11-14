@@ -1,0 +1,12 @@
+quartile dummies vs farthest quartile (rating-controlled logit): Q1 +0.86 (0.27) Q2 +0.57 (0.26) Q3 +0.69 (0.26)
+with start HP and seat: bedist100 -0.359 (0.113)
+  rating <20    n=196 won 0.77 bedist100 -0.547 (0.208)
+  rating 20-22  n=212 won 0.60 bedist100 -0.293 (0.173)
+  rating 22+    n=125 won 0.40 bedist100 -0.271 (0.215)
+OLS margin  per 100 farther -7.077 (se 1.330)
+OLS died    per 100 farther +0.029 (se 0.019)
+OLS killed  per 100 farther -0.082 (se 0.019)
+races only (n=344): margin per 100 farther -4.02 (se 1.27)
+F30 shift -193: expected wins 330.0 -> 400.9 of 534 (+70.9, 13.3% of games; per 270 +35.9); dlogit -0.68
+F35 shift -281: expected wins 330.0 -> 427.6 of 534 (+97.6, 18.3% of games; per 270 +49.4); dlogit -1.00
+X120 shift -128: expected wins 330.0 -> 378.7 of 534 (+48.7, 9.1% of games; per 270 +24.6); dlogit -0.45

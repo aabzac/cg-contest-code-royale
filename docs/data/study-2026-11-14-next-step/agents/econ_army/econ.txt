@@ -1,0 +1,59 @@
+games 540 by ver {'v15': 270, 'v16': 270} won 336 races 344 died 96 killed 94
+results: won race 236, won kill 94, lost race 108, lost death 96, ties 0
+
+1a. Timeline, games alive at turn T (both seats' rows exist). us = our bot, them = opponent. Means.
+    T  games | income us/them | mines us/them | avg rate/mine us/them | towers us/them | barracks us/them | bank gold us/them | earned us/them
+   25   535  | 4.25 / 4.01   | 2.11 / 2.01  | 2.05 / 1.99          | 1.63 / 1.48   | 1.00 / 0.96     |  35.6 /  56.7     |    89 /    83
+   50   515  | 4.28 / 4.46   | 2.13 / 2.26  | 2.04 / 2.00          | 2.73 / 2.92   | 1.00 / 1.03     |  37.4 /  54.6     |   194 /   181
+   75   509  | 3.72 / 4.77   | 1.96 / 2.49  | 1.92 / 1.93          | 3.57 / 3.39   | 1.17 / 1.21     |  64.1 /  65.3     |   300 /   302
+  100   493  | 3.05 / 4.87   | 1.79 / 2.66  | 1.71 / 1.80          | 3.90 / 3.79   | 1.39 / 1.32     |  61.3 /  64.2     |   373 /   415
+  150   456  | 3.07 / 5.51   | 1.60 / 2.82  | 1.90 / 1.87          | 4.48 / 4.43   | 1.62 / 1.53     |  64.7 /  71.2     |   515 /   663
+  200   391  | 2.67 / 4.72   | 1.53 / 2.56  | 1.72 / 1.76          | 4.96 / 4.97   | 1.78 / 1.64     |  72.5 /  67.6     |   668 /   886
+  249   344  | 1.66 / 4.04   | 0.79 / 2.01  | 2.11 / 2.00          | 4.82 / 5.38   | 1.79 / 1.70     |  71.1 /  67.2     |   785 /  1048
+
+1b. Same at T=100 by result (games alive at 100)
+  won race   n=236 income 3.08 / 4.39  mines 1.76 / 2.46  towers 3.96 / 3.86  earned  375 /  406  bank   60 /   62
+  won kill   n= 63 income 3.19 / 4.75  mines 1.94 / 2.62  towers 4.17 / 3.68  earned  370 /  397  bank   73 /   80
+  lost race  n=108 income 3.28 / 4.01  mines 1.98 / 2.32  towers 4.06 / 3.87  earned  373 /  357  bank   65 /   56
+  lost death n= 85 income 2.55 / 7.40  mines 1.53 / 3.67  towers 3.33 / 3.58  earned  370 /  524  bank   51 /   69
+
+1c. Per game commands: mine upgrades (BUILD MINE on touched own mine), mine on free site, tower top-ups (full = touched tower >=700 HP), both sides; per game and per 100 turns
+  us  : upgrades 5.23/game (2.45 per 100 turns; by 50-turn phase 2.19 0.56 1.31 0.73 0.44), mine-on-free cmds 4.03, top-ups 75.2 (full 32.6), WAIT 0.0, MOVE 68.7
+  them: upgrades 9.14/game (4.27 per 100 turns; by 50-turn phase 2.54 1.67 2.21 1.43 1.28), mine-on-free cmds 6.61, top-ups 49.0 (full 6.2), WAIT 3.0, MOVE 93.5
+
+1d. Mines built (events) per game, by phase, both sides; where they stand
+  us  : 3.96 mines/game (phases 2.14 0.38 0.74 0.42 0.27); homeDist median 524 (q25 384 q75 840), fwd mean 0.251, fwd>0.40 share 12.3%, covered at build 42.7%, maxMine mean 2.37, site gold 236
+  them: 7.04 mines/game (phases 2.54 1.36 1.41 0.92 0.81); homeDist median 720 (q25 475 q75 923), fwd mean 0.296, fwd>0.40 share 21.8%, covered at build 55.3%, maxMine mean 2.42, site gold 235
+  maxMine distribution of built mines (share): us {1: 0.223, 2: 0.321, 3: 0.323, 4: 0.126, 5: 0.007} | them {1: 0.218, 2: 0.304, 3: 0.336, 4: 0.124, 5: 0.018}
+  us   from turn 50: 1.82/game homeDist median 847 fwd mean 0.356 covered 90.9% maxMine 2.78
+  them from turn 50: 4.50/game homeDist median 857 fwd mean 0.357 covered 78.0% maxMine 2.60
+
+1e. Mines lost per game by cause (exhausted / creep = enemy creep touched / queen = enemy queen / rebuilt = own replacement), gold left on site at loss
+  us  : exhausted 2.23 (gold left mean 2, sum/game 4); creep 0.74 (gold left mean 204, sum/game 151); queen 0.02 (gold left mean 165, sum/game 3); rebuilt 0.00 (gold left mean 0, sum/game 0)
+  them: exhausted 2.69 (gold left mean 2, sum/game 5); creep 1.40 (gold left mean 189, sum/game 264); queen 0.00 (gold left mean 290, sum/game 1); rebuilt 0.45 (gold left mean 190, sum/game 85)
+  us   lifetimes (built->lost): exhausted median 101 turns, rate at loss 2.36; creep median 11 turns, rate at loss 2.63
+  them lifetimes (built->lost): exhausted median 93 turns, rate at loss 2.48; creep median 17 turns, rate at loss 2.42
+
+1f. Gold earned in the game (sum of income over turns), by result and opponent band
+         n   win  goldUs  goldThem  length
+band                                      
+<17     79  0.78  608.87    899.59  193.01
+17-20  124  0.77  681.76    983.60  226.06
+20-22  212  0.60  696.90    958.05  214.89
+22+    125  0.40  667.44   1093.05  213.09
+              n  goldUs  goldThem  length  rating
+res                                              
+lost death   96   475.1    1204.8   171.2    21.2
+lost race   108   798.7     978.8   250.0    21.1
+won kill     94   502.3     581.9   137.5    19.1
+won other     6    52.5      95.3    18.8     6.8
+won race    236   781.4    1085.3   250.0    19.7
+
+1g. Gold rate per turn alive (earned/length) by result
+            rateUs  rateThem
+res                         
+lost death    2.94      6.86
+lost race     3.19      3.92
+won kill      3.79      4.33
+won other     0.57      0.97
+won race      3.13      4.34

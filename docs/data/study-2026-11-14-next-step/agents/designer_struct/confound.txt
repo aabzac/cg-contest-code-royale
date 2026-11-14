@@ -1,0 +1,14 @@
+n 556
+corr(bedist, eq) -0.031  mean 382
+corr(bedist, oq) -0.185  mean 337
+corr(bedist, emine) -0.214  mean 393
+corr(bedist, omine) -0.232  mean 377
+dealt50 ~ rating + bedist + obedist: rating -0.99 (0.17), bedist -4.95 (0.57), obedist -2.53 (0.22)
+taken50 ~ same: rating +0.20 (0.14), bedist +0.45 (0.46), obedist -1.11 (0.18)
+logit won ~ same: rating -0.308 (0.042), bedist -0.362 (0.113), obedist +0.098 (0.045)
+dealt50 ~ rating + bedist + obedist + eq + emine: rating -0.84 (0.17), bedist -4.30 (0.56), obedist -2.01 (0.26), eq +2.62 (0.58), emine +3.06 (0.66)
+taken50 ~ same: rating +0.26 (0.14), bedist +0.73 (0.46), obedist -1.26 (0.21), eq -0.44 (0.48), emine +1.58 (0.55)
+logit won ~ same: rating -0.305 (0.042), bedist -0.345 (0.116), obedist +0.122 (0.054), eq +0.110 (0.121), emine +0.087 (0.143)
+dealt50 ~ rating + bedist + obedist + eq + emine + oq + omine: rating -0.79 (0.17), bedist -4.58 (0.57), obedist -1.98 (0.26), eq +2.87 (0.59), emine +3.49 (0.69), oq -1.02 (0.81), omine -1.90 (1.21)
+taken50 ~ same: rating +0.16 (0.14), bedist +0.94 (0.46), obedist -1.19 (0.21), eq -0.56 (0.48), emine +0.62 (0.57), oq -1.89 (0.66), omine +5.27 (0.99)
+logit won ~ same: rating -0.295 (0.042), bedist -0.420 (0.119), obedist +0.139 (0.055), eq +0.188 (0.125), emine +0.201 (0.157), oq -0.353 (0.172), omine -0.393 (0.254)

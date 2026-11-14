@@ -1,0 +1,87 @@
+## A. Army and losses by phase (t0-49, 50-99, 100-149, 150-199, 200-249)
+us vs 22+          knight batches per game alive by phase 3.18 2.02 1.59 1.60 1.34; giant batches 0.00 0.00 0.00 0.00 0.00; damage per knight release window 9.5 2.9 2.5 2.1 1.5; towers lost by cause per game {'giant': 1.53, 'melt': 0.48}; mines lost by cause per game {'exhausted': 2.16, 'creep': 0.8, 'queen': 0.03}
+opp 22+            knight batches per game alive by phase 2.77 2.75 3.19 3.06 2.69; giant batches 0.06 0.23 0.19 0.25 0.19; damage per knight release window 8.7 4.3 10.7 8.9 5.7; towers lost by cause per game {'rebuilt': 1.4, 'melt': 0.67}; mines lost by cause per game {'exhausted': 2.68, 'creep': 1.51, 'rebuilt': 0.44}
+us vs <20          knight batches per game alive by phase 3.19 1.91 1.64 1.56 1.20; giant batches 0.00 0.00 0.00 0.00 0.00; damage per knight release window 12.3 2.8 3.6 2.5 1.7; towers lost by cause per game {'melt': 0.47, 'giant': 0.5}; mines lost by cause per game {'exhausted': 2.16, 'creep': 0.65, 'queen': 0.02}
+opp <20            knight batches per game alive by phase 2.92 2.61 2.70 2.89 2.22; giant batches 0.00 0.06 0.10 0.09 0.09; damage per knight release window 7.3 1.5 2.7 5.4 2.4; towers lost by cause per game {'giant': 0.13, 'rebuilt': 1.45, 'melt': 1.36}; mines lost by cause per game {'rebuilt': 0.67, 'creep': 1.23, 'exhausted': 2.75, 'queen': 0.01}
+legend             knight batches per game alive by phase 2.78 4.26 3.17 2.59 3.00; giant batches 0.00 0.12 0.07 0.03 0.04; damage per knight release window 17.7 15.3 11.0 5.9 4.3; towers lost by cause per game {'melt': 0.75, 'rebuilt': 1.53, 'giant': 0.38}; mines lost by cause per game {'exhausted': 2.23, 'rebuilt': 0.76, 'creep': 1.26, 'queen': 0.03}
+
+## B. HP difference (us minus them) at turns, games against 22+ (mean; median)
+  all      125 games: t25 +0.5 (+0, n 125); t50 +2.5 (+2, n 122); t100 +5.1 (+2, n 118); t150 +3.3 (+1, n 102); t200 +0.6 (+0, n 86); final -4.6
+           HP to knights by phase, ours 9.7 2.4 7.5 6.6 4.1 | theirs 12.2 4.7 4.2 2.6 1.6
+           deaths ours 40, theirs 13; races (t250) 72
+  we won   50 games: t25 +0.9 (+0, n 50); t50 +6.8 (+4, n 49); t100 +10.3 (+9, n 47); t150 +11.6 (+9, n 42); t200 +13.6 (+8, n 38); final +19.0
+           HP to knights by phase, ours 4.4 1.4 1.9 1.9 0.2 | theirs 11.6 5.7 4.8 4.1 1.7
+           deaths ours 0, theirs 13; races (t250) 37
+  we lost  75 games: t25 +0.3 (+0, n 75); t50 -0.3 (-2, n 73); t100 +1.6 (-2, n 71); t150 -2.4 (-6, n 60); t200 -9.8 (-10, n 48); final -20.3
+           HP to knights by phase, ours 13.3 3.1 11.2 9.8 6.7 | theirs 12.7 4.0 3.8 1.5 1.5
+           deaths ours 40, theirs 0; races (t250) 35
+
+## C. What separates the strong opponents' wins from their losses against us (opp 22+), and our side
+  income t100              strong won   6.17 | strong lost   4.53 || us when lost   2.96 | us when won   3.30
+  income t150              strong won   6.25 | strong lost   5.12 || us when lost   2.58 | us when won   3.64
+  max income               strong won  11.28 | strong lost   9.44 || us when lost   4.75 | us when won   5.24
+  mines built              strong won   7.91 | strong lost   7.94 || us when lost   4.01 | us when won   4.06
+  upgrades                 strong won  10.84 | strong lost  10.06 || us when lost   4.91 | us when won   5.32
+  K releases/100t          strong won   6.54 | strong lost   5.06 || us when lost   3.63 | us when won   3.67
+  first BK fwd             strong won   0.35 | strong lost   0.30 || us when lost   0.22 | us when won   0.23
+  first rel dist           strong won 955.57 | strong lost 1090.28 || us when lost 1215.19 | us when won 1194.84
+  towers t100              strong won   3.28 | strong lost   3.28 || us when lost   3.69 | us when won   3.98
+  HP/tower t100            strong won 506.69 | strong lost 540.42 || us when lost 610.72 | us when won 630.55
+  top-ups                  strong won  46.32 | strong lost  49.40 || us when lost  62.36 | us when won  81.74
+  contact turns            strong won  30.67 | strong lost  37.98 || us when lost  60.21 | us when won  38.00
+  HP to knights            strong won  23.45 | strong lost  27.84 || us when lost  44.04 | us when won   9.90
+  giant releases           strong won   0.81 | strong lost   0.76 || us when lost   0.00 | us when won   0.00
+  1st release dmg to us    strong won  14.28 | strong lost   4.60 || us when lost  12.40 | us when won  11.54
+  HP lost to our 1st wave  strong won  12.40 | strong lost  11.54 || us when lost  14.28 | us when won   4.60
+
+## D. Fractions of player-games showing each behaviour
+                                         us all   us vs 22+     opp 22+ opp 22+ won   opp 20-22     opp <20      legend  legend won
+  3+ mines standing at t100                 11%         13%         51%         59%         44%         45%         53%         69%
+  income >= 5 at t100                       12%         12%         50%         56%         45%         40%         53%         68%
+  income >= 5 at t150                       21%         19%         46%         48%         44%         43%         27%         33%
+  third mine before t60                     16%         21%         62%         65%         50%         55%         82%         85%
+  6+ mines built                            15%         15%         78%         76%         64%         60%         55%         73%
+  max income >= 8                            5%          3%         68%         76%         48%         48%         68%         83%
+  first BK fwd >= 0.30                       0%          1%         61%         68%         75%         46%         73%         83%
+  first BK homeDist >= 650                   1%          2%         61%         68%         79%         53%         74%         84%
+  K releases >= 5 per 100 turns             12%         10%         56%         64%         39%         50%         68%         81%
+  trains giants                              0%          0%         38%         43%         14%         17%         10%          8%
+  top-ups <= 25% of turns                   20%         26%         73%         77%         71%         65%         74%         74%
+  pump>=700 <= 5% of turns                  29%         36%         82%         79%         85%         88%         94%         93%
+  MOVE no knights >= 25% of turns            1%          1%         67%         61%         57%         65%         65%         66%
+  kite <= 12% of turns                      28%         26%         70%         79%         67%         67%         48%         70%
+  HP/tower t100 <= 550                      17%         14%         46%         51%         49%         54%         49%         40%
+  towers at t100 <= 3                       26%         29%         59%         60%         42%         33%         33%         45%
+  last new structure after t200             26%         32%         58%         51%         58%         58%         25%         22%
+  contact turns <= 35                       37%         34%         56%         65%         57%         55%         45%         60%
+
+## E. Our win rate against 22+ by the opponent's style (games)
+  3+ mines standing at t100          with: we win 20/64 (31%); without: 30/61 (49%)
+  income >= 5 at t100                with: we win 21/63 (33%); without: 29/62 (47%)
+  income >= 5 at t150                with: we win 22/58 (38%); without: 28/67 (42%)
+  third mine before t60              with: we win 28/77 (36%); without: 22/48 (46%)
+  6+ mines built                     with: we win 41/98 (42%); without: 9/27 (33%)
+  max income >= 8                    with: we win 28/85 (33%); without: 22/40 (55%)
+  first BK fwd >= 0.30               with: we win 25/76 (33%); without: 25/49 (51%)
+  first BK homeDist >= 650           with: we win 25/76 (33%); without: 25/49 (51%)
+  K releases >= 5 per 100 turns      with: we win 22/70 (31%); without: 28/55 (51%)
+  trains giants                      with: we win 15/47 (32%); without: 35/78 (45%)
+  top-ups <= 25% of turns            with: we win 33/91 (36%); without: 17/34 (50%)
+  pump>=700 <= 5% of turns           with: we win 44/103 (43%); without: 6/22 (27%)
+  MOVE no knights >= 25% of turns    with: we win 38/84 (45%); without: 12/41 (29%)
+  kite <= 12% of turns               with: we win 28/87 (32%); without: 22/38 (58%)
+  HP/tower t100 <= 550               with: we win 19/57 (33%); without: 31/68 (46%)
+  towers at t100 <= 3                with: we win 29/74 (39%); without: 21/51 (41%)
+  last new structure after t200      with: we win 34/72 (47%); without: 16/53 (30%)
+  contact turns <= 35                with: we win 21/70 (30%); without: 29/55 (53%)
+
+## F. Our win rate over ALL 540 games by the opponent's economy and barracks (rating bands kept apart)
+  rating  0-20 opp income>=5 at t100    with: 60/82 (73%) | without: 95/118 (81%)
+  rating  0-20 opp first BK fwd>=0.30   with: 72/93 (77%) | without: 83/107 (78%)
+  rating  0-20 opp trains giants        with: 20/34 (59%) | without: 135/166 (81%)
+  rating 20-22 opp income>=5 at t100    with: 51/95 (54%) | without: 77/117 (66%)
+  rating 20-22 opp first BK fwd>=0.30   with: 92/159 (58%) | without: 36/53 (68%)
+  rating 20-22 opp trains giants        with: 10/30 (33%) | without: 118/182 (65%)
+  rating 22-99 opp income>=5 at t100    with: 21/63 (33%) | without: 29/62 (47%)
+  rating 22-99 opp first BK fwd>=0.30   with: 25/76 (33%) | without: 25/49 (51%)
+  rating 22-99 opp trains giants        with: 15/47 (32%) | without: 35/78 (45%)

@@ -1,0 +1,9 @@
+games with a first contact before turn 80 and a second tower: 524 of 534; contact turn median 26; second tower median 24
+slack = contact - second tower: <=0 (one tower at contact) 38%; 1-2 turns 20%; 3-4 19%; >=5 23%
+  slack <=0  n=201 HP to knights before 50 13.1, won 51%, rating 20.41
+  slack 1-2  n=104 HP to knights before 50 5.5, won 66%, rating 20.24
+  slack 3-4  n=100 HP to knights before 50 5.3, won 66%, rating 20.41
+  slack >=5  n=119 HP to knights before 50 5.3, won 71%, rating 19.81
+  a delay of 1 turn(s) to the second tower moves 9% of games to one tower at contact: expected +0.7 HP before turn 50 per game (at 7.7 HP a moved game)
+  a delay of 2 turn(s) to the second tower moves 20% of games to one tower at contact: expected +1.5 HP before turn 50 per game (at 7.7 HP a moved game)
+  a delay of 3 turn(s) to the second tower moves 30% of games to one tower at contact: expected +2.3 HP before turn 50 per game (at 7.7 HP a moved game)

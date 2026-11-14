@@ -223,18 +223,128 @@ class StrategyParamsTest {
         for (int i = 0; i < 2; i++) { s.cOwner[i] = 1; s.cType[i] = Const.KNIGHT; s.cHp[i] = 25; s.cx[i] = s.qx[0] + 120 + 30 * i; s.cy[i] = 350; }
         int touched = Protocol.touchedSite(s, 0);
         assertEquals(0, touched);
-        Command k2 = new MainBot(new Params()).play(s, touched, Long.MAX_VALUE);
+        // v08's static step (KITE_SIM=0; with the rollout of v17 she stands here, kiteSimPlaysThePlansOutOnBothSeats)
+        Command k2 = new MainBot(new Params().apply("KITE_SIM=0")).play(s, touched, Long.MAX_VALUE);
         assertEquals(Command.MOVE, k2.queen, "under cover: a kiting MOVE");
         assertTrue(k2.x < s.qx[0], "away from the knights: " + k2.queenLine());
         // the knights 400 away: the touch rule at 250, the kiting at 500
         for (int i = 0; i < 2; i++) s.cx[i] = s.qx[0] + 400 + 30 * i;
         assertEquals("BUILD 0 TOWER", new MainBot(new Params()).play(s, touched, Long.MAX_VALUE).queenLine());
-        assertEquals(Command.MOVE, new MainBot(new Params().apply("KITE_RANGE=500")).play(s, touched, Long.MAX_VALUE).queen);
+        assertEquals(Command.MOVE, new MainBot(new Params().apply("KITE_RANGE=500,KITE_SIM=0")).play(s, touched, Long.MAX_VALUE).queen);
         // the queen out of every tower's reach (1100, 350: 461 from B, 750 from A, ranges 300), the knights east of her: the flight to the nearest tower
         s.qx[0] = 1100; s.qy[0] = 350;
         for (int i = 0; i < 2; i++) s.cx[i] = s.qx[0] + 120 + 30 * i;
         Command far = new MainBot(new Params()).play(s, -1, Long.MAX_VALUE);
         assertEquals("BUILD 1 TOWER", far.queenLine(), "out of reach: the flight to the nearest own tower B");
+    }
+
+    /**
+     * KITE_SIM (experiment 2026-11-14): the position of the bound kiting, two knights 120-150 east of the queen at her tower A
+     * under the cover of A and B. v08 steps away; played out by Rules, the knights (100 a turn) catch her on any covered step
+     * while at A both towers fire on them, so standing loses least and the touch rule tops A up. The same on seat 1 (the
+     * position mirrored to the bottom-right corner, the relabelling used); under 15 ms left v08's step; out of every tower's
+     * reach the flight, as in v16.
+     */
+    @Test
+    void kiteSimPlaysThePlansOutOnBothSeats() {
+        GameState s = position();
+        s.stType[0] = Const.TOWER; s.stOwner[0] = 0; s.towerHp[0] = 400; s.towerRange[0] = 300;
+        s.stType[1] = Const.TOWER; s.stOwner[1] = 0; s.towerHp[1] = 400; s.towerRange[1] = 300;
+        s.qx[0] = 350 + 70 + Const.QUEEN_RADIUS + 2; s.qy[0] = 350;
+        s.nCreeps = 2;
+        for (int i = 0; i < 2; i++) { s.cOwner[i] = 1; s.cType[i] = Const.KNIGHT; s.cHp[i] = 25; s.cx[i] = s.qx[0] + 120 + 30 * i; s.cy[i] = 350; }
+        int touched = Protocol.touchedSite(s, 0);
+        Command v08 = new MainBot(new Params().apply("KITE_SIM=0")).play(s, touched, Long.MAX_VALUE);
+        assertEquals(Command.MOVE, v08.queen, "v08: a kiting MOVE");
+        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply("KITE_SIM=3")).play(s, touched, Long.MAX_VALUE).queenLine(), "played out: she stands");
+        assertEquals(v08.queenLine(), new MainBot(new Params().apply("KITE_SIM=3")).play(s, touched, System.nanoTime() + 1_000_000L).queenLine(),
+            "under 15 ms left: v08's step");
+
+        GameState m = mirrored(s);
+        assertEquals(Command.MOVE, new MainBot(new Params().apply("KITE_SIM=0")).play(m.copy(), Protocol.touchedSite(m, 0), Long.MAX_VALUE).queen, "seat 1, v08");
+        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply("KITE_SIM=3")).play(m, Protocol.touchedSite(m, 0), Long.MAX_VALUE).queenLine(), "seat 1, played out");
+
+        s.qx[0] = 1100; s.qy[0] = 350;
+        for (int i = 0; i < 2; i++) s.cx[i] = s.qx[0] + 120 + 30 * i;
+        assertEquals("BUILD 1 TOWER", new MainBot(new Params().apply("KITE_SIM=5")).play(s, -1, Long.MAX_VALUE).queenLine(), "out of reach: the flight");
+    }
+
+    /**
+     * KITE_SIM's relabelling: the view of the player at seat 1, read from the referee's input, turned back to the global
+     * seats equals the referee's state in every value the input shows (queens, HP, structures and their owners, tower HP and
+     * range, barracks training, creeps in the referee's order); seat 0's view is the state itself.
+     */
+    @Test
+    void toGlobalTurnsASeatOneViewBackIntoTheRefereesState() throws Exception {
+        GameState g = cr.core.MapGen.generate(3, 4);
+        Rules rules = new Rules();
+        cr.bot.Bot[] bots = {cr.bot.BotFactory.create("v16"), cr.bot.BotFactory.create("rival1")};
+        Feed[] feeds = {new Feed(), new Feed()};
+        cr.core.InputReader[] in = {new cr.core.InputReader(feeds[0]), new cr.core.InputReader(feeds[1])};
+        for (int p = 0; p < 2; p++) { feeds[p].push(Protocol.initInput(g)); in[p].readInit(); bots[p].init(in[p].state); }
+        int checked = 0;
+        for (int t = 0; t < 120 && !g.over; t++) {
+            Command[] c = new Command[2];
+            for (int p = 0; p < 2; p++) {
+                feeds[p].push(Protocol.turnInput(g, p));
+                in[p].readTurn();
+                c[p] = bots[p].play(in[p].state, in[p].touchedSite, Long.MAX_VALUE);
+            }
+            for (int me = 0; me < 2; me++) {
+                GameState out = new GameState();
+                MainBot.toGlobal(in[me].state, out, me);
+                for (int p = 0; p < 2; p++) {
+                    // the input carries rounded positions (the state is fractional only before the first turn)
+                    assertEquals(Math.round(g.qx[p]), out.qx[p], "t" + t); assertEquals(Math.round(g.qy[p]), out.qy[p], "t" + t);
+                    assertEquals(g.hp[p], out.hp[p], "t" + t);
+                }
+                assertEquals(g.gold[me], out.gold[me], "own gold, t" + t);
+                for (int i = 0; i < g.nSites; i++) {
+                    assertEquals(g.stType[i], out.stType[i], "t" + t + " site " + i);
+                    assertEquals(g.stOwner[i], out.stOwner[i], "t" + t + " site " + i);
+                    assertEquals(g.towerHp[i], out.towerHp[i]); assertEquals(g.towerRange[i], out.towerRange[i]);
+                    assertEquals(g.barrTraining[i], out.barrTraining[i]); assertEquals(g.barrProgress[i], out.barrProgress[i]);
+                }
+                assertEquals(g.nCreeps, out.nCreeps, "t" + t);
+                for (int i = 0; i < g.nCreeps; i++) {
+                    assertEquals(g.cOwner[i], out.cOwner[i], "t" + t + " creep " + i); assertEquals(g.cType[i], out.cType[i]);
+                    assertEquals(Math.round(g.cx[i]), out.cx[i]); assertEquals(Math.round(g.cy[i]), out.cy[i]); assertEquals(g.cHp[i], out.cHp[i]);
+                }
+                if (g.nCreeps > 0 && me == 1) checked++;
+            }
+            rules.resolve(g, c[0], c[1]);
+        }
+        assertTrue(checked > 20, "turns with creeps compared: " + checked);
+    }
+
+    /** An in-memory input for InputReader (the referee's feed). */
+    private static final class Feed extends java.io.InputStream {
+        private byte[] data = new byte[0];
+        private int pos;
+        void push(String s) {
+            byte[] b = s.getBytes(java.nio.charset.StandardCharsets.US_ASCII), n = new byte[data.length - pos + b.length];
+            System.arraycopy(data, pos, n, 0, data.length - pos);
+            System.arraycopy(b, 0, n, data.length - pos, b.length);
+            data = n;
+            pos = 0;
+        }
+        @Override public int read() { return pos < data.length ? data[pos++] & 0xff : -1; }
+        @Override public int read(byte[] b, int off, int len) {
+            if (pos >= data.length) return -1;
+            int k = Math.min(len, data.length - pos);
+            System.arraycopy(data, pos, b, off, k);
+            pos += k;
+            return k;
+        }
+    }
+
+    /** The position turned by 180 degrees about the board's centre (our queen then starts bottom-right: seat 1). */
+    private static GameState mirrored(GameState s) {
+        GameState m = s.copy();
+        for (int i = 0; i < s.nSites; i++) { m.sx[i] = Const.WIDTH - s.sx[i]; m.sy[i] = Const.HEIGHT - s.sy[i]; }
+        for (int p = 0; p < 2; p++) { m.qx[p] = Const.WIDTH - s.qx[p]; m.qy[p] = Const.HEIGHT - s.qy[p]; }
+        for (int i = 0; i < s.nCreeps; i++) { m.cx[i] = Const.WIDTH - s.cx[i]; m.cy[i] = Const.HEIGHT - s.cy[i]; }
+        return m;
     }
 
     /** Two own knight barracks: TRAIN_SYNC=1 trains both or neither; 0 trains whatever the gold allows, in id order. */

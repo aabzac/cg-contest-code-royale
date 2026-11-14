@@ -1,0 +1,87 @@
+A. Mechanism cross: blowout (enemy income - ours >= 5 at t100, or enemy gold >= 2x ours) x zero offence (enemy queen loses <= 5 HP)
+  v16
+    blowout & zero-off   n=  8 won   3 exp   4.2 ( -1.2, -0.8 SD) deaths  1 races  4
+    blowout only         n= 77 won  31 exp  45.8 (-14.8, -3.6 SD) deaths 36 races 10
+    zero-off only        n= 21 won   7 exp  12.7 ( -5.7, -2.8 SD) deaths  2 races 12
+    neither              n=164 won 120 exp  98.4 (+21.6, +3.6 SD) deaths 13 races 31
+  v15
+    blowout & zero-off   n=  8 won   2 exp   4.0 ( -2.0, -1.5 SD) deaths  2 races  4
+    blowout only         n= 87 won  50 exp  54.9 ( -4.9, -1.2 SD) deaths 28 races  9
+    zero-off only        n= 21 won   6 exp  13.7 ( -7.7, -3.9 SD) deaths  0 races 15
+    neither              n=154 won 117 exp 102.4 (+14.6, +2.7 SD) deaths 14 races 23
+  pooled
+    blowout & zero-off   n= 16 won   5 exp   8.2 ( -3.2, -1.7 SD) deaths  3 races  8
+    blowout only         n=164 won  81 exp 100.7 (-19.7, -3.4 SD) deaths 64 races 19
+    zero-off only        n= 42 won  13 exp  26.4 (-13.4, -4.7 SD) deaths  2 races 27
+    neither              n=318 won 237 exp 200.8 (+36.2, +4.5 SD) deaths 27 races 54
+B. The same by band (pooled)
+  <17    all n= 79 won  62 exp  71.6 ( -9.6, -3.8 SD) deaths 11 races  6
+         blowout              n= 25 won  15 exp  22.5 ( -7.5, -4.9 SD) deaths  9 races  1
+         zero-off & !blowout  n=  8 won   5 exp   7.6 ( -2.6, -4.5 SD) deaths  0 races  3
+         neither              n= 46 won  42 exp  41.6 ( +0.4, +0.2 SD) deaths  2 races  2
+  17-20  all n=124 won  96 exp  93.8 ( +2.2, +0.5 SD) deaths  9 races 19
+         blowout              n= 41 won  30 exp  30.7 ( -0.7, -0.3 SD) deaths  6 races  5
+         zero-off & !blowout  n=  7 won   2 exp   5.1 ( -3.1, -2.7 SD) deaths  0 races  5
+         neither              n= 76 won  64 exp  58.0 ( +6.0, +1.6 SD) deaths  3 races  9
+  20-22  all n=212 won 128 exp 120.5 ( +7.5, +1.0 SD) deaths 36 races 48
+         blowout              n= 65 won  28 exp  36.7 ( -8.7, -2.2 SD) deaths 24 races 13
+         zero-off & !blowout  n= 16 won   3 exp   9.3 ( -6.3, -3.2 SD) deaths  2 races 11
+         neither              n=131 won  97 exp  74.5 (+22.5, +4.0 SD) deaths 10 races 24
+  22+    all n=125 won  50 exp  50.0 ( -0.0, -0.0 SD) deaths 40 races 35
+         blowout              n= 49 won  13 exp  19.0 ( -6.0, -1.8 SD) deaths 28 races  8
+         zero-off & !blowout  n= 11 won   3 exp   4.3 ( -1.3, -0.8 SD) deaths  0 races  8
+         neither              n= 65 won  34 exp  26.8 ( +7.2, +1.8 SD) deaths 12 races 19
+C. Seat (with expectation)
+  v16    seat0 n=143 won  87 exp  84.6 ( +2.4, +0.4 SD) deaths 27 races 29 | seat1 n=127 won  74 exp  76.4 ( -2.4, -0.5 SD) deaths 25 races 28
+  v15    seat0 n=137 won  93 exp  88.2 ( +4.8, +0.9 SD) deaths 19 races 25 | seat1 n=133 won  82 exp  86.8 ( -4.8, -1.0 SD) deaths 25 races 26
+  pooled seat0 n=280 won 180 exp 172.8 ( +7.2, +0.9 SD) deaths 46 races 54 | seat1 n=260 won 156 exp 163.2 ( -7.2, -1.0 SD) deaths 50 races 54
+D. Zero-offence games: what our offence was and what the enemy had (pooled; won vs lost)
+  zero-off lost     n= 40 our K releases 8.0 (dmg/rel 0.42, dist 1105, contact turns/rel 3.68, enemy towers at release 3.25, enemy tower HP sum 1775, barracks/rel 1.27); their releases 11.2 dmg/rel 4.69; HP lost ours 17.0 theirs 2.1; enemy T t50/100/150 2.9/4.0/4.7; our T 2.9/4.1/5.2; opp rating 21.15
+  zero-off won      n= 18 our K releases 5.2 (dmg/rel 0.66, dist 1133, contact turns/rel 4.88, enemy towers at release 2.88, enemy tower HP sum 1628, barracks/rel 1.23); their releases 10.6 dmg/rel 0.06; HP lost ours 0.5 theirs 2.1; enemy T t50/100/150 2.4/4.1/5.1; our T 3.1/4.2/5.0; opp rating 16.44
+  other lost races  n= 73 our K releases 8.2 (dmg/rel 4.27, dist 1065, contact turns/rel 6.41, enemy towers at release 3.12, enemy tower HP sum 1581, barracks/rel 1.24); their releases 10.9 dmg/rel 7.54; HP lost ours 36.3 theirs 21.5; enemy T t50/100/150 2.9/3.8/4.4; our T 2.5/4.0/4.8; opp rating 21.19
+  other won races   n=223 our K releases 8.5 (dmg/rel 6.12, dist 1051, contact turns/rel 7.74, enemy towers at release 3.05, enemy tower HP sum 1455, barracks/rel 1.22); their releases 12.5 dmg/rel 1.88; HP lost ours 10.7 theirs 30.7; enemy T t50/100/150 2.9/3.8/4.5; our T 2.7/3.9/4.7; opp rating 19.67
+E. Damage per knight release (all turns, pooled) by the defender's towers at release and by release distance: ours | theirs
+  towers 0: ours  662 rel dmg 18.48 | theirs  264 rel dmg 8.77
+  towers 1: ours  394 rel dmg 11.32 | theirs  631 rel dmg 11.31
+  towers 2: ours  614 rel dmg 5.40 | theirs 1238 rel dmg 9.37
+  towers 3: ours  973 rel dmg 3.95 | theirs 1075 rel dmg 7.69
+  towers 4: ours  631 rel dmg 2.94 | theirs 1438 rel dmg 3.85
+  towers 5: ours  380 rel dmg 3.17 | theirs  674 rel dmg 2.91
+  towers 6: ours  386 rel dmg 2.51 | theirs  771 rel dmg 1.40
+  from t50, dist    0- 700: ours  542 rel (24%) dmg 5.99 | theirs  826 (18%) dmg 9.51
+  from t50, dist  700- 900: ours  373 rel (16%) dmg 3.59 | theirs 1181 (26%) dmg 5.92
+  from t50, dist  900-1100: ours  433 rel (19%) dmg 2.84 | theirs 1304 (29%) dmg 4.07
+  from t50, dist 1100-1300: ours  542 rel (24%) dmg 2.09 | theirs  910 (20%) dmg 4.34
+  from t50, dist 1300-9999: ours  414 rel (18%) dmg 1.53 | theirs  345 (8%) dmg 6.14
+F. Lost races decided in the first 50 turns (tOpen < 50) vs later; and how many are within reach
+  v16    lost races 57: gap opens <50 in 33 (final margin median -9; deficit 0-50 12.0, 50-250 2.1; zero-off 12), later in 24 (margin median -11; deficit 0-50 -7.0, 50-250 20.4; zero-off 4)
+  v15    lost races 51: gap opens <50 in 32 (final margin median -9; deficit 0-50 14.2, 50-250 -1.1; zero-off 13), later in 19 (margin median -7; deficit 0-50 -5.9, 50-250 17.0; zero-off 6)
+  pooled lost races 108: gap opens <50 in 65 (final margin median -9; deficit 0-50 13.1, 50-250 0.5; zero-off 25), later in 43 (margin median -9; deficit 0-50 -6.5, 50-250 18.9; zero-off 10)
+G. 22+ losses (pooled) by mechanism
+  75 losses: blowout 36 (deaths 28, giants in 23), zero-off & not blowout 8, neither 31 (races 19, deaths 12); first-50 decided races 24
+  <17: 17 losses: blowout 10 (deaths 9), zero-off & not blowout 3, neither 4; income 0 before t150 in 10
+H. Rating value of buckets (flips x scale / sum p(1-p) of the version's 270 games)
+  v16    all losses             109 losses -> 5.37 rating points if all flipped
+  v16    deaths                  52 losses -> 2.56 rating points if all flipped
+  v16    lost races              57 losses -> 2.81 rating points if all flipped
+  v16    races lost by <=10      28 losses -> 1.38 rating points if all flipped
+  v16    races lost by <=5       18 losses -> 0.89 rating points if all flipped
+  v16    blowout losses          51 losses -> 2.51 rating points if all flipped
+  v16    blowout deaths          37 losses -> 1.82 rating points if all flipped
+  v16    zero-offence losses     19 losses -> 0.94 rating points if all flipped
+  v16    zero-off races <=10     12 losses -> 0.59 rating points if all flipped
+  v16    losses to <17            6 losses -> 0.30 rating points if all flipped
+  v16    losses to 22+           38 losses -> 1.87 rating points if all flipped
+  v16    giant-game losses       35 losses -> 1.73 rating points if all flipped
+  v15    all losses              95 losses -> 5.38 rating points if all flipped
+  v15    deaths                  44 losses -> 2.49 rating points if all flipped
+  v15    lost races              51 losses -> 2.89 rating points if all flipped
+  v15    races lost by <=10      28 losses -> 1.58 rating points if all flipped
+  v15    races lost by <=5       19 losses -> 1.08 rating points if all flipped
+  v15    blowout losses          43 losses -> 2.43 rating points if all flipped
+  v15    blowout deaths          30 losses -> 1.70 rating points if all flipped
+  v15    zero-offence losses     21 losses -> 1.19 rating points if all flipped
+  v15    zero-off races <=10      9 losses -> 0.51 rating points if all flipped
+  v15    losses to <17           11 losses -> 0.62 rating points if all flipped
+  v15    losses to 22+           37 losses -> 2.09 rating points if all flipped
+  v15    giant-game losses       31 losses -> 1.75 rating points if all flipped

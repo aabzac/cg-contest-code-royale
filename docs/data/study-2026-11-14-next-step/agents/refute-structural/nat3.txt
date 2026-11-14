@@ -1,0 +1,14 @@
+rating           logLik  -348.97  coefs -0.288(0.039)
+rating+f         logLik  -344.85  coefs -0.293(0.039) +0.351(0.123)
+rating+bedist    logLik  -343.25  coefs -0.295(0.039) -0.371(0.111)
+rating+|lat|     logLik  -334.23  coefs -0.310(0.040) -0.450(0.086)
+rating+f+|lat|   logLik  -334.22  coefs -0.310(0.040) -0.021(0.148) -0.459(0.103)
+rating + r1d/100 + |lat|/100 (n=567): r1d +0.013 (0.078) |lat| -0.457 (0.096)
+rating + r1dmg + |lat|/100: r1dmg +0.0097 (0.0075) |lat| -0.434 (0.086)
+
+within |lat| bands: win rate by f split at the band median (rating-adjusted residual = won - logistic(rating) fit)
+  |lat|   0- 100: n 177; forward half minus back half: f +74 units, win residual -0.039 (se 0.063); dealt50 +7.8
+  |lat| 100- 200: n 194; forward half minus back half: f +71 units, win residual +0.053 (se 0.066); dealt50 +5.4
+  |lat| 200- 300: n 107; forward half minus back half: f +128 units, win residual +0.011 (se 0.087); dealt50 +9.6
+  |lat| 300-9999: n  89; forward half minus back half: f +62 units, win residual +0.027 (se 0.099); dealt50 +2.5
+  inverse-variance pooled forward-minus-back win residual +0.009 (se 0.037)

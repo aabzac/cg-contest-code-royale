@@ -301,6 +301,16 @@
   level (12 % of the maps), `WAVE_KITE` 350-400 loses 0.36-0.41; refuted, no screen; the flags left `current` (`flags.patch`).
   Left of the line: the first tower's pump capped by the knights' distance (`WAVE_TOWER_HP` was level on 2026-11-09 with the
   whole-window trigger), expected level rather than a gain
+- [x] The next step after v16 (2026-11-14, the user's "А выбери следующий шаг"; `docs/data/study-2026-11-14-next-step/`): five
+  readers, three designs, three refutations; the forward first barracks refuted (the lateral-offset confound); proposed: the arena
+  replay proxy with `KITE_SIM` as its first candidate
+- [x] The arena replay proxy `cgCounter` (2026-11-14, the user's "Да, строй прокси"; `docs/data/study-2026-11-14-replay-proxy/`):
+  built and validated on the v11-v16 Gold steps (V1, V3, V4 pass; H = 75, judged strictly at 50)
+- [ ] PV7, if the user decides: the proxy as a P2 check (`docs/local-screen.md`)
+- [x] `KITE_SIM` (2026-11-14, the user's "Да, KITE_SIM"; `docs/data/exp-2026-11-14-kite-sim/`): the kiting step by a 3-turn
+  `Rules` rollout; `KITE_SIM=3` passes the development bar and the proxy and the P2 screen on screen-pv3 block 10: the local
+  champion by P2
+- [ ] `KITE_SIM=3` the default and frozen as v17 (`tools/freeze.py`), then the upload, if the user decides
 - [x] P2 amended (2026-11-14, the user's decision): the final evaluation on a fresh block only when several arms were
   screened on one block; otherwise the screen is the evaluation (`.ai/project.md`, `docs/local-screen.md`)
 - [x] The freeze in one command, `tools/freeze.py` (2026-11-14, the user's decision): the copy, the snapshot, the factory

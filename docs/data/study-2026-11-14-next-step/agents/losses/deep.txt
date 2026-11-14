@@ -1,0 +1,146 @@
+A. Win rate and loss type by the income gap at turn 100 (theirs - ours; games alive at 100)
+  v16
+    gap <=0  n=100 won  63.0%  exp  59.2%  lost deaths   5  lost races  32   mean opp rating 20.53; our income 4.0 their 2.2
+    gap 1-2  n= 39 won  66.7%  exp  58.9%  lost deaths   5  lost races   8   mean opp rating 20.63; our income 3.1 their 4.6
+    gap 3-4  n= 41 won  63.4%  exp  61.0%  lost deaths   6  lost races   9   mean opp rating 20.27; our income 2.5 their 5.8
+    gap 5-7  n= 45 won  42.2%  exp  57.8%  lost deaths  19  lost races   7   mean opp rating 20.71; our income 2.5 their 8.5
+    gap 8+   n= 15 won  26.7%  exp  58.0%  lost deaths  10  lost races   1   mean opp rating 20.62; our income 2.5 their 12.8
+    ended before t100: n=30 won 23, deaths 7
+  v15
+    gap <=0  n=102 won  69.6%  exp  67.2%  lost deaths   6  lost races  25   mean opp rating 19.34; our income 3.5 their 2.2
+    gap 1-2  n= 67 won  74.6%  exp  66.9%  lost deaths   6  lost races  11   mean opp rating 19.49; our income 2.6 their 4.2
+    gap 3-4  n= 35 won  48.6%  exp  58.8%  lost deaths   8  lost races  10   mean opp rating 20.72; our income 2.7 their 6.3
+    gap 5-7  n= 32 won  46.9%  exp  56.3%  lost deaths  14  lost races   3   mean opp rating 21.13; our income 2.5 their 8.4
+    gap 8+   n= 17 won  52.9%  exp  61.4%  lost deaths   6  lost races   2   mean opp rating 20.17; our income 1.8 their 10.9
+    ended before t100: n=17 won 13, deaths 4
+  pooled
+    gap <=0  n=202 won  66.3%  exp  63.2%  lost deaths  11  lost races  57   mean opp rating 19.93; our income 3.7 their 2.2
+    gap 1-2  n=106 won  71.7%  exp  64.0%  lost deaths  11  lost races  19   mean opp rating 19.91; our income 2.8 their 4.4
+    gap 3-4  n= 76 won  56.6%  exp  60.0%  lost deaths  14  lost races  19   mean opp rating 20.47; our income 2.6 their 6.0
+    gap 5-7  n= 77 won  44.2%  exp  57.2%  lost deaths  33  lost races  10   mean opp rating 20.89; our income 2.5 their 8.4
+    gap 8+   n= 32 won  40.6%  exp  59.8%  lost deaths  16  lost races   3   mean opp rating 20.38; our income 2.1 their 11.8
+    ended before t100: n=47 won 36, deaths 11
+B. Income trajectory by class (mean income at turn; share of games alive with our income 0)
+  v16
+    won race   109 25:4.3|4.3(0%0) 50:4.4|4.6(0%0) 75:3.9|4.6(0%0) 100:3.3|4.5(3%0) 125:2.8|4.2(13%0) 150:3.5|4.1(8%0) 175:3.3|4.2(7%0) 200:3.1|4.0(10%0) ; gold earned 836|1055 (by t100 387|423); mines built 4.6|7.7, ours exhausted 2.9; bank from t50 63|62
+    won kill    48 25:4.3|4.3(0%0) 50:4.4|4.3(0%0) 75:4.2|4.9(0%0) 100:3.3|4.9(7%0) 125:3.3|5.0(0%0) 150:3.8|4.8(0%0) 175:4.6|4.7(0%0) 200:3.4|2.7(11%0) ; gold earned 488|545 (by t100 324|343); mines built 3.2|4.8, ours exhausted 1.2; bank from t50 nan|nan
+    lost race   57 25:4.3|3.3(0%0) 50:4.3|3.5(0%0) 75:4.0|3.8(0%0) 100:3.5|4.0(2%0) 125:3.2|4.5(11%0) 150:3.3|4.9(9%0) 175:2.9|4.7(12%0) 200:3.0|4.4(9%0) ; gold earned 824|1012 (by t100 388|346); mines built 5.0|6.4, ours exhausted 2.9; bank from t50 68|63
+    lost death  52 25:4.4|4.6(0%0) 50:4.3|5.8(0%0) 75:3.4|6.6(0%0) 100:2.7|8.0(11%0) 125:1.6|9.1(28%0) 150:1.7|9.5(31%0) 175:1.2|9.2(47%0) 200:0.9|9.9(57%0) ; gold earned 462|1171 (by t100 357|514); mines built 3.2|8.3, ours exhausted 1.3; bank from t50 nan|nan
+  v15
+    won race   127 25:4.2|3.8(0%0) 50:4.2|4.3(0%0) 75:3.5|4.2(1%0) 100:2.9|4.3(6%0) 125:2.7|4.9(13%0) 150:3.1|5.5(8%0) 175:2.7|5.2(12%0) 200:2.4|4.7(13%0) ; gold earned 734|1112 (by t100 365|392); mines built 3.9|7.7, ours exhausted 2.7; bank from t50 65|66
+    won kill    46 25:4.3|4.2(0%0) 50:4.3|4.5(0%0) 75:3.7|4.9(0%0) 100:3.1|4.6(0%0) 125:2.4|3.8(10%0) 150:3.6|4.2(0%0) 175:3.9|4.8(0%0) 200:3.9|4.0(0%0) ; gold earned 518|621 (by t100 335|369); mines built 3.2|5.9, ours exhausted 1.2; bank from t50 nan|nan
+    lost race   51 25:4.0|3.4(0%0) 50:4.0|3.9(0%0) 75:3.5|4.2(0%0) 100:3.1|4.0(6%0) 125:2.5|3.6(18%0) 150:3.2|4.1(12%0) 175:3.1|4.4(12%0) 200:2.5|3.8(10%0) ; gold earned 771|941 (by t100 356|368); mines built 4.8|5.7, ours exhausted 2.7; bank from t50 68|62
+    lost death  44 25:4.4|4.2(0%0) 50:4.3|5.2(0%0) 75:3.9|6.3(0%0) 100:2.4|6.7(8%0) 125:1.4|8.4(34%0) 150:1.4|10.7(41%0) 175:1.6|11.1(32%0) 200:1.6|10.8(31%0) ; gold earned 491|1245 (by t100 366|494); mines built 3.2|8.6, ours exhausted 1.5; bank from t50 nan|nan
+  pooled
+    won race   236 25:4.2|4.0(0%0) 50:4.3|4.4(0%0) 75:3.7|4.4(0%0) 100:3.1|4.4(4%0) 125:2.7|4.6(13%0) 150:3.3|4.9(8%0) 175:3.0|4.7(10%0) 200:2.7|4.4(11%0) ; gold earned 781|1085 (by t100 375|406); mines built 4.2|7.7, ours exhausted 2.8; bank from t50 64|64
+    won kill    94 25:4.3|4.2(0%0) 50:4.3|4.4(0%0) 75:3.9|4.9(0%0) 100:3.2|4.7(3%0) 125:2.8|4.3(5%0) 150:3.7|4.5(0%0) 175:4.2|4.8(0%0) 200:3.6|3.3(6%0) ; gold earned 502|582 (by t100 329|356); mines built 3.2|5.3, ours exhausted 1.2; bank from t50 nan|nan
+    lost race  108 25:4.1|3.3(0%0) 50:4.2|3.6(0%0) 75:3.8|4.0(0%0) 100:3.3|4.0(4%0) 125:2.9|4.1(14%0) 150:3.3|4.5(10%0) 175:3.0|4.6(12%0) 200:2.8|4.1(9%0) ; gold earned 799|979 (by t100 373|357); mines built 4.9|6.1, ours exhausted 2.8; bank from t50 68|63
+    lost death  96 25:4.4|4.4(0%0) 50:4.3|5.5(0%0) 75:3.6|6.5(0%0) 100:2.6|7.4(9%0) 125:1.5|8.8(31%0) 150:1.6|10.1(36%0) 175:1.5|10.3(38%0) 200:1.2|10.4(43%0) ; gold earned 475|1205 (by t100 361|505); mines built 3.2|8.4, ours exhausted 1.4; bank from t50 nan|nan
+C. Deaths split: enemy giants released or not; our towers lost to giants; death turn; HP gap at t100; enemy HP at t100
+  v16    with enemy giants  n= 25 (9.3% of games) death turn median 169; first enemy giant median 73; our towers lost to giants 7.2; HP at t100 ours 60.2 theirs 34.3; enemy min HP 25.0; inc gap t100 +6.7; their K releases 14.9 ours 6.1
+  v16    no enemy giants    n= 27 (10.0% of games) death turn median 161; first enemy giant median -; our towers lost to giants 0.0; HP at t100 ours 46.2 theirs 38.2; enemy min HP 29.8; inc gap t100 +3.7; their K releases 11.0 ours 5.9
+  v16    games with enemy giants 56 (21%): won 38% (exp 55%), deaths 25, races lost 10; without: 214 won 65% (exp 61%)
+  v15    with enemy giants  n= 21 (7.8% of games) death turn median 184; first enemy giant median 90; our towers lost to giants 4.9; HP at t100 ours 51.9 theirs 42.7; enemy min HP 32.7; inc gap t100 +4.6; their K releases 13.1 ours 6.8
+  v15    no enemy giants    n= 23 (8.5% of games) death turn median 185; first enemy giant median -; our towers lost to giants 0.0; HP at t100 ours 44.5 theirs 37.0; enemy min HP 28.8; inc gap t100 +3.9; their K releases 14.7 ours 6.2
+  v15    games with enemy giants 55 (20%): won 44% (exp 58%), deaths 21, races lost 10; without: 215 won 70% (exp 67%)
+  pooled with enemy giants  n= 46 (8.5% of games) death turn median 175; first enemy giant median 82; our towers lost to giants 6.1; HP at t100 ours 56.4 theirs 38.2; enemy min HP 28.5; inc gap t100 +5.7; their K releases 14.1 ours 6.4
+  pooled no enemy giants    n= 50 (9.3% of games) death turn median 174; first enemy giant median -; our towers lost to giants 0.0; HP at t100 ours 45.4 theirs 37.6; enemy min HP 29.4; inc gap t100 +3.8; their K releases 12.7 ours 6.0
+  pooled games with enemy giants 111 (21%): won 41% (exp 56%), deaths 46, races lost 20; without: 429 won 68% (exp 64%)
+D. Deaths: were we ahead in HP before the death? (our HP - theirs at t100 and at death-25), and what the final push is
+  v16    deaths 52: ahead at t100 34, ahead 25 turns before death 31; enemy HP at death median 22; deaths after t150 with income gap>=5 at t100: 22
+         last 50 turns, ours: T 2.76 cover 1.89 k250 2.49 k500 3.99 enemy knights alive 5.89 giants 0.50 our knights 1.25 income 2.08 gold 61 mines 1.23 walk 70% | theirs T 3.79 income 9.74 gold 80
+  v15    deaths 44: ahead at t100 28, ahead 25 turns before death 21; enemy HP at death median 30; deaths after t150 with income gap>=5 at t100: 16
+         last 50 turns, ours: T 2.92 cover 1.86 k250 2.42 k500 3.89 enemy knights alive 5.99 giants 0.46 our knights 1.14 income 1.71 gold 54 mines 1.03 walk 73% | theirs T 3.96 income 9.96 gold 85
+  pooled deaths 96: ahead at t100 62, ahead 25 turns before death 52; enemy HP at death median 24; deaths after t150 with income gap>=5 at t100: 38
+         last 50 turns, ours: T 2.83 cover 1.88 k250 2.46 k500 3.94 enemy knights alive 5.93 giants 0.48 our knights 1.20 income 1.91 gold 58 mines 1.14 walk 71% | theirs T 3.87 income 9.84 gold 82
+E. Lost races vs won races: the first wave both ways (first releases, distance, contact, towers at contact, HP 0-50)
+  v16    won race   n=109 our first release t9.2 from 1212; theirs t14.7 from 1047 | contact on us t28.6 (our T 1.80 cover 1.78) on them t24.2 (their T 1.31 cover 1.22) | HP 0-50 ours 5.0 theirs 14.0
+  v16    won kill   n= 48 our first release t9.6 from 1186; theirs t15.8 from 975 | contact on us t28.5 (our T 1.79 cover 1.70) on them t22.4 (their T 1.02 cover 0.94) | HP 0-50 ours 6.3 theirs 23.1
+  v16    lost race  n= 57 our first release t9.0 from 1239; theirs t12.4 from 1020 | contact on us t24.9 (our T 1.37 cover 1.37) on them t29.0 (their T 1.65 cover 1.47) | HP 0-50 ours 12.5 theirs 8.5
+  v16    lost death n= 52 our first release t9.5 from 1212; theirs t17.5 from 889 | contact on us t28.9 (our T 1.79 cover 1.71) on them t23.6 (their T 1.04 cover 1.00) | HP 0-50 ours 11.7 theirs 21.4
+  v15    won race   n=127 our first release t9.4 from 1213; theirs t15.8 from 1074 | contact on us t29.4 (our T 1.87 cover 1.84) on them t23.7 (their T 1.33 cover 1.24) | HP 0-50 ours 5.4 theirs 13.3
+  v15    won kill   n= 46 our first release t9.1 from 1181; theirs t18.7 from 989 | contact on us t30.0 (our T 1.73 cover 1.66) on them t22.8 (their T 0.91 cover 0.87) | HP 0-50 ours 7.0 theirs 22.7
+  v15    lost race  n= 51 our first release t8.9 from 1201; theirs t11.3 from 1041 | contact on us t24.0 (our T 1.35 cover 1.33) on them t35.4 (their T 1.94 cover 1.69) | HP 0-50 ours 13.6 theirs 6.9
+  v15    lost death n= 44 our first release t9.7 from 1220; theirs t18.6 from 935 | contact on us t30.4 (our T 1.82 cover 1.77) on them t23.6 (their T 1.36 cover 1.25) | HP 0-50 ours 11.1 theirs 17.1
+  pooled won race   n=236 our first release t9.3 from 1212; theirs t15.3 from 1062 | contact on us t29.0 (our T 1.84 cover 1.81) on them t23.9 (their T 1.32 cover 1.23) | HP 0-50 ours 5.2 theirs 13.6
+  pooled won kill   n= 94 our first release t9.4 from 1183; theirs t17.2 from 982 | contact on us t29.2 (our T 1.76 cover 1.68) on them t22.6 (their T 0.97 cover 0.90) | HP 0-50 ours 6.6 theirs 22.9
+  pooled lost race  n=108 our first release t8.9 from 1221; theirs t11.9 from 1030 | contact on us t24.4 (our T 1.36 cover 1.35) on them t32.0 (their T 1.79 cover 1.57) | HP 0-50 ours 13.0 theirs 7.8
+  pooled lost death n= 96 our first release t9.6 from 1215; theirs t18.0 from 910 | contact on us t29.6 (our T 1.80 cover 1.74) on them t23.6 (their T 1.19 cover 1.11) | HP 0-50 ours 11.4 theirs 19.4
+F. Lost races: where the final margin comes from (sum of deficits by phase over all lost races, share of total)
+  v16    n=57 total deficit 785 HP: 0-50 +227 (29%) 50-100 +83 (11%) 100-150 +139 (18%) 150-200 +181 (23%) 200-250 +155 (20%); final margin sum -785
+         lost by <=10 n=28 deficit/phase +4.6 +0.2 -0.4 +0.0 +0.0; ours kd 9.8 1.2 1.1 1.4 2.8; theirs kd 5.2 1.2 1.5 1.4 2.6; inc gap t100 -0.0; their K releases 10.1 ours 8.6 dmg/rel ours 2.26 theirs 3.20; opp rating 21.41
+         lost by >10  n=29 deficit/phase +3.4 +2.7 +5.2 +6.2 +5.3; ours kd 15.1 5.6 7.3 8.1 6.8; theirs kd 11.7 2.6 1.9 1.8 1.3; inc gap t100 +1.0; their K releases 12.1 ours 8.4 dmg/rel ours 4.05 theirs 9.03; opp rating 21.32
+  v15    n=51 total deficit 629 HP: 0-50 +341 (54%) 50-100 +21 (3%) 100-150 +45 (7%) 150-200 +32 (5%) 200-250 +190 (30%); final margin sum -629
+         lost by <=10 n=28 deficit/phase +3.9 -0.8 +0.0 -1.2 +2.2; ours kd 11.4 1.7 2.2 1.7 3.9; theirs kd 7.4 2.6 2.1 2.2 1.6; inc gap t100 +0.7; their K releases 10.7 ours 7.8 dmg/rel ours 3.48 theirs 4.33; opp rating 20.54
+         lost by >10  n=23 deficit/phase +10.0 +1.8 +2.0 +2.9 +5.5; ours kd 16.4 3.6 3.0 3.5 5.8; theirs kd 6.3 1.1 1.2 0.8 0.1; inc gap t100 +1.3; their K releases 10.8 ours 8.2 dmg/rel ours 2.08 theirs 6.14; opp rating 21.23
+  pooled n=108 total deficit 1414 HP: 0-50 +568 (40%) 50-100 +104 (7%) 100-150 +184 (13%) 150-200 +213 (15%) 200-250 +345 (24%); final margin sum -1414
+         lost by <=10 n=56 deficit/phase +4.2 -0.3 -0.2 -0.6 +1.1; ours kd 10.6 1.5 1.7 1.6 3.3; theirs kd 6.3 1.9 1.8 1.8 2.1; inc gap t100 +0.3; their K releases 10.4 ours 8.2 dmg/rel ours 2.85 theirs 3.78; opp rating 20.97
+         lost by >10  n=52 deficit/phase +6.3 +2.3 +3.8 +4.7 +5.4; ours kd 15.7 4.7 5.4 6.1 6.3; theirs kd 9.3 1.9 1.6 1.3 0.8; inc gap t100 +1.2; their K releases 11.5 ours 8.3 dmg/rel ours 3.19 theirs 7.83; opp rating 21.28
+G. Knight damage dealt per release from turn 50 (ours on them | theirs on us) by class; release distance; enemy towers at release
+  v16    won race   releases/game 5.6|9.3 dmg/rel 2.91|0.79 dist 986|976 towers at release (defender's) 4.12|4.12 contact turns/rel 5.59|7.31 barracks/rel 1.34|1.10
+  v16    lost race  releases/game 5.2|8.4 dmg/rel 1.34|4.78 dist 991|861 towers at release (defender's) 4.26|4.25 contact turns/rel 3.82|10.96 barracks/rel 1.43|1.16
+  v16    lost death releases/game 2.8|10.1 dmg/rel 5.38|20.28 dist 1012|883 towers at release (defender's) 3.38|2.87 contact turns/rel 6.38|17.39 barracks/rel 1.08|1.09
+  v15    won race   releases/game 4.7|10.1 dmg/rel 3.02|0.91 dist 958|1003 towers at release (defender's) 4.21|4.24 contact turns/rel 5.30|7.60 barracks/rel 1.37|1.11
+  v15    lost race  releases/game 4.9|8.0 dmg/rel 1.44|2.94 dist 969|895 towers at release (defender's) 4.34|4.44 contact turns/rel 3.75|8.29 barracks/rel 1.41|1.09
+  v15    lost death releases/game 3.1|10.9 dmg/rel 4.01|19.21 dist 1049|901 towers at release (defender's) 3.62|3.02 contact turns/rel 5.72|16.71 barracks/rel 1.09|1.05
+  pooled won race   releases/game 5.1|9.7 dmg/rel 2.96|0.86 dist 973|991 towers at release (defender's) 4.16|4.19 contact turns/rel 5.45|7.47 barracks/rel 1.36|1.11
+  pooled lost race  releases/game 5.1|8.2 dmg/rel 1.38|3.94 dist 981|877 towers at release (defender's) 4.30|4.34 contact turns/rel 3.79|9.73 barracks/rel 1.42|1.13
+  pooled lost death releases/game 2.9|10.5 dmg/rel 4.71|19.76 dist 1030|891 towers at release (defender's) 3.50|2.94 contact turns/rel 6.06|17.06 barracks/rel 1.09|1.07
+H. By band (pooled v15+v16): losses, class, and the mechanism markers
+  <17    n= 79 won  62 exp 71.6 (-9.6); deaths 11 races 6
+         wins       inc t100 3.1|4.4 gold 595|858; HP 0-50 ours 5.0 theirs 18.7; HP 50-250 ours 5.0 theirs 17.9; enemy giants 10%; their first release dist 1093; their K rel 10.3 ours 6.8; our income 0 by t150 18%
+         deaths     inc t100 1.6|5.7 gold 533|1429; HP 0-50 ours 8.0 theirs 22.7; HP 50-250 ours 59.7 theirs 16.5; enemy giants 36%; their first release dist 1136; their K rel 16.9 ours 7.0; our income 0 by t150 82%
+         lost races inc t100 3.3|1.3 gold 890|357; HP 0-50 ours 8.5 theirs 5.2; HP 50-250 ours 15.0 theirs 5.5; enemy giants 0%; their first release dist 1282; their K rel 5.0 ours 8.3; our income 0 by t150 17%
+  17-20  n=124 won  96 exp 93.8 (+2.2); deaths 9 races 19
+         wins       inc t100 3.0|4.6 gold 686|985; HP 0-50 ours 6.2 theirs 14.1; HP 50-250 ours 3.7 theirs 17.9; enemy giants 15%; their first release dist 1091; their K rel 11.6 ours 7.7; our income 0 by t150 22%
+         deaths     inc t100 3.1|8.0 gold 459|1266; HP 0-50 ours 8.2 theirs 20.7; HP 50-250 ours 51.8 theirs 9.4; enemy giants 44%; their first release dist 871; their K rel 13.3 ours 6.2; our income 0 by t150 44%
+         lost races inc t100 3.3|3.5 gold 765|843; HP 0-50 ours 14.9 theirs 7.1; HP 50-250 ours 12.4 theirs 8.5; enemy giants 32%; their first release dist 1130; their K rel 9.4 ours 7.9; our income 0 by t150 26%
+  20-22  n=212 won 128 exp 120.5 (+7.5); deaths 36 races 48
+         wins       inc t100 3.1|4.4 gold 727|889; HP 0-50 ours 5.8 theirs 17.7; HP 50-250 ours 6.0 theirs 16.6; enemy giants 8%; their first release dist 956; their K rel 10.2 ours 7.8; our income 0 by t150 25%
+         deaths     inc t100 2.7|7.1 gold 458|1132; HP 0-50 ours 12.4 theirs 20.4; HP 50-250 ours 50.2 theirs 12.2; enemy giants 39%; their first release dist 864; their K rel 12.6 ours 6.0; our income 0 by t150 36%
+         lost races inc t100 3.2|4.4 gold 796|1010; HP 0-50 ours 11.8 theirs 8.8; HP 50-250 ours 19.9 theirs 8.1; enemy giants 12%; their first release dist 965; their K rel 10.9 ours 8.3; our income 0 by t150 27%
+  22+    n=125 won  50 exp 50.0 (-0.0); deaths 40 races 35
+         wins       inc t100 3.3|4.5 gold 722|996; HP 0-50 ours 4.4 theirs 11.6; HP 50-250 ours 5.6 theirs 17.5; enemy giants 30%; their first release dist 1090; their K rel 11.2 ours 7.8; our income 0 by t150 30%
+         deaths     inc t100 2.6|8.1 gold 479|1194; HP 0-50 ours 12.2 theirs 17.4; HP 50-250 ours 48.9 theirs 15.8; enemy giants 60%; their first release dist 898; their K rel 13.1 ours 6.2; our income 0 by t150 32%
+         lost races inc t100 3.4|4.2 gold 805|1116; HP 0-50 ours 14.5 theirs 7.2; HP 50-250 ours 10.6 theirs 6.3; enemy giants 23%; their first release dist 1022; their K rel 12.9 ours 8.3; our income 0 by t150 17%
+I. Our income reaching 0 (from turn 30): share of games, win rate, by band (pooled)
+  v16    income 0 by t150 in 65 games (24%): won 54% exp 60%, deaths 20, lost races 10; first-zero turn median 115; otherwise won 61% exp 59%
+       <17      8 of  27 games (30%), won 4 of them
+       17-20   10 of  48 games (21%), won 9 of them
+       20-22   35 of 136 games (26%), won 19 of them
+       22+     12 of  59 games (20%), won 3 of them
+  v15    income 0 by t150 in 78 games (29%): won 56% exp 64%, deaths 19, lost races 15; first-zero turn median 112; otherwise won 68% exp 65%
+       <17     13 of  52 games (25%), won 7 of them
+       17-20   20 of  76 games (26%), won 12 of them
+       20-22   23 of  76 games (30%), won 13 of them
+       22+     22 of  66 games (33%), won 12 of them
+  pooled income 0 by t150 in 143 games (26%): won 55% exp 62%, deaths 39, lost races 25; first-zero turn median 115; otherwise won 65% exp 62%
+       <17     21 of  79 games (27%), won 11 of them
+       17-20   30 of 124 games (24%), won 21 of them
+       20-22   58 of 212 games (27%), won 32 of them
+       22+     34 of 125 games (27%), won 15 of them
+J. Every loss to <17 in v15 (v16 listed in losses.py section 11)
+   919631738 Counterbalance 15.25 seat1 lost race  len 250 final  -11 tOpen 18 | deficit/phase +11 +0 +0 +0 +0 | ours kd 11 td 0 | theirs kd 0 | t100 T 6|5 inc 2|0 M 1|0 gold 1269|0; giants False; inc0 None; our mines built 6 exhausted 4
+   919631524 Bob            15.28 seat1 lost race  len 250 final   -5 tOpen 23 | deficit/phase +6 +0 +0 -1 +0 | ours kd 6 td 0 | theirs kd 1 | t100 T 5|6 inc 6|0 M 2|0 gold 1065|0; giants False; inc0 81; our mines built 6 exhausted 4
+   919631666 Dominik123     15.49 seat1 lost race  len 250 final   -9 tOpen 127 | deficit/phase -3 -2 +14 +0 +0 | ours kd 22 td 0 | theirs kd 12 | t100 T 4|6 inc 3|2 M 3|2 gold 719|445; giants False; inc0 232; our mines built 4 exhausted 3
+   919631171 BUG            15.51 seat1 lost death len 169 final  -63 tOpen 147 | deficit/phase -25 -1 +35 +54 +0 | ours kd 99 td 0 | theirs kd 37 | t100 T 3|7 inc 0|0 M 0|0 gold 528|1293; giants False; inc0 84; our mines built 4 exhausted 2
+   919631017 NF_Elvis       15.56 seat0 lost death len 184 final  -34 tOpen 162 | deficit/phase -6 -5 +4 +41 +0 | ours kd 60 td 0 | theirs kd 26 | t100 T 3|2 inc 2|5 M 1|3 gold 576|1025; giants True; inc0 144; our mines built 6 exhausted 2
+   919631375 tashman01      15.71 seat0 lost death len 185 final   -9 tOpen 181 | deficit/phase -16 -30 -14 +69 +0 | ours kd 80 td 0 | theirs kd 55 | t100 T 3|5 inc 4|10 M 2|4 gold 466|1512; giants True; inc0 124; our mines built 2 exhausted 2
+   919632110 FLPMLN         15.84 seat1 lost death len 186 final   -7 tOpen 182 | deficit/phase -8 +2 +3 +10 +0 | ours kd 25 td 0 | theirs kd 18 | t100 T 2|3 inc 2|10 M 1|5 gold 442|1680; giants False; inc0 113; our mines built 2 exhausted 2
+   919632168 FLPMLN         16.09 seat1 lost death len 185 final  -43 tOpen 170 | deficit/phase -7 -17 -9 +76 +0 | ours kd 80 td 0 | theirs kd 37 | t100 T 3|4 inc 3|9 M 2|5 gold 420|1354; giants True; inc0 183; our mines built 3 exhausted 1
+   919632245 FLPMLN         16.09 seat0 lost death len 219 final  -41 tOpen 192 | deficit/phase -35 +0 +0 +49 +27 | ours kd 76 td 2 | theirs kd 39 | t100 T 2|4 inc 0|8 M 0|4 gold 450|2250; giants False; inc0 80; our mines built 2 exhausted 2
+   919621417 Fresti         16.20 seat1 lost race  len 250 final  -21 tOpen 136 | deficit/phase -6 -4 +11 +14 +6 | ours kd 43 td 0 | theirs kd 22 | t100 T 4|4 inc 3|4 M 2|3 gold 458|1043; giants False; inc0 206; our mines built 6 exhausted 2
+   919620934 ereiam         16.70 seat1 lost death len 219 final  -51 tOpen 206 | deficit/phase -6 -8 +0 +9 +56 | ours kd 65 td 0 | theirs kd 14 | t100 T 4|4 inc 1|3 M 1|2 gold 524|1714; giants True; inc0 205; our mines built 5 exhausted 2
+   (v16 <17 losses: our mines built / exhausted / inc0)
+   921353882 Counterbalance lost race inc0 None mines built 4 exhausted 3 giants False eIncMax 0 oIncMax 6
+   921472344 Cartosses      lost death inc0 79 mines built 4 exhausted 2 giants False eIncMax 7 oIncMax 6
+   921354715 tan.vd         lost death inc0 76 mines built 2 exhausted 2 giants False eIncMax 9 oIncMax 6
+   921355698 nmahoude       lost death inc0 86 mines built 5 exhausted 2 giants False eIncMax 7 oIncMax 6
+   921456730 LuizChagas     lost race inc0 None mines built 5 exhausted 2 giants False eIncMax 8 oIncMax 6
+   921355350 Teunisv        lost death inc0 83 mines built 3 exhausted 2 giants False eIncMax 9 oIncMax 6
+K. 22+ opponents (pooled): wins vs losses
+  won        n= 50 inc t50 4.3|4.1 t100 3.3|4.5 t150 3.6|5.1 gold 722|996; HP by phase ours 4.4 1.6 1.9 1.9 0.2 theirs 11.6 6.0 5.2 4.1 2.1; their first release t12.2 from 1090 (ours t8.8 from 1195); enemy giants 30%; their T at our contact 1.24; our T at their contact 1.78
+  lost race  n= 35 inc t50 4.1|3.8 t100 3.4|4.2 t150 3.1|4.3 gold 805|1116; HP by phase ours 14.5 2.3 2.1 3.5 2.7 theirs 7.2 1.5 1.0 1.3 2.4; their first release t11.6 from 1022 (ours t8.9 from 1215); enemy giants 23%; their T at our contact 1.51; our T at their contact 1.26
+  lost death n= 40 inc t50 4.1|6.0 t100 2.6|8.1 t150 1.8|9.0 gold 479|1194; HP by phase ours 12.2 3.9 19.4 15.4 10.3 theirs 17.4 6.7 6.5 1.9 0.8; their first release t16.4 from 898 (ours t9.2 from 1216); enemy giants 60%; their T at our contact 1.23; our T at their contact 1.70
+  22+ losses by opponent (pooled): 19 distinct; top [('Cadmiom', 10), ('PACO_SponQy', 7), ('yoyo_305', 6), ('cdurbin', 6), ('Temba', 5), ('Donrico79', 5), ('TetraktysPhi', 5), ('YALOKGAR', 4)]
+L. Rating at stake: flips needed. One flipped game over 270 = scale / sum p(1-p): v16 0.049, v15 0.057 rating points; M 2.46 needs 50 / 43 flips of 270 (18.5% / 16.1% of games)

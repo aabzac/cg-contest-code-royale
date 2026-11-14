@@ -1,0 +1,44 @@
+== v16
+A. Command mix in the worst-drop window (ours | the enemy queen's)
+  lost race  ours: kite/move 39%, tower top-up 18%, walk to tower 18%, move 8%, tower new 4%, walk to mine 4%
+             them: move 35%, tower top-up 29%, walk to tower 15%, kite/move 8%, tower new 5%, walk to mine 2%
+  lost death ours: kite/move 45%, walk to tower 22%, tower top-up 18%, tower new 8%, move 4%, walk to mine 2%
+             them: move 24%, walk to tower 21%, tower top-up 19%, walk to mine 11%, mine upgrade 6%, kite/move 6%
+  won race   ours: kite/move 34%, tower top-up 23%, walk to tower 15%, move 11%, walk to mine 4%, tower new 4%
+             them: move 40%, tower top-up 25%, walk to tower 9%, kite/move 7%, tower new 4%, mine upgrade 4%
+B. Gap-opening turn (last turn after which our HP stays below theirs) by band: median and share before t50
+  lost race  <17    n= 2 median  47, before t50 2, 50-149 0, 150+ 0
+  lost race  17-20  n= 5 median  29, before t50 4, 50-149 0, 150+ 1
+  lost race  20-22  n=32 median  89, before t50 13, 50-149 10, 150+ 9
+  lost race  22+    n=18 median  24, before t50 14, 50-149 2, 150+ 2
+  lost death <17    n= 4 median 202, before t50 0, 50-149 1, 150+ 3
+  lost death 17-20  n= 3 median 177, before t50 0, 50-149 1, 150+ 2
+  lost death 20-22  n=25 median 145, before t50 5, 50-149 8, 150+ 12
+  lost death 22+    n=20 median 142, before t50 6, 50-149 7, 150+ 7
+C. Deaths with every phase's positive deficit halved: survive / survive and ahead at the death turn
+  deaths 52: survive 52, ahead 23
+D. State at the gap-opening turn itself (ours | theirs) for lost races and deaths
+  lost race  n=57: T 2.51|2.88 towersCov 1.70|2.18 qCov 1.00|0.98 k250 2.91|0.30 k500 4.05|1.12 enemy giants on board 0.04; income 3.79|4.14; HP 57.6|57.3; walking 84%
+  lost death n=52: T 2.54|3.77 towersCov 1.62|1.85 qCov 0.92|0.83 k250 5.17|0.27 k500 6.60|0.56 enemy giants on board 0.56; income 2.12|9.46; HP 30.3|29.6; walking 67%
+== v15
+A. Command mix in the worst-drop window (ours | the enemy queen's)
+  lost race  ours: kite/move 39%, tower top-up 21%, walk to tower 19%, move 7%, tower new 5%, walk to mine 3%
+             them: move 35%, tower top-up 33%, kite/move 11%, walk to tower 7%, tower new 5%, walk to barracks-knight 3%
+  lost death ours: kite/move 53%, walk to tower 17%, tower top-up 16%, tower new 5%, move 4%, walk to mine 3%
+             them: move 32%, tower top-up 22%, walk to tower 14%, walk to mine 9%, mine upgrade 6%, kite/move 6%
+  won race   ours: kite/move 36%, tower top-up 24%, walk to tower 14%, move 10%, walk to barracks-knight 5%, tower new 3%
+             them: move 33%, tower top-up 27%, walk to tower 12%, kite/move 9%, tower new 5%, walk to mine 5%
+B. Gap-opening turn (last turn after which our HP stays below theirs) by band: median and share before t50
+  lost race  <17    n= 4 median 127, before t50 2, 50-149 2, 150+ 0
+  lost race  17-20  n=14 median  30, before t50 9, 50-149 2, 150+ 3
+  lost race  20-22  n=16 median  27, before t50 11, 50-149 3, 150+ 2
+  lost race  22+    n=16 median  37, before t50 10, 50-149 1, 150+ 5
+  lost death <17    n= 7 median 181, before t50 0, 50-149 1, 150+ 6
+  lost death 17-20  n= 6 median 186, before t50 2, 50-149 0, 150+ 4
+  lost death 20-22  n=11 median 107, before t50 4, 50-149 5, 150+ 2
+  lost death 22+    n=20 median 134, before t50 6, 50-149 6, 150+ 8
+C. Deaths with every phase's positive deficit halved: survive / survive and ahead at the death turn
+  deaths 44: survive 44, ahead 11
+D. State at the gap-opening turn itself (ours | theirs) for lost races and deaths
+  lost race  n=50: T 2.28|2.82 towersCov 1.58|1.90 qCov 0.98|0.94 k250 3.00|0.44 k500 4.02|1.56 enemy giants on board 0.06; income 3.40|3.96; HP 57.3|57.1; walking 90%
+  lost death n=44: T 2.39|3.55 towersCov 1.59|1.89 qCov 0.95|0.82 k250 5.18|0.14 k500 6.80|0.52 enemy giants on board 0.36; income 1.73|9.34; HP 34.7|33.9; walking 73%

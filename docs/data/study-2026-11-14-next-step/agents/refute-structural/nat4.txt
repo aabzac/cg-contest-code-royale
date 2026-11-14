@@ -1,0 +1,12 @@
+n 567
+  corr(barracks lat, mlat_m) -0.559; mean -105
+  corr(barracks lat, t1lat) -0.109; mean -197
+  corr(barracks lat, q20lat) 0.007; mean -201
+  corr(barracks lat, q25lat) 0.027; mean -298
+logit won ~ rating + |lat_barracks|: -0.310(0.040) -0.450(0.086)
+logit won ~ rating + |lat_mines|: -0.299(0.040) +0.515(0.145)
+logit won ~ rating + |lat_tower1|: -0.290(0.039) +0.079(0.060)
+logit won ~ rating + |lat_q20|: -0.290(0.039) +0.101(0.066)
+logit won ~ rating + |lat_barracks| + |lat_mines| + |lat_tower1| + |lat_q20|: -0.316(0.041) -0.393(0.106) +0.308(0.191) -0.172(0.120) +0.323(0.138)
+logit won ~ rating + lat_barracks(signed) + lat_mines(signed): -0.309(0.040) +0.305(0.075) -0.118(0.173)
+logit won ~ rating + f_barracks + f_q20 + f_tower1: -0.294(0.040) +0.348(0.133) -0.149(0.209) -0.007(0.153)

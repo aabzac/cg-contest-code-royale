@@ -1,0 +1,25 @@
+Our K releases by phase and barracks count (damage per release; per 4 knights; dist; contact turns)
+  t50-99 1 barracks: n= 930 dmg 2.85 per-barracks 2.85 dist 1187 eTow 3.35 contact 5.4
+  t50-99 2 barracks: n=  31 dmg 6.55 per-barracks 3.27 dist 674 eTow 3.61 contact 6.8
+  t50-99 theirs   : n=1285 dmg 2.70 per-barracks 2.58 dist 938 eTow 3.36 contact 9.9
+  t100-149 1 barracks: n= 372 dmg 2.82 per-barracks 2.82 dist 1093 eTow 4.07 contact 5.0
+  t100-149 2 barracks: n= 230 dmg 5.46 per-barracks 2.73 dist 625 eTow 4.24 contact 7.1
+  t100-149 theirs   : n=1306 dmg 8.39 per-barracks 7.55 dist 936 eTow 3.92 contact 11.6
+  t150-199 1 barracks: n= 152 dmg 2.22 per-barracks 2.22 dist 1055 eTow 4.81 contact 4.0
+  t150-199 2 barracks: n= 294 dmg 4.44 per-barracks 2.22 dist 662 eTow 4.81 contact 6.1
+  t150-199 theirs   : n=1165 dmg 7.66 per-barracks 6.75 dist 938 eTow 4.24 contact 11.1
+  t200-249 1 barracks: n=  79 dmg 2.25 per-barracks 2.25 dist 950 eTow 4.96 contact 3.5
+  t200-249 2 barracks: n= 216 dmg 2.82 per-barracks 1.41 dist 666 eTow 5.19 contact 4.4
+  t200-249 theirs   : n= 810 dmg 3.53 per-barracks 3.17 dist 947 eTow 4.45 contact 6.2
+
+Games with our second barracks: 391; built at turn median 97
+  60 turns before vs after the second barracks: releases 2.85 -> 1.06, knights 11.4 -> 7.8, damage (sum of 35-turn windows) 9.7 -> 5.7
+  bank with two barracks (sync waits for 160): mean 80, >=80 on 50% of turns; before (one barracks, t>=50): mean 43, >=80 4%
+
+Our mines lost to creeps: when built, where
+  us  : 400 lost (0.74/game); built at t median 127 (share t<50 10%), lost at t median 151; fwd 0.359 homeDist 826; covered at build 85%, at loss 96%; rate 2.63, gold left 204
+  them: 755 lost (1.40/game); built at t median 99 (share t<50 22%), lost at t median 126; fwd 0.350 homeDist 821; covered at build 72%, at loss 87%; rate 2.42, gold left 189
+
+Income decay: our income falls from 4.28 (t50) to 3.05 (t100). Mines exhausted by phase, both sides (per game)
+  us  : 0: exh 0.00 creep 0.02 built 2.14; 50: exh 0.64 creep 0.06 built 0.38; 100: exh 0.65 creep 0.27 built 0.74; 150: exh 0.26 creep 0.24 built 0.42; 200: exh 0.67 creep 0.14 built 0.27
+  them: 0: exh 0.00 creep 0.18 built 2.54; 50: exh 0.53 creep 0.33 built 1.36; 100: exh 0.78 creep 0.34 built 1.41; 150: exh 0.57 creep 0.34 built 0.92; 200: exh 0.80 creep 0.21 built 0.81

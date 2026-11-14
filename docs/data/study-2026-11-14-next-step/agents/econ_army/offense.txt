@@ -1,0 +1,54 @@
+2a. Releases per game by type and side (a release = barracks of one type starting training on one turn)
+  us  : K 7.48 (barracks-trainings 8.91 = 35.6 knights), A 0.00, G 0.00; K from t50 4.27; K release dist median 1118 mean 1062, fwd 0.268
+  them: K 11.28 (barracks-trainings 12.14 = 48.6 knights), A 0.00, G 0.40; K from t50 8.46; K release dist median 965 mean 958, fwd 0.348
+
+2b. Per result: knight releases/game, knights/game, damage per K release (35-turn window), enemy towers at release, enemy tower HP per tower, dist
+  won race   n=236 | us: rel 8.4 kn 40.9 dmg/rel 5.87 dmg/kn 1.21 eTow 3.05 hp/tow 485 dist 1055 goldLeft 12
+                   | them: rel 12.7 kn 54.8 dmg/rel 1.77 dmg/kn 0.41 eTow 3.55 hp/tow 587 dist 1010 goldLeft 24
+  won kill   n= 94 | us: rel 6.0 kn 27.7 dmg/rel 13.27 dmg/kn 2.87 eTow 2.39 hp/tow 436 dist 1032 goldLeft 15
+                   | them: rel 6.7 kn 28.0 dmg/rel 4.07 dmg/kn 0.97 eTow 3.00 hp/tow 587 dist 937 goldLeft 39
+  lost race  n=108 | us: rel 8.2 kn 41.5 dmg/rel 3.01 dmg/kn 0.60 eTow 3.20 hp/tow 520 dist 1072 goldLeft 11
+                   | them: rel 11.0 kn 48.1 dmg/rel 5.83 dmg/kn 1.33 eTow 3.58 hp/tow 564 dist 904 goldLeft 20
+  lost death n= 96 | us: rel 6.2 kn 25.9 dmg/rel 10.16 dmg/kn 2.44 eTow 2.30 hp/tow 447 dist 1097 goldLeft 15
+                   | them: rel 13.4 kn 56.5 dmg/rel 18.00 dmg/kn 4.26 eTow 2.60 hp/tow 555 dist 900 goldLeft 37
+
+2c. Damage per K release (from turn 30) by the TARGET queen's own towers covering her at the release turn (towersCov)
+  our releases (target enemy queen): 0: n=119 (4%) dmg 9.71; 1: n=507 (17%) dmg 6.24; 2: n=989 (34%) dmg 3.53; 3: n=830 (29%) dmg 2.93; 4+: n=460 (16%) dmg 1.27
+  their releases (target our queen): 0: n=41 (1%) dmg 21.29; 1: n=454 (9%) dmg 15.94; 2: n=1722 (34%) dmg 7.85; 3: n=1471 (29%) dmg 3.93; 4+: n=1424 (28%) dmg 1.12
+
+2d. Damage per K release by mean cover of the target on the window's contact turns (towersCov averaged over contact turns)
+  our: [0,1): n=54 dmg 12.89; [1,2): n=501 dmg 7.67; [2,3): n=902 dmg 4.70; [3,inf): n=976 dmg 2.09; no contact n=472 (16%)
+  their: [0,1): n=70 dmg 34.94; [1,2): n=705 dmg 19.69; [2,3): n=1530 dmg 5.90; [3,inf): n=2449 dmg 1.49; no contact n=358 (7%)
+
+2e. Damage per K release by enemy towers standing at release and by distance barracks->target queen
+  our: tow 0-1: n=79 dmg 13.15; tow 2-3: n=1429 dmg 4.03; tow 4-5: n=1011 dmg 3.02; tow 6-+: n=386 dmg 2.51
+  our: 0-600: n=386 (13%) dmg 6.80; 600-800: n=350 (12%) dmg 3.60; 800-1000: n=437 (15%) dmg 4.19; 1000-1200: n=677 (23%) dmg 3.65; 1200-: n=1055 (36%) dmg 2.49
+  their: tow 0-1: n=71 dmg 29.44; tow 2-3: n=2158 dmg 8.49; tow 4-5: n=2112 dmg 3.55; tow 6-+: n=771 dmg 1.40
+  their: 0-600: n=492 (10%) dmg 10.37; 600-800: n=974 (19%) dmg 7.37; 800-1000: n=1474 (29%) dmg 5.32; 1000-1200: n=1274 (25%) dmg 3.68; 1200-: n=898 (18%) dmg 4.67
+
+2f. Linear model of damage per K release (from turn 30): damage ~ target cover at release + enemy towers + dist/100 + barracks; OLS, both sides
+  our n=2905: const 17.04 (se 0.89), tcov0 -1.28 (se 0.10), eTowers -0.54 (se 0.08), dist/100 -0.67 (se 0.05), barracks -1.02 (se 0.34)
+  their n=5112: const 24.00 (se 1.16), tcov0 -2.63 (se 0.21), eTowers -1.28 (se 0.18), dist/100 -0.78 (se 0.07), barracks 1.18 (se 0.60)
+
+2g. Cover of each queen on the turns enemy knights are within 250 (contact turns, from t50), and HP lost per contact turn by cover
+  our queen: contact turns 35.2/game, kd 14.8/game | 0: 0.3 turns/game (1%) 2.02 HP/turn; 1: 4.0 turns/game (11%) 1.15 HP/turn; 2: 12.4 turns/game (35%) 0.50 HP/turn; 3: 9.9 turns/game (28%) 0.24 HP/turn; 4+: 8.6 turns/game (24%) 0.12 HP/turn
+  their queen: contact turns 21.4/game, kd 13.6/game | 0: 0.5 turns/game (3%) 1.18 HP/turn; 1: 3.6 turns/game (17%) 0.79 HP/turn; 2: 7.3 turns/game (34%) 0.65 HP/turn; 3: 6.2 turns/game (29%) 0.62 HP/turn; 4+: 3.7 turns/game (17%) 0.41 HP/turn
+
+2h. Knight damage taken per game by phase and result (kd = HP lost to knights; td = HP lost to towers)
+  won race   n=236: us   kd 5.2/1.4/1.4/1.3/0.7 = 10.0, td 0.2 | them kd 13.6/4.1/3.3/3.9/3.3 = 28.2, td 1.0
+  lost race  n=108: us   kd 13.0/3.0/3.5/3.7/4.8 = 28.1, td 0.2 | them kd 7.8/1.9/1.7/1.6/1.5 = 14.4, td 0.8
+  won kill   n= 94: us   kd 6.6/1.8/2.4/1.5/0.2 = 12.4, td 0.2 | them kd 22.9/8.4/5.9/4.9/1.4 = 43.5, td 2.0
+  lost death n= 96: us   kd 11.4/5.3/15.5/19.7/8.8 = 60.7, td 1.6 | them kd 19.4/6.4/4.5/1.2/0.6 = 32.1, td 1.3
+
+2i. Unspent gold (bank at turn start), both sides, mean by phase; share of turns with bank >= 80 / >= 160
+  us  : 0-49: 60 (>=80 26%, >=160 0%); 50-99: 49 (>=80 12%, >=160 0%); 100-149: 65 (>=80 30%, >=160 1%); 150-199: 71 (>=80 37%, >=160 1%); 200-249: 74 (>=80 42%, >=160 1%)
+  them: 0-49: 75 (>=80 41%, >=160 4%); 50-99: 61 (>=80 20%, >=160 5%); 100-149: 68 (>=80 23%, >=160 5%); 150-199: 72 (>=80 27%, >=160 5%); 200-249: 67 (>=80 24%, >=160 4%)
+  bank at game end: us 66, them 69; in lost races us 76 them 66; in lost deaths us 61 them 69
+  us  : earned 674 + 100 start; spent on creeps 713 (knights 713); bank end 66; unexplained -5
+  them: earned 987 + 100 start; spent on creeps 1027 (knights 971); bank end 69; unexplained -10
+
+2j. Giants (opponents): games with >=1 giant release, outcomes, our towers lost to giants
+  our giant releases: 0 games; opponents': 111 games (20.6%), 1.95 giants/game in those
+  oppGiants=1: n=111 win 40.5% (rating mean 21.00), died 41.4%, lost race 18.0%, our towers lost to giants 3.97/game, melted 0.40/game
+  oppGiants=0: n=429 win 67.8% (rating mean 19.78), died 11.7%, lost race 20.5%, our towers lost to giants 0.00/game, melted 0.48/game
+  first opponent giant release turn: median 99, q25 75, q75 142

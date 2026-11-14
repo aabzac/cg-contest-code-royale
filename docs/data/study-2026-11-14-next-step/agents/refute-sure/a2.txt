@@ -1,0 +1,53 @@
+== threshold vs slope ==
+fwd>=0.19 only (n=459): rating -0.317 (0.046)  fwd05 +0.051 (0.205)
+fwd>=0.21 only (n=385): rating -0.306 (0.050)  fwd05 +0.060 (0.265)
+indicator fwd<0.19 + fwd: rating -0.294 (0.040)  low -0.830 (0.357)  fwd05 +0.050 (0.200)
+lateral only: rating -0.309 (0.040)  lat100 -0.485 (0.088)
+edist + home (econ_army model B analog): rating -0.305 (0.040)  edist100 -0.735 (0.147)  home100 -0.831 (0.220)
+fwd + lat + home: rating -0.310 (0.040)  fwd05 -0.925 (0.768)  lat100 -0.885 (0.345)  home100 +0.964 (0.812)
+
+== what lateral does (OLS, with fwd) ==
+  reldmg   ~ fwd05 + lat100: fwd05 +6.66 (0.89)  lat100 +0.43 (0.55)
+  dealt50  ~ fwd05 + lat100: fwd05 +6.72 (0.90)  lat100 +0.40 (0.55)
+  taken50  ~ fwd05 + lat100: fwd05 +0.64 (0.66)  lat100 +1.08 (0.41)
+  dealtL   ~ fwd05 + lat100: fwd05 +2.99 (0.87)  lat100 -0.29 (0.54)
+  takenL   ~ fwd05 + lat100: fwd05 +4.52 (1.43)  lat100 +3.57 (0.88)
+  reld     ~ fwd05 + lat100: fwd05 -117.83 (7.28)  lat100 +15.32 (4.50)
+  relt     ~ fwd05 + lat100: fwd05 +0.73 (0.13)  lat100 +0.51 (0.08)
+
+== barracks position from home (|dx|,|dy|) by lateral tercile ==
+ T1 lat  61 |dx|  460 |dy|  200 share on the y side of the diagonal 0.23 | fwd 0.231 won 0.722 taken50 7.12 takenL 7.48 dealt50 15.95
+ T2 lat 156 |dx|  413 |dy|  379 share on the y side of the diagonal 0.96 | fwd 0.250 won 0.590 taken50 8.21 takenL 14.45 dealt50 16.20
+ T3 lat 306 |dx|  229 |dy|  464 share on the y side of the diagonal 1.00 | fwd 0.193 won 0.461 taken50 9.11 takenL 14.44 dealt50 11.96
+
+== first-release damage: our barracks geometry vs the enemy queen's position at release ==
+n 568
+reldmg ~ edist100 + enemy queen home dist/100 + enemy towers: edist100 -5.01 (0.61)  eqHome100 +0.55 (0.56)  eT -8.25 (1.98)
+reldmg ~ fwd05 + enemy queen home dist/100 + enemy towers: fwd05 +6.16 (0.74)  eqHome100 +0.42 (0.56)  eT -8.23 (1.98)
+corr(fwd, enemy queen home dist at release) +0.02
+reldmg ~ reld100 alone: reld100 -2.61 (0.39)
+reldmg ~ edist100 alone: edist100 -5.10 (0.62)
+
+== value of HP dealt/taken before t50 for the win ==
+won ~ rating + dealt50/10: rating -0.276 (0.039)  dealt50/10 +0.155 (0.072)
+won ~ rating + dealt50/10 + taken50/10: rating -0.273 (0.042)  d50/10 +0.273 (0.080)  t50/10 -0.965 (0.127)
+won ~ rating + reldmg/10: rating -0.276 (0.039)  reldmg/10 +0.160 (0.073)
+corr(dealt50, taken50) +0.12, corr(dealt50, dealtL) +0.10
+
+== the opponent analog: their first BK fwd (wide range) ==
+won ~ rating + oBK fwd/0.05 (n=560): rating -0.275 (0.039)  oBK05 -0.072 (0.047)
+won ~ rating + oBK fwd/0.05 + our fwd/0.05: rating -0.281 (0.040)  oBK05 -0.074 (0.047)  fwd05 +0.399 (0.134)
+taken50 ~ oBK fwd/0.05: oBK05 +1.14 (0.19)
+takenL ~ oBK fwd/0.05: oBK05 +2.29 (0.42)
+dealt50 ~ oBK fwd/0.05 (their walk cost?): oBK05 +2.61 (0.26)
+opponent BK fwd: mean 0.323, sd 0.100, q10 0.185 q90 0.450
+  oBK [0.00,0.25) n 141 our won 0.621 opp rating 20.36 taken50  5.38 takenL  5.84 dealt50  6.45 oBK t 8.0
+  oBK [0.25,0.30) n  86 our won 0.669 opp rating 19.70 taken50  5.28 takenL  8.62 dealt50 12.63 oBK t 11.5
+  oBK [0.30,0.35) n 104 our won 0.596 opp rating 19.86 taken50  8.61 takenL 14.56 dealt50 15.60 oBK t 13.1
+  oBK [0.35,0.40) n  98 our won 0.597 opp rating 20.77 taken50  9.98 takenL 13.43 dealt50 18.36 oBK t 18.0
+  oBK [0.40,1.00) n 138 our won 0.500 opp rating 21.37 taken50 11.17 takenL 18.07 dealt50 21.03 oBK t 19.9
+  oBK [0.00,0.25) decisive n 138: our won 0.623 vs rating-expected 0.598 (diff +0.025, se~0.042)
+  oBK [0.25,0.30) decisive n  85: our won 0.671 vs rating-expected 0.635 (diff +0.036, se~0.052)
+  oBK [0.30,0.35) decisive n 104: our won 0.596 vs rating-expected 0.632 (diff -0.035, se~0.047)
+  oBK [0.35,0.40) decisive n  97: our won 0.598 vs rating-expected 0.574 (diff +0.024, se~0.050)
+  oBK [0.40,1.00) decisive n 136: our won 0.500 vs rating-expected 0.538 (diff -0.038, se~0.043)

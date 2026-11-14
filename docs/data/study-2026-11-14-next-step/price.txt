@@ -1,0 +1,15 @@
+games 534 {'v15': 268, 'v16': 266}
+our50 only
+  const        +0.7277 logit/HP (SE 0.1413)  -> +2.103 rating points per HP
+  our50        -0.0844 logit/HP (SE 0.0121)  -> -0.244 rating points per HP
+our50 + their50
+  const        +0.4157 logit/HP (SE 0.1696)  -> +1.201 rating points per HP
+  our50        -0.0925 logit/HP (SE 0.0128)  -> -0.267 rating points per HP
+  their50      +0.0262 logit/HP (SE 0.0083)  -> +0.076 rating points per HP
+our50 + their50 + late both
+  const        +0.4388 logit/HP (SE 0.3310)  -> +1.268 rating points per HP
+  our50        -0.3758 logit/HP (SE 0.0495)  -> -1.086 rating points per HP
+  their50      +0.3211 logit/HP (SE 0.0446)  -> +0.928 rating points per HP
+  our_late     -0.3949 logit/HP (SE 0.0518)  -> -1.141 rating points per HP
+  their_late   +0.3920 logit/HP (SE 0.0541)  -> +1.133 rating points per HP
+our HP to knights before t50, mean 8.17; theirs 15.08

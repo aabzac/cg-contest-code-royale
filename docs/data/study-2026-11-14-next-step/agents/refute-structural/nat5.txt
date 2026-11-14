@@ -1,0 +1,14 @@
+OLS dealtAll     ~ rating + f + |lat|: mean  27.96; f/100 +9.01 (1.21); |lat|/100 -0.14 (0.81)
+OLS takenAll     ~ rating + f + |lat|: mean  23.56; f/100 +5.73 (1.58); |lat|/100 +5.60 (1.06)
+OLS dealt50_150  ~ rating + f + |lat|: mean   8.47; f/100 +2.11 (0.67); |lat|/100 -0.37 (0.45)
+OLS taken50_150  ~ rating + f + |lat|: mean   7.15; f/100 +2.56 (0.90); |lat|/100 +2.51 (0.61)
+OLS bLostQ       ~ rating + f + |lat|: mean   0.13; f/100 +0.01 (0.03); |lat|/100 -0.01 (0.02)
+OLS turns        ~ rating + f + |lat|: mean 216.10; f/100 -7.06 (3.79); |lat|/100 -0.72 (2.53)
+
+with the opponent first barracks forwardness (their frame) and lateral as controls:
+OLS dealtAll    : f/100 +8.37 (1.16); |lat|/100 -0.65 (0.77); of/100 +2.49 (0.35)
+OLS takenAll    : f/100 +5.04 (1.52); |lat|/100 +5.04 (1.02); of/100 +2.74 (0.46)
+OLS dealt50_150 : f/100 +2.13 (0.67); |lat|/100 -0.35 (0.45); of/100 -0.06 (0.21)
+OLS taken50_150 : f/100 +2.21 (0.88); |lat|/100 +2.19 (0.59); of/100 +1.27 (0.27)
+OLS turns       : f/100 -5.75 (3.73); |lat|/100 +0.33 (2.50); of/100 -5.11 (1.12)
+corr(f, of) 0.033

@@ -259,6 +259,10 @@ class TransformTest(unittest.TestCase):
             # a key the previous snapshot lacks (added for the candidate) gets its old value through the map
             added = freeze.factory_test(text, "v17", "v16", [("DEAD_HP", "790"), ("NEW_KEY", "5")], {"DEAD_HP": "700", "NEW_KEY": "0"}, prev)
             self.assertIn('java.util.Map.of("NEW_KEY", "0")).replace("DEAD_HP=700", "DEAD_HP=790").replace("NEW_KEY=0", "NEW_KEY=5")', added)
+            # keys added since and left at their defaults come in with those defaults (KITE_SIM's weights at v17's freeze)
+            live = [("INCOME_TARGET", "3"), ("DEAD_MINE", "400"), ("DEAD_HP", "700"), ("KITE_SIM", "3"), ("KITE_SIM_W", "100"), ("KITE_SIM_TOP", "8")]
+            kept = freeze.factory_test(text, "v17", "v16", [("KITE_SIM", "3")], {"KITE_SIM": "0"}, prev, live)
+            self.assertIn('java.util.Map.of("KITE_SIM", "0", "KITE_SIM_W", "100", "KITE_SIM_TOP", "8")).replace("KITE_SIM=0", "KITE_SIM=3"), BotFactory.params("v17"));', kept)
         for text in self.both(FACTORY_TEST_OWN):
             out = freeze.factory_test(text, "v18", "v17", [("DEAD_HP", "795")], {"DEAD_HP": "790"}, "INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=790,SEED=1")
             self.assertIn('OWN_PARAMS = new String[]{"v17", "v18"}', out)

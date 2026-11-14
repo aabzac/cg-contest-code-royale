@@ -45,8 +45,9 @@ class BotFactoryTest {
         assertEquals(v15.toString().replace("DEAD_MINE=0", "DEAD_MINE=400").replace("DEAD_CLEAR_HP=0", "DEAD_CLEAR_HP=11"), v16.toString());
         // the live defaults (cr.bot.current.Params, the parameters v16's rules use since the retirement of 2026-11-14) are v16's
         // on every field that remains, and every remaining field is one of v16's
-        assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of()), new cr.bot.current.Params().toString(),
-            "the live defaults are v16's until the next champion");
+        // KITE_SIM and its weights (experiment 2026-11-14) came after v16's snapshot: restricted's map gives their values before v17
+        assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of("KITE_SIM", "0", "KITE_SIM_W", "100", "KITE_SIM_PLAN", "0", "KITE_SIM_TOP", "8")).replace("KITE_SIM=0", "KITE_SIM=3"), BotFactory.params("v17"));
+        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v17"), "the live defaults are v17's until the next champion");
         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
@@ -56,7 +57,7 @@ class BotFactoryTest {
     }
 
     /** The versions with their own Params class (tools/freeze.py appends each freeze). */
-    static final String[] OWN_PARAMS = new String[]{};
+    static final String[] OWN_PARAMS = new String[]{"v17"};
 
     static java.util.Set<String> keysOf(String params) {
         java.util.Set<String> keys = new java.util.TreeSet<>();

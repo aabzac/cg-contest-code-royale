@@ -97,6 +97,18 @@ public final class Params {
     public int DEAD_HP = 700;
     public int DEAD_CLEAR = 500;
     public int DEAD_CLEAR_HP = 11;
+    /**
+     * H &gt; 0 (experiment 2026-11-14, docs/data/exp-2026-11-14-kite-sim/): when the kiting acts, its 24 headings and standing
+     * still are played out for H turns by Rules on a copy of the state (the knights move, the towers fire, the enemy queen
+     * waits, no new training); the score is the distance to the nearest knight at the end less KITE_PULL % of the distance
+     * to the nearest own tower, less KITE_SIM_W per HP lost; KITE_SIM_PLAN 0 keeps the heading for H turns, 1 takes the first
+     * step and stands. v08's binding and the margin of 5 over standing are kept; only the KITE_SIM_TOP headings best by v08's
+     * static score are played out (the work of a turn bounded); under 15 ms left, v08's static step. 0: off.
+     */
+    public int KITE_SIM = 3;
+    public int KITE_SIM_W = 100;
+    public int KITE_SIM_PLAN = 0;
+    public int KITE_SIM_TOP = 8;
 
     public Params copy() {
         Params p = new Params();

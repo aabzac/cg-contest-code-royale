@@ -5252,3 +5252,102 @@ The user's "И потом 1й кандидат" after the retirement; the propos
   `profiles/`; 127 MB, the worktree and the main checkout).
 - Records: STATUS (the next step, the stale `SITE_COVER` line and the next blocks, Waiting on the user), PLAN (an item), SUMMARY
   (Сейчас, an entry), the study's and the experiment's READMEs.
+
+## 2026-11-14 — The next step after v16: five readers, three designs, three refutations; the arena replay proxy proposed (`docs/data/study-2026-11-14-next-step/`)
+The user's "А выбери следующий шаг для улучшения стратегии бота" after the first-wave hold was refuted. No bot code changed, no
+game played, no P2 block used; revision d145ca7, clean.
+- **Method:** a 12-agent workflow (`workflow.js`, run `wf_99499d3c-342`; 2.8 M subagent tokens, 54 min): readers of the loss
+  anatomy, the economy and offence, the experiment history, the code and the strong players on the ArenaProbe files of v16's and
+  v15's 270 Gold placement games each; three designers (the largest detectable gain, the cleanest transferable pass, structural or
+  measurement first); one skeptic per primary with its own scripts; a synthesizer. Return values `workflow-result.json`, scripts
+  and outputs `agents/<label>/`. Checked here: `price.py` → `price.txt` (534 games): an HP our queen loses to knights before turn
+  50 costs −0.0925 logit (SE 0.0128; −0.267 rating points at Gold's 2.89), an HP our knights take off theirs +0.0262 (+0.076), at
+  equal opponent rating — the agents' −0.262 / +0.075.
+- **Findings:** a flip is worth 0.049 points, so M = 2.46 needs about 50 flips in 270 games; v16's losses are 37 deaths after an
+  economic blowout (at most 1.8 points), 33 races lost in the first 50 turns (1.6), 24 late-bleed races (1.2); halving every
+  phase's deficit flips about 41 games (2.0). At equal rating our income does not predict a win (z +1.4; −1.1 in races). The
+  history: the transferred uploads beat their predictions (+2.81 against +1.37), the rest fell short (+0.08 against +0.63); v14-v16
+  predicted +1.65 together and gave +0.18 (z −1.3, too small to resolve); no local gate ranks the five Gold steps (field Δ −0.24,
+  R0 +0.04, R1 +0.24), arena HP saved does (+0.63). `Rules` ships unused in the artifact; `play()` uses 8.7 of 50 ms.
+- **Designs and refutations:** all three designers chose `FIRST_FORWARD` (our first knight barracks at 25-40 % of the diagonal; the
+  natural experiment +0.35 logit per 100 units nearer the enemy corner). All three skeptics found the association carried by the
+  site's lateral offset from the diagonal (−0.459 ± 0.103 per 100, replicated on v11-v14), not by forwardness (−0.021 ± 0.148,
+  −0.03 ± 0.16, +0.055 ± 0.203 per 0.1 of the diagonal); forward sites raise HP dealt and HP taken together; F30 lies outside every
+  observed game; corrected −0.1..+0.4 points, while the panel would likely pass it (the v10 pattern). Refuted twice, weakened once.
+- **Recommendation (the synthesizer's, checked against the code):** an arena replay proxy, `cgCounter` — `Follow.follow` with the
+  bot's command resolved for our seat against the recorded opponent, on about 1,350 Gold scripts of v11-v16, judged on the HP our
+  queen loses before turn 50-75; validated first on the arena's own steps (V1 identity, V2 divergence under 20 % by turn 50 with an
+  exposure bound of 17-18 %, V3 v12 − v11 ≤ −2.5 HP on turns 0-49, V4 v15 − v14 and v16 − v15 within ± 1 HP), then the judge of the
+  first candidate, `KITE_SIM` (the kiting step by a short `Rules` rollout). If V3/V4 fail, `KITE_SIM` goes to the panel alone. No
+  candidate on the table is expected to clear M on its own.
+- Records: the study's README, STATUS (the next step, Waiting on the user), PLAN (an item), SUMMARY (Сейчас, an entry).
+
+## 2026-11-14 — The arena replay proxy (`cgCounter`) built and validated on the v11-v16 Gold steps (`docs/data/study-2026-11-14-replay-proxy/`)
+The user's "Да, строй прокси" on the proposal of the next-step study. The bar (V1-V4 and the decision table) was written into
+the study's README before any counterfactual run; revision d145ca7 with the next-step records uncommitted.
+- **Code:** `cr.referee.Counter` — a recorded game played again with an in-process bot in our seat against the opponent's
+  recorded lines, in lockstep with a baseline that resolves the record for both seats; the divergence is the first turn the
+  opponent's gold, structures (type, barracks type, training, progress, mine rate, tower HP) or warnings differ from the
+  baseline's; our queen's HP to knights and towers by phase with ArenaProbe's definitions, contact turns, the first contact and
+  the towers then, the first release, the opponent's HP loss (biased). `cr.tools.CgCounter` with the Gradle task `cgCounter`
+  (the commands table of `.ai/project.md`; synchronized, kit f4a5bd6 unchanged). `cr.referee.CounterTest` (5). The whole suite:
+  164 tests, 0 failures, 4 skipped (they need the main checkout's replays).
+- **The run:** six versions on every Gold game of v11-v16 (1,384 files; 1,368 scripts, 16 removals skipped, every script
+  validated to its end), 80 s at 8 threads; `matrix.csv` sha256 `76aaa8cc…` (`replays/study/replay-proxy-2026-11-14/`).
+  The first run stopped on the Gold boss's game (no pseudo); the opponent is named by its agent id since.
+- **V1 identity, pass:** each version on its own scripts: no differing line, no divergence; the HP by turn 50 equals the probe's
+  in 266/266 v16 and 302/302 v15 scripts. **V2, H = 75:** v11 / v12 on the v15+v16 scripts diverge by turn 50 in 11.3 / 8.5 %, by
+  75 in 19.5 / 16.0 %, by 100 in 32.4 / 29.0 %; v13-v16 on other scripts 5.5 % by 50; the robustness sub-bar misses by 0.12 HP at 75
+  (v12 − v11 −5.53 on all, −4.41 undiverged, gap 1.12 against 1.0) and holds at 50 (0.99), a selection on the outcome (v11
+  diverges where it suffers most; the pre-divergence sums give −4.50). **V3, pass:** v12 − v11 on turns 0-49 −4.63
+  (−5.57..−3.68) on the v11+v12 scripts, −5.53 (−6.54..−4.52) on the v15+v16 scripts (arena 11.4 → 6.9). **V4, pass:** v15 − v14
+  +0.15 (−0.12..+0.42), v16 − v15 0.00.
+- **Information:** the five steps on turns 0-49 (−5.03, −0.24, −0.02, +0.15, 0.00 HP) against the arena performance steps:
+  Pearson −0.92; on turns 0-99 (past H) −4.38, −2.27, −0.44, −0.03, +0.14, Pearson −0.99, about 0.67 rating points per HP saved.
+  v13's rule shows on turns 50-99 (−2.03 HP, −1.95 contact turns). A step between close versions is resolved to ± 0.1-0.3 HP.
+- **Verdict:** valid for the turns before H, judged strictly at H = 50 with 50-74 as context. PV7 (the proxy as a P2 check) is the
+  user's decision; the first candidate judged on it is `KITE_SIM`. Records: the study's README, `.ai/project.md` (a command row),
+  STATUS, PLAN, SUMMARY.
+
+## 2026-11-14 — `KITE_SIM=3`, the kiting step chosen by a rollout through `Rules`, passes the P2 screen on screen-pv3 block 10 (`docs/data/exp-2026-11-14-kite-sim/`)
+The user's "Да, KITE_SIM", the first candidate judged on the replay proxy. The hypothesis and the bar were written into the
+README before any comparison run; the design was amended before the sweep after timing probes (recorded there).
+- **Code:** `cr.bot.current.Params` `KITE_SIM` (0 off), `KITE_SIM_W` (100), `KITE_SIM_PLAN` (0), `KITE_SIM_TOP` (8);
+  `MainBot.kiteSim` (the headings passing v08's binding, ranked by v08's static score, the best `KITE_SIM_TOP` and standing
+  played out for H turns by `Rules` with the players at their global seats, units and spawns beyond 100·H + 200 left out;
+  under 15 ms left at the start, v08's step) and `MainBot.toGlobal`. Tests: `StrategyParamsTest`
+  `kiteSimPlaysThePlansOutOnBothSeats` and `toGlobalTurnsASeatOneViewBackIntoTheRefereesState` (120 turns of a local game, both
+  seats: the relabelled view equals the referee's state); `BotFactoryTest` pins the new flags off. `cgCounter` takes
+  multi-parameter specs joined by ';' and writes the covered contact turns (`cc*`). The whole suite: 166 tests, 0 failures, 4
+  skipped (the main checkout's replays).
+- **Timing probes:** all 24 headings played out cost up to 17 ms a turn on one thread and 18-59 slow turns at 8 threads; a
+  time check inside the loop made 8 and 2 threads play differently. With the top 8, the reach cut and the entry check only,
+  the play is the same at 8 and 2 threads, 0 slow turns at 2 threads.
+- **Development sweep** (seeds 1 + 397 k, k < 500, both seats): `KITE_SIM=3` S 0.5765 (0.5487..0.6043) against v16, rival1
+  +7.55 pp, rival +3.45, field +0.40; `=5` 0.5340, +5.85 / +3.75 / +0.85; the plan-1 arms 0.4740 and 0.4310 (fail). Deaths
+  against `rival1` 17.1 → 10.4 %. **Proxy** (1,368 Gold scripts): `KITE_SIM=3` −1.12 HP to knights on turns 0-49 (−1.34..−0.90),
+  −1.79 on 0-99, the covered share of contact turns unchanged (99.9 %), divergence 7.9 % by turn 50. G0 by repeats at 2 threads
+  (3,000 games alike, no slow turn); `legScan` max `play()` 17.5 ms; the artifact 87,385 characters with the flags.
+- **P2 screen, block 10** (reserved first): G1 S 0.5551 (0.5412..0.5691), 1,974 of 2,000 maps changed; G2 boss +0.0020; G4
+  field +0.0049 (+0.0013..+0.0085); G5 rival1 +0.0621 (+0.0459..+0.0784); G0 by repeats at 2 threads (12,000 games alike, no
+  slow turn, 23.9 ms at most); G3 skipped. One arm on the block: the screen is the evaluation. **The local champion by P2**;
+  S < 0.60. `procCheck -Pparams=KITE_SIM=3` against v01 and `boss` (30 maps each, informational): 120/120, sameAsCurrent
+  120/120, later turns at most 10.5 ms in a fresh JVM.
+- Raw files `replays/bench/exp-2026-11-14-kite-sim/` (21 MB; the worktree and the main checkout) and
+  `replays/study/replay-proxy-2026-11-14/kite-sim.csv`. Records: the README, the seed ledger (block 10), STATUS, PLAN, SUMMARY.
+  The default and the freeze (v17) are the user's decisions.
+
+## 2026-11-14 — Freeze v17: v16 with the kiting step chosen by a 3-turn rollout through Rules (the 8 headings best by v08's static score and standing still played out with the knights moving and the towers firing; v08's binding kept) (KITE_SIM=3); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v17 "KITE_SIM=3" --block 10` (experiment docs/data/exp-2026-11-14-kite-sim): the
+  defaults in `cr.bot.current.Params`, the copy `cr.bot.v17` (GreedyBot, RoutePlanner, Params, the diff against
+  `current` that every frozen copy has), `versions/v17.properties` (the fields of the new Params with their defaults;
+  v16's chain through restricted()), `BotFactory`, `LocalGames` with the visualizer's fallback and docs, the version
+  ranges of `.ai/project.md`, the version-chain tests (`withDefaultsCurrentPlaysAsV17`, v16's test renamed, the old
+  values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`). the targeted tests
+  pass. current at its defaults repeats v17's mirror game for game on the 100 development maps 1 + 397 k (0 of 200
+  games differ). `./gradlew submit`: 87385 characters of 100000, build `d2f5c0b0`, config `a55918b1`, sha256
+  `80e4081dd126702e98041de73c1860301136519c581170f9c20813f46cfd7807`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 363.7 ms, later 12.1 ms; playsAs v17: 6 of 6 games the
+  same, told from 17 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/80e4081d/Player.java`.

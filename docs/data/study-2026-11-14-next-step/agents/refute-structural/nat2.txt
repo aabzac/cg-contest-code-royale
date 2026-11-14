@@ -1,0 +1,37 @@
+n 567 walk mean 240 sd 58; turns from the last build to the barracks mean 4.45
+corr(walk,|lat|) 0.194 corr(walk,f) 0.025 corr(walk,bt) 0.602
+logit won ~ rating + f (n=567): rating -0.293 (0.039), f/100 +0.351 (0.123)
+logit won ~ rating + |lat| (n=567): rating -0.310 (0.040), |lat|/100 -0.450 (0.086)
+logit won ~ rating + f + walk (n=567): rating -0.293 (0.039), f/100 +0.351 (0.123), walk/100 -0.015 (0.157)
+logit won ~ rating + f + |lat| + walk (n=567): rating -0.310 (0.040), f/100 -0.045 (0.150), |lat|/100 -0.488 (0.106), walk/100 +0.187 (0.167)
+logit won ~ rating + f + |lat| + bt (n=567): rating -0.308 (0.040), f/100 -0.040 (0.153), |lat|/100 -0.473 (0.107), bt +0.028 (0.054)
+logit won ~ rating + bedist + walk (n=567): rating -0.295 (0.039), bedist/100 -0.372 (0.111), walk/100 +0.014 (0.158)
+logit won ~ rating + f + walk + bt (n=567): rating -0.296 (0.040), f/100 +0.364 (0.124), walk/100 +0.090 (0.198), bt -0.055 (0.063)
+  OLS taken50 ~ rating + f + walk: f -0.26 (0.52) walk/100 +0.06 (0.67)
+  OLS dealt50 ~ rating + f + walk: f +5.85 (0.70) walk/100 +0.53 (0.90)
+  OLS T50 ~ rating + f + walk: f +0.01 (0.04) walk/100 -0.10 (0.05)
+
+the other side: our result against the opponents first-barracks position (their own frame)
+logit won ~ rating + of (n=567): rating -0.279 (0.039), of/100 -0.068 (0.043)
+logit won ~ rating + of + |olat| (n=567): rating -0.273 (0.039), of/100 -0.057 (0.043), |olat|/100 +0.212 (0.097)
+  OLS taken50 ~ rating + of + |olat|: of/100 +0.93 (0.18) |olat|/100 -1.15 (0.37)
+  OLS dealt50 ~ rating + of + |olat|: of/100 +2.59 (0.24) |olat|/100 -0.64 (0.49)
+
+extrapolation: share of natural games whose own first barracks is at least as forward as the F-site
+  F25: F-site bedist median 1598; natural games with bedist <= that: 12.0%; min natural 1503
+  F30: F-site bedist median 1491; natural games with bedist <= that: 0.0%; min natural 1503
+  F35: F-site bedist median 1427; natural games with bedist <= that: 0.0%; min natural 1503
+  F40: F-site bedist median 1285; natural games with bedist <= that: 0.0%; min natural 1503
+
+win rate by f band (raw) and mean rating
+  f    0- 400: n  95 won 0.46 rating 20.32 |lat| 324 dealt50 8.4 taken50 9.5
+  f  400- 450: n  82 won 0.61 rating 20.32 |lat| 222 dealt50 10.4 taken50 7.4
+  f  450- 500: n 125 won 0.58 rating 20.94 |lat| 108 dealt50 13.9 taken50 8.2
+  f  500- 550: n 143 won 0.60 rating 20.70 |lat| 135 dealt50 16.4 taken50 8.0
+  f  550-9999: n 122 won 0.69 rating 20.01 |lat| 141 dealt50 21.1 taken50 7.7
+
+win rate by |lat| band
+  |lat|    0- 100: n 177 won 0.73 rating 20.56 f 497 bt 8.1 T50 2.86 dealt50 15.8 taken50 6.7
+  |lat|  100- 200: n 194 won 0.58 rating 20.60 f 543 bt 8.3 T50 2.73 dealt50 16.1 taken50 8.5
+  |lat|  200- 300: n 107 won 0.51 rating 20.33 f 438 bt 7.9 T50 2.63 dealt50 13.7 taken50 7.3
+  |lat|  300-9999: n  89 won 0.44 rating 20.28 f 398 bt 9.1 T50 2.66 dealt50 10.4 taken50 11.4

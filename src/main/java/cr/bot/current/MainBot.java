@@ -5,6 +5,7 @@ import cr.core.Command;
 import cr.core.Const;
 import cr.core.GameState;
 import cr.core.Physics;
+import cr.core.Rules;
 
 /**
  * The ladder bot of v16's rules: MINES_FIRST mines, a knight barracks (BARRACKS of them, the later ones once
@@ -91,7 +92,7 @@ public final class MainBot implements Bot {
                 if (d >= 0 && (!hold || d == touched)) cmd = Command.build(d, "TOWER");
             }
         }
-        if (cmd == null) cmd = kite(s, qx, qy);
+        if (cmd == null) cmd = p.KITE_SIM > 0 ? kiteSim(s, qx, qy, deadlineNanos) : kite(s, qx, qy);
         // DEAD_MINE: she reaches the mine site chosen instead of a dead top-up: its mine before the touch rule's other builds.
         if (cmd == null && p.DEAD_MINE > 0 && deadSite >= 0 && touched == deadSite && threat == 0 && free(s, touched) && s.sGold[touched] > 0
             && !underEnemyTower(s, touched))
@@ -248,6 +249,118 @@ public final class MainBot implements Bot {
             if (score > bestScore || score == bestScore && tower < bestTower) { bestScore = score; bestTower = tower; best = m; }
         }
         return best;
+    }
+
+    /**
+     * KITE_SIM: v08's kiting with each plan played out by {@link Rules} for KITE_SIM turns instead of scored with the knights
+     * standing (the trigger, the 24 headings, the binding of the first step and the margin of 5 over standing as in
+     * {@link #kite}). Under 15 ms left of the turn, v08's static step.
+     */
+    private Command kiteSim(GameState s, double qx, double qy, long deadlineNanos) {
+        double r2 = (double) p.KITE_RANGE * p.KITE_RANGE;
+        boolean any = false;
+        for (int i = 0; i < s.nCreeps && !any; i++)
+            any = s.cOwner[i] == 1 && s.cType[i] == Const.KNIGHT && Physics.distSq(s.cx[i], s.cy[i], qx, qy) < r2;
+        if (!any) return null;
+        if (deadlineNanos - System.nanoTime() < 15_000_000L) return kite(s, qx, qy);
+        if (rules == null) { rules = new Rules(); start = new GameState(); sim = new GameState(); }
+        // The players at their global seats: the referee resolves collisions in seat order (player 0 starts top-left).
+        me = homeLeft(s) ? 0 : 1;
+        toGlobal(s, start, me);
+        // Units that cannot reach her within the plan (a knight walks 100 a turn) are left out of it: they cost collisions only.
+        double reach = 100.0 * p.KITE_SIM + 200;
+        for (int i = 0; i < start.nCreeps; i++)
+            if (Physics.distSq(start.cx[i], start.cy[i], start.qx[me], start.qy[me]) > reach * reach) start.cHp[i] = 0;
+        start.removeDeadCreeps();
+        // So are the spawns of barracks beyond that reach (a spawn resolves its collisions to the end, the costly part).
+        for (int i = 0; i < start.nSites; i++)
+            if (start.stType[i] == Const.BARRACKS && Physics.distSq(start.sx[i], start.sy[i], start.qx[me], start.qy[me]) > reach * reach)
+                start.barrTraining[i] = false;
+        // The headings that pass v08's binding on the predicted first step, ranked by v08's static score (ties: nearer a
+        // tower); the KITE_SIM_TOP best are played out, which bounds the work of a turn.
+        double pull = p.KITE_PULL / 100.0;
+        double a0 = Math.atan2(qy - Const.HEIGHT / 2.0, qx - Const.WIDTH / 2.0);
+        int n = 0;
+        for (int k = 0; k < 24; k++) {
+            double a = a0 + k * Math.PI / 12;
+            Command m = heading(qx, qy, a);
+            ph.queenStep(s, qx, qy, m.x, m.y, PASSES);
+            double x = ph.rx, y = ph.ry;
+            if (Physics.distSq(x, y, qx, qy) < MIN_STEP * MIN_STEP || underEnemyTowerAt(s, x, y) || !coveredByOwnTower(s, x, y)) continue;
+            double near = Double.MAX_VALUE;
+            for (int i = 0; i < s.nCreeps; i++)
+                if (s.cOwner[i] == 1 && s.cType[i] == Const.KNIGHT) near = Math.min(near, Physics.distSq(s.cx[i], s.cy[i], x, y));
+            double tower = nearestOwnTowerSq(s, x, y);
+            candA[n] = a;
+            candScore[n] = Math.sqrt(near) - pull * Math.sqrt(tower);
+            candTower[n++] = tower;
+        }
+        for (int i = 1; i < n; i++)
+            for (int j = i; j > 0 && (candScore[j] > candScore[j - 1] || candScore[j] == candScore[j - 1] && candTower[j] < candTower[j - 1]); j--) {
+                double t = candA[j]; candA[j] = candA[j - 1]; candA[j - 1] = t;
+                t = candScore[j]; candScore[j] = candScore[j - 1]; candScore[j - 1] = t;
+                t = candTower[j]; candTower[j] = candTower[j - 1]; candTower[j - 1] = t;
+            }
+        if (n == 0) return null;
+        double bestScore = rollout(Double.NaN) + 5, bestTower = Double.MAX_VALUE;
+        Command best = null;
+        for (int c = 0; c < Math.min(n, p.KITE_SIM_TOP); c++) {
+            double score = rollout(candA[c]);
+            if (score > bestScore || score == bestScore && endTower < bestTower) { bestScore = score; bestTower = endTower; best = heading(qx, qy, candA[c]); }
+        }
+        return best;
+    }
+
+    /** KITE_SIM's candidate headings, their static scores and their tower distances. */
+    private final double[] candA = new double[24], candScore = new double[24], candTower = new double[24];
+
+    /**
+     * The bot's view (player 0 is itself) relabelled into g with the players at their global seats: as it is for seat 0;
+     * for seat 1 the owners, the queens and the creep blocks swapped (the global player 0's creeps first, each block in its
+     * order), so that Rules resolves collisions in the referee's order. Hidden values stay the view's.
+     */
+    static void toGlobal(GameState s, GameState g, int me) {
+        g.copyFrom(s);
+        g.over = false;
+        g.active[0] = g.active[1] = true;
+        if (me == 0) return;
+        for (int i = 0; i < s.nSites; i++) if (s.stOwner[i] >= 0) g.stOwner[i] = 1 - s.stOwner[i];
+        for (int p2 = 0; p2 < 2; p2++) {
+            g.qx[p2] = s.qx[1 - p2]; g.qy[p2] = s.qy[1 - p2];
+            g.hp[p2] = s.hp[1 - p2]; g.score[p2] = s.score[1 - p2]; g.gold[p2] = s.gold[1 - p2];
+        }
+        int k = 0;
+        for (int owner = 1; owner >= 0; owner--)
+            for (int i = 0; i < s.nCreeps; i++) {
+                if (s.cOwner[i] != owner) continue;
+                g.cx[k] = s.cx[i]; g.cy[k] = s.cy[i]; g.cType[k] = s.cType[i]; g.cHp[k] = s.cHp[i];
+                g.cOwner[k++] = 1 - owner;
+            }
+    }
+
+    /** KITE_SIM's scratch: the rules, the starting state at the global seats, the played state, our seat in them. */
+    private Rules rules;
+    private GameState start, sim;
+    private int me;
+    /** The distance squared to the nearest own tower at the end of the last rollout. */
+    private double endTower;
+
+    /** One plan from {@link #start} (a = NaN: standing still); its score, with endTower set. */
+    private double rollout(double a) {
+        sim.copyFrom(start);
+        Command wait = Command.waitCmd();
+        int hp0 = sim.hp[me];
+        for (int t = 0; t < p.KITE_SIM && !sim.over; t++) {
+            Command ours = Double.isNaN(a) || t > 0 && p.KITE_SIM_PLAN == 1 ? wait : heading(sim.qx[me], sim.qy[me], a);
+            rules.resolve(sim, me == 0 ? ours : wait, me == 0 ? wait : ours);
+        }
+        double x = sim.qx[me], y = sim.qy[me], near = 600, tower = Double.MAX_VALUE;
+        for (int i = 0; i < sim.nCreeps; i++)
+            if (sim.cOwner[i] != me && sim.cType[i] == Const.KNIGHT) near = Math.min(near, Math.sqrt(Physics.distSq(sim.cx[i], sim.cy[i], x, y)));
+        for (int i = 0; i < sim.nSites; i++)
+            if (sim.stType[i] == Const.TOWER && sim.stOwner[i] == me) tower = Math.min(tower, Physics.distSq(sim.sx[i], sim.sy[i], x, y));
+        endTower = tower == Double.MAX_VALUE ? 0 : tower;
+        return near - p.KITE_PULL / 100.0 * Math.sqrt(endTower) - p.KITE_SIM_W * (hp0 - sim.hp[me]);
     }
 
     /** The walk to a BUILD target: as it is when the queen touches the site or ROUTE is off, else {@link RoutePlanner}'s plan. */

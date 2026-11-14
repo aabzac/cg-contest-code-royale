@@ -1,0 +1,19 @@
+turns 50-149 (our turns alive): 49249; enemy mines >= ours+2 on 29.5%
+games with the lead at some turn 50-149: 313 of 534 (59%); first turn median 81
+           n  rating    won
+leadAny                    
+False    221  19.788  0.674
+True     313  20.450  0.578
+
+On lead turns: our income 2.18 vs theirs 8.33; our mines 1.36 vs 4.22; covered free gold sites 2.72; gold 57
+  knight within 250: 33%, within 500 (none within 250): 24%, clear of 500: 43%
+  our queen's command on lead turns (what):
+B:TOWER              0.410
+B:MINE               0.128
+B:BARRACKS-KNIGHT    0.031
+M:511:331            0.001
+M:679:176            0.000
+M:1564:435           0.000
+M:1113:730           0.000
+M:1202:805           0.000
+  clear-of-500 lead turns with a covered free gold site: 38% of lead turns

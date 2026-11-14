@@ -1,0 +1,30 @@
+games 534 won 0.618
+events kinds of our barracks non-built:
+our first BK: edist mean 1691 sd 84 q10 1592 q90 1826 fwd 0.225 home 532 turn med 8
+opp first BK: edist mean 1471 sd 215 fwd 0.325 (median 0.331) home 724 turn med 12; fwd>=0.30 share 0.61
+our fwd>=0.30 share 0.004, max fwd 0.306
+first release: ours t 9.3 dist 1209 dmg 14.8 | theirs t 15.4 dist 1014 dmg 9.0
+                        n  rating   won    rdist   rdmg  dealt50  dealtL  taken50  takenL     t2  bkLost
+band                                                                                                    
+(1503.093, 1627.067]  134   20.01  0.69  1108.28  20.31    20.58   18.23     8.14   17.11  25.67    0.17
+(1627.067, 1676.057]  133   20.22  0.62  1174.41  16.69    17.05   13.16     8.29   16.04  25.35    0.11
+(1676.057, 1740.227]  133   20.38  0.65  1212.70  12.82    13.20   14.91     7.35   14.20  24.14    0.15
+(1740.227, 1860.693]  134   20.09  0.51  1342.20   9.41     9.51   10.82     8.88   15.02  24.96    0.11
+logit won ~ rating + bedist/100: rating -0.267 (0.042), bedist100 -0.355 (0.112), n=533
+  + obedist/100: bedist100 -0.351 (0.112), obedist100 +0.082 (0.045)
+  v15: bedist100 -0.193 (0.160) n=267
+  v16: bedist100 -0.513 (0.161) n=266
+OLS rdist    per 100 farther +107.62 (se 5.04)
+OLS rdmg     per 100 farther -5.07 (se 0.64)
+OLS dealt50  per 100 farther -5.16 (se 0.64)
+OLS dealtL   per 100 farther -3.31 (se 0.71)
+OLS taken50  per 100 farther +0.29 (se 0.48)
+OLS takenL   per 100 farther -1.14 (se 1.18)
+OLS t2tower  per 100 farther -0.39 (se 0.13)
+               n  rating   won   ordist  ordmg  taken50   oedist
+oband                                                           
+(0.0, 0.25]  128   19.84  0.67  1366.94   4.98     4.98  1762.95
+(0.25, 0.3]   79   19.26  0.71  1129.16   5.28     5.25  1581.45
+(0.3, 0.35]  103   19.77  0.60   988.42   9.41     8.72  1464.35
+(0.35, 0.4]   96   20.71  0.61   873.03  10.95    10.19  1358.95
+(0.4, 1.0]   127   21.17  0.52   713.69  13.47    11.28  1198.99

@@ -1,0 +1,30 @@
+correlation b1edist vs b1home: -0.60; b1home mean 532 sd 57; b1t by b1home quartile:
+                   b1t  rel1t  tow1t  tow2t  tow25  taken50  dealt50   won
+b1home                                                                    
+(410.999, 489.0]  7.74   8.74  12.51  22.88   1.80     6.12    10.62  0.65
+(489.0, 527.0]    7.79   8.79  13.36  24.12   1.61     9.79    14.39  0.59
+(527.0, 576.0]    8.41   9.41  13.88  24.54   1.52     8.75    16.56  0.61
+(576.0, 668.0]    9.24  10.24  14.05  24.62   1.56     8.03    18.92  0.63
+
+OLS with hpStart and b1home (walk from home) as extra controls, n=533:
+  kdDealt50 b1edist/100 -4.64 (0.72) | b1home/100 +1.01 (1.08) | ob1edist/100 -2.55 (0.23) | hpStart +0.070
+  kdDealtL  b1edist/100 -3.01 (0.86) | b1home/100 -0.46 (1.28) | ob1edist/100 +0.20 (0.28) | hpStart +0.131
+  kdTaken50 b1edist/100 +0.99 (0.58) | b1home/100 +1.67 (0.86) | ob1edist/100 -1.05 (0.19) | hpStart +0.018
+  kdTakenL  b1edist/100 +2.09 (1.36) | b1home/100 +6.54 (2.03) | ob1edist/100 -1.91 (0.44) | hpStart +0.255
+  tow2t     b1edist/100 +0.16 (0.15) | b1home/100 +1.35 (0.23) | ob1edist/100 -0.17 (0.05) | hpStart +0.004
+  tow25     b1edist/100 +0.03 (0.03) | b1home/100 -0.15 (0.05) | ob1edist/100 +0.03 (0.01) | hpStart -0.001
+  b1t       b1edist/100 +0.47 (0.11) | b1home/100 +1.43 (0.16) | ob1edist/100 -0.02 (0.04) | hpStart +0.000
+  logit won: const +19.454 (3.623), rating -0.257 (0.043), b1e100 -0.635 (0.143), b1h100 -0.700 (0.217), ob1e100 +0.072 (0.046), hpStart -0.005 (0.004)
+  v15   n=267: logit b1edist/100 -0.189 (0.160); dealt<50 -4.53 (0.77); dealt>=50 -3.29 (1.03)
+  v16   n=266: logit b1edist/100 -0.514 (0.161); dealt<50 -5.70 (0.87); dealt>=50 -2.64 (0.95)
+  seat0 n=277: logit b1edist/100 -0.245 (0.155); dealt<50 -6.83 (0.90); dealt>=50 -2.98 (0.98)
+  seat1 n=256: logit b1edist/100 -0.463 (0.166); dealt<50 -3.19 (0.68); dealt>=50 -2.89 (1.02)
+
+The opponents' side: their first barracks distance to our corner (per 100 units farther), controls rating, our b1edist:
+  kdTaken50 ob1edist/100 -1.08 (0.19)
+  kdTakenL  ob1edist/100 -2.10 (0.46)
+  kdDealt50 ob1edist/100 -2.59 (0.24)
+  kdDealtL  ob1edist/100 +0.18 (0.28)
+
+Races only: margin (our HP - theirs at 250) per 100 units of b1edist (controls rating, ob1edist, hpStart)
+  margin: b1edist/100 -3.89 (1.27), ob1edist/100 +0.05 (0.51), n=344

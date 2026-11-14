@@ -1,0 +1,21 @@
+              mean          size       
+grp         v11-14 v15-16 v11-14 v15-16
+latbin                                 
+(-1, 100]    0.748  0.759    258    166
+(100, 200]   0.617  0.608    248    181
+(200, 300]   0.551  0.545    167    101
+(300, 2000]  0.441  0.453    127     86
+               n    won  rating    fwd     edist
+latbin                                          
+(-1, 100]    424  0.752  19.352  0.232  1663.878
+(100, 200]   429  0.613  19.390  0.252  1626.053
+(200, 300]   268  0.549  19.268  0.206  1736.729
+(300, 2000]  213  0.446  18.979  0.182  1810.799
+
+v16: games 266, with a 2nd knight barracks 191, its turn median 98; releases 2051, before the 2nd barracks 0.78; releases with 2 barracks 0.19
+   releases from t50: 1185, dist mean 979, share > 1100 0.43; from the first barracks only 0.62
+   corr(first barracks lateral, first two towers' lateral) -0.01; towers' lateral by barracks lat bin: {Interval(-1, 100, closed='right'): 336.0, Interval(100, 200, closed='right'): 305.0, Interval(200, 300, closed='right'): 391.0, Interval(300, 2000, closed='right'): 280.0}
+
+v15: games 268, with a 2nd knight barracks 199, its turn median 95; releases 1984, before the 2nd barracks 0.78; releases with 2 barracks 0.19
+   releases from t50: 1117, dist mean 972, share > 1100 0.40; from the first barracks only 0.61
+   corr(first barracks lateral, first two towers' lateral) -0.01; towers' lateral by barracks lat bin: {Interval(-1, 100, closed='right'): 327.0, Interval(100, 200, closed='right'): 268.0, Interval(200, 300, closed='right'): 339.0, Interval(300, 2000, closed='right'): 297.0}

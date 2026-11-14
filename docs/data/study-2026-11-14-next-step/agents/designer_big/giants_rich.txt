@@ -1,0 +1,9 @@
+n 534 giants share 0.204 rich share 0.530 both 0.172; first giant on board median t 109
+               n  rating    won
+rich giants                    
+0.0  0.0     234  19.737  0.709
+     1.0      17  21.135  0.647
+1.0  0.0     191  20.246  0.634
+     1.0      92  20.969  0.348
+logit won ~ rating + giants + rich: giants -0.88 (0.24) rich -0.40 (0.20)
+  + interaction: giants +0.00 (0.54) rich -0.26 (0.22) gxr -1.12 (0.61)

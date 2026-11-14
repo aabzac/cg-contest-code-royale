@@ -1,0 +1,82 @@
+matrix: ../../../replays\study\replay-proxy-2026-11-14\matrix.csv
+rows 8208, scripts with all six bots 1368
+scripts by version: {'v11': 175, 'v12': 268, 'v13': 179, 'v14': 178, 'v15': 302, 'v16': 266}
+scripts shorter than 50 validated turns (a game over before turn 50): 57
+scripts validated short of the record: 0
+
+## V1 identity: each version on its own scripts
+v11: 175 scripts, line differences in 0, divergences 0, opponent queen moved 0; mean HP to knights on turns 0-49 11.06
+v12: 268 scripts, line differences in 0, divergences 0, opponent queen moved 0; mean HP to knights on turns 0-49 6.92
+v13: 179 scripts, line differences in 0, divergences 0, opponent queen moved 0; mean HP to knights on turns 0-49 7.23
+v14: 178 scripts, line differences in 0, divergences 0, opponent queen moved 0; mean HP to knights on turns 0-49 7.25
+v15: 302 scripts, line differences in 0, divergences 0, opponent queen moved 0; mean HP to knights on turns 0-49 8.15
+v16: 266 scripts, line differences in 0, divergences 0, opponent queen moved 0; mean HP to knights on turns 0-49 8.15
+v16: HP by turn 50 equal to the probe's in 266 of 266 scripts
+v15: HP by turn 50 equal to the probe's in 302 of 302 scripts
+V1: pass
+
+## V2 decay: the opponent diverges before turn H (share of scripts)
+v11 on v15+v16 scripts (568): t30 3.3 %, t50 11.3 %, t75 19.5 %, t100 32.4 %, t150 59.3 %; opponent queen moved t50 44.5 %, t100 69.2 %
+v12 on v15+v16 scripts (568): t30 0.5 %, t50 8.5 %, t75 16.0 %, t100 29.0 %, t150 56.3 %; opponent queen moved t50 29.2 %, t100 62.9 %
+
+v15 on v11+v12 scripts (443): t30 1.4 %, t50 9.0 %, t75 17.6 %, t100 30.0 %, t150 56.7 %; opponent queen moved t50 35.2 %, t100 66.4 %
+v16 on v11+v12 scripts (443): t30 1.4 %, t50 9.0 %, t75 18.3 %, t100 33.2 %, t150 61.2 %; opponent queen moved t50 35.7 %, t100 69.5 %
+
+v11 on the other versions scripts (1193): t30 2.3 %, t50 10.2 %, t75 17.5 %, t100 27.4 %, t150 51.3 %; opponent queen moved t50 41.2 %, t100 61.3 %
+v12 on the other versions scripts (1100): t30 0.6 %, t50 6.0 %, t75 12.6 %, t100 23.7 %, t150 48.6 %; opponent queen moved t50 22.3 %, t100 52.3 %
+v13 on the other versions scripts (1189): t30 0.6 %, t50 5.6 %, t75 10.8 %, t100 19.6 %, t150 45.5 %; opponent queen moved t50 20.6 %, t100 48.9 %
+v14 on the other versions scripts (1190): t30 0.6 %, t50 5.6 %, t75 10.5 %, t100 19.5 %, t150 43.7 %; opponent queen moved t50 20.6 %, t100 48.6 %
+v15 on the other versions scripts (1066): t30 0.7 %, t50 5.5 %, t75 12.3 %, t100 21.3 %, t150 43.8 %; opponent queen moved t50 23.1 %, t100 47.9 %
+v16 on the other versions scripts (1102): t30 0.6 %, t50 5.4 %, t75 12.5 %, t100 25.1 %, t150 48.3 %; opponent queen moved t50 22.7 %, t100 51.4 %
+
+H = 75 (the largest of 50/75/100 with both v11 and v12 under 20 % on v15+v16 scripts)
+v12 - v11 on turns 0-49, v15+v16 scripts: all -5.53 (-6.54..-4.52), n=568; undiverged by H -4.41 (-5.43..-3.40), n=429; gap +1.12 (bar: within 1.0)
+
+## V3 discrimination: v12 - v11, HP to knights on turns 0-49 (bar: <= -2.5, interval below 0)
+v11+v12 scripts: -4.63 (-5.57..-3.68), n=443
+v15+v16 scripts: -5.53 (-6.54..-4.52), n=568
+v11+v12+v13+v14+v15+v16 scripts: -5.03 (-5.63..-4.43), n=1368
+
+## V4 nulls: HP to knights on turns 0-49 (bar: within +-1.0)
+v15 - v14, all scripts: +0.15 (-0.12..+0.42), n=1368
+v16 - v15, all scripts: +0.00 (-0.00..+0.00), n=1368
+
+## The steps on every measure (all scripts; bot means and paired differences)
+bot means: kd 0-24; kd 25-49; kd 0-49; kd 50-99; kd 0-99; contact 0-49; contact 50-99; towers at 1st contact; 1st contact turn; HP after t50; dealt 0-49 (biased)
+  v11: 1.11; 11.53; 12.64; 4.10; 16.75; 13.19; 11.56; 1.58; 26.78; 49.44; 14.82
+  v12: 0.89; 6.72; 7.61; 4.75; 12.36; 11.66; 12.96; 1.68; 27.85; 54.47; 14.83
+  v13: 0.89; 6.48; 7.38; 2.72; 10.09; 11.33; 11.00; 1.67; 27.92; 54.71; 14.83
+  v14: 0.89; 6.46; 7.35; 2.30; 9.65; 11.36; 10.53; 1.67; 27.81; 54.74; 14.82
+  v15: 0.95; 6.55; 7.50; 2.12; 9.62; 11.70; 9.95; 1.68; 27.46; 54.59; 14.81
+  v16: 0.95; 6.55; 7.50; 2.25; 9.76; 11.75; 10.19; 1.67; 27.24; 54.59; 14.81
+v12 - v11: kd 0-24 -0.22 (-0.28..-0.17); kd 25-49 -4.81 (-5.40..-4.21); kd 0-49 -5.03 (-5.63..-4.43); kd 50-99 +0.64 (+0.32..+0.96); kd 0-99 -4.38 (-5.01..-3.76); contact 0-49 -1.54 (-1.71..-1.36); contact 50-99 +1.40 (+1.12..+1.68); towers at 1st contact +0.10 (+0.08..+0.12); 1st contact turn +1.07 (+0.75..+1.39); HP after t50 +5.04 (+4.44..+5.64); dealt 0-49 (biased) +0.01 (-0.07..+0.09)
+v13 - v12: kd 0-24 +0.00 (+0.00..+0.00); kd 25-49 -0.24 (-0.33..-0.15); kd 0-49 -0.24 (-0.33..-0.15); kd 50-99 -2.03 (-2.35..-1.71); kd 0-99 -2.27 (-2.60..-1.93); contact 0-49 -0.33 (-0.40..-0.26); contact 50-99 -1.95 (-2.19..-1.72); towers at 1st contact -0.01 (-0.01..+0.00); 1st contact turn +0.07 (-0.05..+0.19); HP after t50 +0.24 (+0.15..+0.33); dealt 0-49 (biased) -0.00 (-0.01..+0.01)
+v14 - v13: kd 0-24 +0.00 (+0.00..+0.00); kd 25-49 -0.02 (-0.07..+0.02); kd 0-49 -0.02 (-0.07..+0.02); kd 50-99 -0.42 (-0.61..-0.23); kd 0-99 -0.44 (-0.64..-0.25); contact 0-49 +0.03 (+0.01..+0.06); contact 50-99 -0.47 (-0.61..-0.32); towers at 1st contact -0.01 (-0.02..+0.01); 1st contact turn -0.11 (-0.53..+0.31); HP after t50 +0.02 (-0.02..+0.07); dealt 0-49 (biased) -0.00 (-0.00..+0.00)
+v15 - v14: kd 0-24 +0.06 (+0.03..+0.09); kd 25-49 +0.09 (-0.18..+0.35); kd 0-49 +0.15 (-0.12..+0.42); kd 50-99 -0.18 (-0.43..+0.07); kd 0-99 -0.03 (-0.43..+0.36); contact 0-49 +0.34 (+0.22..+0.45); contact 50-99 -0.58 (-0.81..-0.35); towers at 1st contact +0.01 (-0.01..+0.04); 1st contact turn -0.34 (-0.88..+0.20); HP after t50 -0.15 (-0.41..+0.12); dealt 0-49 (biased) -0.02 (-0.08..+0.05)
+v16 - v15: kd 0-24 +0.00 (+0.00..+0.00); kd 25-49 +0.00 (-0.00..+0.00); kd 0-49 +0.00 (-0.00..+0.00); kd 50-99 +0.13 (+0.05..+0.22); kd 0-99 +0.14 (+0.05..+0.22); contact 0-49 +0.05 (+0.03..+0.07); contact 50-99 +0.23 (+0.14..+0.33); towers at 1st contact -0.01 (-0.03..+0.00); 1st contact turn -0.22 (-0.55..+0.10); HP after t50 -0.00 (-0.00..+0.00); dealt 0-49 (biased) +0.00 (-0.00..+0.01)
+
+## The steps by script era (kd 0-49)
+v12 - v11: v11 scripts -4.83 (-6.41..-3.26), n=175; v12 scripts -4.49 (-5.67..-3.31), n=268; v13 scripts -4.96 (-6.60..-3.32), n=179; v14 scripts -4.48 (-6.08..-2.89), n=178; v15 scripts -3.91 (-5.03..-2.79), n=302; v16 scripts -7.38 (-9.09..-5.66), n=266
+v13 - v12: v11 scripts -0.01 (-0.17..+0.15), n=175; v12 scripts -0.22 (-0.42..-0.03), n=268; v13 scripts -0.39 (-0.70..-0.07), n=179; v14 scripts -0.20 (-0.39..-0.00), n=178; v15 scripts -0.27 (-0.47..-0.07), n=302; v16 scripts -0.29 (-0.50..-0.08), n=266
+v14 - v13: v11 scripts +0.03 (-0.05..+0.11), n=175; v12 scripts +0.06 (-0.05..+0.16), n=268; v13 scripts -0.09 (-0.23..+0.04), n=179; v14 scripts -0.02 (-0.09..+0.05), n=178; v15 scripts -0.10 (-0.22..+0.02), n=302; v16 scripts -0.01 (-0.10..+0.09), n=266
+v15 - v14: v11 scripts +0.23 (-0.68..+1.14), n=175; v12 scripts +0.09 (-0.41..+0.58), n=268; v13 scripts +0.39 (-0.23..+1.01), n=179; v14 scripts +0.15 (-0.51..+0.81), n=178; v15 scripts +0.27 (-0.31..+0.85), n=302; v16 scripts -0.15 (-0.85..+0.55), n=266
+v16 - v15: v11 scripts +0.01 (-0.01..+0.02), n=175; v12 scripts +0.00 (-0.00..+0.01), n=268; v13 scripts +0.00 (+0.00..+0.00), n=179; v14 scripts -0.01 (-0.02..+0.01), n=178; v15 scripts +0.00 (-0.00..+0.01), n=302; v16 scripts +0.00 (+0.00..+0.00), n=266
+
+## Information: the proxy's steps against the arena performance steps
+v12-v11: proxy kd 0-49 -5.03 HP (x -0.267 = +1.34 points), arena performance +3.48
+v13-v12: proxy kd 0-49 -0.24 HP (x -0.267 = +0.06 points), arena performance +1.48
+v14-v13: proxy kd 0-49 -0.02 HP (x -0.267 = +0.01 points), arena performance +0.50
+v15-v14: proxy kd 0-49 +0.15 HP (x -0.267 = -0.04 points), arena performance -0.26
+v16-v15: proxy kd 0-49 +0.00 HP (x -0.267 = -0.00 points), arena performance -0.06
+Pearson (proxy HP step, arena step): -0.92 on 5 steps (a negative value means saved HP goes with a rating gain)
+
+## Addendum: the V2 robustness check at each horizon (v12 - v11, kd 0-49, v15+v16 scripts) and the pre-divergence sums
+undiverged by t30: -5.30 (-6.31..-4.30), n=548; gap to all +0.23
+undiverged by t50: -4.55 (-5.52..-3.58), n=480; gap to all +0.99
+undiverged by t75: -4.41 (-5.43..-3.40), n=429; gap to all +1.12
+v12 - v11 on the turns before each run's divergence (kdClean 0-49), v15+v16 scripts: -4.50 (-5.40..-3.60), n=568
+v11's HP to knights on turns 0-49 where v11 diverges before t75: 17.18 (n=111), elsewhere 13.16
+... v16's own (the record) on the same scripts: 7.50 and 8.31
+
+## Information: kd 0-99 steps against the arena steps (75-99 lies past H = 75)
+v12-v11 -4.38, v13-v12 -2.27, v14-v13 -0.44, v15-v14 -0.03, v16-v15 +0.14; Pearson -0.99

@@ -1,0 +1,24 @@
+lead & clear turns: 6235 per game 11.7
+our T, B, income means: 3.94 1.37 2.24; share with T>=4 and B<2 (second barracks wanted): 0.31
+commands (cmd:what:touchKind):
+act
+B:TOWER:T              0.298
+M:move:T               0.141
+B:MINE:T               0.109
+M:move:N               0.095
+B:MINE:N               0.095
+B:TOWER:N              0.045
+B:BARRACKS-KNIGHT:T    0.032
+B:MINE:F               0.031
+B:MINE:M               0.026
+B:BARRACKS-KNIGHT:N    0.026
+B:MINE:B               0.022
+M:move:B               0.022
+targetKind:
+targetKind
+F    0.439
+T    0.277
+N    0.266
+M    0.018
+top-ups on touch: 27% of lead-clear turns; touched tower HP median 580, share >=700 0.13
+covered free gold site exists: 90%, nearest covered free (median) 280

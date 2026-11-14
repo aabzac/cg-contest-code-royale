@@ -1,0 +1,54 @@
+C:\Users\garus\AppData\Local\Temp\claude\9a709b8efab3955c\bc353a4f-2e34-46cf-b5b6-ea474edede66\scratchpad\wf\econ_army\legend.py:7: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["win"] = (f["rank"] < f["oppRank"]).astype(int)
+C:\Users\garus\AppData\Local\Temp\claude\9a709b8efab3955c\bc353a4f-2e34-46cf-b5b6-ea474edede66\scratchpad\wf\econ_army\legend.py:7: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["win"] = (f["rank"] < f["oppRank"]).astype(int)
+== features-legend.csv: 176 rows (88 games), turns mean 166, races (turns>=250) 27%
+               loser  winner
+inc_25          4.38    4.93
+inc_50          5.67    8.20
+inc_75          5.75    9.51
+inc_100         4.40    9.23
+inc_150         4.34    7.15
+inc_200         5.52    4.78
+mines_100       2.21    4.33
+towers_100      4.21    3.57
+bk_100          1.33    2.01
+gold_100       87.49  121.44
+minesBuilt      5.57    7.60
+mineUpgrades    7.00   10.22
+trainK          9.76   14.14
+trainG          0.19    0.23
+trainA          0.00    0.00
+firstBarracks  10.30   13.32
+firstMine       1.80    1.40
+firstTower     15.83   17.40
+towerTopUps    39.22   36.99
+meanGold       83.47  109.46
+  opening (first three builds) shares, top 6: {'M M BK': 0.472, 'M M M': 0.188, 'M BK T': 0.142, 'BK M M': 0.074, 'M BK M': 0.057, 'BK M T': 0.034}
+  games with any giant training: 10% of rows; win rate of those rows 39%
+  rows with income at t100 >= 6: 49%
+== features-cg2-gold.csv: 84 rows (42 games), turns mean 179, races (turns>=250) 43%
+               loser  winner
+inc_25          3.78    4.71
+inc_50          4.03    5.82
+inc_75          4.35    7.08
+inc_100         4.41    7.21
+inc_150         3.46    5.46
+inc_200         4.27    4.68
+mines_100       2.35    3.26
+towers_100      3.74    4.12
+bk_100          1.03    1.21
+gold_100       88.53   86.47
+minesBuilt      5.43    5.90
+mineUpgrades    7.31    8.93
+trainK          8.57   11.62
+trainG          0.05    0.24
+trainA          0.00    0.02
+firstBarracks  16.60   10.45
+firstMine       2.07    1.88
+firstTower     16.07   22.62
+towerTopUps    38.88   50.05
+meanGold       81.87   83.89
+  opening (first three builds) shares, top 6: {'M M BK': 0.481, 'M M M': 0.136, 'BK M M': 0.086, 'M BK T': 0.086, 'M BK M': 0.037, 'M T T': 0.037}
+  games with any giant training: 12% of rows; win rate of those rows 80%
+  rows with income at t100 >= 6: 33%

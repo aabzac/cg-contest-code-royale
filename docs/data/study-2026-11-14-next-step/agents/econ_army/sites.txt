@@ -1,0 +1,12 @@
+site position check vs probe events: 14867 built events, exact 100.0%, mean |dx|+|dy| 0.00, max 0.0
+rule reproduction (first barracks = free site nearest the queen-home midpoint, the turn after the 2nd mine): 530 / 535
+
+n=535 games. Actual first barracks: distance to enemy corner 1691, from home 532, queen walk from her spot after mine 2: 241 (queen 389 from home)
+alternatives (means; delta vs actual; share of games where the site differs):
+  F30   edist 1497 (-193, q25 -266 q75 -93) | homeDist 677 (+145) | queen walk 349 (+108 = +1.8 turns at 60) | differs in 88%
+  F35   edist 1410 (-281, q25 -337 q75 -224) | homeDist 760 (+229) | queen walk 413 (+172 = +2.9 turns at 60) | differs in 99%
+  F40   edist 1285 (-405, q25 -493 q75 -285) | homeDist 883 (+352) | queen walk 538 (+297 = +4.9 turns at 60) | differs in 100%
+  X0    edist 1656 (-35, q25 +0 q75 +0) | homeDist 553 (+22) | queen walk 233 (-8 = -0.1 turns at 60) | differs in 17%
+  X60   edist 1632 (-59, q25 -63 q75 +0) | homeDist 575 (+43) | queen walk 241 (+0 = +0.0 turns at 60) | differs in 29%
+  X120  edist 1563 (-128, q25 -225 q75 +0) | homeDist 637 (+105) | queen walk 285 (+44 = +0.7 turns at 60) | differs in 62%
+  X180  edist 1495 (-196, q25 -267 q75 -82) | homeDist 701 (+169) | queen walk 348 (+107 = +1.8 turns at 60) | differs in 92%

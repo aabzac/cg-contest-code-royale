@@ -1,0 +1,74 @@
+games with our BK and a K release: 568
+our first BK fwd: mean 0.225 median 0.228 q10 0.172 q90 0.267 max 0.306; >=0.27 8.5%  >=0.30 0.4%
+our first BK: turn median 8.0, homeDist mean 531, enemy-corner dist mean 1691, lateral off-diagonal mean 174
+first release: turn median 9.0 mean 9.3, dist to enemy queen mean 1210, damage mean 14.43, enemy towers at release mean 0.09
+releases (nearest-barracks fwd) from the first BK's site: 80.9% of all (4307), 66.6% from t50 (2464)
+
+== correlation of our BK fwd with map/other features ==
+n 525
+  corr(fwd, 2nd mine fwd  ) -0.33
+  corr(fwd, 1st mine fwd  ) +0.57
+  corr(fwd, 1st tower fwd ) -0.23
+  corr(fwd, 2nd tower turn) +0.13
+  corr(fwd, BK turn       ) +0.10
+  corr(fwd, opp BK fwd    ) +0.04
+  corr(fwd, opp rating    ) +0.00
+  corr(fwd, hp0           ) +0.03
+  corr(fwd, our inc t100  ) -0.05
+  corr(fwd, opp inc t100  ) -0.05
+  corr(fwd, home          ) +0.71
+  corr(fwd, edist         ) -0.99
+  corr(fwd, lateral       ) -0.52
+  corr(fwd, taken50       ) +0.01
+  corr(fwd, dealt50       ) +0.32
+  corr(fwd, rel dist      ) -0.66
+  corr(fwd, rel dmg       ) +0.32
+  corr(fwd, relET         ) -0.02
+
+== quartiles of our first BK fwd ==
+ Q1 n 142 fwd 0.177 home  502 edist 1811 lat 314 | bk t 8.6 rel t 9.6 d 1346 dmg  9.37 eTow 0.11 | dealt50  9.49 taken50  8.78 dealtL  8.54 takenL 11.72 | won 0.489 rating 20.35 oBKfwd 0.323 hp0 63
+ Q2 n 142 fwd 0.215 home  486 edist 1706 lat 112 | bk t 7.5 rel t 8.5 d 1212 dmg 12.32 eTow 0.07 | dealt50 12.66 taken50  7.76 dealtL 11.04 takenL 10.65 | won 0.616 rating 20.75 oBKfwd 0.319 hp0 63
+ Q3 n 142 fwd 0.239 home  537 edist 1653 lat 129 | bk t 8.2 rel t 9.2 d 1169 dmg 16.37 eTow 0.09 | dealt50 16.66 taken50  8.26 dealtL 11.09 takenL 13.08 | won 0.577 rating 20.52 oBKfwd 0.321 hp0 59
+ Q4 n 142 fwd 0.267 home  597 edist 1595 lat 143 | bk t 8.8 rel t 9.8 d 1112 dmg 19.68 eTow 0.09 | dealt50 19.97 taken50  7.79 dealtL 14.51 takenL 13.04 | won 0.680 rating 20.17 oBKfwd 0.328 hp0 65
+
+== fwd bins ==
+ [0.00,0.19) n 104 won 0.442 rating 20.38 rel d 1360 dmg  8.72 dealt50  8.82 taken50  9.48
+ [0.19,0.21) n  77 won 0.617 rating 20.41 rel d 1280 dmg 10.31 dealt50 10.55 taken50  7.47
+ [0.21,0.23) n 114 won 0.601 rating 20.82 rel d 1191 dmg 13.29 dealt50 13.64 taken50  7.87
+ [0.23,0.25) n 121 won 0.595 rating 20.50 rel d 1173 dmg 16.36 dealt50 16.65 taken50  8.37
+ [0.25,0.27) n 104 won 0.702 rating 20.12 rel d 1146 dmg 17.04 dealt50 17.37 taken50  6.62
+ [0.27,0.40) n  48 won 0.594 rating 20.38 rel d 1046 dmg 25.65 dealt50 25.90 taken50  9.77
+
+== win logit models (n=561 decisive) ==
+M1 rating+fwd/0.05:    rating -0.289 (0.039)  fwd05 +0.397 (0.134)
+M2 +oppBKfwd+hp0+seat+ver (n=560): rating -0.282 (0.040)  fwd05 +0.401 (0.135)  oBK05 -0.071 (0.047)  hp0/10 -0.061 (0.040)  seat -0.299 (0.186)  v16 -0.071 (0.187)
+M3 +home/100 (along vs across): rating -0.309 (0.040)  fwd05 -0.034 (0.162)  lat100 -0.497 (0.105)
+M4 mediation +dealt50/10: rating -0.284 (0.040)  fwd05 +0.338 (0.142)  dealt50/10 +0.098 (0.076)
+M5 mediation +dealt50+taken50+dealtL+takenL (/10): rating -0.207 (0.056)  fwd05 +0.066 (0.199)  d50 +1.023 (0.152)  t50 -1.585 (0.188)  dL +1.185 (0.180)  tL -1.515 (0.168)
+M6 mediation +first release dmg/10: rating -0.284 (0.040)  fwd05 +0.337 (0.142)  reldmg/10 +0.102 (0.077)
+M1 v15 (n=298): rating -0.251 (0.045)  fwd05 +0.212 (0.186)
+M1 v16 (n=263): rating -0.388 (0.079)  fwd05 +0.601 (0.198)
+   M1 v15 upload 1 (n=89): rating -0.301 (0.133)  fwd05 +0.816 (0.382)
+   M1 v15 upload 2 (n=88): rating -0.178 (0.099)  fwd05 -0.303 (0.351)
+   M1 v15 upload 3 (n=121): rating -0.533 (0.121)  fwd05 +0.330 (0.294)
+   M1 v16 upload 1 (n=88): rating -0.361 (0.113)  fwd05 +0.554 (0.386)
+   M1 v16 upload 2 (n=88): rating -0.551 (0.156)  fwd05 +0.980 (0.383)
+   M1 v16 upload 3 (n=87): rating -0.363 (0.174)  fwd05 +0.486 (0.309)
+M1 rating<20 (n=195): rating -0.091 (0.089)  fwd05 +0.624 (0.254)
+M1 20-22 (n=211): rating -0.722 (0.277)  fwd05 +0.365 (0.213)
+M1 22+ (n=155): rating -0.373 (0.155)  fwd05 +0.265 (0.242)
+
+== OLS mechanism ==
+first release dmg ~ fwd05: fwd05 +6.29 (0.75)
+first release dist ~ fwd05: fwd05 -131.08 (6.21)
+first release dmg ~ fwd05 + reld/100 + relET: fwd05 +5.30 (0.98)  reld100 -0.67 (0.50)  relET -7.33 (1.62)
+first release dmg ~ edist/100 + home/100: edist100 -4.10 (0.78)  home100 +2.43 (1.15)
+dealt50 ~ fwd05: fwd05 +6.37 (0.76)
+taken50 ~ fwd05: fwd05 -0.30 (0.56)
+dealtL ~ fwd05: fwd05 +3.25 (0.73)
+takenL ~ fwd05: fwd05 +1.43 (1.22)
+rel turn ~ fwd05: fwd05 +0.28 (0.11)
+2nd tower turn ~ home/100: home100 +1.19 (0.19) n 568 mean t2 24.1
+2nd tower turn ~ fwd05: fwd05 +0.55 (0.15)
+our income t100 ~ fwd05: fwd05 -0.10 (0.09)
+BK fwd ~ 2nd mine fwd: m2fwd -0.40 (0.05)  mean 2nd mine fwd 0.187

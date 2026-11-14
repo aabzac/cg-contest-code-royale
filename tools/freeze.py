@@ -270,16 +270,22 @@ def main_bot_test(text, version, prev, old_values, description, block):
         + '        assertSamePlay("current", "%s", new long[]{%s});' % (version, seeds) + nl + "    }" + nl + text[end:]
 
 
-def factory_test(text, version, prev, changes, old_values, prev_params):
-    """The chain: the previous snapshot restricted to the live fields, with the changed values, is the new snapshot (a changed
-    key the previous snapshot lacks gets its old value through restricted's third argument); the live defaults are the new
-    snapshot; the version joins the list of versions with their own Params class."""
+def factory_test(text, version, prev, changes, old_values, prev_params, live_fields=()):
+    """The chain: the previous snapshot restricted to the live fields, with the changed values, is the new snapshot (every
+    live key the previous snapshot lacks gets its value from before the freeze through restricted's third argument: a
+    changed key its old value, a key added since and left as it is (2026-11-14, KITE_SIM's weights) its default); the live
+    defaults are the new snapshot; the version joins the list of versions with their own Params class."""
     nl = nl_of(text)
     pat = re.compile(r'^(\s*)assertEquals\((?:(?!assertEquals\()[\s\S])*?"the live defaults are %s\'s until the next champion"\);\r?\n' % prev, re.M)
     ms = pat.findall(text)
     check(len(ms) == 1, "BotFactoryTest: the live-defaults assertion of %s found %d times" % (prev, len(ms)))
     prev_keys = {kv.split("=")[0] for kv in prev_params.split(",")}
-    missing = ", ".join('"%s", "%s"' % (k, old_values[k]) for k, v in changes if k not in prev_keys)
+    keys = [k for k, v in changes if k not in prev_keys]
+    keys += [k for k, v in live_fields if k not in prev_keys and k not in keys]
+    check(len(keys) <= 10, "BotFactoryTest: %d keys the previous snapshot lacks, more than Map.of takes" % len(keys))
+    before = dict(live_fields)
+    before.update(old_values)
+    missing = ", ".join('"%s", "%s"' % (k, before[k]) for k in keys)
     chain = ('        assertEquals(restricted(BotFactory.params("%s"), new cr.bot.current.Params().toString(), java.util.Map.of(%s))%s, BotFactory.params("%s"));'
              % (prev, missing, "".join('.replace("%s=%s", "%s=%s")' % (k, old_values[k], k, v) for k, v in changes), version)) + nl \
         + '        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("%s"), "the live defaults are %s\'s until the next champion");' % (version, version) + nl
@@ -336,7 +342,9 @@ class Freeze:
         print("== %s" % name, flush=True)
 
     def gradle(self, *task_args, cwd=None):
-        cmd = (["cmd", "/c", "gradlew.bat"] if WIN else ["./gradlew"]) + ["-q"] + list(task_args)
+        # The wrapper by its absolute path: with NoDefaultCurrentDirectoryInExePath set (as agent shells set it) cmd does not
+        # look in the current directory, and the first live freeze (v17, 2026-11-14) stopped on that.
+        cmd = (["cmd", "/c", os.path.join(cwd or ROOT, "gradlew.bat")] if WIN else [os.path.join(cwd or ROOT, "gradlew")]) + ["-q"] + list(task_args)
         return subprocess.run(cmd, cwd=cwd or ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
     def git(self, *args, cwd=None):
@@ -366,7 +374,7 @@ class Freeze:
         t["visualizer_md"] = visualizer_md(t["visualizer_md"], v, p)
         t["project_md"] = project_md(t["project_md"], v, p)
         t["main_bot_test"] = main_bot_test(t["main_bot_test"], v, p, old, a.description, a.block)
-        t["factory_test"] = factory_test(t["factory_test"], v, p, self.changes, old, prev_params[0][len("PARAMS="):])
+        t["factory_test"] = factory_test(t["factory_test"], v, p, self.changes, old, prev_params[0][len("PARAMS="):], fields(t["params"]))
         self.texts = {k: t[k] for k in ("params", "factory", "local_games", "local_games_test", "local_js", "visualizer_md", "project_md", "main_bot_test", "factory_test")}
         # files that change (unchanged ones are dropped)
         self.texts = {k: s for k, s in self.texts.items() if s != read(FILES[k])}

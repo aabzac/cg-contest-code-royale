@@ -43,6 +43,15 @@ tasks.register('cgAttribute', JavaExec) {
     args prop('replays', ''), prop('bot', 'submit'), prop('agent', '')
 }
 
+// The arena replay proxy (cr.tools.CgCounter, docs/data/study-2026-11-14-replay-proxy/): each bot plays our seat of every
+// recorded game against the opponent's recorded lines. -Pout=<csv> -Pbots=v11,v12,current?K=v;K2=v [-Pwho=aabzac] [-Pthreads=8]
+// -Preplays="<dirs or files, space-separated>" (from Git Bash, relative paths: MSYS rewrites absolute Windows paths)
+tasks.register('cgCounter', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'cr.tools.CgCounter'
+    args([prop('out', 'build/counter.csv'), prop('bots', 'current'), prop('who', 'aabzac'), prop('threads', '8')] + prop('replays', '').split(' ').toList())
+}
+
 // One reproducible match: -Pbot0=current -Pbot1=v00 -Pseed=1 -Pprint=0 [-Pout=build/replays/local/s1.json]
 tasks.register('run', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath

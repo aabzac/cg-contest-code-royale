@@ -1,0 +1,4 @@
+n=567 logit won ~ rating -0.279 (0.042) + dealt50 +0.0258 (0.0079) + taken50 -0.0907 (0.0123)
+rating points per HP at scale 2.894: dealt +0.075, taken -0.262
+  so +10 HP dealt by t50 ~ +0.75 points; -4.5 HP taken (v12 size) ~ +1.18 points
+logit won ~ rating + margin50 +0.0446 (0.0072) -> +0.129 points per HP of margin
