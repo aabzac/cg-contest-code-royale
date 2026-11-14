@@ -163,6 +163,16 @@ for the earlier reports. The alternative, R1 beside R0 as G6 at one more 2000-ma
   missed by 0.2 and 0.6 HP; against v15's own games the arm is within 17 %.
 - PV6 lapses as PV1 does.
 
+**The freeze and the final evaluation since 2026-11-14 (the user's decision, after v16's freeze took 43 minutes):**
+- the final evaluation runs only when several arms were screened on one block (the screen's S is otherwise the
+  evaluation and gives the upload recommendation); the replication rule above stays;
+- a freeze is one command, `tools/freeze.py` (the copy, the snapshot, the factory and lists, the version-chain tests,
+  the targeted tests, the identity on 100 maps, `submit`, a 30-map `procCheck` against one opponent, `playsAs`, the
+  kept copy, a DEVLOG entry and STATUS lines, the commit after a clean export rebuilt the artifact, the fast-forward
+  of master); the full test suite runs once, in the main checkout after the merge, without holding the paste;
+- at a freeze the records are the DEVLOG entry and STATUS; BOTS' version row and the architecture page follow when
+  the version is selected by P1 (`.ai/project.md`, the records row).
+
 ## Seeds
 
 The map is `MapGen.generate(seed)`: `java.util.Random(seed)`, validated against CG maps. Each map is
@@ -174,7 +184,7 @@ block's use; a used block becomes development data. Since PV3 (2026-11-05) a blo
 | --- | --- | --- |
 | development | every seed below 200000, the blocks used so far, the fixtures; strided series 1 + 397 k (k < 500) cover all starting HPs | free reuse, exploratory evidence |
 | screen (PV3) | block k: 1000000000 + 1000000 k + 397 i, i < 2000 | one fresh block per candidate: in-process series play all 2000 maps, process opponents the first 500 (the same base and stride) |
-| final evaluation (PV3) | block k: 2000000000 + 1000000 k + 397 i, i < 2000 | once per upload candidate |
+| final evaluation (PV3) | block k: 2000000000 + 1000000 k + 397 i, i < 2000 | once per upload candidate whose screen block judged several arms (since 2026-11-14; otherwise the screen is the evaluation) |
 | screen, evaluation (closed by PV3) | 200000 + 2000 k .. + 1999 and 400000 + 2000 k .. + 1999 | none: consecutive seeds; the verdicts on them stand |
 
 ## Metric
@@ -201,8 +211,10 @@ block's use; a used block becomes development data. Since PV3 (2026-11-05) a blo
 - **Replication** is needed only when several arms were screened on one block: the chosen arm repeats
   G0-G4 on a new screen block.
 - A candidate that passes becomes the local champion.
-- **Upload recommendation**: when the local champion passes G0-G5 against the selected version on a fresh
-  final-evaluation block, with S ≥ 0.60. The user decides whether to upload. The upload then follows the
+- **Upload recommendation**: when the local champion passes G0-G5 against the selected version with S ≥ 0.60: on
+  a fresh final-evaluation block when several arms were screened on one block, otherwise on the screen itself
+  (2026-11-14, the user's decision: v12-v16's evaluations repeated their screens within 0.01, and a single arm on
+  the screen block carries no selection bias). The user decides whether to upload. The upload then follows the
   artifact checks and P1.
 
 ## Targeted fix

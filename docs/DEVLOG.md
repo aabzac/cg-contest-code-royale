@@ -5028,3 +5028,67 @@ The user's "Да, влей" (to the question whether to merge the branch into ma
 Records: STATUS (merged; the live entry and the upload under way), SUMMARY, PLAN (the flag retirement now also unblocks
 `submit -Pparams` and the attribution test's artifact part). Committed on the branch (`git log`); master's fast-forward to
 it after the placement.
+
+## 2026-11-14 — P2 amended: the final evaluation only after a multi-arm screen; the freeze in one command; the records at a freeze
+
+The user asked why v16's freeze took 43 minutes and accepted the three proposals ("Принимаю все три пункта, делай").
+- **What the 43 minutes were** (from the file and log times): the code of the freeze with its tests 4 min, the identity
+  40 s, the final evaluation 7.5 min, the artifact with both procCheck series 6.5 min, the records with the architecture
+  page about 8 min, the commit with the clean-export check 4.5 min, the merge seconds and its checks 4 min, and about
+  12 min of incidents (the laptop's sleep inside procCheck, a test of mine assuming the old default, the records'
+  script stopping on the DEVLOG's mixed line endings, the attribution test failing in master).
+- **P2 amendment** (`.ai/project.md`: the evaluation pool's bullet, the "Проверка против выбранной версии" row;
+  `docs/local-screen.md`: the pools table, the upload recommendation, a dated paragraph after PV6): the final
+  evaluation on a fresh block is needed only when several arms were screened on one block; with one arm the screen is
+  the evaluation and gives the upload recommendation. The reason recorded: v12-v16's evaluations repeated their screens
+  within 0.01 (0.565/0.572, 0.596/0.596, 0.547/0.553, 0.543/0.551, 0.541/0.538), and a single arm on the screen block
+  carries no selection bias. The replication rule for multi-arm blocks stays.
+- **The records at a freeze** (`.ai/project.md`, the records row): the DEVLOG entry and STATUS's lines, written by the
+  tool; BOTS' version row and the architecture page follow the selection by P1, so a rolled-back version costs no page.
+- **`tools/freeze.py`** (new; its row in `.ai/project.md`): one command `python -B -I tools/freeze.py vNN "K=v,..."
+  "<description>" --block K [--ru ...] [--experiment ...] [--screen ...] [--opp v01 --games 30] [--no-commit]
+  [--no-merge] [--dry-run]`. Steps, each timed: the defaults in `Params`; the copy `cr.bot.vNN` (the package, the class
+  name, a generated frozen header, `name()`, `queenSteps()` left out) with the planners; `versions/vNN.properties` from
+  the previous snapshot; `BotFactory`; `LocalGames` with the visualizer's fallback and docs and the version ranges of
+  `.ai/project.md`; the version-chain tests (the old values appended to every older parameter string, a constant for the
+  previous version, its defaults test renamed, a new `withDefaultsCurrentPlaysAsVNN` on the fixture seeds and the screen
+  block's first maps, the chain and the live defaults in `BotFactoryTest`, `LocalGamesTest`); the targeted tests (a test
+  that pins an older default stops the run and is named: the human pins the new field, as every freeze did); the
+  identity of `current` against the copy on 100 maps; `submit`, a 30-map `procCheck` against one opponent, `playsAs`,
+  the kept copy in the main checkout's `artifacts/`; the DEVLOG entry and STATUS's champion lines; `git add -A` with
+  stray `__pycache__` dropped, the clean export of the staged tree rebuilt into the same artifact bytes, the commit; the
+  fast-forward of master when the main checkout's tracked files are clean. The full test suite is left to one run in
+  the main checkout after the merge. Expected: 5-7 minutes to a pasteable file instead of 43.
+  - Tests `tools/tests/test_freeze.py` (9): the text transformations on fixtures shaped like the real files, in LF and
+    CRLF, and the anchors' refusals; the tools' suite is 80 tests, OK.
+  - A dry run on this repository for a hypothetical v17 (`DEAD_HP=790`, block 10) found every anchor and listed the ten
+    files it would change and the four it would add (GreedyBot 825 lines, RoutePlanner 272, ApproachPlanner 151, the
+    snapshot), writing nothing.
+  - Not automated: the pins in `StrategyParamsTest` (named by the run), the experiment's README, SUMMARY and PLAN (the
+    human's), the arena records (the tool `arena.py`).
+- Records: PLAN (the three items), SUMMARY (a decision entry), STATUS (the Date line's policy pointer),
+  `.ai/project.md` with `AGENTS.md` and the lock (`sync`).
+
+## 2026-11-14 — v16 upload 1 in Gold: 20.94, rank 33/349; P1 needs the second upload
+
+The user pasted v16's artifact (`5fe1d7c2`) about 02:16, right after the merge; `tools/arena.py follow v16 --selected
+v15` ran in the main checkout (its log: `replays/arena/v16/gold/upload-01/checks/arena.log`).
+- **The follow:** the first leaderboard and battle snapshots at 02:14:51; the rest of v15 upload 3's games saved first
+  (its manifest 90 → 124 games, 61 won); agent 6881398 (submission 41711041) registered at 02:17:21 at 0 % once the
+  first finished games showed build `0e8c725c`; snapshots to the first complete one at 03:11:21 (the leaderboard's
+  update time 03:10:08); the games fetched (90, every marker `0e8c725c`), `cgAttribute` against the kept copy SAME 90/90
+  (18,113 turns), the registry's entry written with the placement and the attribution, done 03:11:49.
+- **The placement:** 20.94, local rank 33/349 (global 155), `eligibleForPromotion` false. 90 games, 54 won (60.0 %;
+  seat 0 31 of 48, seat 1 23 of 42); opponents' median 20.95 over 59 players (below 17: 12 of 16; 17-20: 17 of 20; 20-22:
+  21 of 42; 22 and up: 3 of 11). 51 games at turn 250 (35 won; the 16 lost races by 2-49 HP, 9 within 10); 39 before it
+  (19 kills, 20 deaths: 22 % of the games, v15's placements 14, 14 and 21 %). The referee removed the opponent in
+  921353537 (Snowbart, turn 0). No equal score, no boss game.
+- **P1 against v15, one placement:** 20.94 against v15's mean 22.23, −1.29 against −M −2.46; the early-rollback line
+  17.30 is far. Performance 21.16 ± 0.69 against v15's 21.90 ± 0.39 at Gold's scale refitted at 2.97 on thirteen uploads (3.12 on
+  twelve; v15 upload 3's later games and this upload move the fit). The tool's verdict: upload the candidate again; v15
+  stays the selected version. Gold's own M stays 2.12 on 7 df; the verdicts keep Bronze's 2.46.
+- **Not touched by this session while the tool ran:** the main checkout's working tree; its data files (the registry,
+  the two manifests, the placement snapshot) were copied byte for byte into the worktree for the records, as before.
+- Records: `docs/arena-uploads.md` (the fourteenth candidate's section), BOTS (the Uploads row, the artifact's row),
+  STATUS (the arena entry, the candidate under P1, the champion's line), SUMMARY (Сейчас, an entry), PLAN. The main
+  checkout's copies of the data files are dropped once the branch is committed and master fast-forwarded.

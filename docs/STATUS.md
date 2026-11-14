@@ -19,7 +19,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   unrepresented, and candidates that depend on them are judged by the arena (`docs/local-screen.md`, PV3).
   **PV4** (2026-11-06, the user's decision) adds the rival R0 as gate G5 (spec `rival`). P2's gates are
   G0-G5, kept for Gold by PV5 (2026-11-07); **PV6** (2026-11-14, the user's decision) puts the rival R1 (`rival1`) in
-  R0's place as G5.
+  R0's place as G5. Since 2026-11-14 (the user's decision) the final evaluation runs only when several arms were screened on one block, a freeze is one command (`tools/freeze.py`), and BOTS' version row and the architecture page follow the selection by P1.
 - Next step (2026-11-13, the user's "Да, начинай R1" on the proposal of that day: the economy from the queen's dead
   turns, judged by a rival with a forward barracks): **R1 = `rival?BARRACKS_FORWARD=35`** built and calibrated
   (`docs/data/exp-2026-11-13-rival-forward/`): R0's ladder with the knight barracks 35 % of the way to the enemy's
@@ -51,9 +51,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   limit: the retired flags must leave the artifact before the next change; build `0e8c725c`, config `e3473d7f`; a second build the
   same bytes; kept copy `artifacts/5fe1d7c2/Player.java`), procCheck 200/200 against `boss` and, on the quiet repeat, against v01
   (the first run lost one game to the laptop's sleep at 01:53, Kernel-Power 42/506), later turns at most 8.7 ms; it plays as v16
-  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). **v16 upload 1 is under way** (the user's paste
-  of 2026-11-14 02:16; `tools/arena.py follow v16 --selected v15` registered agent 6881398 at 02:16:53, every game so far
-  with the marker `0e8c725c`; its placement goes into BOTS and `docs/arena-uploads.md` when complete). The code and records are
+  and is told from each of the other 16 versions (`docs/BOTS.md`, Artifacts). **v16 upload 1: 20.94, rank 33/349** (the user's paste
+  of 2026-11-14 02:16; `tools/arena.py follow v16 --selected v15` registered agent 6881398 at 02:16:53, every game
+  with the marker `0e8c725c`; the second upload is the user's; `docs/arena-uploads.md`). The code and records are
   committed (02365d5, 7701f6f) and merged into master on 2026-11-14 (a fast-forward; `./gradlew submit` there rebuilds the artifact byte for byte). The next P2 candidates are screened against v16.
 - Previous local champion: v15 (2026-11-11 to 2026-11-14) = v14 with the ladder's tower sites chosen beside the towers that
   stand (SITE_NEAR=50: from the second tower on, the free site with the smallest distance to the ladder's point plus
@@ -208,9 +208,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   `docs/BOTS.md`, Artifacts). The rollback artifact for the next candidate is `13b3ec0c`. Previous: v04 (the
   `route` configuration, artifact `da914c4c…`), selected 2026-11-02 to 2026-11-03; v03, 2026-10-30 to 2026-11-02.
 - Arena entry: `aabzac`, agent 6881398 = **v16 upload 1**, **Gold**, pasted 2026-11-14 about 02:16 local (the artifact
-  `5fe1d7c2`; `tools/arena.py follow v16 --selected v15` registered it at 02:16:53, submission 41711041): **the placement is
-  in progress** (14 % at 02:20, 14 games, 11 won, every marker `0e8c725c`); its score, rank and P1 verdict against v15
-  follow when complete. It replaced agent 6873629 = v15 upload 3, whose remaining games the tool saved (124 in its manifest).
+  `5fe1d7c2`; `tools/arena.py follow v16 --selected v15` registered it at 02:16:53, submission 41711041): **the placement completed at 03:11:21: score 20.94, local rank 33/349 (global 155)**, `eligibleForPromotion` false; 90 games, 54 wins (seat 0 31 of 48, seat 1 23 of 42), opponents' median 20.95, 20 deaths and 16 lost races; every game identical to the artifact (`cgAttribute` SAME 90/90, marker `0e8c725c` in all); performance 21.16 ± 0.69 at Gold's refitted scale 2.97. P1 against v15 needs the second upload (below). It replaced agent 6873629 = v15 upload 3, whose remaining games the tool saved (124 in its manifest).
 - Previous arena entry: agent 6873629 = **v15 upload 3**, **Gold**, pasted 2026-11-11 20:03 local: the artifact
   `7a5b28c4` a third time (the paste's file is not recorded; `tools/arena.py follow v15 --selected v14` was started
   after it and found the agent by the build marker). It was the arena entry until 2026-11-14 02:16; the selected version is still v15 until P1 judges v16.
@@ -258,6 +256,10 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - v09's screen (P2, 2026-11-05, `current?LATE_HOLD=200` before the freeze): S 0.5269 (CI 0.5208-0.5329)
   against v08, Δ 0.0000 against `boss`, Δ +0.0146 against `field`, G0 by quiet repeats (`-Pthreads=2` for the
   in-process repeats on this laptop's hybrid cores), G3 skipped. S < 0.60, so no upload recommendation.
+- Candidate under P1 (2026-11-14): **v16**. Upload 1 (agent 6881398): placement 20.94, rank 33/349, against v15's Gold mean 22.23:
+  −1.29 against −M −2.46 and far above the early-rollback line 17.30 (22.23 − 2M); performance 21.16 ± 0.69 against v15's 21.90 ± 0.39 at
+  Gold's scale refitted at 2.97 on thirteen uploads (v15 upload 3's manifest now holds 124 games). One placement: the tool's
+  verdict is "upload the candidate again"; v15 stays the selected version until the second upload, the user's (`docs/arena-uploads.md`).
 - Candidate judged under P1 (2026-11-07): v11. Placements 20.80 and 21.74 (mean 21.27, SD 0.66) against v10's 20.35;
   performance 22.02 ± 0.77 against 21.04 ± 0.77 (scale 4.41, seven uploads); M 2.46 (borrowed). Neither rollback
   condition holds (+0.92 against −2.46; +0.98 against −2.17), so v11 is the selected version. Over its 160 games its

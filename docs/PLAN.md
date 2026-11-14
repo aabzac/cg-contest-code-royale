@@ -279,11 +279,20 @@
   boss 0.0000, field +0.64 pp, rival1 +1.82 pp, no failure of v16); artifact `5fe1d7c2` (99,945 chars, 55 left) checked by both
   `procCheck` series (v01 on the quiet repeat: the first run lost one game to the laptop's sleep) and `playsAs`
   (`docs/data/exp-2026-11-14-dead-turns/`); committed on the branch 2026-11-14 (02365d5), not merged
-- [ ] v16 on the arena: merged into master 2026-11-14 (fast-forward to 7701f6f); upload 1 pasted by the user at 02:16 (agent
-  6881398, `follow v16 --selected v15` running); the placement's result, the second upload and P1 against v15 are pending
+- [ ] v16 on the arena: merged into master 2026-11-14; upload 1 (agent 6881398, the user's paste at 02:16): placement 20.94,
+  rank 33/349, 90 games, 54 won, SAME 90/90, −1.29 against v15's mean (no early rollback); the second upload and P1 against
+  v15 are pending (`docs/arena-uploads.md`)
 - [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left; no
   `submit -Pparams` string over 55 characters can be built, and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`
   is skipped until then)
+- [x] P2 amended (2026-11-14, the user's decision): the final evaluation on a fresh block only when several arms were
+  screened on one block; otherwise the screen is the evaluation (`.ai/project.md`, `docs/local-screen.md`)
+- [x] The freeze in one command, `tools/freeze.py` (2026-11-14, the user's decision): the copy, the snapshot, the factory
+  and lists, the version-chain tests, the targeted tests, the identity, `submit` with a 30-map `procCheck` and `playsAs`,
+  the DEVLOG and STATUS lines, the commit after a clean-export rebuild, the fast-forward of master; 9 unit tests, a dry run
+  on the repository; the next freeze uses it
+- [x] The records at a freeze (2026-11-14, the user's decision): DEVLOG and STATUS only; BOTS' version row and the
+  architecture page when the version is selected by P1 (`.ai/project.md`, the records row)
 - [x] Merge the branch `claude/happy-northcutt-76f8b5` into master (2026-11-11, the user's "Да, влей"; fast-forward
   to 03a16bc) and check the main checkout for v15's upload (the tests, the artifact rebuilt from master, the tool's
   steps before the paste)

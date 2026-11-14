@@ -1566,3 +1566,38 @@ first two placements from 21.78 and 20.77 to 21.71 and 20.68.
 - **Placement speed:** 29 minutes from the agent's creation.
 - **The gap to the boss:** 27.37 is 5.1 above v15's mean and 3.6 above this placement.
 - **The arena entry** is agent 6873629, v15 upload 3: the selected version.
+
+## Fourteenth candidate: v16 (the queen's dead turns spent on mines), upload 1 (2026-11-14)
+
+The user pasted the artifact `5fe1d7c2` (v16, frozen that night) at about 02:16, right after the branch was merged into
+master. `python -B -I tools/arena.py follow v16 --selected v15` in the main checkout took its first leaderboard and
+battle snapshots at 02:14:51, saved what was left of v15 upload 3 (its manifest grew from 90 to 124 games: the agent
+kept playing after its placement, 61 of 124 won), registered agent 6881398 (submission 41711041) at 02:17:21 at 0 % once
+the first finished games showed build `0e8c725c`, and followed the placement to its end at 03:11:21 (the first complete
+snapshot; the leaderboard's update time 03:10:08).
+
+| upload | agent | placement score | games | win % | seat 0 | seat 1 | opp. median | performance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v16/upload-1 (Gold) | 6881398 | 20.94, rank 33/349 | 90 | 60.0 ± 5.2 | 31 of 48 | 23 of 42 | 20.95 | 21.16 ± 0.69 |
+| v15 in Gold, three uploads | | mean 22.23, SD 1.39 | 304 (90, 90, 124) | | | | | 21.90 ± 0.39 |
+
+The figures come from `arena_compare.py` as `tools/arena.py` ran it (`checks/arena-compare.json`). Gold's logistic scale
+is refitted at 2.97 on the thirteen Gold uploads (3.12 on twelve: v15 upload 3's 34 later games and this upload
+move the fit), which moves every Gold rating a little (v15's pooled 22.15 → 21.90 ± 0.39).
+- **The placement:** 20.94, local rank 33/349 (global 155), `eligibleForPromotion` false; followed from 0 %.
+- **Same code:** `cgAttribute` against the kept copy `artifacts/5fe1d7c2/Player.java`: SAME 90/90 (18,113 turns); the
+  marker `0e8c725c` is in all 90 games.
+- **The field:** opponents' median 20.95 (59 distinct players; v15's placements met 19.98, 17.74 and 22.61). By the
+  rating at the fetch: below 17, 16 games, 12 won; 17-20, 20 games, 17 won; 20-22, 42 games, 21 won; 22 and up, 11
+  games, 3 won. 51 games reached turn 250 (35 won, 16 lost races; 9 of the 16 lost within 10 HP, margins 2-49); 39
+  ended before it (19 kills, 20 deaths: 22 % of the games, against 14, 14 and 21 % in v15's placements).
+- **The referee removed the opponent** in 921353537 (Snowbart, a 3-frame game: a turn-0 timeout), an ordinary win. No
+  equal score, no game against the Gold boss.
+- **P1 against v15, one placement:** 20.94 against v15's mean 22.23 is −1.29, inside −M = −2.46 and far above the
+  early-rollback line 17.30 (22.23 − 2M); performance 21.16 ± 0.69 against 21.90 ± 0.39, -0.74 ± 0.79. The
+  tool's verdict: **upload the candidate again** (P1 judges on two placements of the same configuration). v15 stays the
+  selected version until then.
+- **Noise:** a single placement adds no pair; Gold's own M stays 2.12 on 7 df, the verdicts keep Bronze's 2.46.
+- **Files:** `replays/arena/v16/gold/upload-01/{games,snapshots,checks}` (the main checkout),
+  `docs/data/arena-6881398-placement-2026-11-14.json`, `docs/data/arena-6881398-games-2026-11-14.json`, the registry's
+  entry; v15 upload 3's manifest `docs/data/arena-6873629-games-2026-11-11.json` re-fetched with its 124 games.

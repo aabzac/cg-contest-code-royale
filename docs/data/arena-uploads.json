@@ -1128,7 +1128,38 @@
    "snapshots": "docs/data/arena-6873629-placement-2026-11-11.json",
    "games": "docs/data/arena-6873629-games-2026-11-11.json",
    "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
-   "attribution": "cgAttribute against the kept copy artifacts/7a5b28c4/Player.java: SAME in 90 of 90 games, 19,383 turns; markers {72a6959d=90} (tools/arena.py, 2026-11-11)"
+   "attribution": "cgAttribute against the kept copy artifacts/7a5b28c4/Player.java: SAME in 90 of 90 games, 19,383 turns; markers {72a6959d=90} (tools/arena.py, 2026-11-11)",
+   "replaced": "2026-11-14T02:16:53+02:00 by v16 upload 1"
+  },
+  {
+   "label": "v16",
+   "upload": 1,
+   "agent": 6881398,
+   "submission": 41711041,
+   "league": "gold",
+   "artifact": {
+    "sha256": "5fe1d7c220e79afb140e0cba090f3f5e204f4a6bf81f406c403b14c1b363efeb",
+    "build": "0e8c725c",
+    "config": "e3473d7f",
+    "source": "artifacts/5fe1d7c2/Player.java, 99945 chars, PARAMS \"\"; kept copy artifacts/5fe1d7c2/Player.java"
+   },
+   "created": "2026-11-14T02:16:53+02:00",
+   "placement": {
+    "score": 20.94,
+    "rank": 33,
+    "agents": 349,
+    "games": 90,
+    "firstCompleteSnapshot": "2026-11-14T03:11:21+02:00",
+    "watched": true,
+    "lastUpdate": "2026-11-14T03:10:08+02:00 (leaderboard updateTime)",
+    "globalRank": 155,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-14T02:17:21+02:00 at 0 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6881398-placement-2026-11-14.json",
+   "games": "docs/data/arena-6881398-games-2026-11-14.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "attribution": "cgAttribute against the kept copy artifacts/5fe1d7c2/Player.java: SAME in 90 of 90 games, 18,113 turns; markers {0e8c725c=90} (tools/arena.py, 2026-11-14)"
   }
  ],
  "legacyUploads": [
