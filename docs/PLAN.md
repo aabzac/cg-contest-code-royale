@@ -282,9 +282,12 @@
 - [x] v16 on the arena: merged into master 2026-11-14; three placements the same day (agents 6881398, 6881967 and 6882053:
   20.94, 22.07 and 21.98, mean 21.66, SAME 90/90 each) against v15's 22.23: not clearly worse, **v16 selected by P1**
   (2026-11-14; `docs/arena-uploads.md`); the arena shows neither the local gain nor a loss
-- [ ] What the rule of v16 did on the arena (as measured for v14 and v15): the dead-turn errands, the mines they built, the
-  income at turn 100 and the HP lost to knights in the 270 Gold games against v15's (the probe of
-  `docs/data/study-2026-11-09-v13-gold/` and `docs/data/exp-2026-11-14-dead-turns/measures.py`)
+- [x] What the rule of v16 did on the arena (2026-11-14, the user's "Да, замерь"; `docs/data/study-2026-11-14-v16-mines/`): the dead
+  top-ups fall by a quarter, the late mines and the income rise at `rival1`'s local size (half the mirror's), the errands
+  are not caught on the walk; the contact turns under four towers or more fall 5.4 points as the mirror alone predicted,
+  the HP on turns 50-199 and the deaths rise inside their intervals; v16 wins what v15 would be expected to against its field
+- [ ] A candidate from that measurement, if the user decides: the hold's spot after an errand evaluated from the tower she
+  left, not from the mine (or the errand's upgrades ended sooner); judged on the mirror, which alone showed the cover loss
 - [ ] Before the next change to `current`: retire the off flags from the artifact (55 characters of the 100,000 are left; no
   `submit -Pparams` string over 55 characters can be built, and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`
   is skipped until then)

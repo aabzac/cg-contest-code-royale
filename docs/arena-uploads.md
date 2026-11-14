@@ -1685,9 +1685,17 @@ tool does; its placement games are 270.
   placements (v15's 0.5510 had moved −0.38 on three, v14's 0.5533 +0.81, v13's 0.5958 +1.44, v12's 0.5716 +3.28). The
   fourth candidate whose placement mean fell below the version it replaced (v07 −0.71, v10 −0.20, v15 −0.38), each
   inside the margin.
-- **What the rule did on the arena** is not measured yet: the dead-turn errands, the mines they built, the income at
-  turn 100 and the HP lost to knights in the 270 games against v15's (the probe of `docs/data/study-2026-11-09-v13-gold/`
-  and `docs/data/exp-2026-11-14-dead-turns/measures.py`); `docs/PLAN.md`.
+- **What the rule did on the arena** (measured the same afternoon, `docs/data/study-2026-11-14-v16-mines/`: the v13 study's probe on the 270
+  placement games of each version, v15's answers on v16's positions, the experiment's local profiles beside them):
+  v15 would command otherwise in 138 of the 270 games, on 1.5 % of the turns, from turn 92 (median). The dead
+  top-ups fall 37.4 → 27.9 a game (−9.5, −13.8..−4.9), the mines from turn 50 rise +0.26 (+0.01..+0.50), the
+  upgrades +0.6, the income at turn 100 +0.30 (+0.04..+0.58; `rival1` predicted +0.36, the mirror +0.76) and the
+  gold by turn 200 +53 (+21..+84): the economy moves at R1's local size. The errands are not caught on the walk
+  (the walk-begun episodes −0.16 a game, their HP +0.3), but the share of the contact turns under four own towers or
+  more fell 27.1 % → 21.7 % (−5.4, −10.4..−0.2) as the mirror alone predicted (−5.2), and the HP on turns 50-199
+  (+3.2, −0.2..+6.6) and the deaths (+3.0 points, −4.1..+8.9) rose with intervals at zero, upload 1 carrying most
+  of the rise (17.5 HP against 10.6 and 12.8). Against the rating model v16 won what v15 would be expected to win
+  against its field (161 against 162.3, −0.2 SD); below 17 both versions are short (−2.9 and −2.1 SD).
 - **Placement speed:** 54, 92 and 39 minutes from the agents' creation.
 - **The gap to the boss:** the boss's score 27.37 of 2026-11-11 is 5.7 above v16's mean and 5.3 above its best placement
   (v15: 5.1 and 3.6).

@@ -5137,3 +5137,39 @@ The user pasted `5fe1d7c2` twice more ("можешь закоммитить. И 
   `docs/rules/inferred.md`, `docs/bot-architecture.html` (the status sentences: v16 selected). The data files (the
   registry, the manifests and placement snapshots of uploads 1-3) copied byte for byte from the main checkout. Not done:
   the measurement of what the rule did on the arena (PLAN).
+
+## 2026-11-14 — What v16's rule did on the arena: the economy at R1's size, the cover as the mirror said (`docs/data/study-2026-11-14-v16-mines/`)
+
+The user's "Да, замерь" after the P1 verdict. The v13 study's probe, unchanged, on the 270 placement games of v16 and of
+v15 (v15 upload 3's directory holds 34 games played after its placement; the placement snapshot's list keeps the 90),
+`cgAttribute -Pbot=v15` on v16's games for the footprint, and the experiment's local profiles read with the same
+definitions for the local column. Raw files `replays/study/gold-v16-2026-11-14/` (the worktree and the main checkout;
+sha256 in the README). The probe took a minute, the measures three.
+- **Footprint:** v15 would command otherwise in 138 of 270 games, 825 of 56,421 turns (1.5 %), the first difference at
+  turn 92 (median; quartiles 52 and 161); a `BUILD MINE` where v15 tops up (96 games) or a MOVE (42); never the TRAIN
+  line. The 132 games played turn for turn as v15 were won in 45 %, the 138 with a difference in 73 %: the rule acts
+  where the game leaves dead turns.
+- **The economy:** dead top-ups 37.4 → 27.9 a game (−9.5, −13.8..−4.9; per 100 turns −3.7, the games being shorter),
+  the mines from turn 50 +0.26 (+0.01..+0.50), the upgrades +0.6 (+0.0..+1.2), the income at turn 100 +0.30
+  (+0.04..+0.58), at turn 200 +0.48, the gold earned by turn 200 +53 (+21..+84). `rival1`'s local profile predicted
+  +0.36 of income and +0.50 mines, the mirror +0.76 and +0.37: the arena is R1's. The gold buys +0.3 knight releases a
+  game and no more damage to the enemy queen (+0.4, −2.0..+2.7); our income at turn 100 is 3.2 against the opponents'
+  5.1. The errands add no walking turns (their mines lie within 400; v15 walks to rebuild its exhausted mines as much).
+- **The cover and the HP:** the episodes begun on a walk did not rise (−0.16 a game, HP +0.3): the errands are not
+  caught on the way. Those begun on a mine site rose +0.17 (+0.05..+0.29) and cost no more. The share of the contact
+  turns under four own towers or more fell 27.1 % → 21.7 % (−5.4, −10.4..−0.2), as the mirror predicted (−5.2) and
+  `rival1`, `rival` and `field` did not (0.0, −1.4, −3.5); 1.6 turns a game moved from under four to under two or fewer,
+  the cost of a turn under a given cover unchanged. HP to knights on turns 50-199 10.4 → 13.6 (+3.2, −0.2..+6.6; local
+  +0.1..+0.5), the deaths 16.3 % → 19.3 % (+3.0, −4.1..+8.9); v16's placements lose 17.5, 10.6 and 12.8, v15's 9.0, 8.7
+  and 13.4: upload 1 carries the rise. The first wave costs the same (8.1); the opponents released fewer waves (10.9
+  against 11.6) and earned less gold.
+- **The results:** 161 won of 270 against 175, against a stronger field (medians 21.07 and 20.16; 136 games at 20-22
+  against 76). At the rating model (scale 2.89) both versions are at expectation (+0.4 and −0.0 SD); v16's field at
+  v15's rating expects 162.3 wins, v16 won 161. Below 17 both are short (−2.9 and −2.1 SD), as every version since v12.
+- **Openings recorded, no decision:** the hold's spot after an errand (evaluated from the mine, not the tower she
+  left) or the errand's upgrades ended sooner, judged on the mirror; more sites within reach for the 16.1 dead top-ups
+  a game that remain with no knight within 500; the first wave and the no-line turns still hold two thirds of the
+  knights' damage.
+- Records: `docs/arena-uploads.md` (the v16 verdict's section), STATUS (the selected version, the next step, Waiting
+  on the user), PLAN (the item closed; the candidate opened), `docs/local-screen.md` (v16's row), SUMMARY (Сейчас, an
+  entry), the study's README, `probe.sh`, `measure.py`, `measure.txt`, `footprint.py`, `footprint.txt`.

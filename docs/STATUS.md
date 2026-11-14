@@ -24,8 +24,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   against v16. Open before the next change to `current`: the off flags must leave the artifact (55 of its 100,000
   characters are left; `docs/PLAN.md`). Candidates on record (`docs/PLAN.md`, phase 3; Waiting on the user, below):
   the first 50 turns, which hold 8.0 of the 19.5 HP a game the queen loses to knights, and the turns with two own
-  towers or fewer standing (5.1); what the tower-sites experiment left untried; the measurement of what v16's rule
-  did on the arena. The step of 2026-11-13 is done: R1 built and calibrated (`docs/data/exp-2026-11-13-rival-forward/`;
+  towers or fewer standing (5.1); what the tower-sites experiment left untried; the hold's spot after an errand (the
+  measurement of v16's games, `docs/data/study-2026-11-14-v16-mines/`: the contact turns under four towers or more fell 5.4
+  points as the mirror alone predicted). The step of 2026-11-13 is done: R1 built and calibrated (`docs/data/exp-2026-11-13-rival-forward/`;
   PV6, G5 = `rival1`), the dead-turns economy screened, evaluated and frozen as v16
   (`docs/data/exp-2026-11-14-dead-turns/`), uploaded three times and selected by P1 on 2026-11-14.
 - Local champion and `current` defaults: **v16** = v15 with the queen's dead turns spent on mines (DEAD_MINE=400, DEAD_CLEAR_HP=11:
@@ -127,7 +128,13 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   02365d5; kept copy `artifacts/5fe1d7c2/Player.java`). The rollback artifact. The live agent is 6882053 (upload 3; the
   arena entry, below). Its code was identical to the artifact in all 270 games (`cgAttribute` SAME 90/90 three times).
   Gold's own M is 1.96 on 9 df; the verdicts keep Bronze's 2.46. The next candidate's first placement rolls back early
-  below 16.74 (21.66 − 2M). What the rule did on the arena is not measured yet (`docs/PLAN.md`).
+  below 16.74 (21.66 − 2M). What the rule did on the arena is measured (`docs/data/study-2026-11-14-v16-mines/`, 2026-11-14): v15 would
+  command otherwise in 138 of the 270 games from turn 92 (median); the dead top-ups fall 37.4 → 27.9 a game, the mines
+  from turn 50 rise +0.26 and the income at turn 100 +0.30 (R1's local size, half the mirror's), the gold by turn 200
+  +53; the errands are not caught on the walk, but the contact turns under four towers or more fell 27.1 % → 21.7 % as
+  the mirror alone predicted, and the HP on turns 50-199 (+3.2, −0.2..+6.6) and the deaths (+3.0 points) rose with
+  intervals at zero, one placement of three carrying most of it; v16 won what v15 would be expected to win against its
+  field (−0.2 SD).
 - Previous selected version: v15 (2026-11-11 to 2026-11-14), by P1 on two Gold placements, 21.87 and 21.05, against
   v14's Gold 23.11 and 22.10 (mean 22.61): "not clearly worse". A third placement that evening scored **23.76** (rank
   8/350, our best in Gold, against the strongest field met: opponents' median 22.61). v15's Gold baseline is now three
@@ -532,8 +539,10 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
     dead turns (v16). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of
     the 19.5 HP a game the queen loses to knights, and the turns with two own towers or fewer standing (5.1), while the
-    class the sites act on holds 1.0 (the measurement of v15's games); the measurement of what v16's rule did on the
-    arena (`docs/PLAN.md`). The two narrow follow-ups of the measurement of v14's games are tested and not adopted (the
+    class the sites act on holds 1.0 (the measurement of v15's games); the cover after an errand (the measurement of
+    v16's games, `docs/data/study-2026-11-14-v16-mines/`: the contact turns under four towers or more fell 5.4 points as the
+    mirror alone predicted, the HP and the deaths rose inside their intervals; a candidate would return the queen to
+    the spot she held, judged on the mirror). The two narrow follow-ups of the measurement of v14's games are tested and not adopted (the
     open-ground and gate-touch experiments above). The artifact has 55 characters left of its 100,000: the flags that
     are off must leave it before the next change (`docs/PLAN.md`). The Gold ladder on 2026-11-08: 347 agents, none
     eligible, top 26.54 (`docs/data/leaderboard-gold-2026-11-08.json`); the boss's own score was 27.37 on 2026-11-11
