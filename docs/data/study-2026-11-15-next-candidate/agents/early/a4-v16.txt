@@ -1,0 +1,259 @@
+== v16: 266 games (referee removals dropped) ==
+  cheap (<=2 HP) 98 (37%), middle 78 (29%), costly (>=10) 90 (34%); HP in costly games = 78% of all HP on 0-49
+  won: cheap 74%, middle 65%, costly 37%
+
+  map/opponent features: cheap (n 98) against costly (n 90)
+    opponent's rating                                       20.29     20.76   diff    +0.47  (z  +1.5)
+    starting HP                                             56.53     60.00   diff    +3.47  (z  +1.1)
+    our seat                                                 0.44      0.52   diff    +0.08  (z  +1.1)
+    enemy knight barracks built (turn)                      16.18     12.99   diff    -3.19  (z  -2.2)
+    enemy's first knight release (turn)                     17.26     13.99   diff    -3.27  (z  -2.2)
+    its distance to our queen                             1054.19    902.66   diff  -151.54  (z  -4.1)
+    enemy barracks' fwd (its own frame)                      0.31      0.36   diff    +0.05  (z  +3.9)
+    enemy barracks' lateral offset from our diagonal       149.55    108.81   diff   -40.74  (z  -2.8)
+    enemy's second release (turn)                           26.85     24.54   diff    -2.30  (z  -1.3)
+    enemy knights released before turn 35                    8.08      9.20   diff    +1.12  (z  +2.4)
+    enemy knights released before turn 50                   11.14     12.09   diff    +0.95  (z  +1.6)
+    first contact turn (50 if none)                         30.03     25.00   diff    -5.03  (z  -5.7)
+    knights within 500 at contact                            3.31      3.87   diff    +0.56  (z  +6.7)
+    knights' HP sum within 500 at contact                   44.43     63.70   diff   +19.27  (z  +9.7)
+
+  bot-timed features: cheap (n 98) against costly (n 90)
+    second mine (turn)                                       3.84      3.73   diff    -0.10  (z  -0.7)
+    our barracks (turn)                                      8.31      8.27   diff    -0.04  (z  -0.1)
+    first tower built (turn)                                12.57     14.62   diff    +2.05  (z  +6.5)
+    first tower at 700 (turn)                               20.91     32.41   diff   +11.51  (z  +3.3)
+    second tower built (turn)                               23.67     24.98   diff    +1.30  (z  +3.7)
+    turns from tower 1 to tower 2                           11.10     10.36   diff    -0.75  (z  -2.4)
+    third tower built (turn)                                48.86     58.14   diff    +9.28  (z  +2.4)
+    first tower's distance from home corner                623.17    647.84   diff   +24.67  (z  +2.8)
+    first tower's fwd                                        0.24      0.27   diff    +0.03  (z  +4.0)
+    first tower's lateral offset (signed)                 -253.46   -116.31   diff  +137.15  (z  +4.4)
+    distance between towers 1 and 2                        286.13    296.64   diff   +10.51  (z  +0.9)
+    tower 2 farther from enemy barracks than tower 1 by     29.27    -55.44   diff   -84.71  (z  -3.4)
+    tower 1's distance to the enemy barracks              1048.45    825.42   diff  -223.03  (z  -6.4)
+    contact turn - tower 1 turn                             17.46     10.38   diff    -7.08  (z  -7.6)
+    contact turn - tower 2 turn                              6.36      0.02   diff    -6.33  (z  -7.1)
+    towers standing at contact                               2.13      1.33   diff    -0.80  (z  -7.4)
+    tower HP sum at contact                               1340.74    856.27   diff  -484.48  (z  -6.8)
+    queen's distance to nearest tower at contact           119.67    135.59   diff   +15.92  (z  +1.9)
+    nearest tower's HP at contact                          543.34    601.10   diff   +57.76  (z  +1.9)
+    queen farther from enemy barracks than tower 1 by       19.79     14.47   diff    -5.32  (z  -0.3)
+    knights' straight path inside tower 1's range          453.54    454.87   diff    +1.33  (z  +0.1)
+    top-ups before contact                                  11.01      6.40   diff    -4.61  (z  -5.9)
+    towers at turn 25                                        1.69      1.44   diff    -0.25  (z  -3.5)
+    tower HP sum at turn 25                                954.69    800.13   diff  -154.56  (z  -6.1)
+    towers at turn 30                                        2.01      1.99   diff    -0.02  (z  -0.8)
+    towers at turn 40                                        2.25      2.17   diff    -0.08  (z  -1.4)
+    mines at 25                                              2.03      2.21   diff    +0.18  (z  +3.9)
+    income at 25                                             4.20      4.46   diff    +0.25  (z  +1.7)
+  class at contact: cheap [('kite', 75), ('walk-tower', 8), ('stand-build', 5)] ; costly [('walk-tower', 52), ('kite', 31), ('stand-build', 7)]
+
+  regressions on 255 games with a contact before 50, an enemy barracks and two enemy releases
+   U: map/opponent only: R2 0.207 (adj 0.177), n 255
+    const                        +30.4843  SE 9.2443  z +3.30
+    oppRating                     +0.0668  SE 0.2711  z +0.25
+    startHp/10                    +0.0554  SE 0.2438  z +0.23
+    seat                          +0.7136  SE 1.0773  z +0.66
+    eRel1 (turn)                  -0.7856  SE 0.1698  z -4.63
+    eRel1Dist/100                 -2.4274  SE 0.3310  z -7.33
+    eRel2-eRel1 (cap 20)          +0.2241  SE 0.1235  z +1.81
+    eKn35/4                       +3.9039  SE 1.3352  z +2.92
+    eKn50-35 /4                   +0.2495  SE 0.9545  z +0.26
+    eLat/100                      -0.0115  SE 0.5610  z -0.02
+   U + bot-timed (pre-contact, not using the contact turn): R2 0.540 (adj 0.511), n 255
+    const                         -4.8907  SE 11.9590  z -0.41
+    oppRating                     +0.1440  SE 0.2165  z +0.67
+    startHp/10                    +0.1056  SE 0.1881  z +0.56
+    seat                          +0.4395  SE 0.8465  z +0.52
+    eRel1 (turn)                  -0.8255  SE 0.1645  z -5.02
+    eRel1Dist/100                 +0.7534  SE 0.4317  z +1.75
+    eRel2-eRel1 (cap 20)          -0.2312  SE 0.1085  z -2.13
+    eKn35/4                       +2.6106  SE 0.9746  z +2.68
+    eKn50-35 /4                   +1.0826  SE 0.9192  z +1.18
+    eLat/100                      -0.0468  SE 0.4122  z -0.11
+    tw1 (turn)                    +1.3017  SE 0.2317  z +5.62
+    gap tw1->tw2 (turns)          +1.4095  SE 0.4329  z +3.26
+    tw1 home dist/100             +1.1778  SE 0.9938  z +1.19
+    d(tw1,tw2)/100                +0.6923  SE 0.8274  z +0.84
+    tw2 back of tw1 /100          -3.0616  SE 0.3747  z -8.17
+    tw1 to enemy barracks /100    -3.5357  SE 0.4276  z -8.27
+   -> share of the variance of kd0_49: map/opponent 20.7% (adj 17.7%); bot-timed features add 33.3 points (adj 33.4)
+   bot-timed only: R2 0.390 (adj 0.376), n 255
+    const                        -19.5341  SE 13.3705  z -1.46
+    tw1 (turn)                    +1.0163  SE 0.2456  z +4.14
+    gap tw1->tw2 (turns)          +0.9578  SE 0.5916  z +1.62
+    tw1 home dist/100             +2.3378  SE 1.2603  z +1.85
+    d(tw1,tw2)/100                +1.7242  SE 0.8571  z +2.01
+    tw2 back of tw1 /100          -2.8209  SE 0.4080  z -6.91
+    tw1 to enemy barracks /100    -1.6885  SE 0.2146  z -7.87
+   U + contact turn: R2 0.329 (adj 0.299), n 255
+    const                        +20.2112  SE 9.0781  z +2.23
+    oppRating                     +0.2881  SE 0.2426  z +1.19
+    startHp/10                    +0.0923  SE 0.2274  z +0.41
+    seat                          +0.2205  SE 0.9785  z +0.23
+    eRel1 (turn)                  +0.5896  SE 0.4908  z +1.20
+    eRel1Dist/100                 -0.8693  SE 0.5038  z -1.73
+    eRel2-eRel1 (cap 20)          +0.0961  SE 0.1201  z +0.80
+    eKn35/4                       +3.6664  SE 1.2139  z +3.02
+    eKn50-35 /4                   +1.0526  SE 0.9001  z +1.17
+    eLat/100                      +0.6736  SE 0.5222  z +1.29
+    contact turn                  -1.4586  SE 0.4855  z -3.00
+    knights within 500 at contact  +2.7718  SE 0.6333  z +4.38
+   U + contact turn + the second tower's lead (classes): R2 0.458 (adj 0.429), n 255
+    const                        +18.0703  SE 8.4794  z +2.13
+    oppRating                     +0.2308  SE 0.2196  z +1.05
+    startHp/10                    +0.0905  SE 0.2086  z +0.43
+    seat                          +0.5332  SE 0.8836  z +0.60
+    eRel1 (turn)                  +0.2259  SE 0.4353  z +0.52
+    eRel1Dist/100                 -1.3887  SE 0.4562  z -3.04
+    eRel2-eRel1 (cap 20)          -0.2440  SE 0.1173  z -2.08
+    eKn35/4                       +3.3819  SE 1.0244  z +3.30
+    eKn50-35 /4                   +0.4035  SE 0.8658  z +0.47
+    eLat/100                      +0.2112  SE 0.4577  z +0.46
+    contact turn                  -0.6505  SE 0.4538  z -1.43
+    knights within 500 at contact  +2.0318  SE 0.6403  z +3.17
+    lead2 >= 3 (ref: tw2 within 2 of contact)  -4.3387  SE 1.3104  z -3.31
+    lead2 <= -3                  +11.3701  SE 1.8740  z +6.07
+   -> at equal wave (release turn, distance, count, contact turn): second tower 3+ turns before contact -4.34 HP (SE 1.31) against within 2 turns; 3+ turns after +11.37 (SE 1.87)
+      games: lead>=3 113, within 2 108, <=-3 34; if every game had lead>=3: -3.77 HP a game over all 266 games (-3.93 over the 255 regressed)
+   U + contact turn + lead2 linear (clipped -5..8): R2 0.448 (adj 0.421), n 255
+    const                         +3.0028  SE 8.5713  z +0.35
+    oppRating                     +0.3202  SE 0.2220  z +1.44
+    startHp/10                    +0.1759  SE 0.2143  z +0.82
+    seat                          +0.4200  SE 0.8940  z +0.47
+    eRel1 (turn)                  +0.4491  SE 0.4496  z +1.00
+    eRel1Dist/100                 -0.9263  SE 0.4546  z -2.04
+    eRel2-eRel1 (cap 20)          -0.1333  SE 0.1102  z -1.21
+    eKn35/4                       +3.2090  SE 1.0157  z +3.16
+    eKn50-35 /4                   +1.1322  SE 0.8650  z +1.31
+    eLat/100                      +0.6925  SE 0.4321  z +1.60
+    contact turn                  -0.3921  SE 0.4785  z -0.82
+    knights within 500 at contact  +1.7721  SE 0.5876  z +3.02
+    lead2 clipped                 -1.6692  SE 0.2806  z -5.95
+   U + contact turn + towers standing at contact: R2 0.484 (adj 0.458), n 255
+    const                        +20.8284  SE 8.0016  z +2.60
+    oppRating                     +0.2173  SE 0.2144  z +1.01
+    startHp/10                    +0.1394  SE 0.2055  z +0.68
+    seat                          -0.5402  SE 0.8825  z -0.61
+    eRel1 (turn)                  +0.4216  SE 0.4576  z +0.92
+    eRel1Dist/100                 -0.9684  SE 0.4615  z -2.10
+    eRel2-eRel1 (cap 20)          -0.2846  SE 0.1167  z -2.44
+    eKn35/4                       +3.2443  SE 1.0124  z +3.20
+    eKn50-35 /4                   +0.8906  SE 0.8230  z +1.08
+    eLat/100                      +0.6972  SE 0.4227  z +1.65
+    contact turn                  -0.8359  SE 0.4645  z -1.80
+    knights within 500 at contact  +2.3899  SE 0.6062  z +3.94
+    two+ towers at contact       -10.5735  SE 1.4264  z -7.41
+   U + contact turn + two towers + queen away from tower (>130): R2 0.524 (adj 0.494), n 255
+    const                        +31.3477  SE 8.1186  z +3.86
+    oppRating                     +0.2066  SE 0.2055  z +1.00
+    startHp/10                    +0.1029  SE 0.1987  z +0.52
+    seat                          -0.6714  SE 0.8426  z -0.80
+    eRel1 (turn)                  +0.4141  SE 0.5339  z +0.78
+    eRel1Dist/100                 -1.0369  SE 0.5576  z -1.86
+    eRel2-eRel1 (cap 20)          -0.4315  SE 0.1258  z -3.43
+    eKn35/4                       +3.0542  SE 1.0183  z +3.00
+    eKn50-35 /4                   +0.7178  SE 0.8370  z +0.86
+    eLat/100                      +0.6844  SE 0.4288  z +1.60
+    contact turn                  -0.6345  SE 0.5286  z -1.20
+    knights within 500 at contact  +2.0353  SE 0.6345  z +3.21
+    two+ towers at contact       -15.7231  SE 1.8920  z -8.31
+    nearT > 130 at contact        -5.5550  SE 1.5955  z -3.48
+    behind tower 1 by /100        +1.7140  SE 0.7970  z +2.15
+    chord in tower-1 range /100   -1.6417  SE 0.7580  z -2.17
+   everything (U + contact + bot-timed + state): R2 0.568 (adj 0.531), n 255
+    const                        -17.2718  SE 12.6735  z -1.36
+    oppRating                     +0.1800  SE 0.2097  z +0.86
+    startHp/10                    +0.1932  SE 0.1880  z +1.03
+    seat                          +0.2979  SE 0.8207  z +0.36
+    eRel1 (turn)                  -0.4194  SE 0.2501  z -1.68
+    eRel1Dist/100                 +0.6519  SE 0.4831  z +1.35
+    eRel2-eRel1 (cap 20)          -0.3387  SE 0.1160  z -2.92
+    eKn35/4                       +2.6482  SE 0.9910  z +2.67
+    eKn50-35 /4                   +1.1154  SE 0.8947  z +1.25
+    eLat/100                      +0.0975  SE 0.4264  z +0.23
+    contact turn                  +0.2356  SE 0.3244  z +0.73
+    knights within 500 at contact  +2.0283  SE 0.6240  z +3.25
+    tw1 (turn)                    +0.4296  SE 0.4073  z +1.05
+    gap tw1->tw2 (turns)          +0.6301  SE 0.6324  z +1.00
+    tw1 home dist/100             +1.2839  SE 1.0279  z +1.25
+    d(tw1,tw2)/100                +0.8805  SE 0.8233  z +1.07
+    tw2 back of tw1 /100          -3.1574  SE 0.5191  z -6.08
+    tw1 to enemy barracks /100    -2.7066  SE 0.5245  z -5.16
+    lead2 clipped                 -0.8801  SE 0.4837  z -1.82
+    nearT > 130 at contact        +0.3047  SE 1.1318  z +0.27
+    chord in tower-1 range /100   +1.4014  SE 0.7786  z +1.80
+   -> R2 ladder: U 0.207; U+bot-timed 0.540; U+contact turn 0.329; +lead2 classes 0.458; +two towers 0.484; +state 0.524; everything 0.568 (adj 0.531)
+   U + tw1 only: R2 0.327 (adj 0.299), n 255
+    const                        +20.7154  SE 8.5576  z +2.42
+    oppRating                     -0.0340  SE 0.2441  z -0.14
+    startHp/10                    +0.1123  SE 0.2216  z +0.51
+    seat                          +1.1457  SE 0.9828  z +1.17
+    eRel1 (turn)                  -1.0024  SE 0.1862  z -5.38
+    eRel1Dist/100                 -2.5111  SE 0.3156  z -7.96
+    eRel2-eRel1 (cap 20)          -0.0469  SE 0.1205  z -0.39
+    eKn35/4                       +2.6510  SE 1.2638  z +2.10
+    eKn50-35 /4                   +0.8005  SE 0.9507  z +0.84
+    eLat/100                      -0.0250  SE 0.4980  z -0.05
+    tw1 (turn)                    +1.4793  SE 0.2307  z +6.41
+   U + tw2 only: R2 0.283 (adj 0.254), n 255
+    const                         +8.8453  SE 10.1337  z +0.87
+    oppRating                     +0.0486  SE 0.2656  z +0.18
+    startHp/10                    +0.1104  SE 0.2374  z +0.47
+    seat                          +1.1574  SE 1.0418  z +1.11
+    eRel1 (turn)                  -1.0126  SE 0.1952  z -5.19
+    eRel1Dist/100                 -2.4629  SE 0.3278  z -7.51
+    eRel2-eRel1 (cap 20)          +0.0904  SE 0.1135  z +0.80
+    eKn35/4                       +2.4595  SE 1.2309  z +2.00
+    eKn50-35 /4                   +0.8320  SE 0.9734  z +0.85
+    eLat/100                      -0.1094  SE 0.4789  z -0.23
+    tw2 (turn)                    +1.1983  SE 0.3039  z +3.94
+
+  logit costly (>=10) against cheap (<=2), 178 games: map/opponent only, loglik -98.0
+    const                         -1.5887  SE 0.8575  z -1.85
+    oppRating                     -0.0067  SE 0.0888  z -0.08
+    eRel1                         -0.3103  SE 0.0745  z -4.17
+    eRel1Dist/100                 -0.7882  SE 0.1483  z -5.32
+    eKn35/4                       +0.7139  SE 0.3210  z +2.22
+    eLat/100                      -0.0783  SE 0.1946  z -0.40
+    startHp/10                    +0.0390  SE 0.0805  z +0.48
+  + tw1, gap tw1->tw2: loglik -71.5 (LR 53.1 on 2 df)
+    const                         -3.3227  SE 1.1097  z -2.99
+    oppRating                     -0.0028  SE 0.1008  z -0.03
+    eRel1                         -0.4799  SE 0.1067  z -4.50
+    eRel1Dist/100                 -1.1564  SE 0.2138  z -5.41
+    eKn35/4                       +1.1324  SE 0.4116  z +2.75
+    eLat/100                      -0.0518  SE 0.2310  z -0.22
+    startHp/10                    +0.1555  SE 0.1006  z +1.55
+    tw1                           +0.6980  SE 0.1346  z +5.19
+    gap12                         -0.0897  SE 0.1083  z -0.83
+  + contact turn, lead2 classes: loglik -57.5 (LR 81.1 on 3 df)
+    const                         -5.2557  SE 1.3708  z -3.83
+    oppRating                     -0.0076  SE 0.1183  z -0.06
+    eRel1                         +0.5307  SE 0.2028  z +2.62
+    eRel1Dist/100                 -0.5144  SE 0.2405  z -2.14
+    eKn35/4                       +1.9263  SE 0.4716  z +4.08
+    eLat/100                      -0.1249  SE 0.2997  z -0.42
+    startHp/10                    +0.1537  SE 0.1136  z +1.35
+    contact turn                  -0.7277  SE 0.2047  z -3.56
+    lead2>=3                      -1.7522  SE 0.6434  z -2.72
+    lead2<=-3                     +7.8788  SE 1.9587  z +4.02
+
+  by the contact turn and the second tower's lead (games, kd0_49 mean, SE, won %):
+    contact 18-21 | lead>=3:   0 g   nan (nan) nan% | 0..2:   2 g   0.0 (0.0)  50% | -1..-2:   9 g   9.8 (4.2)  67% | <=-3:  17 g  11.5 (1.6)  41%
+    contact 22-23 | lead>=3:   0 g   nan (nan) nan% | 0..2:  14 g   6.0 (2.1)  86% | -1..-2:  13 g  13.8 (2.6)  38% | <=-3:   8 g  18.4 (4.8)  38%
+    contact 24-25 | lead>=3:  13 g   4.3 (1.8)  54% | 0..2:  18 g   3.4 (1.0)  72% | -1..-2:  16 g  14.1 (1.8)  44% | <=-3:   4 g  15.2 (2.9)  25%
+    contact 26-27 | lead>=3:  25 g   6.8 (1.8)  52% | 0..2:  18 g   8.6 (2.2)  61% | -1..-2:   9 g  17.2 (4.3)  33% | <=-3:   1 g  45.0 (nan)   0%
+    contact 28-30 | lead>=3:  40 g   5.4 (1.1)  70% | 0..2:   7 g   9.1 (3.2)  86% | -1..-2:   0 g   nan (nan) nan% | <=-3:   1 g  45.0 (nan)   0%
+    contact 31-49 | lead>=3:  35 g   4.7 (1.2)  63% | 0..2:   1 g   1.0 (nan) 100% | -1..-2:   1 g  11.0 (nan) 100% | <=-3:   0 g   nan (nan) nan%
+
+  lead2 distribution: [(-6, 2), (-5, 1), (-4, 7), (-3, 24), (-2, 21), (-1, 27), (0, 22), (1, 21), (2, 17), (3, 35), (4, 25), (5, 12), (6, 3), (7, 11), (8, 9), (9, 4), (10, 14)]
+  kd0_49 by lead2: -6: 33.0 (n 2), -5: 32.0 (n 1), -4: 12.3 (n 7), -3: 14.5 (n 24), -2: 14.2 (n 21), -1: 13.4 (n 27), 0: 8.0 (n 22), 1: 4.1 (n 21), 2: 6.0 (n 17), 3: 5.1 (n 35), 4: 6.3 (n 25), 5: 8.2 (n 12), 6: 2.7 (n 3), 7: 8.2 (n 11), 8: 4.0 (n 9), 9: 2.5 (n 4), 10: 1.9 (n 14)
+
+  tw2 ~ const + tw1 + d(tw1,tw2)/100 + contact turn: R2 0.577
+    const                         +8.3395  SE 0.8005  z +10.42
+    tw1                           +0.7142  SE 0.0419  z +17.06
+    d12/100                       +0.8714  SE 0.0871  z +10.00
+    contact turn                  +0.1421  SE 0.0298  z +4.77
+  gap tw1->tw2: mean 10.7, sd 2.0; q10 8 q50 11 q90 13; d12 mean 290 sd 74; tw1 sd 2.4

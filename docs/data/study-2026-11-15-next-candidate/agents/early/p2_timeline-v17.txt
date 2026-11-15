@@ -1,0 +1,186 @@
+== v17: the opening timeline (turn numbers; us=our queen, them=the opponents in the same games)
+  first mine built                         us   med 0 (q10 0, q25 0, q75 0, q90 1; mean 0.1; n 270 of 270)
+                                           them med 0 (q10 0, q25 0, q75 0, q90 1; mean 0.6; n 267 of 270)
+  second mine built                        us   med 4 (q10 2, q25 3, q75 5, q90 5; mean 3.9; n 269 of 270)
+                                           them med 4 (q10 2, q25 3, q75 6, q90 9; mean 8.6; n 265 of 270)
+  first knight barracks built              us   med 8 (q10 6, q25 7, q75 9, q90 11; mean 8.4; n 269 of 270)
+                                           them med 12 (q10 5, q25 9, q75 16, q90 20; mean 14.1; n 266 of 270)
+  first knight release (train starts)      us   med 9 (q10 7, q25 8, q75 10, q90 12; mean 9.4; n 269 of 270)
+                                           them med 13 (q10 6, q25 10, q75 17, q90 21; mean 15.3; n 266 of 270)
+  first tower built                        us   med 13 (q10 11, q25 12, q75 14, q90 16; mean 13.3; n 269 of 270)
+                                           them med 15 (q10 11, q25 13, q75 20, q90 23; mean 16.2; n 268 of 270)
+  first tower at >=500 HP                  us   med 18 (q10 16, q25 17, q75 19, q90 21; mean 19.0; n 265 of 270)
+                                           them med 24 (q10 16, q25 18, q75 37, q90 57; mean 29.6; n 200 of 270)
+  first tower at >=700 HP                  us   med 20 (q10 18, q25 19, q75 21, q90 24; mean 21.6; n 264 of 270)
+                                           them med 26 (q10 18, q25 20, q75 44, q90 59; mean 32.8; n 131 of 270)
+  second tower built                       us   med 24 (q10 21, q25 22, q75 25, q90 27; mean 23.9; n 269 of 270)
+                                           them med 25 (q10 19, q25 21, q75 29, q90 38; mean 27.9; n 267 of 270)
+  second tower at >=500                    us   med 33 (q10 27, q25 29, q75 41, q90 59; mean 37.5; n 230 of 270)
+                                           them med 39 (q10 27, q25 30, q75 49, q90 60; mean 41.0; n 167 of 270)
+  second tower at >=700                    us   med 37 (q10 30, q25 32, q75 47, q90 66; mean 42.1; n 211 of 270)
+                                           them med 44 (q10 31, q25 35, q75 55, q90 66; mean 45.7; n 104 of 270)
+  third tower built                        us   med 46 (q10 32, q25 38, q75 54, q90 70; mean 50.1; n 260 of 270)
+                                           them med 35 (q10 26, q25 30, q75 50, q90 78; mean 45.2; n 260 of 270)
+  fourth tower built                       us   med 63 (q10 47, q25 55, q75 82, q90 116; mean 73.0; n 251 of 270)
+                                           them med 69 (q10 36, q25 48, q75 103, q90 144; mean 80.7; n 248 of 270)
+  third mine built                         us   med 92 (q10 39, q25 71, q75 107, q90 137; mean 89.2; n 240 of 270)
+                                           them med 50 (q10 9, q25 37, q75 87, q90 125; mean 63.0; n 253 of 270)
+  first contact (enemy knight within 250)  us   med 26 (q10 21, q25 23, q75 29, q90 33; mean 27.8; n 265 of 270)
+                                           them med 23 (q10 20, q25 21, q75 26, q90 28; mean 24.3; n 269 of 270)
+  enemy knight first within 800            us   med 20 (q10 15, q25 18, q75 23, q90 27; mean 21.9; n 265 of 270)
+                                           them med 17 (q10 14, q25 15, q75 19, q90 21; mean 16.9; n 269 of 270)
+  enemy knight first within 500            us   med 23 (q10 19, q25 20, q75 25, q90 29; mean 24.7; n 265 of 270)
+                                           them med 20 (q10 17, q25 18, q75 22, q90 24; mean 20.2; n 269 of 270)
+  opening (first 4 builds), us: [('M-M-B-T', 247), ('M-M-B-M', 22), ('M', 1)]
+  opening (first 4 builds), them: [('M-M-B-T', 151), ('M-M-M-B', 37), ('M-B-T-T', 18), ('M-M-T-B', 14), ('M-M-T-T', 11), ('M-B-M-T', 9), ('M-M-M-T', 7), ('B-M-M-T', 6), ('M-M-B-M', 5), ('B-T-T-T', 2), ('', 2), ('M-M-T-M', 1)]
+  towers at t25/t50: us 1.65 / 2.78, them 1.45 / 2.86; mines t25/t50: us 2.07 / 2.12, them 2.04 / 2.33; income t25/t50 us 4.29 / 4.39 them 4.10 / 4.59
+  tower HP sum t25/t50: us 913 / 1693, them 600 / 1350
+  first tower HP at t20/25/30/40: us 671 726 710 680 ; second tower HP at t25/30/40/50: us 183 404 533 558
+
+== the opponents' wave against us (incoming)
+  their first knight release turn          med 13 (q10 6, q25 10, q75 17, q90 21; mean 15.3; n 266 of 270)
+  its distance to our queen                med 988 (q10 670, q25 852, q75 1199, q90 1352; mean 1018.3; n 266 of 270)
+  their second release turn                med 22 (q10 17, q25 19, q75 26, q90 40; mean 26.2; n 264 of 270)
+  third                                    med 39 (q10 29, q25 32, q75 56, q90 76; mean 49.0; n 262 of 270)
+  nearest release before t50               med 938 (q10 633, q25 770, q75 1102, q90 1257; mean 939.9; n 260 of 270)
+  knights released before t25/30/35/40/50/75 (mean): 6.4 / 7.3 / 8.5 / 9.4 / 11.4 / 16.3
+  games by enemy knights released before t35: 0: 15 (6 %), 4: 21 (8 %), 8: 149 (55 %), 12: 85 (31 %)
+  games by enemy knights released before t50: 0: 10 (4 %), 4: 15 (6 %), 8: 61 (23 %), 12: 109 (40 %), 16: 75 (28 %)
+  contact turn minus their release turn: med 12 (q10 9, q25 10, q75 15, q90 17; mean 12.8; n 265 of 270)
+  first contact before t50: 94 % of games; never: 5
+  our release -> their contact: our rel1 med 9 (q10 7, q25 8, q75 10, q90 12; mean 9.4; n 269 of 270); their c1 med 23 (q10 20, q25 21, q75 26, q90 28; mean 24.3; n 269 of 270); our release dist med 1221 (q10 1066, q25 1136, q75 1289, q90 1371; mean 1219.6; n 269 of 270)
+
+== HP by t50 by the knights the opponent released before turn 50 (us)
+| knights released <t50 | games | kd 0-24 | kd 25-49 | kd 0-49 | kd 50-74 | won | opp rating | eRel1 | eRel1Dist | c1 |
+| 0 | 10 | 0.00 +- 0.00 | 0.00 +- 0.00 | 0.00 +- 0.00 | 0.00 +- 0.00 | 80 % | 17.09 | 79.0 | 821 | 88.6 |
+| 4 | 15 | 2.00 +- 0.85 | 1.27 +- 0.42 | 3.27 +- 1.11 | 0.87 +- 0.51 | 67 % | 19.97 | 17.2 | 1193 | 32.0 |
+| 8 | 61 | 1.44 +- 0.36 | 4.18 +- 0.57 | 5.62 +- 0.71 | 0.34 +- 0.14 | 69 % | 20.53 | 12.5 | 1006 | 25.0 |
+| 12 | 109 | 0.76 +- 0.24 | 7.02 +- 0.73 | 7.78 +- 0.76 | 0.52 +- 0.13 | 61 % | 20.97 | 13.0 | 1014 | 25.7 |
+| 16+ | 75 | 0.39 +- 0.17 | 8.61 +- 1.11 | 9.00 +- 1.12 | 1.91 +- 0.52 | 69 % | 19.74 | 15.3 | 1015 | 28.2 |
+
+== (3) the state at the first contact (us), games with a contact before turn 50
+  games 255 of 270; c1 med 26 (q10 21, q25 23, q75 28, q90 31; mean 26.0; n 255 of 255)
+  towers standing: 0: 2 (1 %), 1: 103 (40 %), 2: 144 (56 %), 3: 6 (2 %)
+  covering her: 0: 2, 1: 103, 2: 144, 3: 6
+  tower1 HP at c1: med 744 (q10 710, q25 736, q75 760, q90 764; mean 724.0; n 255 of 255)
+  tower2 HP at c1 (0 = not built): med 196 (q10 0, q25 0, q75 484, q90 676; mean 281.1; n 255 of 255)
+  tower HP sum at c1: med 956 (q10 752, q25 764, q75 1228, q90 1412; mean 1018.2; n 255 of 255)
+  queen -> nearest own tower at c1: med 110 (q10 95, q25 101, q75 122, q90 162; mean 121.9; n 253 of 255)
+  knights within 250/500/800 at c1: 1.64 / 3.66 / 5.33; their HP sum within 500: 54.1
+  activity on the contact turn: [('kite', 144), ('walk>newTower', 78), ('buildTower', 27), ('topup', 6)]
+  activity on the turn before : [('topup', 141), ('walk>newTower', 79), ('buildTower', 24), ('move', 8), ('walk>ownTower', 2), ('walk>newMine', 1)]
+  activity when knights first within 500: [('topup', 111), ('walk>newTower', 86), ('buildTower', 31), ('move', 22), ('walk>ownTower', 4), ('upgrade', 1)]
+  activity when knights first within 800: [('topup', 127), ('walk>newTower', 85), ('move', 22), ('buildTower', 18), ('walk>ownTower', 1), ('upgrade', 1), ('buildMine', 1)]
+
+-- by own towers standing at the first contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| 0 towers | 2 (1 %) | 17.00 +- 5.00 | 17.00 +- 5.00 | 0.50 +- 0.50 | 50 % | -23.2 | 19.06 | 18.5 | 1454 | 2.50 |
+| 1 towers | 103 (40 %) | 11.37 +- 0.83 | 11.22 +- 0.91 | 0.89 +- 0.33 | 53 % | -11.6 | 20.54 | 23.1 | 1089 | 2.78 |
+| 2 towers | 144 (56 %) | 4.90 +- 0.54 | 4.00 +- 0.59 | 0.90 +- 0.19 | 72 % | +5.6 | 20.42 | 27.7 | 967 | 3.15 |
+| 3+ towers | 6 (2 %) | 0.67 +- 0.42 | 0.67 +- 0.42 | 1.00 +- 1.00 | 100 % | +37.3 | 21.29 | 36.8 | 966 | 3.50 |
+
+-- by the second tower against the first contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| t2 built 6+ turns before c1 | 49 (19 %) | 4.51 +- 0.90 | 3.47 +- 0.95 | 1.20 +- 0.43 | 80 % | +13.1 | 20.26 | 31.5 | 923 | 3.49 |
+| t2 built 3-5 before | 58 (23 %) | 4.83 +- 0.88 | 4.14 +- 1.00 | 0.90 +- 0.27 | 72 % | +6.7 | 20.46 | 27.1 | 962 | 3.14 |
+| t2 built 1-2 before | 43 (17 %) | 4.86 +- 0.96 | 3.95 +- 0.98 | 0.58 +- 0.23 | 65 % | +0.2 | 20.68 | 25.3 | 1024 | 2.84 |
+| t2 built on c1 or 1-2 after | 74 (29 %) | 10.47 +- 0.90 | 10.32 +- 1.01 | 0.86 +- 0.41 | 53 % | -11.9 | 20.61 | 23.6 | 1055 | 2.81 |
+| t2 built 3-5 after | 29 (11 %) | 13.52 +- 1.80 | 13.38 +- 1.90 | 0.97 +- 0.54 | 52 % | -13.9 | 20.53 | 21.4 | 1189 | 2.66 |
+| t2 6+ after or never | 2 (1 %) | 19.00 +- 3.00 | 19.00 +- 3.00 | 0.50 +- 0.50 | 100 % | +20.2 | 16.67 | 22.0 | 1250 | 3.00 |
+
+-- by tower1's HP at the contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| tower1 HP 0-0 | 2 (1 %) | 17.00 +- 5.00 | 17.00 +- 5.00 | 0.50 +- 0.50 | 50 % | -23.2 | 19.06 | 18.5 | 1454 | 2.50 |
+| tower1 HP 1-399 | 6 (2 %) | 10.00 +- 0.82 | 9.50 +- 1.06 | 1.00 +- 1.00 | 67 % | +2.8 | 20.89 | 19.5 | 1210 | 1.83 |
+| tower1 HP 400-599 | 6 (2 %) | 14.83 +- 2.63 | 14.83 +- 2.63 | 0.00 +- 0.00 | 83 % | +18.8 | 20.96 | 22.3 | 978 | 3.17 |
+| tower1 HP 600-699 | 9 (4 %) | 7.33 +- 2.35 | 6.89 +- 2.10 | 1.11 +- 0.68 | 67 % | +6.5 | 21.76 | 27.4 | 1163 | 2.78 |
+| tower1 HP 700-800 | 232 (91 %) | 7.18 +- 0.53 | 6.59 +- 0.58 | 0.91 +- 0.19 | 64 % | -1.5 | 20.42 | 26.2 | 1007 | 3.04 |
+
+-- by tower2's HP at the contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| tower2 HP 0-0 | 105 (41 %) | 11.48 +- 0.82 | 11.33 +- 0.90 | 0.89 +- 0.32 | 53 % | -11.8 | 20.51 | 23.0 | 1096 | 2.77 |
+| tower2 HP 1-299 | 44 (17 %) | 4.80 +- 0.94 | 3.91 +- 0.96 | 0.70 +- 0.26 | 66 % | +0.8 | 20.65 | 25.6 | 1016 | 2.84 |
+| tower2 HP 300-499 | 48 (19 %) | 4.81 +- 0.93 | 4.29 +- 1.06 | 0.83 +- 0.29 | 69 % | +2.7 | 20.38 | 27.0 | 952 | 3.08 |
+| tower2 HP 500-699 | 34 (13 %) | 4.68 +- 1.14 | 4.03 +- 1.29 | 0.71 +- 0.31 | 82 % | +15.8 | 20.23 | 28.6 | 951 | 3.29 |
+| tower2 HP 700-800 | 24 (9 %) | 4.54 +- 1.35 | 2.71 +- 1.36 | 1.71 +- 0.78 | 79 % | +13.9 | 20.58 | 33.7 | 930 | 3.75 |
+
+-- by total tower HP at the contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| tower HP sum 0-499 | 10 (4 %) | 12.30 +- 1.73 | 12.00 +- 1.81 | 0.70 +- 0.60 | 60 % | -6.2 | 20.48 | 19.4 | 1198 | 2.00 |
+| tower HP sum 500-799 | 95 (37 %) | 11.39 +- 0.89 | 11.26 +- 0.97 | 0.91 +- 0.35 | 53 % | -12.4 | 20.51 | 23.4 | 1085 | 2.85 |
+| tower HP sum 800-999 | 23 (9 %) | 6.26 +- 1.42 | 4.87 +- 1.50 | 0.83 +- 0.39 | 61 % | -4.4 | 20.65 | 25.0 | 990 | 2.83 |
+| tower HP sum 1000-1199 | 44 (17 %) | 5.16 +- 1.04 | 4.70 +- 1.04 | 0.48 +- 0.15 | 64 % | -0.9 | 20.68 | 26.2 | 981 | 2.98 |
+| tower HP sum 1200-1399 | 42 (16 %) | 4.81 +- 1.03 | 4.29 +- 1.27 | 1.12 +- 0.39 | 81 % | +14.6 | 20.40 | 27.7 | 952 | 3.21 |
+| tower HP sum 1400-9998 | 41 (16 %) | 3.34 +- 0.82 | 1.98 +- 0.78 | 1.20 +- 0.49 | 80 % | +13.8 | 20.17 | 32.1 | 954 | 3.51 |
+
+-- by the activity on the turn before the contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| topup | 141 (55 %) | 5.29 +- 0.56 | 4.51 +- 0.60 | 0.85 +- 0.19 | 73 % | +7.7 | 20.54 | 27.3 | 1007 | 3.14 |
+| walk>newTower | 79 (31 %) | 11.44 +- 1.01 | 11.34 +- 1.12 | 1.01 +- 0.42 | 52 % | -13.8 | 20.36 | 23.9 | 1036 | 2.81 |
+| buildTower | 24 (9 %) | 5.83 +- 1.34 | 4.50 +- 1.40 | 0.71 +- 0.37 | 62 % | -1.9 | 20.82 | 24.8 | 1013 | 2.83 |
+| move | 8 (3 %) | 13.25 +- 2.57 | 13.25 +- 2.57 | 0.50 +- 0.50 | 50 % | -19.7 | 19.67 | 22.8 | 1133 | 3.00 |
+| walk>ownTower | 2 (1 %) | 9.50 +- 9.50 | 12.00 +- 12.00 | 4.00 +- 4.00 | 50 % | -19.9 | 19.66 | 31.5 | 831 | 2.50 |
+| walk>newMine | 1 (0 %) | 0.00 +- nan | 0.00 +- nan | 0.00 +- nan | 100 % | +35.3 | 20.93 | 44.0 | 1350 | 4.00 |
+
+-- by the activity when the knights are first within 500
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| topup | 111 (44 %) | 6.56 +- 0.66 | 5.78 +- 0.72 | 0.73 +- 0.18 | 72 % | +6.7 | 20.56 | 26.4 | 1026 | 3.10 |
+| walk>newTower | 86 (34 %) | 9.02 +- 0.96 | 8.76 +- 1.09 | 1.14 +- 0.40 | 58 % | -9.5 | 19.94 | 25.1 | 1033 | 2.98 |
+| buildTower | 31 (12 %) | 5.68 +- 1.39 | 5.35 +- 1.39 | 0.45 +- 0.23 | 71 % | +6.1 | 20.60 | 26.8 | 980 | 2.77 |
+| move | 22 (9 %) | 7.68 +- 1.81 | 7.18 +- 1.80 | 0.27 +- 0.15 | 50 % | -8.6 | 22.02 | 24.5 | 1038 | 2.86 |
+| walk>ownTower | 4 (2 %) | 11.00 +- 3.49 | 7.25 +- 5.62 | 7.25 +- 3.09 | 25 % | -40.4 | 20.77 | 35.0 | 641 | 3.50 |
+| upgrade | 1 (0 %) | 22.00 +- nan | 22.00 +- nan | 1.00 +- nan | 100 % | +31.0 | 20.04 | 16.0 | 1641 | 3.00 |
+
+-- by the queen's distance to her nearest tower at the contact
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| nearT -1-0 | 2 (1 %) | 17.00 +- 5.00 | 17.00 +- 5.00 | 0.50 +- 0.50 | 50 % | -23.2 | 19.06 | 18.5 | 1454 | 2.50 |
+| nearT 0-100 | 55 (22 %) | 5.35 +- 0.79 | 4.44 +- 0.86 | 0.80 +- 0.27 | 75 % | +9.6 | 20.71 | 25.9 | 1027 | 3.00 |
+| nearT 100-150 | 156 (61 %) | 6.60 +- 0.57 | 5.94 +- 0.60 | 0.72 +- 0.16 | 65 % | -0.6 | 20.51 | 26.5 | 1011 | 3.01 |
+| nearT 150-250 | 38 (15 %) | 13.37 +- 1.77 | 13.76 +- 2.05 | 1.79 +- 0.85 | 50 % | -17.6 | 19.92 | 24.2 | 1025 | 3.03 |
+| nearT 250-400 | 3 (1 %) | 11.33 +- 3.18 | 11.33 +- 3.18 | 0.00 +- 0.00 | 100 % | +37.2 | 21.13 | 25.0 | 1074 | 3.00 |
+| nearT 400-9999 | 1 (0 %) | 15.00 +- nan | 8.00 +- nan | 3.00 +- nan | 0 % | -42.1 | 25.17 | 25.0 | 906 | 3.00 |
+
+-- by cover at the contact (own towers covering the queen)
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| cover 0 | 2 (1 %) | 17.00 +- 5.00 | 17.00 +- 5.00 | 0.50 +- 0.50 | 50 % | -23.2 | 19.06 | 18.5 | 1454 | 2.50 |
+| cover 1 | 103 (40 %) | 11.37 +- 0.83 | 11.22 +- 0.91 | 0.89 +- 0.33 | 53 % | -11.6 | 20.54 | 23.1 | 1089 | 2.78 |
+| cover 2 | 144 (56 %) | 4.90 +- 0.54 | 4.00 +- 0.59 | 0.90 +- 0.19 | 72 % | +5.6 | 20.42 | 27.7 | 967 | 3.15 |
+| cover 3+ | 6 (2 %) | 0.67 +- 0.42 | 0.67 +- 0.42 | 1.00 +- 1.00 | 100 % | +37.3 | 21.29 | 36.8 | 966 | 3.50 |
+
+-- one tower at contact, split by what she does the turn before
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| 1 tower, prev walk>newTower | 74 (29 %) | 11.46 +- 1.06 | 11.35 +- 1.18 | 1.04 +- 0.45 | 53 % | -12.9 | 20.35 | 23.9 | 1038 | 2.82 |
+| 1 tower, prev topup | 21 (8 %) | 10.95 +- 1.42 | 10.62 +- 1.39 | 0.52 +- 0.31 | 62 % | +0.5 | 21.43 | 20.9 | 1222 | 2.62 |
+| 1 tower, prev move | 7 (3 %) | 12.29 +- 2.75 | 12.29 +- 2.75 | 0.57 +- 0.57 | 43 % | -27.7 | 19.47 | 22.1 | 1203 | 3.00 |
+| 1 tower, prev buildTower | 1 (0 %) | 7.00 +- nan | 7.00 +- nan | 0.00 +- nan | 0 % | -54.6 | 22.87 | 18.0 | 1326 | 1.00 |
+
+-- two towers at contact, split by tower2 HP
+| group | games | kd 0-49 | 1st episode HP | kd 50-74 | won | won less rating-expected (pp) | opp rating | c1 | eRel1Dist | releases <t50 |
+| 2 towers, tower2 HP 1-299 | 43 (17 %) | 4.86 +- 0.96 | 3.95 +- 0.98 | 0.58 +- 0.23 | 65 % | +0.2 | 20.68 | 25.3 | 1024 | 2.84 |
+| 2 towers, tower2 HP 300-499 | 48 (19 %) | 4.81 +- 0.93 | 4.29 +- 1.06 | 0.83 +- 0.29 | 69 % | +2.7 | 20.38 | 27.0 | 952 | 3.08 |
+| 2 towers, tower2 HP 500-699 | 34 (13 %) | 4.68 +- 1.14 | 4.03 +- 1.29 | 0.71 +- 0.31 | 82 % | +15.8 | 20.23 | 28.6 | 951 | 3.29 |
+| 2 towers, tower2 HP 700-800 | 19 (7 %) | 5.63 +- 1.62 | 3.32 +- 1.70 | 2.16 +- 0.97 | 74 % | +7.3 | 20.30 | 33.0 | 904 | 3.79 |
+
+-- no contact before turn 50
+  15 games, kd0-49 0.00, won 87 %, less expected +13.6 pp, rating 17.82, eRel1 med 69 (q10 45, q25 46, q75 78, q90 87; mean 63.8; n 11 of 15)
+
+== where the HP goes on contact turns before t50 (us), per game
+  topup       0.93 HP on 1.72 turns (0.54 a turn)
+  buildTower  0.56 HP on 0.46 turns (1.21 a turn)
+  walk        1.23 HP on 1.35 turns (0.91 a turn)
+  kite        4.37 HP on 8.56 turns (0.51 a turn)
+  other       0.00 HP on 0.00 turns (0.00 a turn)
+  cover 0: 0.03 HP on 0.02 turns (1.60 a turn);   towers standing 0: 0.03 HP on 0.02 turns (1.60 a turn)
+  cover 1: 2.27 HP on 2.63 turns (0.86 a turn);   towers standing 1: 1.10 HP on 1.07 turns (1.03 a turn)
+  cover 2: 4.74 HP on 9.03 turns (0.52 a turn);   towers standing 2: 5.62 HP on 10.01 turns (0.56 a turn)
+  cover 3+: 0.06 HP on 0.41 turns (0.14 a turn);   towers standing 3+: 0.34 HP on 1.00 turns (0.35 a turn)
+  them:
+  topup       4.38 HP on 3.39 turns (1.29 a turn)
+  buildTower  1.86 HP on 1.26 turns (1.48 a turn)
+  walk        2.96 HP on 2.19 turns (1.35 a turn)
+  kite        5.48 HP on 6.33 turns (0.86 a turn)
+  other       0.15 HP on 0.14 turns (1.05 a turn)
+  cover 0: 1.01 HP on 0.80 turns (1.27 a turn);   towers standing 0: 0.79 HP on 0.61 turns (1.28 a turn)
+  cover 1: 6.26 HP on 5.62 turns (1.11 a turn);   towers standing 1: 4.81 HP on 4.01 turns (1.20 a turn)
+  cover 2: 6.29 HP on 5.56 turns (1.13 a turn);   towers standing 2: 5.98 HP on 5.61 turns (1.07 a turn)
+  cover 3+: 1.28 HP on 1.34 turns (0.95 a turn);   towers standing 3+: 3.25 HP on 3.09 turns (1.05 a turn)

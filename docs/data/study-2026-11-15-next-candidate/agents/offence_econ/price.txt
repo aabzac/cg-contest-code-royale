@@ -1,0 +1,64 @@
+====================================================================================================
+v17 games 269 wins 177
+P1. Logit of the win on the opponent's rating + one measure
+  rating only                        n=269: rating -0.2199 (se 0.0542, z -4.1)
+  our income t100                    n=249: rating -0.2208 (se 0.0573, z -3.9); inc100 +0.2585 (se 0.0982, z +2.6)
+  their income t100                  n=249: rating -0.1864 (se 0.0576, z -3.2); oinc100 -0.1276 (se 0.0436, z -2.9)
+  both incomes t100                  n=249: rating -0.1944 (se 0.0584, z -3.3); inc100 +0.2516 (se 0.1006, z +2.5); oinc100 -0.1237 (se 0.0442, z -2.8)
+  our gold mined to t150 (per gold)  n=269: rating -0.2207 (se 0.0541, z -4.1); mined150 +0.0019 (se 0.0011, z +1.7)
+  both mined to t150                 n=269: rating -0.1834 (se 0.0551, z -3.3); mined150 +0.0014 (se 0.0012, z +1.2); omined150 -0.0019 (se 0.0005, z -3.6)
+  HP to knights before t50, both     n=269: rating -0.2134 (se 0.0588, z -3.6); kd50 -0.1059 (se 0.0199, z -5.3); dealt50 +0.0327 (se 0.0123, z +2.7)
+  early HP + mined                   n=269: rating -0.1698 (se 0.0615, z -2.8); kd50 -0.1204 (se 0.0215, z -5.6); dealt50 +0.0519 (se 0.0143, z +3.6); mined150 +0.0023 (se 0.0014, z +1.7); omined150 -0.0026 (se 0.0007, z -4.0)
+  barracks-trainings from t50, both  n=269: rating -0.2190 (se 0.0553, z -4.0); trainLate +0.0902 (se 0.0495, z +1.8); otrainLate -0.0770 (se 0.0256, z -3.0)
+  gold left in our mines lost to creeps n=269: rating -0.2209 (se 0.0543, z -4.1); creepGold -0.0002 (se 0.0005, z -0.3)
+  races only (n=188):
+    both incomes t100                n=188: rating -0.1539 (se 0.0653, z -2.4); inc100 +0.2860 (se 0.1204, z +2.4); oinc100 -0.0157 (se 0.0602, z -0.3)
+    both mined to t150               n=188: rating -0.1443 (se 0.0650, z -2.2); mined150 +0.0027 (se 0.0016, z +1.7); omined150 +0.0000 (se 0.0008, z +0.1)
+    trainings from t50, both         n=188: rating -0.1600 (se 0.0666, z -2.4); trainLate +0.1538 (se 0.0818, z +1.9); otrainLate +0.0123 (se 0.0376, z +0.3)
+    early HP both                    n=188: rating -0.1485 (se 0.0740, z -2.0); kd50 -0.1486 (se 0.0289, z -5.1); dealt50 +0.0805 (se 0.0215, z +3.7)
+    early HP + trainings             n=188: rating -0.1717 (se 0.0787, z -2.2); kd50 -0.1782 (se 0.0328, z -5.4); dealt50 +0.0888 (se 0.0231, z +3.8); trainLate +0.3046 (se 0.1013, z +3.0); otrainLate +0.0222 (se 0.0425, z +0.5)
+P2. OLS: HP we deal from turn 50 on ~ our barracks-trainings from t50 (+ their towers and tower HP at t100), races only and all games
+  races  n=188: const +10.086 (se 2.922); trainLate +0.274 (se 0.367)
+  races  n=188: const +12.917 (se 3.755); trainLate +0.112 (se 0.349); oT100 +4.328 (se 1.113); othp100 -0.889 (se 0.183)
+  races  n=188: const +31.767 (se 7.958); trainLate +0.216 (se 0.346); oT100 +3.434 (se 1.145); othp100 -0.798 (se 0.183); rating -0.893 (se 0.334)
+  all    n=249: const +21.049 (se 2.574); trainLate -0.849 (se 0.351)
+  all    n=249: const +20.644 (se 3.192); trainLate -0.536 (se 0.322); oT100 +6.140 (se 1.010); othp100 -1.290 (se 0.167)
+  all    n=249: const +39.591 (se 6.871); trainLate -0.564 (se 0.317); oT100 +5.658 (se 1.005); othp100 -1.258 (se 0.165); rating -0.861 (se 0.278)
+P3. OLS in races: final margin (our HP - theirs) ~ lead at t50 + our trainings from t50 + their trainings from t50 (+ rating)
+  n=188 R2 0.33: const +6.1704 (se 1.3104); lead50 +0.8925 (se 0.0942)
+  n=188 R2 0.34: const -0.9165 (se 6.3761); lead50 +0.9183 (se 0.0940); trainLate +1.0056 (se 0.5639); otrainLate -0.0648 (se 0.2777)
+  n=188 R2 0.36: const +19.6328 (se 10.8284); lead50 +0.8801 (se 0.0943); trainLate +1.0536 (se 0.5576); otrainLate -0.0764 (se 0.2745); rating -1.0170 (se 0.4358)
+  n=188 R2 0.36: const +22.2450 (se 11.5072); lead50 +0.8911 (se 0.0950); minedall +0.0083 (se 0.0065); ominedall -0.0035 (se 0.0031); rating -0.9558 (se 0.4358)
+P4. Our mines lost to creeps: 0.84 a game, gold left in them 161 a game (= 2.02 knight trainings); games with at least one: 44%
+====================================================================================================
+v16+v17 games 535 wins 334
+P1. Logit of the win on the opponent's rating + one measure
+  rating only                        n=535: rating -0.2734 (se 0.0446, z -6.1)
+  our income t100                    n=488: rating -0.2736 (se 0.0467, z -5.9); inc100 +0.1743 (se 0.0656, z +2.7)
+  their income t100                  n=488: rating -0.2505 (se 0.0468, z -5.3); oinc100 -0.1112 (se 0.0299, z -3.7)
+  both incomes t100                  n=488: rating -0.2584 (se 0.0473, z -5.5); inc100 +0.1605 (se 0.0668, z +2.4); oinc100 -0.1067 (se 0.0301, z -3.5)
+  our gold mined to t150 (per gold)  n=535: rating -0.2737 (se 0.0446, z -6.1); mined150 +0.0012 (se 0.0007, z +1.7)
+  both mined to t150                 n=535: rating -0.2559 (se 0.0452, z -5.7); mined150 +0.0008 (se 0.0007, z +1.1); omined150 -0.0017 (se 0.0004, z -4.8)
+  HP to knights before t50, both     n=535: rating -0.2738 (se 0.0482, z -5.7); kd50 -0.1010 (se 0.0136, z -7.5); dealt50 +0.0249 (se 0.0079, z +3.2)
+  early HP + mined                   n=535: rating -0.2467 (se 0.0503, z -4.9); kd50 -0.1194 (se 0.0148, z -8.1); dealt50 +0.0404 (se 0.0090, z +4.5); mined150 +0.0017 (se 0.0009, z +1.9); omined150 -0.0025 (se 0.0004, z -5.8)
+  barracks-trainings from t50, both  n=535: rating -0.2769 (se 0.0454, z -6.1); trainLate +0.0999 (se 0.0318, z +3.1); otrainLate -0.0647 (se 0.0171, z -3.8)
+  gold left in our mines lost to creeps n=535: rating -0.2740 (se 0.0446, z -6.1); creepGold -0.0003 (se 0.0004, z -0.8)
+  races only (n=354):
+    both incomes t100                n=354: rating -0.2140 (se 0.0552, z -3.9); inc100 +0.0909 (se 0.0791, z +1.1); oinc100 +0.0166 (se 0.0422, z +0.4)
+    both mined to t150               n=354: rating -0.2113 (se 0.0554, z -3.8); mined150 +0.0016 (se 0.0011, z +1.4); omined150 +0.0007 (se 0.0006, z +1.3)
+    trainings from t50, both         n=354: rating -0.2263 (se 0.0563, z -4.0); trainLate +0.1202 (se 0.0574, z +2.1); otrainLate +0.0245 (se 0.0266, z +0.9)
+    early HP both                    n=354: rating -0.2183 (se 0.0629, z -3.5); kd50 -0.1482 (se 0.0208, z -7.1); dealt50 +0.0785 (se 0.0153, z +5.1)
+    early HP + trainings             n=354: rating -0.2340 (se 0.0656, z -3.6); kd50 -0.1685 (se 0.0230, z -7.3); dealt50 +0.0865 (se 0.0161, z +5.4); trainLate +0.2385 (se 0.0690, z +3.5); otrainLate +0.0246 (se 0.0300, z +0.8)
+P2. OLS: HP we deal from turn 50 on ~ our barracks-trainings from t50 (+ their towers and tower HP at t100), races only and all games
+  races  n=354: const +10.179 (se 2.092); trainLate +0.279 (se 0.262)
+  races  n=354: const +15.288 (se 2.648); trainLate +0.079 (se 0.250); oT100 +3.941 (se 0.820); othp100 -0.925 (se 0.133)
+  races  n=354: const +38.271 (se 6.278); trainLate +0.221 (se 0.247); oT100 +2.943 (se 0.840); othp100 -0.834 (se 0.132); rating -1.084 (se 0.270)
+  all    n=488: const +18.144 (se 1.667); trainLate -0.472 (se 0.230)
+  all    n=488: const +19.135 (se 2.193); trainLate -0.327 (se 0.213); oT100 +5.425 (se 0.704); othp100 -1.170 (se 0.119)
+  all    n=488: const +40.668 (se 5.334); trainLate -0.332 (se 0.209); oT100 +4.947 (se 0.699); othp100 -1.147 (se 0.117); rating -0.985 (se 0.223)
+P3. OLS in races: final margin (our HP - theirs) ~ lead at t50 + our trainings from t50 + their trainings from t50 (+ rating)
+  n=354 R2 0.30: const +5.4265 (se 0.9974); lead50 +0.8744 (se 0.0707)
+  n=354 R2 0.32: const -5.8634 (se 4.9151); lead50 +0.9078 (se 0.0705); trainLate +1.3147 (se 0.4355); otrainLate +0.1221 (se 0.2082)
+  n=354 R2 0.36: const +26.9555 (se 8.8235); lead50 +0.8579 (se 0.0696); trainLate +1.4129 (se 0.4249); otrainLate +0.1232 (se 0.2029); rating -1.6339 (se 0.3689)
+  n=354 R2 0.36: const +25.5822 (se 9.4033); lead50 +0.8534 (se 0.0701); minedall +0.0145 (se 0.0049); ominedall +0.0005 (se 0.0024); rating -1.6009 (se 0.3700)
+P4. Our mines lost to creeps: 0.82 a game, gold left in them 161 a game (= 2.01 knight trainings); games with at least one: 46%

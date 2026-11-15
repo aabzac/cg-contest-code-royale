@@ -1,0 +1,46 @@
+4a. Our late in-time knight releases (turns 180-240, arriving by 247), v16+v17 races: damage distribution
+  lostrace, 1 barracks                                 n= 32 mean 1.06 (0.22..2.09) | P(>=1) 0.22 P(>=2) 0.12 P(>=3) 0.12 P(>=4) 0.12 P(>=6) 0.09 | dist 1213 tcov 3.12
+  lostrace, 2 barracks                                 n= 85 mean 1.94 (1.07..2.92) | P(>=1) 0.28 P(>=2) 0.24 P(>=3) 0.21 P(>=4) 0.16 P(>=6) 0.12 | dist 643 tcov 3.45
+  lostrace, any                                        n=117 mean 1.70 (1.03..2.46) | P(>=1) 0.26 P(>=2) 0.21 P(>=3) 0.19 P(>=4) 0.15 P(>=6) 0.11 | dist 799 tcov 3.36
+  wonrace, 1 barracks                                  n= 81 mean 2.99 (1.73..4.33) | P(>=1) 0.37 P(>=2) 0.33 P(>=3) 0.27 P(>=4) 0.26 P(>=6) 0.20 | dist 1020 tcov 2.31
+  wonrace, 2 barracks                                  n=212 mean 4.58 (3.68..5.49) | P(>=1) 0.61 P(>=2) 0.48 P(>=3) 0.39 P(>=4) 0.36 P(>=6) 0.29 | dist 655 tcov 3.01
+  wonrace, any                                         n=293 mean 4.14 (3.42..4.92) | P(>=1) 0.54 P(>=2) 0.44 P(>=3) 0.36 P(>=4) 0.33 P(>=6) 0.26 | dist 756 tcov 2.82
+  lostrace band <=3, any                               n= 37 mean 1.65 (0.62..3.03) | P(>=1) 0.30 P(>=2) 0.22 P(>=3) 0.19 P(>=4) 0.16 P(>=6) 0.11 | dist 791 tcov 3.43
+  wonrace band <=3, any                                n= 46 mean 0.87 (0.39..1.37) | P(>=1) 0.33 P(>=2) 0.17 P(>=3) 0.11 P(>=4) 0.09 P(>=6) 0.04 | dist 824 tcov 3.35
+  lostrace band 4-5, any                               n= 13 mean 4.23 (1.23..7.62) | P(>=1) 0.46 P(>=2) 0.38 P(>=3) 0.38 P(>=4) 0.31 P(>=6) 0.31 | dist 683 tcov 3.08
+  wonrace band 4-5, any                                n= 18 mean 2.06 (0.67..3.78) | P(>=1) 0.44 P(>=2) 0.33 P(>=3) 0.22 P(>=4) 0.22 P(>=6) 0.17 | dist 935 tcov 2.78
+  lostrace band 6-10, any                              n= 19 mean 2.05 (0.47..4.21) | P(>=1) 0.32 P(>=2) 0.26 P(>=3) 0.21 P(>=4) 0.21 P(>=6) 0.11 | dist 634 tcov 3.89
+  wonrace band 6-10, any                               n= 42 mean 2.00 (1.02..3.19) | P(>=1) 0.48 P(>=2) 0.33 P(>=3) 0.24 P(>=4) 0.21 P(>=6) 0.14 | dist 741 tcov 2.98
+  lostrace band >10, any                               n= 48 mean 0.92 (0.25..1.71) | P(>=1) 0.17 P(>=2) 0.12 P(>=3) 0.12 P(>=4) 0.08 P(>=6) 0.06 | dist 902 tcov 3.17
+  wonrace band >10, any                                n=187 mean 5.63 (4.57..6.75) | P(>=1) 0.62 P(>=2) 0.53 P(>=3) 0.46 P(>=4) 0.43 P(>=6) 0.35 | dist 726 tcov 2.65
+  all races within 10, 1 barracks                      n= 46 mean 1.37 (0.54..2.26) | P(>=1) 0.22 P(>=2) 0.20 P(>=3) 0.15 P(>=4) 0.15 P(>=6) 0.13 | dist 1101 tcov 2.74
+  all races within 10, 2 barracks                      n=129 mean 1.96 (1.35..2.67) | P(>=1) 0.43 P(>=2) 0.29 P(>=3) 0.22 P(>=4) 0.19 P(>=6) 0.12 | dist 662 tcov 3.44
+  all races within 10, any                             n=175 mean 1.81 (1.30..2.37) | P(>=1) 0.38 P(>=2) 0.26 P(>=3) 0.20 P(>=4) 0.18 P(>=6) 0.12 | dist 778 tcov 3.26
+  all races within 10, any, dist < 800                 n=100 mean 2.40 (1.63..3.28) | P(>=1) 0.46 P(>=2) 0.33 P(>=3) 0.25 P(>=4) 0.25 P(>=6) 0.16 | dist 569 tcov 3.34
+  all races within 10, any, dist >= 800                n= 75 mean 1.01 (0.52..1.59) | P(>=1) 0.27 P(>=2) 0.17 P(>=3) 0.13 P(>=4) 0.08 P(>=6) 0.07 | dist 1055 tcov 3.15
+
+4b. The same by the slack (turns between the estimated arrival and turn 249), our releases from turn 180, races
+  slack -99..0                                         n= 76 mean 0.07 (0.00..0.17) | P(>=1) 0.03 P(>=2) 0.03 P(>=3) 0.01 P(>=4) 0.00 P(>=6) 0.00 | dist 870 tcov 2.75
+  slack 0..3                                           n= 17 mean 0.82 (0.24..1.53) | P(>=1) 0.35 P(>=2) 0.24 P(>=3) 0.12 P(>=4) 0.12 P(>=6) 0.00 | dist 805 tcov 3.18
+  slack 3..6                                           n= 24 mean 3.67 (1.87..5.75) | P(>=1) 0.54 P(>=2) 0.46 P(>=3) 0.38 P(>=4) 0.38 P(>=6) 0.29 | dist 767 tcov 2.92
+  slack 6..10                                          n= 19 mean 1.58 (0.53..2.69) | P(>=1) 0.37 P(>=2) 0.32 P(>=3) 0.32 P(>=4) 0.21 P(>=6) 0.11 | dist 744 tcov 3.53
+  slack 10..20                                         n= 69 mean 2.52 (1.41..3.84) | P(>=1) 0.38 P(>=2) 0.30 P(>=3) 0.25 P(>=4) 0.22 P(>=6) 0.13 | dist 799 tcov 2.96
+  slack 20..99                                         n=296 mean 3.78 (3.06..4.57) | P(>=1) 0.48 P(>=2) 0.38 P(>=3) 0.32 P(>=4) 0.30 P(>=6) 0.24 | dist 762 tcov 2.94
+
+4c. Their late in-time releases against us, for comparison (K only)
+  lostrace, their releases                             n=291 mean 4.91 (3.78..6.14) | P(>=1) 0.43 P(>=2) 0.35 P(>=3) 0.31 P(>=4) 0.28 P(>=6) 0.22 | dist 911 tcov 3.11
+  wonrace, their releases                              n=537 mean 0.93 (0.72..1.18) | P(>=1) 0.25 P(>=2) 0.13 P(>=3) 0.09 P(>=4) 0.08 P(>=6) 0.05 | dist 949 tcov 3.44
+
+4d. Flip estimate for the leftover release (one more in-time single release in a lost race)
+  v17: lost races 56, with an extra in-time release 31 (need<=1: 2, <=2: 6, <=3: 11, <=5: 17); expected flips with the damage of lost races' late singles (n=32): 2.50 (0.62..4.75)
+  v17: lost races 56, with an extra in-time release 31 (need<=1: 2, <=2: 6, <=3: 11, <=5: 17); expected flips with the damage of lost races' late releases, any size (n=117): 3.73 (2.40..5.14)
+  v17: lost races 56, with an extra in-time release 31 (need<=1: 2, <=2: 6, <=3: 11, <=5: 17); expected flips with the damage of close races' (<=10) late singles, won+lost (n=46): 3.28 (1.30..5.33)
+  v17: lost races 56, with an extra in-time release 31 (need<=1: 2, <=2: 6, <=3: 11, <=5: 17); expected flips with the damage of close races' late releases, any size, won+lost (n=175): 4.25 (3.22..5.38)
+     v17: lost races where we dealt 0 HP from turn 190: 39 of 56 (with in-time releases recorded: 23 of them; mean in-time trainings 1.18)
+     v17: lost races within 10: 37; dealt 0 from 190: 23; of those with >=1 in-time training recorded: 13 (those trainings: 24 barracks-trainings, all 0 damage)
+  v16: lost races 57, with an extra in-time release 28 (need<=1: 1, <=2: 3, <=3: 4, <=5: 4); expected flips with the damage of lost races' late singles (n=32): 1.16 (0.25..2.25)
+  v16: lost races 57, with an extra in-time release 28 (need<=1: 1, <=2: 3, <=3: 4, <=5: 4); expected flips with the damage of lost races' late releases, any size (n=117): 1.83 (1.13..2.62)
+  v16: lost races 57, with an extra in-time release 28 (need<=1: 1, <=2: 3, <=3: 4, <=5: 4); expected flips with the damage of close races' (<=10) late singles, won+lost (n=46): 1.46 (0.57..2.41)
+  v16: lost races 57, with an extra in-time release 28 (need<=1: 1, <=2: 3, <=3: 4, <=5: 4); expected flips with the damage of close races' late releases, any size, won+lost (n=175): 1.93 (1.39..2.51)
+     v16: lost races where we dealt 0 HP from turn 190: 42 of 57 (with in-time releases recorded: 29 of them; mean in-time trainings 1.48)
+     v16: lost races within 10: 28; dealt 0 from 190: 19; of those with >=1 in-time training recorded: 16 (those trainings: 33 barracks-trainings, all 0 damage)

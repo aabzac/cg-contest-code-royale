@@ -1,0 +1,154 @@
+== v17: games with a contact before t50: 255; cheap (<=2 HP) 94 (37 %), middle 80, costly (>=10 HP) 81 (32 %); costly games hold 73 % of all HP lost on turns 0-49
+| feature | who decides | cheap | costly | difference (95 % bootstrap) |
+| their 1st release turn (eRel1) | opp | 13.04 | 14.44 | +1.40 (-0.20..+3.01) |
+| its distance to our queen (eRel1Dist) | opp/map | 1118.16 | 898.48 | -219.68 (-289.22..-149.58)* |
+| turns between their 1st and 2nd release (cap 30) (gap12) | opp | 9.23 | 9.17 | -0.06 (-2.19..+1.95) |
+| 2nd release within 5 turns of the 1st (share) (stack2) | opp | 0.50 | 0.57 | +0.07 (-0.08..+0.23) |
+| knights released before t35 (eKn35) | opp | 9.06 | 9.48 | +0.42 (-0.27..+1.16) |
+| knights released before t50 (eKn50) | opp | 12.09 | 12.74 | +0.66 (-0.36..+1.76) |
+| opponent rating (rating) | opp | 20.35 | 20.49 | +0.14 (-0.69..+0.91) |
+| starting HP (startHp) | map | 59.57 | 59.94 | +0.36 (-6.60..+7.02) |
+| our seat (seat) | map | 0.44 | 0.48 | +0.05 (-0.10..+0.19) |
+| their barracks' lateral offset from the diagonal (eBarrLat) | opp/map | 137.42 | 119.30 | -18.12 (-46.47..+11.84) |
+| their barracks forward share (eBarr1Fwd) | opp/map | 0.30 | 0.36 | +0.06 (+0.03..+0.08)* |
+| first contact turn (c1) | opp (mostly) | 27.80 | 25.11 | -2.69 (-3.91..-1.49)* |
+| knights within 500 at c1 (c1K500) | opp | 3.45 | 3.85 | +0.41 (+0.21..+0.59)* |
+| turn of our 1st tower (tower1) | BOT | 12.51 | 14.11 | +1.60 (+1.00..+2.19)* |
+| turn of our 2nd tower (tower2) | BOT | 23.41 | 24.70 | +1.29 (+0.51..+2.12)* |
+| turns from tower1 to tower2 (t2minusT1) | BOT | 10.90 | 10.53 | -0.37 (-1.02..+0.31) |
+| distance between tower1's and tower2's sites (t1t2Dist) | BOT/map | 279.30 | 286.58 | +7.28 (-13.17..+27.75) |
+| 2nd tower built on/after the contact (share) (after) | BOT x opp | 0.13 | 0.65 | +0.53 (+0.39..+0.65)* |
+| own towers at c1 (c1T) | BOT x opp | 1.94 | 1.32 | -0.62 (-0.76..-0.46)* |
+| tower1 HP at c1 (tw1HpAtC1) | BOT | 739.74 | 702.77 | -36.98 (-72.01..-8.23)* |
+| tower2 HP at c1 (tw2HpAtC1) | BOT x opp | 439.32 | 169.38 | -269.94 (-345.46..-190.32)* |
+| tower HP sum at c1 (c1ThpSum) | BOT x opp | 1214.47 | 872.15 | -342.32 (-432.86..-252.33)* |
+| queen to nearest own tower at c1 (c1NearTc) | BOT | 111.20 | 143.56 | +32.35 (+18.42..+48.09)* |
+| queen > 150 from her nearest tower at c1 (share) (far) | BOT | 0.07 | 0.33 | +0.26 (+0.15..+0.38)* |
+| turn of the 3rd tower (cap 75) (tower3c) | BOT x opp | 48.85 | 52.20 | +3.35 (-0.74..+7.51) |
+| tower1's distance from our corner (tower1Home) | BOT/map | 610.82 | 645.65 | +34.84 (+18.82..+51.63)* |
+| tower2's distance from our corner (tower2Home) | BOT/map | 759.53 | 778.56 | +19.02 (-2.46..+40.97) |
+| our first release turn (rel1) | BOT | 9.22 | 9.59 | +0.37 (-0.18..+0.90) |
+| our mines at t25 (M25) | BOT | 2.02 | 2.11 | +0.09 (+0.02..+0.17)* |
+| our income at t25 (inc25) | BOT | 4.18 | 4.44 | +0.26 (-0.04..+0.57) |
+
+== v16+v17: games with a contact before t50: 512; cheap (<=2 HP) 182 (36 %), middle 158, costly (>=10 HP) 172 (34 %); costly games hold 76 % of all HP lost on turns 0-49
+| feature | who decides | cheap | costly | difference (95 % bootstrap) |
+| their 1st release turn (eRel1) | opp | 13.21 | 14.20 | +0.99 (-0.06..+2.06) |
+| its distance to our queen (eRel1Dist) | opp/map | 1102.54 | 900.94 | -201.60 (-251.66..-151.32)* |
+| turns between their 1st and 2nd release (cap 30) (gap12) | opp | 9.17 | 9.56 | +0.39 (-1.10..+1.80) |
+| 2nd release within 5 turns of the 1st (share) (stack2) | opp | 0.49 | 0.55 | +0.05 (-0.06..+0.15) |
+| knights released before t35 (eKn35) | opp | 9.01 | 9.35 | +0.34 (-0.16..+0.84) |
+| knights released before t50 (eKn50) | opp | 12.07 | 12.40 | +0.33 (-0.42..+1.08) |
+| opponent rating (rating) | opp | 20.32 | 20.61 | +0.29 (-0.25..+0.80) |
+| starting HP (startHp) | map | 58.43 | 59.88 | +1.45 (-3.19..+6.33) |
+| our seat (seat) | map | 0.42 | 0.51 | +0.09 (-0.01..+0.19) |
+| their barracks' lateral offset from the diagonal (eBarrLat) | opp/map | 141.85 | 113.33 | -28.52 (-49.30..-8.27)* |
+| their barracks forward share (eBarr1Fwd) | opp/map | 0.30 | 0.36 | +0.06 (+0.04..+0.08)* |
+| first contact turn (c1) | opp (mostly) | 27.78 | 25.04 | -2.74 (-3.59..-1.94)* |
+| knights within 500 at c1 (c1K500) | opp | 3.41 | 3.86 | +0.45 (+0.33..+0.59)* |
+| turn of our 1st tower (tower1) | BOT | 12.52 | 14.35 | +1.83 (+1.39..+2.27)* |
+| turn of our 2nd tower (tower2) | BOT | 23.57 | 24.82 | +1.25 (+0.71..+1.81)* |
+| turns from tower1 to tower2 (t2minusT1) | BOT | 11.04 | 10.41 | -0.63 (-1.05..-0.21)* |
+| distance between tower1's and tower2's sites (t1t2Dist) | BOT/map | 284.37 | 291.57 | +7.20 (-8.62..+22.11) |
+| 2nd tower built on/after the contact (share) (after) | BOT x opp | 0.14 | 0.65 | +0.51 (+0.43..+0.60)* |
+| own towers at c1 (c1T) | BOT x opp | 1.91 | 1.33 | -0.58 (-0.67..-0.48)* |
+| tower1 HP at c1 (tw1HpAtC1) | BOT | 738.88 | 698.35 | -40.53 (-63.69..-20.49)* |
+| tower2 HP at c1 (tw2HpAtC1) | BOT x opp | 429.45 | 167.02 | -262.43 (-315.71..-208.29)* |
+| tower HP sum at c1 (c1ThpSum) | BOT x opp | 1192.46 | 865.37 | -327.09 (-388.91..-265.09)* |
+| queen to nearest own tower at c1 (c1NearTc) | BOT | 115.01 | 141.43 | +26.42 (+15.57..+37.84)* |
+| queen > 150 from her nearest tower at c1 (share) (far) | BOT | 0.08 | 0.27 | +0.20 (+0.12..+0.27)* |
+| turn of the 3rd tower (cap 75) (tower3c) | BOT x opp | 49.82 | 53.30 | +3.48 (+0.59..+6.36)* |
+| tower1's distance from our corner (tower1Home) | BOT/map | 616.28 | 646.17 | +29.89 (+17.69..+42.10)* |
+| tower2's distance from our corner (tower2Home) | BOT/map | 766.07 | 780.70 | +14.63 (-0.96..+29.89) |
+| our first release turn (rel1) | BOT | 9.27 | 9.41 | +0.14 (-0.25..+0.52) |
+| our mines at t25 (M25) | BOT | 2.02 | 2.16 | +0.14 (+0.08..+0.20)* |
+| our income at t25 (inc25) | BOT | 4.20 | 4.44 | +0.24 (+0.03..+0.45)* |
+
+== v17: kd0-49 on 255 games with a contact before t50 (mean 7.51, SD 8.00)
+  R2 given (opponent/map, incl. the contact turn)            in-sample 0.471, 10-fold CV 0.411 (12 features)
+  R2 given without the contact turn                          in-sample 0.325, 10-fold CV 0.264 (10 features)
+  R2 controllable                                            in-sample 0.261, 10-fold CV 0.167 (8 features)
+  R2 given + 'second tower on/after the contact'             in-sample 0.571, 10-fold CV 0.513 (13 features)
+  R2 given + controllable                                    in-sample 0.600, 10-fold CV 0.487 (20 features)
+  R2 'second tower on/after the contact' alone               in-sample 0.172, 10-fold CV 0.158 (1 features)
+  share tied to controllable features: unique (added over the given) 0.129 in-sample / 0.076 CV; alone 0.261 / 0.167; Shapley midpoint 0.195 / 0.121 of the variance; as a share of the explained variance 25 % (CV)
+  bootstrap 95 %: unique 0.095..0.201; alone 0.201..0.384
+  full model (HC1 SE), R2 0.600:
+    const         +41.147 +- 9.126  (z +4.5; per SD +nan HP)
+    c1             -1.312 +- 0.386  (z -3.4; per SD -5.41 HP)
+    eRel1          +0.835 +- 0.277  (z +3.0; per SD +4.48 HP)
+    eRel1Dist      -0.017 +- 0.005  (z -3.6; per SD -4.33 HP)
+    gap12          -0.053 +- 0.068  (z -0.8; per SD -0.40 HP)
+    eKn35          -0.164 +- 0.276  (z -0.6; per SD -0.39 HP)
+    eKn50          +0.680 +- 0.150  (z +4.5; per SD +2.43 HP)
+    rating         +0.068 +- 0.119  (z +0.6; per SD +0.19 HP)
+    startHp        -0.003 +- 0.014  (z -0.2; per SD -0.06 HP)
+    seat           +1.014 +- 0.683  (z +1.5; per SD +0.51 HP)
+    eBarrLat       +0.009 +- 0.004  (z +2.2; per SD +0.80 HP)
+    eBarr1Fwd     -27.719 +- 9.871  (z -2.8; per SD -2.67 HP)
+    c1K500         +0.282 +- 0.475  (z +0.6; per SD +0.19 HP)
+    tower1         +0.308 +- 0.319  (z +1.0; per SD +0.65 HP)
+    t2minusT1      +0.537 +- 0.489  (z +1.1; per SD +1.13 HP)
+    after          +6.029 +- 1.317  (z +4.6; per SD +2.97 HP)
+    tw1HpAtC1      -0.013 +- 0.006  (z -2.1; per SD -1.30 HP)
+    tw2HpAtC1      +0.001 +- 0.004  (z +0.2; per SD +0.18 HP)
+    c1NearTc       +0.001 +- 0.010  (z +0.1; per SD +0.05 HP)
+    tower3c        +0.020 +- 0.035  (z +0.6; per SD +0.28 HP)
+    t1t2Dist       +0.005 +- 0.009  (z +0.5; per SD +0.33 HP)
+  HP associated with controllable states (full-model coefficient x prevalence):
+    second tower on/after the contact: +6.03 +- 1.32 HP a game where it happens x 41 % of the games with a contact = 2.34 HP a game over all 270 games
+    queen's distance to her nearest tower at the contact: +0.001 +- 0.010 per unit; mean 124 vs touching (95): 0.03 HP a game
+    tower2 HP at the contact: +0.0007 +- 0.0040 per HP; mean 281
+    tower1 HP at the contact: -0.0131 +- 0.0063 per HP; mean 724
+    third tower's turn: +0.020 +- 0.035 per turn; mean 49.4
+    tower1's turn: +0.308 +- 0.319 per turn; mean 13.3
+    turns tower1 -> tower2: +0.537 +- 0.489 per turn; mean 10.6
+
+== v16+v17: kd0-49 on 512 games with a contact before t50 (mean 8.00, SD 8.79)
+  R2 given (opponent/map, incl. the contact turn)            in-sample 0.380, 10-fold CV 0.336 (13 features)
+  R2 given without the contact turn                          in-sample 0.248, 10-fold CV 0.211 (11 features)
+  R2 controllable                                            in-sample 0.273, 10-fold CV 0.231 (9 features)
+  R2 given + 'second tower on/after the contact'             in-sample 0.504, 10-fold CV 0.467 (14 features)
+  R2 given + controllable                                    in-sample 0.540, 10-fold CV 0.482 (21 features)
+  R2 'second tower on/after the contact' alone               in-sample 0.169, 10-fold CV 0.158 (2 features)
+  share tied to controllable features: unique (added over the given) 0.160 in-sample / 0.146 CV; alone 0.273 / 0.231; Shapley midpoint 0.216 / 0.189 of the variance; as a share of the explained variance 39 % (CV)
+  bootstrap 95 %: unique 0.125..0.209; alone 0.229..0.356
+  full model (HC1 SE), R2 0.540:
+    const         +41.010 +- 7.178  (z +5.7; per SD +nan HP)
+    c1             -1.248 +- 0.439  (z -2.8; per SD -5.34 HP)
+    eRel1          +0.598 +- 0.351  (z +1.7; per SD +3.32 HP)
+    eRel1Dist      -0.020 +- 0.004  (z -5.0; per SD -5.26 HP)
+    gap12          -0.139 +- 0.059  (z -2.4; per SD -1.06 HP)
+    eKn35          +0.153 +- 0.209  (z +0.7; per SD +0.39 HP)
+    eKn50          +0.364 +- 0.129  (z +2.8; per SD +1.34 HP)
+    rating         +0.126 +- 0.106  (z +1.2; per SD +0.32 HP)
+    startHp        +0.001 +- 0.012  (z +0.1; per SD +0.03 HP)
+    seat           +0.473 +- 0.541  (z +0.9; per SD +0.24 HP)
+    eBarrLat       +0.007 +- 0.003  (z +2.3; per SD +0.66 HP)
+    eBarr1Fwd     -32.961 +- 8.133  (z -4.1; per SD -3.22 HP)
+    c1K500         +0.930 +- 0.383  (z +2.4; per SD +0.61 HP)
+    tower1         +0.525 +- 0.242  (z +2.2; per SD +1.18 HP)
+    t2minusT1      +0.547 +- 0.417  (z +1.3; per SD +1.10 HP)
+    after          +8.786 +- 1.129  (z +7.8; per SD +4.33 HP)
+    tw1HpAtC1      -0.014 +- 0.005  (z -3.0; per SD -1.33 HP)
+    tw2HpAtC1      +0.005 +- 0.003  (z +1.4; per SD +1.28 HP)
+    c1NearTc       -0.008 +- 0.008  (z -1.0; per SD -0.40 HP)
+    tower3c        +0.055 +- 0.028  (z +2.0; per SD +0.76 HP)
+    t1t2Dist       +0.007 +- 0.007  (z +1.1; per SD +0.52 HP)
+    v17            -0.725 +- 0.543  (z -1.3; per SD -0.36 HP)
+  HP associated with controllable states (full-model coefficient x prevalence):
+    second tower on/after the contact: +8.79 +- 1.13 HP a game where it happens x 41 % of the games with a contact = 3.42 HP a game over all 540 games
+    queen's distance to her nearest tower at the contact: -0.008 +- 0.008 per unit; mean 125 vs touching (95): -0.24 HP a game
+    tower2 HP at the contact: +0.0045 +- 0.0033 per HP; mean 283
+    tower1 HP at the contact: -0.0140 +- 0.0046 per HP; mean 722
+    third tower's turn: +0.055 +- 0.028 per turn; mean 50.7
+    tower1's turn: +0.525 +- 0.242 per turn; mean 13.4
+    turns tower1 -> tower2: +0.547 +- 0.417 per turn; mean 10.7
+
+== confound checks for 'second tower on/after the contact' (v16+v17 pooled, games with a contact before t50)
+  by their barracks' lateral offset: [0,150): before 6.0 (n 193), on/after 12.3 (n 150), diff +6.3 +- 0.9; [150,300): before 3.6 (n 88), on/after 11.5 (n 55), diff +7.9 +- 1.3
+  by opponent rating: [-99,20): before 3.9 (n 92), on/after 12.9 (n 62), diff +9.0 +- 1.4; [20,22): before 5.2 (n 135), on/after 12.9 (n 81), diff +7.7 +- 1.1; [22,99): before 6.1 (n 75), on/after 11.0 (n 67), diff +4.9 +- 1.6
+  by their release distance: [0,900): before 8.7 (n 131), on/after 18.3 (n 58), diff +9.6 +- 1.6; [900,1100): before 3.6 (n 87), on/after 12.8 (n 47), diff +9.2 +- 1.4; [1100,9999): before 0.8 (n 84), on/after 8.8 (n 105), diff +8.0 +- 0.7
+  by first contact turn: [23,26): before 3.9 (n 64), on/after 13.0 (n 85), diff +9.0 +- 1.1; [26,29): before 6.2 (n 112), on/after 16.2 (n 33), diff +10.0 +- 2.6
+  by their knights before t35: [0,5): before 1.4 (n 11), on/after 7.7 (n 35), diff +6.4 +- 1.1; [5,9): before 3.7 (n 165), on/after 11.6 (n 135), diff +7.9 +- 0.8; [9,99): before 7.0 (n 126), on/after 18.6 (n 40), diff +11.6 +- 2.1
+  by start HP: [0,50): before 4.5 (n 100), on/after 12.1 (n 75), diff +7.6 +- 1.2; [50,70): before 5.0 (n 73), on/after 11.8 (n 61), diff +6.8 +- 1.4; [70,999): before 5.5 (n 129), on/after 12.9 (n 74), diff +7.5 +- 1.4

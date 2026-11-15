@@ -1,0 +1,115 @@
+
+====================================================================================================
+v17 270 games
+contact episodes from t50 (runs of k250 > 0, merged over single clear turns): 1881 (6.97 a game), kd 1.71 an episode
+by her activity on the alarm turn (the last turn before the episode with no enemy knight within 800, at most 25 turns back):
+  home                                             n 1278 (4.73 a game) kd 1.48 (95 % 1.10..1.91); less 'home' +0.00 (+0.00..+0.00), excess 0.00 HP a game; cover at first contact 3.38 (<=1: 3 %); nearest own tower at the alarm 110 away; max knights 2.1; alarm to contact 10.9 turns; fatal 23
+  tower site                                       n  195 (0.72 a game) kd 2.14 (95 % 1.11..3.47); less 'home' +0.66 (-0.46..+2.12), excess 0.48 HP a game; cover at first contact 3.10 (<=1: 2 %); nearest own tower at the alarm 192 away; max knights 2.3; alarm to contact 8.5 turns; fatal 4
+  mine, income under 3 (the ladder's mine phase)   n  177 (0.66 a game) kd 2.09 (95 % 1.30..3.07); less 'home' +0.61 (-0.32..+1.64), excess 0.40 HP a game; cover at first contact 2.90 (<=1: 10 %); nearest own tower at the alarm 191 away; max knights 2.6; alarm to contact 8.5 turns; fatal 5
+  mine, income 3+ (DEAD_MINE errand or upgrade)    n  102 (0.38 a game) kd 3.61 (95 % 1.90..5.85); less 'home' +2.12 (+0.28..+4.17), excess 0.80 HP a game; cover at first contact 2.85 (<=1: 10 %); nearest own tower at the alarm 194 away; max knights 2.6; alarm to contact 7.9 turns; fatal 3
+  barracks                                         n   98 (0.36 a game) kd 1.16 (95 % 0.71..1.70); less 'home' -0.32 (-0.96..+0.36), excess -0.12 HP a game; cover at first contact 3.26 (<=1: 3 %); nearest own tower at the alarm 183 away; max knights 2.4; alarm to contact 7.5 turns; fatal 0
+  off, from home                                   n   30 (0.11 a game) kd 1.57 (95 % 0.67..2.73); less 'home' +0.08 (-0.94..+1.27), excess 0.01 HP a game; cover at first contact 2.77 (<=1: 0 %); nearest own tower at the alarm 178 away; max knights 2.3; alarm to contact 11.4 turns; fatal 0
+  off, unknown                                     n    1 (0.00 a game) kd 0.00 (95 % 0.00..0.00); less 'home' -1.48 (-1.89..-1.12), excess -0.01 HP a game; cover at first contact 3.00 (<=1: 0 %); nearest own tower at the alarm 158 away; max knights 1.0; alarm to contact 7.0 turns; fatal 0
+  all off-home starts: 603 episodes (2.23 a game), kd 4.88 a game; excess over a home start (floored at 0 an episode) 3.88 HP a game (95 % 2.60..5.32)
+  counterfactual, that excess saved: lost races flipped 6, deaths survived 21 (ahead then 10)
+  counterfactual, half of it saved: lost races flipped 3, deaths survived 19 (ahead then 2)
+  the ladder's walk-outs only (mine phase, tower site, barracks): excess 2.57 HP a game; saved: lost races flipped 3, deaths survived 14 (ahead then 5)
+  off-home starts by our HP at the alarm: HP 1-15: n 31 kd 1.87 (home: n 51 kd 1.59), fatal 5; HP 16-30: n 122 kd 1.48 (home: n 246 kd 0.83), fatal 2; HP 31-200: n 450 kd 2.40 (home: n 981 kd 1.64), fatal 5; 
+  leading at the alarm: off-home n 406 (1.50 a game) kd 2.60; home n 878 kd 1.85
+  trailing or level at the alarm: off-home n 197 (0.73 a game) kd 1.32; home n 400 kd 0.69
+  the fatal episode's start by activity (deaths 36, with an episode from t50: 35): home 23; mine, income under 3 (the ladder's mine phase) 5; tower site 4; mine, income 3+ (DEAD_MINE errand or upgrade) 3
+  her turns from t50 by label (a game): home 108.9; move 21.1; to tower 11.3; tower site 11.0; mine, income <3 8.4; mine, income 3+ 4.9; barracks 4.0
+  mines built on a free site from t50: 2.20 a game; under an own tower's cover 92 %; fwd (0 home .. 1 enemy corner) mean 0.36, beyond 0.4: 30 %
+  towers built on a free site from t50: 3.06 a game (covered 91 %); barracks from t50: 0.80 a game (covered 85 %, fwd 0.45, turn median 96)
+
+====================================================================================================
+v16 270 games
+contact episodes from t50 (runs of k250 > 0, merged over single clear turns): 1711 (6.34 a game), kd 2.43 an episode
+by her activity on the alarm turn (the last turn before the episode with no enemy knight within 800, at most 25 turns back):
+  home                                             n 1188 (4.40 a game) kd 1.96 (95 % 1.50..2.45); less 'home' +0.00 (+0.00..+0.00), excess 0.00 HP a game; cover at first contact 3.17 (<=1: 2 %); nearest own tower at the alarm 111 away; max knights 2.2; alarm to contact 11.0 turns; fatal 27
+  mine, income under 3 (the ladder's mine phase)   n  160 (0.59 a game) kd 3.76 (95 % 2.26..5.64); less 'home' +1.79 (+0.19..+3.66), excess 1.06 HP a game; cover at first contact 2.81 (<=1: 10 %); nearest own tower at the alarm 187 away; max knights 2.9; alarm to contact 8.3 turns; fatal 7
+  tower site                                       n  147 (0.54 a game) kd 3.12 (95 % 1.69..4.88); less 'home' +1.16 (-0.39..+2.94), excess 0.63 HP a game; cover at first contact 3.01 (<=1: 4 %); nearest own tower at the alarm 199 away; max knights 2.6; alarm to contact 7.8 turns; fatal 4
+  mine, income 3+ (DEAD_MINE errand or upgrade)    n   94 (0.35 a game) kd 3.79 (95 % 1.89..6.06); less 'home' +1.82 (-0.15..+4.06), excess 0.63 HP a game; cover at first contact 3.07 (<=1: 4 %); nearest own tower at the alarm 198 away; max knights 2.7; alarm to contact 7.5 turns; fatal 5
+  barracks                                         n   90 (0.33 a game) kd 3.93 (95 % 2.09..6.26); less 'home' +1.97 (+0.10..+4.51), excess 0.66 HP a game; cover at first contact 3.00 (<=1: 6 %); nearest own tower at the alarm 189 away; max knights 2.7; alarm to contact 7.3 turns; fatal 3
+  off, from home                                   n   31 (0.11 a game) kd 1.58 (95 % 0.35..3.19); less 'home' -0.38 (-1.76..+1.40), excess -0.04 HP a game; cover at first contact 3.23 (<=1: 6 %); nearest own tower at the alarm 184 away; max knights 2.3; alarm to contact 9.5 turns; fatal 1
+  off, unknown                                     n    1 (0.00 a game) kd 2.00 (95 % 2.00..2.00); less 'home' +0.04 (-0.46..+0.49), excess 0.00 HP a game; cover at first contact 5.00 (<=1: 0 %); nearest own tower at the alarm 214 away; max knights 4.0; alarm to contact 3.0 turns; fatal 0
+  all off-home starts: 523 episodes (1.94 a game), kd 6.74 a game; excess over a home start (floored at 0 an episode) 5.54 HP a game (95 % 4.00..7.28)
+  counterfactual, that excess saved: lost races flipped 9, deaths survived 28 (ahead then 19)
+  counterfactual, half of it saved: lost races flipped 3, deaths survived 27 (ahead then 7)
+  the ladder's walk-outs only (mine phase, tower site, barracks): excess 4.27 HP a game; saved: lost races flipped 8, deaths survived 23 (ahead then 12)
+  off-home starts by our HP at the alarm: HP 1-15: n 29 kd 3.48 (home: n 52 kd 1.23), fatal 9; HP 16-30: n 91 kd 2.62 (home: n 191 kd 1.05), fatal 3; HP 31-200: n 403 kd 3.68 (home: n 945 kd 2.19), fatal 8; 
+  leading at the alarm: off-home n 345 (1.28 a game) kd 4.24; home n 811 kd 2.34
+  trailing or level at the alarm: off-home n 178 (0.66 a game) kd 2.02; home n 377 kd 1.16
+  the fatal episode's start by activity (deaths 52, with an episode from t50: 47): home 27; mine, income under 3 (the ladder's mine phase) 7; mine, income 3+ (DEAD_MINE errand or upgrade) 5; tower site 4; barracks 3; off, from home 1
+  her turns from t50 by label (a game): home 106.7; move 16.3; to tower 10.6; tower site 10.0; mine, income <3 8.0; mine, income 3+ 4.5; barracks 3.8
+  mines built on a free site from t50: 1.95 a game; under an own tower's cover 93 %; fwd (0 home .. 1 enemy corner) mean 0.36, beyond 0.4: 26 %
+  towers built on a free site from t50: 3.01 a game (covered 86 %); barracks from t50: 0.73 a game (covered 85 %, fwd 0.45, turn median 99)
+
+====================================================================================================
+local-v17-vs-rival1 400 games
+contact episodes from t50 (runs of k250 > 0, merged over single clear turns): 3506 (8.77 a game), kd 1.25 an episode
+by her activity on the alarm turn (the last turn before the episode with no enemy knight within 800, at most 25 turns back):
+  home                                             n 2464 (6.16 a game) kd 1.07 (95 % 0.87..1.28); less 'home' +0.00 (+0.00..+0.00), excess 0.00 HP a game; cover at first contact 2.99 (<=1: 5 %); nearest own tower at the alarm 111 away; max knights 2.0; alarm to contact 10.3 turns; fatal 19
+  tower site                                       n  357 (0.89 a game) kd 1.75 (95 % 1.09..2.54); less 'home' +0.67 (+0.04..+1.47), excess 0.60 HP a game; cover at first contact 2.99 (<=1: 6 %); nearest own tower at the alarm 193 away; max knights 2.2; alarm to contact 9.2 turns; fatal 4
+  mine, income under 3 (the ladder's mine phase)   n  269 (0.67 a game) kd 1.64 (95 % 1.07..2.31); less 'home' +0.57 (-0.05..+1.27), excess 0.38 HP a game; cover at first contact 2.59 (<=1: 10 %); nearest own tower at the alarm 188 away; max knights 2.3; alarm to contact 8.6 turns; fatal 4
+  mine, income 3+ (DEAD_MINE errand or upgrade)    n  219 (0.55 a game) kd 1.94 (95 % 1.25..2.70); less 'home' +0.86 (+0.15..+1.65), excess 0.47 HP a game; cover at first contact 2.68 (<=1: 10 %); nearest own tower at the alarm 196 away; max knights 2.3; alarm to contact 9.0 turns; fatal 3
+  barracks                                         n  123 (0.31 a game) kd 1.60 (95 % 0.94..2.46); less 'home' +0.53 (-0.17..+1.46), excess 0.16 HP a game; cover at first contact 3.08 (<=1: 10 %); nearest own tower at the alarm 192 away; max knights 2.5; alarm to contact 6.5 turns; fatal 0
+  off, from home                                   n   71 (0.18 a game) kd 0.65 (95 % 0.31..1.08); less 'home' -0.43 (-0.82..+0.02), excess -0.08 HP a game; cover at first contact 2.82 (<=1: 8 %); nearest own tower at the alarm 170 away; max knights 2.0; alarm to contact 10.3 turns; fatal 0
+  off, unknown                                     n    3 (0.01 a game) kd 3.00 (95 % 0.00..8.00); less 'home' +1.93 (-1.01..+6.85), excess 0.01 HP a game; cover at first contact 1.67 (<=1: 33 %); nearest own tower at the alarm 241 away; max knights 3.0; alarm to contact 13.0 turns; fatal 0
+  all off-home starts: 1042 episodes (2.60 a game), kd 4.35 a game; excess over a home start (floored at 0 an episode) 3.51 HP a game (95 % 2.61..4.47)
+  counterfactual, that excess saved: lost races flipped 11, deaths survived 18 (ahead then 6)
+  counterfactual, half of it saved: lost races flipped 6, deaths survived 18 (ahead then 2)
+  the ladder's walk-outs only (mine phase, tower site, barracks): excess 2.56 HP a game; saved: lost races flipped 9, deaths survived 15 (ahead then 2)
+  off-home starts by our HP at the alarm: HP 1-15: n 42 kd 1.81 (home: n 67 kd 0.96), fatal 5; HP 16-30: n 149 kd 1.58 (home: n 369 kd 0.66), fatal 3; HP 31-200: n 851 kd 1.68 (home: n 2028 kd 1.15), fatal 3; 
+  leading at the alarm: off-home n 683 (1.71 a game) kd 1.77; home n 1671 kd 0.95
+  trailing or level at the alarm: off-home n 359 (0.90 a game) kd 1.49; home n 793 kd 1.34
+  the fatal episode's start by activity (deaths 34, with an episode from t50: 30): home 19; mine, income under 3 (the ladder's mine phase) 4; tower site 4; mine, income 3+ (DEAD_MINE errand or upgrade) 3
+  her turns from t50 by label (a game): home 111.3; move 25.0; tower site 13.4; to tower 10.5; mine, income <3 8.5; mine, income 3+ 6.4; barracks 3.9
+  mines built on a free site from t50: 2.82 a game; under an own tower's cover 92 %; fwd (0 home .. 1 enemy corner) mean 0.34, beyond 0.4: 17 %
+  towers built on a free site from t50: 4.12 a game (covered 84 %); barracks from t50: 0.76 a game (covered 83 %, fwd 0.43, turn median 119)
+
+====================================================================================================
+local-v17-vs-v16 400 games
+contact episodes from t50 (runs of k250 > 0, merged over single clear turns): 2765 (6.91 a game), kd 0.43 an episode
+by her activity on the alarm turn (the last turn before the episode with no enemy knight within 800, at most 25 turns back):
+  home                                             n 1784 (4.46 a game) kd 0.25 (95 % 0.19..0.32); less 'home' +0.00 (+0.00..+0.00), excess 0.00 HP a game; cover at first contact 3.79 (<=1: 1 %); nearest own tower at the alarm 111 away; max knights 1.7; alarm to contact 7.8 turns; fatal 0
+  tower site                                       n  351 (0.88 a game) kd 0.66 (95 % 0.42..0.95); less 'home' +0.41 (+0.17..+0.71), excess 0.36 HP a game; cover at first contact 3.17 (<=1: 1 %); nearest own tower at the alarm 180 away; max knights 1.9; alarm to contact 7.9 turns; fatal 0
+  mine, income 3+ (DEAD_MINE errand or upgrade)    n  252 (0.63 a game) kd 0.85 (95 % 0.51..1.28); less 'home' +0.59 (+0.24..+1.02), excess 0.37 HP a game; cover at first contact 3.22 (<=1: 1 %); nearest own tower at the alarm 181 away; max knights 2.0; alarm to contact 8.1 turns; fatal 2
+  barracks                                         n  200 (0.50 a game) kd 0.78 (95 % 0.39..1.26); less 'home' +0.53 (+0.12..+1.04), excess 0.26 HP a game; cover at first contact 3.15 (<=1: 3 %); nearest own tower at the alarm 196 away; max knights 2.1; alarm to contact 7.6 turns; fatal 0
+  mine, income under 3 (the ladder's mine phase)   n  137 (0.34 a game) kd 0.72 (95 % 0.39..1.15); less 'home' +0.47 (+0.13..+0.88), excess 0.16 HP a game; cover at first contact 3.18 (<=1: 5 %); nearest own tower at the alarm 189 away; max knights 2.1; alarm to contact 7.1 turns; fatal 0
+  off, from home                                   n   39 (0.10 a game) kd 0.67 (95 % 0.08..1.56); less 'home' +0.41 (-0.16..+1.27), excess 0.04 HP a game; cover at first contact 3.10 (<=1: 8 %); nearest own tower at the alarm 175 away; max knights 1.9; alarm to contact 7.1 turns; fatal 0
+  off, unknown                                     n    2 (0.01 a game) kd 0.00 (95 % 0.00..0.00); less 'home' -0.25 (-0.32..-0.19), excess -0.00 HP a game; cover at first contact 4.00 (<=1: 0 %); nearest own tower at the alarm 128 away; max knights 1.0; alarm to contact 9.0 turns; fatal 0
+  all off-home starts: 981 episodes (2.45 a game), kd 1.82 a game; excess over a home start (floored at 0 an episode) 1.70 HP a game (95 % 1.27..2.19)
+  counterfactual, that excess saved: lost races flipped 24, deaths survived 2 (ahead then 1)
+  counterfactual, half of it saved: lost races flipped 11, deaths survived 2 (ahead then 0)
+  the ladder's walk-outs only (mine phase, tower site, barracks): excess 1.14 HP a game; saved: lost races flipped 15, deaths survived 1 (ahead then 0)
+  off-home starts by our HP at the alarm: HP 1-15: n 13 kd 0.77 (home: n 23 kd 0.70), fatal 1; HP 16-30: n 136 kd 0.82 (home: n 260 kd 0.25), fatal 1; HP 31-200: n 832 kd 0.73 (home: n 1501 kd 0.24), fatal 0; 
+  leading at the alarm: off-home n 337 (0.84 a game) kd 0.61; home n 721 kd 0.30
+  trailing or level at the alarm: off-home n 644 (1.61 a game) kd 0.81; home n 1063 kd 0.22
+  the fatal episode's start by activity (deaths 3, with an episode from t50: 2): mine, income 3+ (DEAD_MINE errand or upgrade) 2
+  her turns from t50 by label (a game): home 123.3; move 22.4; to tower 15.0; tower site 13.2; mine, income <3 10.8; mine, income 3+ 9.0; barracks 4.5
+  mines built on a free site from t50: 3.21 a game; under an own tower's cover 94 %; fwd (0 home .. 1 enemy corner) mean 0.38, beyond 0.4: 41 %
+  towers built on a free site from t50: 3.33 a game (covered 95 %); barracks from t50: 0.98 a game (covered 91 %, fwd 0.44, turn median 106)
+
+====================================================================================================
+local-v17-vs-field 400 games
+contact episodes from t50 (runs of k250 > 0, merged over single clear turns): 3929 (9.82 a game), kd 0.10 an episode
+by her activity on the alarm turn (the last turn before the episode with no enemy knight within 800, at most 25 turns back):
+  home                                             n 2736 (6.84 a game) kd 0.06 (95 % 0.05..0.08); less 'home' +0.00 (+0.00..+0.00), excess 0.00 HP a game; cover at first contact 3.49 (<=1: 0 %); nearest own tower at the alarm 110 away; max knights 1.5; alarm to contact 13.1 turns; fatal 0
+  mine, income under 3 (the ladder's mine phase)   n  383 (0.96 a game) kd 0.26 (95 % 0.13..0.42); less 'home' +0.20 (+0.07..+0.36), excess 0.19 HP a game; cover at first contact 3.23 (<=1: 4 %); nearest own tower at the alarm 167 away; max knights 1.6; alarm to contact 12.8 turns; fatal 0
+  mine, income 3+ (DEAD_MINE errand or upgrade)    n  258 (0.65 a game) kd 0.16 (95 % 0.06..0.28); less 'home' +0.09 (-0.00..+0.22), excess 0.06 HP a game; cover at first contact 3.21 (<=1: 2 %); nearest own tower at the alarm 161 away; max knights 1.5; alarm to contact 13.5 turns; fatal 0
+  tower site                                       n  240 (0.60 a game) kd 0.17 (95 % 0.08..0.28); less 'home' +0.11 (+0.02..+0.23), excess 0.07 HP a game; cover at first contact 3.38 (<=1: 1 %); nearest own tower at the alarm 171 away; max knights 1.5; alarm to contact 11.8 turns; fatal 0
+  barracks                                         n  233 (0.58 a game) kd 0.16 (95 % 0.06..0.31); less 'home' +0.10 (-0.01..+0.23), excess 0.06 HP a game; cover at first contact 3.39 (<=1: 1 %); nearest own tower at the alarm 163 away; max knights 1.6; alarm to contact 11.0 turns; fatal 0
+  off, from home                                   n   73 (0.18 a game) kd 0.08 (95 % 0.01..0.18); less 'home' +0.02 (-0.05..+0.12), excess 0.00 HP a game; cover at first contact 3.27 (<=1: 0 %); nearest own tower at the alarm 172 away; max knights 1.6; alarm to contact 12.5 turns; fatal 0
+  off, unknown                                     n    6 (0.01 a game) kd 0.00 (95 % 0.00..0.00); less 'home' -0.06 (-0.08..-0.05), excess -0.00 HP a game; cover at first contact 3.33 (<=1: 0 %); nearest own tower at the alarm 178 away; max knights 2.0; alarm to contact 11.3 turns; fatal 0
+  all off-home starts: 1193 episodes (2.98 a game), kd 0.56 a game; excess over a home start (floored at 0 an episode) 0.54 HP a game (95 % 0.35..0.78)
+  counterfactual, that excess saved: lost races flipped 1, deaths survived 0 (ahead then 0)
+  counterfactual, half of it saved: lost races flipped 1, deaths survived 0 (ahead then 0)
+  the ladder's walk-outs only (mine phase, tower site, barracks): excess 0.43 HP a game; saved: lost races flipped 1, deaths survived 0 (ahead then 0)
+  off-home starts by our HP at the alarm: HP 1-15: n 4 kd 0.00 (home: n 14 kd 0.00), fatal 0; HP 16-30: n 111 kd 0.26 (home: n 253 kd 0.04), fatal 0; HP 31-200: n 1078 kd 0.18 (home: n 2469 kd 0.06), fatal 0; 
+  leading at the alarm: off-home n 1144 (2.86 a game) kd 0.17; home n 2619 kd 0.06
+  trailing or level at the alarm: off-home n 49 (0.12 a game) kd 0.67; home n 117 kd 0.21
+  the fatal episode's start by activity (deaths 0, with an episode from t50: 0): 
+  her turns from t50 by label (a game): home 99.0; move 20.3; to tower 14.8; mine, income <3 6.9; tower site 5.6; mine, income 3+ 4.5; barracks 3.3
+  mines built on a free site from t50: 2.08 a game; under an own tower's cover 98 %; fwd (0 home .. 1 enemy corner) mean 0.37, beyond 0.4: 33 %
+  towers built on a free site from t50: 1.41 a game (covered 96 %); barracks from t50: 0.60 a game (covered 97 %, fwd 0.41, turn median 85)

@@ -1,0 +1,38 @@
+scripts 1368 ; v17 rows on the same scripts: 1368
+control v16: kd0-49 7.50 ; div50 4.3% ; v17: kd0-49 6.38 ; div50 7.9%
+
+--- arms on the v16 base, less v16, paired by script ---
+v16?WAVE_TOWER_HP=600                    kd0-49 -0.59 +- 0.11 (boot -0.82..-0.38) | 0-99 -0.68 +- 0.14 | 50-99 -0.08 +- 0.09 | div50 12.7% | undiverged<50 (n 1194) -0.58 +- 0.12 ; diverged (n 174) -0.68 +- 0.32 | undiverged<100 both (n 858) 0-99 -0.67 +- 0.17 | towers at contact 1.71 -> 1.78
+v16?WAVE_TOWER_HP=500                    kd0-49 -1.20 +- 0.13 (boot -1.45..-0.95) | 0-99 -1.34 +- 0.16 | 50-99 -0.14 +- 0.10 | div50 14.8% | undiverged<50 (n 1166) -1.16 +- 0.14 ; diverged (n 202) -1.47 +- 0.40 | undiverged<100 both (n 823) 0-99 -1.33 +- 0.19 | towers at contact 1.71 -> 1.85
+v16?WAVE_TOWER_HP=400                    kd0-49 -1.46 +- 0.15 (boot -1.75..-1.17) | 0-99 -1.64 +- 0.18 | 50-99 -0.18 +- 0.09 | div50 16.0% | undiverged<50 (n 1149) -1.41 +- 0.16 ; diverged (n 219) -1.75 +- 0.44 | undiverged<100 both (n 818) 0-99 -1.45 +- 0.22 | towers at contact 1.71 -> 1.91
+v16?WAVE_TOWER_HP=300                    kd0-49 -1.44 +- 0.16 (boot -1.76..-1.13) | 0-99 -1.40 +- 0.20 | 50-99 +0.04 +- 0.11 | div50 18.0% | undiverged<50 (n 1122) -1.47 +- 0.17 ; diverged (n 246) -1.35 +- 0.44 | undiverged<100 both (n 802) 0-99 -1.38 +- 0.23 | towers at contact 1.71 -> 1.97
+v16?INCOME_TARGET=2                      kd0-49 -1.15 +- 0.12 (boot -1.40..-0.91) | 0-99 -1.32 +- 0.15 | 50-99 -0.17 +- 0.06 | div50 8.6% | undiverged<50 (n 1251) -0.83 +- 0.11 ; diverged (n 117) -4.55 +- 0.73 | undiverged<100 both (n 1001) 0-99 -0.66 +- 0.12 | towers at contact 1.71 -> 1.79
+v16?INCOME_TARGET=2;WAVE_TOWER_HP=500    kd0-49 -2.21 +- 0.17 (boot -2.55..-1.88) | 0-99 -2.54 +- 0.21 | 50-99 -0.33 +- 0.11 | div50 18.7% | undiverged<50 (n 1112) -1.82 +- 0.18 ; diverged (n 256) -3.89 +- 0.51 | undiverged<100 both (n 749) 0-99 -2.00 +- 0.25 | towers at contact 1.71 -> 1.93
+v16?WAVE_TOWERS=2                        kd0-49 -1.56 +- 0.19 (boot -1.92..-1.19) | 0-99 -1.56 +- 0.22 | 50-99 -0.00 +- 0.11 | div50 23.0% | undiverged<50 (n 1054) -1.50 +- 0.21 ; diverged (n 314) -1.74 +- 0.43 | undiverged<100 both (n 715) 0-99 -1.28 +- 0.29 | towers at contact 1.71 -> 2.11
+v16?TOWER_HP=500                         kd0-49 -0.99 +- 0.16 (boot -1.31..-0.68) | 0-99 -0.73 +- 0.22 | 50-99 +0.26 +- 0.15 | div50 16.6% | undiverged<50 (n 1141) -1.08 +- 0.17 ; diverged (n 227) -0.55 +- 0.47 | undiverged<100 both (n 749) 0-99 -0.86 +- 0.30 | towers at contact 1.71 -> 1.93
+v16?TOWER_HP=600                         kd0-49 -0.44 +- 0.13 (boot -0.69..-0.19) | 0-99 -0.36 +- 0.18 | 50-99 +0.08 +- 0.12 | div50 14.3% | undiverged<50 (n 1173) -0.45 +- 0.14 ; diverged (n 195) -0.37 +- 0.34 | undiverged<100 both (n 809) 0-99 -0.39 +- 0.23 | towers at contact 1.71 -> 1.80
+
+--- overlap with v17's rollout (same 1368 scripts) ---
+v17 - v16 kd0-49: -1.12 +- 0.11 ; cap500 - v16: -1.20 +- 0.13 ; corr of the two per-script savings 0.409
+  v16 kd0-49 in [0,0.5): n  432  v16 0.00  v17 0.32  cap 0.28  bundle 0.29 | cap saving -0.28, v17 saving -0.32
+  v16 kd0-49 in [0.5,5): n  271  v16 2.36  v17 2.65  cap 2.45  bundle 2.37 | cap saving -0.09, v17 saving -0.29
+  v16 kd0-49 in [5,10): n  257  v16 6.74  v17 6.18  cap 5.66  bundle 5.10 | cap saving 1.07, v17 saving 0.56
+  v16 kd0-49 in [10,20): n  245  v16 13.69  v17 11.82  cap 11.34  bundle 8.99 | cap saving 2.35, v17 saving 1.87
+  v16 kd0-49 in [20,200): n  163  v16 27.83  v17 20.78  cap 22.09  bundle 18.15 | cap saving 5.74, v17 saving 7.05
+cap on the v17 base, kd0-49 less v17, by composition rule: additive -1.20 ; additive floored at 0 -0.96 ; proportional -0.60 ; best-of-two (full overlap) -1.48
+bundle on the v17 base: additive floored -1.81 ; proportional -1.45 ; best-of-two -2.31
+  INCOME_TARGET=2        kd0-49 on v16 -1.15 +- 0.12, on v17 -0.89 +- 0.10 (ratio 0.77) ; kd50-99 on v16 -0.17 +- 0.06, on v17 -0.09 +- 0.04
+  TOWER_HP=500           kd0-49 on v16 -0.99 +- 0.16, on v17 -0.94 +- 0.12 (ratio 0.95) ; kd50-99 on v16 +0.26 +- 0.15, on v17 +0.44 +- 0.11
+  TOWER_HP=600           kd0-49 on v16 -0.44 +- 0.13, on v17 -0.49 +- 0.10 (ratio 1.12) ; kd50-99 on v16 +0.08 +- 0.12, on v17 +0.38 +- 0.10
+
+--- proxy reading of levers with a local verdict ---
+ v16?WAVE_TOWERS=2            kd0-99 -1.56 +- 0.22 -> proxy route +1.04 points at 0.67/HP | lost locally twice (2026-11-05, 11-07)
+ v16?TOWER_HP=500             kd0-99 -0.73 +- 0.22 -> proxy route +0.49 points at 0.67/HP | v17 base: S 0.4525, rival1 -9.6 pp (pilot)
+ v16?TOWER_HP=600             kd0-99 -0.36 +- 0.18 -> proxy route +0.24 points at 0.67/HP | v17 base: S 0.5230, rival1 -2.3 pp (pilot)
+ v16?WAVE_TOWER_HP=500        kd0-99 -1.34 +- 0.16 -> proxy route +0.90 points at 0.67/HP | v16 base: S 0.5665, rival1 +1.6 pp (pilot); v12 base: 0.5025, -1.3, -1.8
+
+retro: v16 on v17's Gold games n 269 kd0-49 9.14 +- 0.66 ; kd0-99 11.52 ; div50 3.7% ; first contact turn mean 27.8
+retro: v17 on v17's Gold games n 269 kd0-49 7.12 +- 0.49 ; kd0-99 8.91 ; div50 0.0% ; first contact turn mean 27.8
+v17's own games by first-contact turn: <22 33, 22-24 70, 25-27 77, 28-31 52, 32+ 33, none 4
+dev scripts (control v16) by first-contact turn: <22 187, 22-24 314, 25-27 407, 28-31 270, 32+ 170, none 20
+cap500's dev-script effect reweighted to v17's own games' contact bands: -1.24 (bundle -2.24), before any overlap discount

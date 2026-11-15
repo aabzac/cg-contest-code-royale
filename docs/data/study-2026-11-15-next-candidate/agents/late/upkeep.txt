@@ -1,0 +1,137 @@
+==============================================================================================================
+v17: 270 games
+  t  0- 49 a game: top-ups <700: 13.6, top-ups >=700 (dead): 1.8 [with another own tower <700: 1.1; with income <3 and a free gold site under cover: 0.0; with a knight within 500: 1.8], walk to tower 0.9, mine errand walk 1.3, mine builds 4.4, new tower walk+build 10.9, moves 14.3 | towers 1.34, HP sum 778, towers <700: 0.71
+  t 50- 99 a game: top-ups <700: 11.2, top-ups >=700 (dead): 4.1 [with another own tower <700: 3.5; with income <3 and a free gold site under cover: 0.7; with a knight within 500: 3.9], walk to tower 2.4, mine errand walk 3.4, mine builds 1.3, new tower walk+build 6.0, moves 16.4 | towers 3.52, HP sum 2199, towers <700: 2.09
+  t100-149 a game: top-ups <700: 8.4, top-ups >=700 (dead): 4.9 [with another own tower <700: 4.9; with income <3 and a free gold site under cover: 1.2; with a knight within 500: 2.7], walk to tower 3.7, mine errand walk 4.3, mine builds 2.1, new tower walk+build 5.2, moves 13.9 | towers 4.29, HP sum 2501, towers <700: 3.07
+  t150-199 a game: top-ups <700: 6.7, top-ups >=700 (dead): 9.8 [with another own tower <700: 9.8; with income <3 and a free gold site under cover: 0.9; with a knight within 500: 2.4], walk to tower 4.6, mine errand walk 3.0, mine builds 1.3, new tower walk+build 3.1, moves 11.2 | towers 4.79, HP sum 2584, towers <700: 3.52
+  t200-249 a game: top-ups <700: 5.3, top-ups >=700 (dead): 13.8 [with another own tower <700: 13.7; with income <3 and a free gold site under cover: 3.8; with a knight within 500: 2.6], walk to tower 5.1, mine errand walk 2.0, mine builds 1.1, new tower walk+build 0.8, moves 8.3 | towers 4.86, HP sum 2458, towers <700: 3.53
+  whole game: top-ups <700 45.3, dead top-ups 34.4 a game (43% of all top-up turns; 16% of all turns)
+  towers melted: 0.54 a game (147 events in 117 games); in the 10 turns before the melt she topped up ANOTHER tower in 126 (86%), a dead top-up (>=700) of another in 78 (53%); in contact for >=5 of those 10 turns in 28; her distance at the melt median 417; melted tower under another's cover 95%
+    melts by phase: 0-49: 0, 50-99: 26, 100-149: 22, 150-199: 36, 200-249: 63
+  mines built from turn 50: 2.20 a game (free site 2.20, upgrade/over-own 0.00); covered by an own tower 92%; enemy knights within 500 of her at the build 0.16
+  contact episodes from turn 50 (runs of turns with a knight within 250) by what she was doing in the 3 turns before the start:
+    errand (mine)              0.73 a game; HP an episode 2.77 (95% 1.81..3.93), turns 6.3, own towers 3.83, covering her at the start 2.63; HP a game 2.02
+        T>=3, no giant   n= 149 HP an episode 1.32 (SE 0.22), cover at start 2.90
+        T<=2, no giant   n=  19 HP an episode 3.47 (SE 1.22), cover at start 1.79
+        giant on board   n=  29 HP an episode 9.79 (SE 3.17), cover at start 1.83
+    ladder walk (new tower)    0.50 a game; HP an episode 2.54 (95% 1.41..3.87), turns 6.3, own towers 3.84, covering her at the start 2.98; HP a game 1.27
+        T>=3, no giant   n= 107 HP an episode 1.32 (SE 0.35), cover at start 3.14
+        T<=2, no giant   n=  12 HP an episode 1.92 (SE 0.91), cover at start 2.00
+        giant on board   n=  16 HP an episode 11.19 (SE 4.55), cover at start 2.62
+    at the towers / other      5.93 a game; HP an episode 1.53 (95% 1.22..1.89), turns 4.6, own towers 3.96, covering her at the start 3.33; HP a game 9.08
+        T>=3, no giant   n=1244 HP an episode 0.58 (SE 0.07), cover at start 3.60
+        T<=2, no giant   n= 145 HP an episode 2.32 (SE 0.55), cover at start 1.88
+        giant on board   n= 211 HP an episode 6.62 (SE 1.17), cover at start 2.68
+  income 0 from turn 50: 15.9 turns a game; longest run of income 0 >= 40 turns in 25 games (9%), >= 80 in 5; gold below a release (80 x barracks) with income <= 1: 38.6 turns a game
+    income-0 run >= 40   n= 25 wins 68%, deaths 5, lost races 3 | opp rating 19.71
+    shorter              n=245 wins 66%, deaths 31, lost races 53 | opp rating 20.40
+    logit win ~ rating + (income-0 run >= 40): -0.03 (SE 0.47)
+    ... + giants: income-0 +0.03 (SE 0.48), giants -0.70 (SE 0.31)
+    games alive at t100 (n=249): logit win ~ rating + giants -0.64 (SE 0.34) + enemy income@100/5 -0.48 (SE 0.23) + our income@100/5 +1.32 (SE 0.51)
+    ... death ~ rating + giants +1.66 (SE 0.47) + enemy income@100/5 +1.63 (SE 0.37) + our income@100/5 -0.22 (SE 0.88)
+==============================================================================================================
+v16: 270 games
+  t  0- 49 a game: top-ups <700: 13.0, top-ups >=700 (dead): 1.5 [with another own tower <700: 1.0; with income <3 and a free gold site under cover: 0.0; with a knight within 500: 1.5], walk to tower 0.6, mine errand walk 1.4, mine builds 4.4, new tower walk+build 10.4, moves 15.5 | towers 1.30, HP sum 745, towers <700: 0.73
+  t 50- 99 a game: top-ups <700: 10.6, top-ups >=700 (dead): 3.4 [with another own tower <700: 3.0; with income <3 and a free gold site under cover: 0.6; with a knight within 500: 3.4], walk to tower 2.2, mine errand walk 2.8, mine builds 1.2, new tower walk+build 5.6, moves 17.3 | towers 3.38, HP sum 2111, towers <700: 2.00
+  t100-149 a game: top-ups <700: 7.4, top-ups >=700 (dead): 4.4 [with another own tower <700: 4.2; with income <3 and a free gold site under cover: 1.5; with a knight within 500: 2.7], walk to tower 3.4, mine errand walk 4.5, mine builds 2.1, new tower walk+build 4.4, moves 15.1 | towers 4.12, HP sum 2431, towers <700: 2.91
+  t150-199 a game: top-ups <700: 6.0, top-ups >=700 (dead): 7.7 [with another own tower <700: 7.5; with income <3 and a free gold site under cover: 1.2; with a knight within 500: 2.2], walk to tower 4.2, mine errand walk 2.9, mine builds 1.2, new tower walk+build 3.2, moves 11.6 | towers 4.70, HP sum 2545, towers <700: 3.46
+  t200-249 a game: top-ups <700: 5.0, top-ups >=700 (dead): 10.9 [with another own tower <700: 10.7; with income <3 and a free gold site under cover: 3.4; with a knight within 500: 2.1], walk to tower 4.6, mine errand walk 2.2, mine builds 0.8, new tower walk+build 0.7, moves 8.9 | towers 4.90, HP sum 2479, towers <700: 3.58
+  whole game: top-ups <700 42.0, dead top-ups 27.9 a game (40% of all top-up turns; 13% of all turns)
+  towers melted: 0.41 a game (112 events in 94 games); in the 10 turns before the melt she topped up ANOTHER tower in 97 (87%), a dead top-up (>=700) of another in 58 (52%); in contact for >=5 of those 10 turns in 23; her distance at the melt median 402; melted tower under another's cover 94%
+    melts by phase: 0-49: 0, 50-99: 23, 100-149: 18, 150-199: 17, 200-249: 54
+  mines built from turn 50: 1.95 a game (free site 1.95, upgrade/over-own 0.00); covered by an own tower 93%; enemy knights within 500 of her at the build 0.25
+  contact episodes from turn 50 (runs of turns with a knight within 250) by what she was doing in the 3 turns before the start:
+    errand (mine)              0.71 a game; HP an episode 3.23 (95% 1.94..4.77), turns 6.5, own towers 3.82, covering her at the start 2.68; HP a game 2.31
+        T>=3, no giant   n= 142 HP an episode 2.01 (SE 0.42), cover at start 2.92
+        T<=2, no giant   n=  31 HP an episode 2.35 (SE 0.89), cover at start 1.77
+        giant on board   n=  20 HP an episode 13.30 (SE 5.79), cover at start 2.40
+    ladder walk (new tower)    0.43 a game; HP an episode 4.37 (95% 2.37..6.90), turns 7.3, own towers 3.74, covering her at the start 2.90; HP a game 1.86
+        T>=3, no giant   n=  83 HP an episode 3.66 (SE 1.15), cover at start 3.10
+        T<=2, no giant   n=  17 HP an episode 1.00 (SE 0.51), cover at start 2.00
+        giant on board   n=  15 HP an episode 12.13 (SE 6.02), cover at start 2.87
+    at the towers / other      5.42 a game; HP an episode 2.23 (95% 1.82..2.69), turns 5.2, own towers 3.78, covering her at the start 3.14; HP a game 12.09
+        T>=3, no giant   n=1099 HP an episode 1.31 (SE 0.17), cover at start 3.45
+        T<=2, no giant   n= 239 HP an episode 2.10 (SE 0.46), cover at start 1.93
+        giant on board   n= 126 HP an episode 10.48 (SE 1.85), cover at start 2.69
+  income 0 from turn 50: 17.7 turns a game; longest run of income 0 >= 40 turns in 33 games (12%), >= 80 in 15; gold below a release (80 x barracks) with income <= 1: 39.9 turns a game
+    income-0 run >= 40   n= 33 wins 42%, deaths 12, lost races 7 | opp rating 20.23
+    shorter              n=237 wins 62%, deaths 40, lost races 50 | opp rating 20.34
+    logit win ~ rating + (income-0 run >= 40): -1.03 (SE 0.42)
+    ... + giants: income-0 -1.03 (SE 0.43), giants -0.98 (SE 0.34)
+    games alive at t100 (n=240): logit win ~ rating + giants -0.81 (SE 0.36) + enemy income@100/5 -0.31 (SE 0.23) + our income@100/5 +0.47 (SE 0.47)
+    ... death ~ rating + giants +1.37 (SE 0.42) + enemy income@100/5 +1.33 (SE 0.31) + our income@100/5 -2.16 (SE 0.74)
+==============================================================================================================
+local-v17-vs-rival1: 400 games
+  t  0- 49 a game: top-ups <700: 12.3, top-ups >=700 (dead): 2.0 [with another own tower <700: 1.6; with income <3 and a free gold site under cover: 0.0; with a knight within 500: 2.0], walk to tower 1.1, mine errand walk 1.2, mine builds 4.3, new tower walk+build 10.1, moves 16.6 | towers 1.29, HP sum 722, towers <700: 0.73
+  t 50- 99 a game: top-ups <700: 9.5, top-ups >=700 (dead): 5.7 [with another own tower <700: 4.8; with income <3 and a free gold site under cover: 1.3; with a knight within 500: 5.7], walk to tower 3.0, mine errand walk 2.6, mine builds 1.2, new tower walk+build 4.4, moves 19.4 | towers 3.19, HP sum 1996, towers <700: 1.71
+  t100-149 a game: top-ups <700: 9.6, top-ups >=700 (dead): 3.2 [with another own tower <700: 3.0; with income <3 and a free gold site under cover: 1.2; with a knight within 500: 2.1], walk to tower 2.9, mine errand walk 5.4, mine builds 3.3, new tower walk+build 5.9, moves 14.1 | towers 3.99, HP sum 2373, towers <700: 2.71
+  t150-199 a game: top-ups <700: 11.9, top-ups >=700 (dead): 4.0 [with another own tower <700: 4.0; with income <3 and a free gold site under cover: 0.9; with a knight within 500: 2.1], walk to tower 3.6, mine errand walk 2.3, mine builds 2.0, new tower walk+build 6.0, moves 13.7 | towers 4.32, HP sum 2313, towers <700: 3.23
+  t200-249 a game: top-ups <700: 8.0, top-ups >=700 (dead): 7.8 [with another own tower <700: 7.4; with income <3 and a free gold site under cover: 4.2; with a knight within 500: 3.1], walk to tower 4.6, mine errand walk 2.1, mine builds 1.5, new tower walk+build 2.0, moves 13.5 | towers 3.67, HP sum 1889, towers <700: 2.62
+  whole game: top-ups <700 51.3, dead top-ups 22.7 a game (31% of all top-up turns; 10% of all turns)
+  towers melted: 0.43 a game (173 events in 145 games); in the 10 turns before the melt she topped up ANOTHER tower in 131 (76%), a dead top-up (>=700) of another in 55 (32%); in contact for >=5 of those 10 turns in 61; her distance at the melt median 379; melted tower under another's cover 92%
+    melts by phase: 0-49: 0, 50-99: 28, 100-149: 26, 150-199: 43, 200-249: 76
+  mines built from turn 50: 2.82 a game (free site 2.82, upgrade/over-own 0.00); covered by an own tower 92%; enemy knights within 500 of her at the build 0.26
+  contact episodes from turn 50 (runs of turns with a knight within 250) by what she was doing in the 3 turns before the start:
+    errand (mine)              0.98 a game; HP an episode 2.40 (95% 1.77..3.09), turns 5.9, own towers 3.22, covering her at the start 2.40; HP a game 2.34
+        T>=3, no giant   n= 223 HP an episode 1.17 (SE 0.28), cover at start 2.71
+        T<=2, no giant   n=  75 HP an episode 1.57 (SE 0.44), cover at start 1.72
+        giant on board   n=  93 HP an episode 6.00 (SE 1.10), cover at start 2.23
+    ladder walk (new tower)    0.64 a game; HP an episode 1.35 (95% 0.88..1.96), turns 5.4, own towers 3.65, covering her at the start 2.86; HP a game 0.86
+        T>=3, no giant   n= 175 HP an episode 0.71 (SE 0.13), cover at start 2.95
+        T<=2, no giant   n=  22 HP an episode 1.55 (SE 0.61), cover at start 1.86
+        giant on board   n=  60 HP an episode 3.13 (SE 1.02), cover at start 2.93
+    at the towers / other      7.38 a game; HP an episode 1.07 (95% 0.88..1.25), turns 4.5, own towers 3.53, covering her at the start 2.99; HP a game 7.86
+        T>=3, no giant   n=1793 HP an episode 0.30 (SE 0.03), cover at start 3.28
+        T<=2, no giant   n= 419 HP an episode 0.58 (SE 0.06), cover at start 1.90
+        giant on board   n= 740 HP an episode 3.20 (SE 0.36), cover at start 2.90
+  income 0 from turn 50: 19.1 turns a game; longest run of income 0 >= 40 turns in 41 games (10%), >= 80 in 5; gold below a release (80 x barracks) with income <= 1: 39.6 turns a game
+    income-0 run >= 40   n= 41 wins 59%, deaths 4, lost races 13
+    shorter              n=359 wins 72%, deaths 30, lost races 69
+==============================================================================================================
+local-v17-vs-v16: 400 games
+  t  0- 49 a game: top-ups <700: 13.5, top-ups >=700 (dead): 2.2 [with another own tower <700: 1.5; with income <3 and a free gold site under cover: 0.0; with a knight within 500: 2.2], walk to tower 1.1, mine errand walk 1.6, mine builds 4.6, new tower walk+build 10.9, moves 13.8 | towers 1.34, HP sum 758, towers <700: 0.71
+  t 50- 99 a game: top-ups <700: 11.4, top-ups >=700 (dead): 5.0 [with another own tower <700: 4.2; with income <3 and a free gold site under cover: 0.7; with a knight within 500: 4.9], walk to tower 3.3, mine errand walk 3.3, mine builds 1.7, new tower walk+build 6.6, moves 15.7 | towers 3.49, HP sum 2204, towers <700: 1.93
+  t100-149 a game: top-ups <700: 9.9, top-ups >=700 (dead): 5.5 [with another own tower <700: 5.4; with income <3 and a free gold site under cover: 0.5; with a knight within 500: 2.2], walk to tower 4.3, mine errand walk 5.4, mine builds 3.3, new tower walk+build 6.3, moves 12.3 | towers 4.59, HP sum 2741, towers <700: 3.20
+  t150-199 a game: top-ups <700: 8.8, top-ups >=700 (dead): 13.0 [with another own tower <700: 12.9; with income <3 and a free gold site under cover: 0.6; with a knight within 500: 2.7], walk to tower 6.4, mine errand walk 4.5, mine builds 2.3, new tower walk+build 3.8, moves 9.9 | towers 5.39, HP sum 2943, towers <700: 4.00
+  t200-249 a game: top-ups <700: 7.4, top-ups >=700 (dead): 16.9 [with another own tower <700: 16.9; with income <3 and a free gold site under cover: 4.6; with a knight within 500: 2.3], walk to tower 7.0, mine errand walk 5.0, mine builds 2.0, new tower walk+build 1.5, moves 9.2 | towers 5.62, HP sum 2872, towers <700: 4.15
+  whole game: top-ups <700 51.1, dead top-ups 42.5 a game (45% of all top-up turns; 17% of all turns)
+  towers melted: 0.71 a game (283 events in 221 games); in the 10 turns before the melt she topped up ANOTHER tower in 251 (89%), a dead top-up (>=700) of another in 156 (55%); in contact for >=5 of those 10 turns in 28; her distance at the melt median 446; melted tower under another's cover 98%
+    melts by phase: 0-49: 0, 50-99: 35, 100-149: 35, 150-199: 28, 200-249: 185
+  mines built from turn 50: 3.21 a game (free site 3.21, upgrade/over-own 0.00); covered by an own tower 94%; enemy knights within 500 of her at the build 0.09
+  contact episodes from turn 50 (runs of turns with a knight within 250) by what she was doing in the 3 turns before the start:
+    errand (mine)              0.59 a game; HP an episode 0.96 (95% 0.59..1.42), turns 4.5, own towers 3.80, covering her at the start 2.77; HP a game 0.56
+        T>=3, no giant   n= 196 HP an episode 1.08 (SE 0.25), cover at start 2.94
+        T<=2, no giant   n=  39 HP an episode 0.36 (SE 0.17), cover at start 1.90
+    ladder walk (new tower)    0.44 a game; HP an episode 1.35 (95% 0.88..1.93), turns 5.5, own towers 4.04, covering her at the start 2.98; HP a game 0.59
+        T>=3, no giant   n= 162 HP an episode 1.28 (SE 0.26), cover at start 3.08
+        T<=2, no giant   n=  13 HP an episode 2.31 (SE 1.24), cover at start 1.77
+    at the towers / other      6.02 a game; HP an episode 0.31 (95% 0.24..0.38), turns 3.4, own towers 4.46, covering her at the start 3.66; HP a game 1.84
+        T>=3, no giant   n=2264 HP an episode 0.30 (SE 0.04), cover at start 3.77
+        T<=2, no giant   n= 145 HP an episode 0.44 (SE 0.12), cover at start 1.94
+  income 0 from turn 50: 12.4 turns a game; longest run of income 0 >= 40 turns in 17 games (4%), >= 80 in 2; gold below a release (80 x barracks) with income <= 1: 31.6 turns a game
+    income-0 run >= 40   n= 17 wins 71%, deaths 0, lost races 5
+    shorter              n=383 wins 48%, deaths 3, lost races 195
+==============================================================================================================
+local-v17-vs-field: 400 games
+  t  0- 49 a game: top-ups <700: 16.1, top-ups >=700 (dead): 1.6 [with another own tower <700: 1.1; with income <3 and a free gold site under cover: 0.0; with a knight within 500: 1.6], walk to tower 0.7, mine errand walk 1.5, mine builds 4.6, new tower walk+build 12.1, moves 10.6 | towers 1.49, HP sum 847, towers <700: 0.80
+  t 50- 99 a game: top-ups <700: 8.2, top-ups >=700 (dead): 6.6 [with another own tower <700: 6.1; with income <3 and a free gold site under cover: 1.0; with a knight within 500: 6.4], walk to tower 4.8, mine errand walk 3.2, mine builds 1.4, new tower walk+build 4.2, moves 13.8 | towers 3.69, HP sum 2364, towers <700: 2.08
+  t100-149 a game: top-ups <700: 5.2, top-ups >=700 (dead): 7.4 [with another own tower <700: 7.3; with income <3 and a free gold site under cover: 3.2; with a knight within 500: 6.5], walk to tower 5.7, mine errand walk 4.7, mine builds 1.7, new tower walk+build 2.3, moves 12.8 | towers 4.19, HP sum 2495, towers <700: 2.71
+  t150-199 a game: top-ups <700: 4.6, top-ups >=700 (dead): 7.4 [with another own tower <700: 7.2; with income <3 and a free gold site under cover: 3.6; with a knight within 500: 6.1], walk to tower 5.1, mine errand walk 3.5, mine builds 1.4, new tower walk+build 1.6, moves 11.9 | towers 4.41, HP sum 2435, towers <700: 2.95
+  t200-249 a game: top-ups <700: 4.0, top-ups >=700 (dead): 12.0 [with another own tower <700: 11.9; with income <3 and a free gold site under cover: 7.3; with a knight within 500: 5.5], walk to tower 4.7, mine errand walk 1.8, mine builds 1.1, new tower walk+build 0.1, moves 7.6 | towers 4.33, HP sum 2375, towers <700: 2.79
+  whole game: top-ups <700 38.1, dead top-ups 35.0 a game (48% of all top-up turns; 17% of all turns)
+  towers melted: 0.39 a game (154 events in 130 games); in the 10 turns before the melt she topped up ANOTHER tower in 141 (92%), a dead top-up (>=700) of another in 111 (72%); in contact for >=5 of those 10 turns in 12; her distance at the melt median 414; melted tower under another's cover 96%
+    melts by phase: 0-49: 0, 50-99: 26, 100-149: 22, 150-199: 15, 200-249: 91
+  mines built from turn 50: 2.08 a game (free site 2.08, upgrade/over-own 0.00); covered by an own tower 98%; enemy knights within 500 of her at the build 0.43
+  contact episodes from turn 50 (runs of turns with a knight within 250) by what she was doing in the 3 turns before the start:
+    errand (mine)              1.42 a game; HP an episode 0.22 (95% 0.13..0.33), turns 3.2, own towers 3.82, covering her at the start 2.95; HP a game 0.31
+        T>=3, no giant   n= 531 HP an episode 0.19 (SE 0.04), cover at start 3.02
+        T<=2, no giant   n=  37 HP an episode 0.59 (SE 0.54), cover at start 1.89
+    ladder walk (new tower)    0.33 a game; HP an episode 0.17 (95% 0.06..0.33), turns 3.6, own towers 3.97, covering her at the start 3.18; HP a game 0.06
+        T>=3, no giant   n= 125 HP an episode 0.18 (SE 0.08), cover at start 3.24
+        T<=2, no giant   n=   6 HP an episode 0.00 (SE 0.00), cover at start 1.83
+    at the towers / other      8.19 a game; HP an episode 0.08 (95% 0.06..0.10), turns 2.8, own towers 3.97, covering her at the start 3.51; HP a game 0.64
+        T>=3, no giant   n=3124 HP an episode 0.07 (SE 0.01), cover at start 3.59
+        T<=2, no giant   n= 150 HP an episode 0.15 (SE 0.04), cover at start 1.95
+  income 0 from turn 50: 18.6 turns a game; longest run of income 0 >= 40 turns in 50 games (12%), >= 80 in 24; gold below a release (80 x barracks) with income <= 1: 45.0 turns a game
+    income-0 run >= 40   n= 50 wins 96%, deaths 0, lost races 2
+    shorter              n=350 wins 99%, deaths 0, lost races 5

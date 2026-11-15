@@ -1,0 +1,50 @@
+### current?INCOME_TARGET=2 (control v17)
+direct: S = 0.5325 (95 % CI 0.5191..0.5459, SD 0.153)
+direct: changed maps 96 of 500 (19.2 %) [1589, 2780, 3177, 5956, 10720, 14690, 19851, 21439, 22233, 23424, 24615, 25806, 30173, 32555, 34143, 34937, 36128, 39304, 44068, 46847]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0} [795, 1986]
+vs rival1: delta     0.0075 (95 % CI -0.0083..0.0233, SD 0.181)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 8, 'extraLines': 0} [20645, 22630, 23027, 23424, 23821, 24218, 24615, 25012]
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     0.0020 (95 % CI -0.0019..0.0059, SD 0.045)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs field: gate delta >= -0.01   pass
+### current?TOWER_HP=600 (control v17)
+direct: S = 0.5230 (95 % CI 0.4944..0.5516, SD 0.327)
+direct: changed maps 497 of 500 (99.4 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3177, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6353, 6750, 7147, 7544]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 1, 'extraLines': 0} [795]
+vs rival1: delta     -0.0230 (95 % CI -0.0575..0.0115, SD 0.393)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 18, 'extraLines': 0} [1, 398, 795, 1589, 1986, 2383, 2780, 51214, 52008, 52802, 55581, 56375, 56772, 57169, 57566, 57963, 58
+vs rival1: gate delta >= -0.01   FAIL
+vs field: delta     0.0030 (95 % CI -0.0046..0.0106, SD 0.087)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0} [17866, 18660, 19057, 19454, 19851, 20645]
+vs field: gate delta >= -0.01   pass
+### current?TOWER_HP=500 (control v17)
+direct: S = 0.4525 (95 % CI 0.4222..0.4828, SD 0.345)
+direct: changed maps 496 of 500 (99.2 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3177, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6353, 6750, 7147, 7544]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 5, 'extraLines': 0} [26997, 27394, 27791, 28585, 29776]
+vs rival1: delta     -0.0960 (95 % CI -0.1337..-0.0583, SD 0.430)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 16, 'extraLines': 0} [28188, 28585, 28982, 29379, 30173, 30570, 34143, 43274, 192149, 192943, 193340, 193737, 194134, 194531
+vs rival1: gate delta >= -0.01   FAIL
+vs field: delta     0.0000 (95 % CI -0.0083..0.0083, SD 0.095)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0} [1, 398, 795, 1192, 1589, 2383, 2780]
+vs field: gate delta >= -0.01   pass
+### current?KITE_SIM_TOP=24 (control v17)
+direct: S = 0.5020 (95 % CI 0.4766..0.5274, SD 0.289)
+direct: changed maps 485 of 500 (97.0 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3177, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6353, 6750, 7147, 7544]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: delta     0.0155 (95 % CI -0.0158..0.0468, SD 0.357)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0} [2383, 6353, 6750, 7147, 7544, 7941, 8338, 8735, 9132, 66300, 66697, 67094, 67491, 67888, 68285, 68682,
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     0.0000 (95 % CI -0.0067..0.0067, SD 0.076)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 4, 'extraLines': 0} [1192, 1589, 1986, 2383]
+vs field: gate delta >= -0.01   pass
+### current?KITE_SIM=2 (control v17)
+direct: S = 0.5170 (95 % CI 0.4897..0.5443, SD 0.311)
+direct: changed maps 494 of 500 (98.8 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3177, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6353, 6750, 7147, 7544]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0} [1986, 2383]
+vs rival1: delta     0.0085 (95 % CI -0.0242..0.0412, SD 0.374)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 3, 'extraLines': 0} [795, 2383, 107985]
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     0.0045 (95 % CI -0.0024..0.0114, SD 0.078)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0} [1192, 1589]
+vs field: gate delta >= -0.01   pass

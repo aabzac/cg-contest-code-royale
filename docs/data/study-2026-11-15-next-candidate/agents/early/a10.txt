@@ -1,0 +1,156 @@
+== (a) R2 ladder, kd0_49, by version (choice-free map/opponent features U; then the towers' timing; then the tower sites against the enemy barracks) ==
+   v15  n 256: U 0.175 | U+timing 0.309 | U+timing+sites 0.584 | timing+sites alone 0.429 | U+sites 0.513  -> unexplained 42%; map/opponent alone 17%; added by timing 13 pts; added by sites 27 pts
+   v16  n 255: U 0.141 | U+timing 0.269 | U+timing+sites 0.542 | timing+sites alone 0.358 | U+sites 0.439  -> unexplained 46%; map/opponent alone 14%; added by timing 13 pts; added by sites 27 pts
+   v17  n 254: U 0.142 | U+timing 0.217 | U+timing+sites 0.591 | timing+sites alone 0.450 | U+sites 0.500  -> unexplained 41%; map/opponent alone 14%; added by timing 8 pts; added by sites 37 pts
+   all  n 765: U 0.136 | U+timing 0.247 | U+timing+sites 0.551 | timing+sites alone 0.399 | U+sites 0.465  -> unexplained 45%; map/opponent alone 14%; added by timing 11 pts; added by sites 30 pts
+   v17 bootstrap (300): R2 of U 0.102..0.246; increment of timing+sites 0.364..0.521
+
+== (b) tower 2's rank from the front among our opening sites (0 = the site nearest the enemy barracks), v17 and pooled ==
+  v17, 266 games:
+    rank 0 (front)  104 games (39%): kd0_49   9.9 (8.3..11.5); won  61%; deaths 16; lost races 25; rating 20.00; contact t 26.5; lead2 +2.9; towers at contact 1.61; enemy release t 16.5, d(home,eB) 1489
+    rank 1           57 games (21%): kd0_49   8.4 (6.3..10.6); won  58%; deaths 8; lost races 16; rating 20.46; contact t 26.1; lead2 +2.5; towers at contact 1.63; enemy release t 14.4, d(home,eB) 1447
+    rank 2+         105 games (39%): kd0_49   3.9 (2.8..5.0); won  74%; deaths 12; lost races 15; rating 20.83; contact t 27.8; lead2 +3.4; towers at contact 1.86; enemy release t 14.6, d(home,eB) 1459
+    const (rank 2+)               +1.2417  SE 0.2371  z +5.24
+    oppRating                     -0.2365  SE 0.0559  z -4.23
+    rank 0                        -0.8437  SE 0.3160  z -2.67
+    rank 1                        -0.8728  SE 0.3638  z -2.40
+    -> rank 0 against rank 2+ at equal rating: -0.84 logit = -2.65 rating points in those games; rank 1: -0.87 = -2.74
+  all, 799 games:
+    rank 0 (front)  291 games (36%): kd0_49  11.6 (10.4..12.8); won  58%; deaths 46; lost races 75; rating 20.05; contact t 26.0; lead2 +2.3; towers at contact 1.58; enemy release t 15.3, d(home,eB) 1502
+    rank 1          181 games (23%): kd0_49   9.0 (7.6..10.3); won  61%; deaths 27; lost races 44; rating 20.46; contact t 26.0; lead2 +2.6; towers at contact 1.71; enemy release t 14.9, d(home,eB) 1455
+    rank 2+         327 games (41%): kd0_49   3.9 (3.4..4.5); won  68%; deaths 59; lost races 45; rating 20.40; contact t 28.1; lead2 +3.6; towers at contact 1.85; enemy release t 15.7, d(home,eB) 1450
+    const (rank 2+)               +0.8537  SE 0.1677  z +5.09
+    oppRating                     -0.2495  SE 0.0334  z -7.47
+    rank 0                        -0.5423  SE 0.1764  z -3.07
+    rank 1                        -0.3264  SE 0.2011  z -1.62
+    isV16                         -0.1234  SE 0.1873  z -0.66
+    isV17                         +0.1838  SE 0.1922  z +0.96
+    -> rank 0 against rank 2+ at equal rating: -0.54 logit = -1.70 rating points in those games; rank 1: -0.33 = -1.02
+
+== (c) the geometry slopes with lateral offsets and the sites' own position as controls (pooled) ==
+   U + timing + sites + laterals: R2 0.553, n 765
+    const                         -6.9493  SE 6.0793  z -1.14
+    isV16                         -0.5491  SE 0.5723  z -0.96
+    isV17                         -1.3829  SE 0.5248  z -2.64
+    oppRating                     +0.1512  SE 0.0853  z +1.77
+    startHp/10                    +0.0304  SE 0.0961  z +0.32
+    seat                          +0.7801  SE 0.4458  z +1.75
+    eRel1 (turn)                  -0.6010  SE 0.0987  z -6.09
+    d(home,eB)/100                -2.1276  SE 0.2196  z -9.69
+    eLat/100                      +0.0535  SE 0.2882  z +0.19
+    eRel2-eRel1 (cap 20)          -0.1469  SE 0.0607  z -2.42
+    eKn35/4                       +2.2853  SE 0.5279  z +4.33
+    eKn50-35 /4                   +0.8704  SE 0.4497  z +1.94
+    tw1 (turn)                    +1.1599  SE 0.1443  z +8.04
+    gap tw1->tw2                  +1.0154  SE 0.2103  z +4.83
+    adv1 /100                     +3.3798  SE 0.6313  z +5.35
+    back2 /100                    -2.4198  SE 0.3306  z -7.32
+    tw1 signed lateral /100       -0.1587  SE 0.3527  z -0.45
+    tw1 home dist /100            +0.5345  SE 0.7211  z +0.74
+    our barracks lateral /100 (abs)  +0.2699  SE 0.2074  z +1.30
+    enemy barracks signed lateral (our frame) /100  -0.0780  SE 0.2736  z -0.29
+    tw2 signed lateral /100       +0.2342  SE 0.3513  z +0.67
+   in absolute distances: R2 0.551, n 765
+    const                         -4.1402  SE 5.6400  z -0.73
+    isV16                         -0.5410  SE 0.5693  z -0.95
+    isV17                         -1.3973  SE 0.5195  z -2.69
+    oppRating                     +0.1516  SE 0.0854  z +1.77
+    startHp/10                    +0.0308  SE 0.0953  z +0.32
+    seat                          +0.7827  SE 0.4421  z +1.77
+    eRel1 (turn)                  -0.5956  SE 0.0959  z -6.21
+    d(home,eB)/100                +1.3836  SE 0.2450  z +5.65
+    eLat/100                      +0.0180  SE 0.2469  z +0.07
+    eRel2-eRel1 (cap 20)          -0.1441  SE 0.0601  z -2.40
+    eKn35/4                       +2.1873  SE 0.5149  z +4.25
+    eKn50-35 /4                   +0.9448  SE 0.4441  z +2.13
+    tw1 (turn)                    +1.2123  SE 0.1336  z +9.08
+    gap tw1->tw2                  +0.9576  SE 0.1908  z +5.02
+    d1 = d(tw1,eB)/100            -1.0166  SE 0.1611  z -6.31
+    d2 = d(tw2,eB)/100            -2.5150  SE 0.1569  z -16.03
+   the pair's mean distance and its order: R2 0.551, n 765
+    const                         -4.1402  SE 5.6400  z -0.73
+    isV16                         -0.5410  SE 0.5693  z -0.95
+    isV17                         -1.3973  SE 0.5195  z -2.69
+    oppRating                     +0.1516  SE 0.0854  z +1.77
+    startHp/10                    +0.0308  SE 0.0953  z +0.32
+    seat                          +0.7827  SE 0.4421  z +1.77
+    eRel1 (turn)                  -0.5956  SE 0.0959  z -6.21
+    d(home,eB)/100                +1.3836  SE 0.2450  z +5.65
+    eLat/100                      +0.0180  SE 0.2469  z +0.07
+    eRel2-eRel1 (cap 20)          -0.1441  SE 0.0601  z -2.40
+    eKn35/4                       +2.1873  SE 0.5149  z +4.25
+    eKn50-35 /4                   +0.9448  SE 0.4441  z +2.13
+    tw1 (turn)                    +1.2123  SE 0.1336  z +9.08
+    gap tw1->tw2                  +0.9576  SE 0.1908  z +5.02
+    mean(d1,d2)/100               -3.5316  SE 0.1850  z -19.09
+    d2 - d1 /100 (the order of the two sites)  -0.7492  SE 0.1293  z -5.79
+  same-side check: games where the enemy barracks lies on the side of our towers (same sign of lateral as tower 1) against the other side
+    same side  n 372: kd0_49 10.3; adv1 +3.97 (z +11.9); back2 -2.92 (z -10.7)
+    other side n 393: kd0_49 6.2; adv1 +3.29 (z +11.5); back2 -2.30 (z -10.1)
+
+== (d) the second tower's lead at equal wave, pooled v15-v17 ==
+   U + contact turn + lead classes (ref 0..2): R2 0.490, n 765
+    const                        +16.4676  SE 4.1902  z +3.93
+    isV16                         -0.5786  SE 0.6068  z -0.95
+    isV17                         -1.4706  SE 0.5664  z -2.60
+    oppRating                     +0.1515  SE 0.0895  z +1.69
+    startHp/10                    +0.0057  SE 0.1021  z +0.06
+    seat                          +0.4269  SE 0.4632  z +0.92
+    eRel1 (turn)                  +1.4031  SE 0.2300  z +6.10
+    d(home,eB)/100                +0.1319  SE 0.2713  z +0.49
+    eLat/100                      +0.2621  SE 0.2530  z +1.04
+    eRel2-eRel1 (cap 20)          -0.1862  SE 0.0638  z -2.92
+    eKn35/4                       +3.3830  SE 0.4941  z +6.85
+    eKn50-35 /4                   +0.8495  SE 0.4403  z +1.93
+    contact turn                  -1.5446  SE 0.2604  z -5.93
+    lead2 >= 3                    -1.7091  SE 0.6086  z -2.81
+    lead2 < 0                     +8.7476  SE 0.7817  z +11.19
+   the same + sites: R2 0.578, n 765
+    const                        +13.3155  SE 4.1296  z +3.22
+    isV16                         -0.5141  SE 0.5587  z -0.92
+    isV17                         -1.5156  SE 0.5213  z -2.91
+    oppRating                     +0.1218  SE 0.0830  z +1.47
+    startHp/10                    +0.0136  SE 0.0935  z +0.15
+    seat                          +0.5030  SE 0.4285  z +1.17
+    eRel1 (turn)                  -0.1256  SE 0.1600  z -0.79
+    d(home,eB)/100                -1.8369  SE 0.2413  z -7.61
+    eLat/100                      +0.2315  SE 0.2274  z +1.02
+    eRel2-eRel1 (cap 20)          -0.2486  SE 0.0600  z -4.14
+    eKn35/4                       +3.2279  SE 0.4757  z +6.79
+    eKn50-35 /4                   +0.6408  SE 0.4227  z +1.52
+    contact turn                  +0.0011  SE 0.1591  z +0.01
+    lead2 >= 3                    -1.8202  SE 0.5818  z -3.13
+    lead2 < 0                     +7.6216  SE 0.7191  z +10.60
+    adv1 /100                     +2.7537  SE 0.2040  z +13.50
+    back2 /100                    -1.8280  SE 0.1700  z -10.75
+   lead linear + sites: R2 0.575, n 765
+    const                         +5.2683  SE 4.1437  z +1.27
+    isV16                         -0.4603  SE 0.5609  z -0.82
+    isV17                         -1.4078  SE 0.5056  z -2.78
+    oppRating                     +0.1028  SE 0.0832  z +1.23
+    startHp/10                    +0.0588  SE 0.0925  z +0.64
+    seat                          +0.8077  SE 0.4309  z +1.87
+    eRel1 (turn)                  -0.2687  SE 0.1492  z -1.80
+    d(home,eB)/100                -1.9556  SE 0.2259  z -8.66
+    eLat/100                      +0.2475  SE 0.2308  z +1.07
+    eRel2-eRel1 (cap 20)          -0.1797  SE 0.0576  z -3.12
+    eKn35/4                       +3.0402  SE 0.4714  z +6.45
+    eKn50-35 /4                   +0.6565  SE 0.4339  z +1.51
+    contact turn                  +0.5329  SE 0.1627  z +3.28
+    lead2 clipped -5..8           -1.3781  SE 0.1259  z -10.95
+    adv1 /100                     +3.0444  SE 0.2032  z +14.98
+    back2 /100                    -2.0967  SE 0.1617  z -12.96
+
+== (e) what the classes are worth (v17's 269 games) ==
+   tower 2 at the front of the opening sites (rank 0)         104 games (39%): kd0_49   9.9; 53.5% of all HP on turns 0-49; won  61%; losses 41 of 92
+   rank 0 or 1                                                161 games (61%): kd0_49   9.3; 78.6% of all HP on turns 0-49; won  60%; losses 65 of 92
+   second tower not 3+ turns before the contact (lead < 3)    148 games (56%): kd0_49   9.6; 73.8% of all HP on turns 0-49; won  57%; losses 64 of 92
+   second tower built at or after the contact (lead <= 0)     105 games (39%): kd0_49  11.5; 62.9% of all HP on turns 0-49; won  53%; losses 49 of 92
+   one tower or none at the contact                           105 games (39%): kd0_49  11.5; 62.9% of all HP on turns 0-49; won  53%; losses 49 of 92
+   rank 0 AND lead < 3                                         69 games (26%): kd0_49  12.0; 43.2% of all HP on turns 0-49; won  55%; losses 31 of 92
+   rank 2+ AND lead >= 3                                       56 games (21%): kd0_49   3.4; 10.0% of all HP on turns 0-49; won  82%; losses 10 of 92
+   neither (rank 2+ and lead >= 3) nor no-contact             199 games (75%): kd0_49   8.7; 90.0% of all HP on turns 0-49; won  60%; losses 80 of 92
+   cross table (games, kd0_49, won):
+     rank 0   | lead>=3:  28 g   7.0 HP  71% | 0..2:  28 g   9.5 HP  61% | <0:  41 g  13.7 HP  51%
+     rank 1   | lead>=3:  23 g   4.9 HP  65% | 0..2:  13 g   8.3 HP  46% | <0:  19 g  13.6 HP  53%
+     rank 2+  | lead>=3:  56 g   3.4 HP  82% | 0..2:  28 g   4.0 HP  68% | <0:  19 g   5.6 HP  58%

@@ -1,0 +1,34 @@
+=== arena v17: 270 games, 270 with result ===
+ kd0-49 7.09 +- 0.49 (n 270) ; kd50-99 1.78 +- 0.21 (n 270)
+ contact<50 with <=1 tower: n 105 kd 11.48 +- 0.82 (n 105) won 53.3% contact 23.0 | with 2+: n 150 kd 4.73 +- 0.52 (n 150) won 72.7% contact 28.0
+ contact turn: mean 26.0 sd 4.1 ; t2: mean 23.9 sd 2.4 ; quantiles t2 [21. 22. 24. 25. 28.]
+ lead (contact - t2), clipped to -6..8: [(-6, 2), (-5, 3), (-4, 10), (-3, 16), (-2, 23), (-1, 25), (0, 26), (1, 22), (2, 21), (3, 23), (4, 23), (5, 12), (6, 22), (7, 5), (8, 22)]
+ kd0-49 by lead: -6: 19.0 (n 2) | -5: 24.7 (n 3) | -4: 17.2 (n 10) | -3: 9.1 (n 16) | -2: 9.8 (n 23) | -1: 10.8 (n 25) | 0: 10.7 (n 26) | 1: 6.0 (n 22) | 2: 3.7 (n 21) | 3: 6.3 (n 23) | 4: 3.3 (n 23) | 5: 4.8 (n 12) | 6: 3.7 (n 22) | 7: 2.0 (n 5) | 8: 5.9 (n 22)
+ naive 2-turn class shift of kd0-49 (every game, cell means): -1.38 a game
+ OLS kd0-49 ~ 1 + contact + t2: c 8.119 +- 0.476 ; contact -0.541 +- 0.115 ; t2 1.137 +- 0.191
+ OLS kd0-49 ~ 1 + contact + t2 + MMBM: c 7.895 +- 0.510 ; contact -0.498 +- 0.120 ; t2 1.104 +- 0.193 ; MMBM 2.081 +- 1.725
+ logit win ~ 1 + rating + contact + t2: c 0.479 +- 0.139 ; rating -0.214 +- 0.056 ; contact 0.094 +- 0.038 ; t2 -0.148 +- 0.059
+ logit win ~ 1 + rating + lead: c 0.366 +- 0.147 ; rating -0.208 +- 0.055 ; lead 0.106 +- 0.036
+ order MMBT n 247 won 65.6% opp 20.26 kd0-49 6.70 +- 0.50 (n 247) contact 28.3 inc30 4.31 inc100 3.35 t1 13.0 t2 23.9 m3 97.2
+ order MMBM n 22 won 68.2% opp 21.01 kd0-49 11.86 +- 1.85 (n 22) contact 22.3 inc30 4.09 inc100 3.48 t1 16.2 t2 24.5 m3 9.7
+ logit win ~ 1 + rating + MMBM: c 0.565 +- 0.139 ; rating -0.221 +- 0.054 ; MMBM 0.232 +- 0.487
+ logit win ~ 1 + rating + kd0-49: c 1.300 +- 0.204 ; rating -0.228 +- 0.057 ; kd049 -0.094 +- 0.019
+
+=== arena v16: 270 games, 270 with result ===
+ kd0-49 8.09 +- 0.57 (n 270) ; kd50-99 2.64 +- 0.37 (n 270)
+ contact<50 with <=1 tower: n 105 kd 13.10 +- 1.01 (n 105) won 48.6% contact 23.0 | with 2+: n 152 kd 5.31 +- 0.60 (n 152) won 65.1% contact 28.5
+ contact turn: mean 26.2 sd 4.4 ; t2: mean 24.2 sd 2.5 ; quantiles t2 [21. 23. 24. 26. 28.]
+ lead (contact - t2), clipped to -6..8: [(-6, 2), (-5, 1), (-4, 7), (-3, 24), (-2, 22), (-1, 27), (0, 22), (1, 21), (2, 17), (3, 36), (4, 25), (5, 12), (6, 3), (7, 11), (8, 27)]
+ kd0-49 by lead: -6: 33.0 (n 2) | -5: 32.0 (n 1) | -4: 12.3 (n 7) | -3: 14.5 (n 24) | -2: 13.9 (n 22) | -1: 13.4 (n 27) | 0: 8.0 (n 22) | 1: 4.1 (n 21) | 2: 6.0 (n 17) | 3: 5.4 (n 36) | 4: 6.3 (n 25) | 5: 8.2 (n 12) | 6: 2.7 (n 3) | 7: 8.2 (n 11) | 8: 2.7 (n 27)
+ naive 2-turn class shift of kd0-49 (every game, cell means): -1.92 a game
+ OLS kd0-49 ~ 1 + contact + t2: c 9.057 +- 0.555 ; contact -0.738 +- 0.127 ; t2 1.540 +- 0.229
+ OLS kd0-49 ~ 1 + contact + t2 + MMBM: c 8.912 +- 0.600 ; contact -0.719 +- 0.130 ; t2 1.487 +- 0.244 ; MMBM 1.148 +- 1.783
+ logit win ~ 1 + rating + contact + t2: c 0.202 +- 0.139 ; rating -0.378 +- 0.080 ; contact 0.062 +- 0.035 ; t2 -0.096 +- 0.058
+ logit win ~ 1 + rating + lead: c 0.120 +- 0.147 ; rating -0.377 +- 0.080 ; lead 0.068 +- 0.033
+ order MMBT n 236 won 60.6% opp 20.44 kd0-49 7.55 +- 0.61 (n 236) contact 28.1 inc30 4.31 inc100 3.17 t1 13.0 t2 23.9 m3 101.9
+ order MMBM n 31 won 48.4% opp 21.28 kd0-49 12.97 +- 1.65 (n 31) contact 25.9 inc30 4.19 inc100 3.43 t1 17.2 t2 26.2 m3 11.0
+ logit win ~ 1 + rating + MMBM: c 0.315 +- 0.141 ; rating -0.373 +- 0.079 ; MMBM -0.264 +- 0.399
+ logit win ~ 1 + rating + kd0-49: c 1.009 +- 0.196 ; rating -0.399 +- 0.084 ; kd049 -0.090 +- 0.018
+
+pooled v16+v17: MMBM n 53 won 56.6% ; MMBT n 483 won 63.1%
+ logit win ~ 1 + rating + v17 + MMBM: c 0.298 +- 0.134 ; rating -0.277 +- 0.045 ; v17 0.298 +- 0.188 ; MMBM -0.087 +- 0.303

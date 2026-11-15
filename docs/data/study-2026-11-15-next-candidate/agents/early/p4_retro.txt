@@ -1,0 +1,70 @@
+rows 11459 scripts 1637 bots ['v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17'] versions ['v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17']
+own rows: lineDiffs==0 in 100.0 %
+divergence before t50 by bot (share of scripts):
+  v11: n 1637, diverge<50 9.3 %, kd49 12.72, firstContact med 25, towersAtContact mean 1.62, share with 1 tower 47 %
+  v12: n 1637, diverge<50 5.1 %, kd49 7.89, firstContact med 26, towersAtContact mean 1.71, share with 1 tower 38 %
+  v13: n 1637, diverge<50 5.1 %, kd49 7.63, firstContact med 26, towersAtContact mean 1.71, share with 1 tower 38 %
+  v14: n 1637, diverge<50 5.1 %, kd49 7.62, firstContact med 26, towersAtContact mean 1.70, share with 1 tower 38 %
+  v15: n 1637, diverge<50 4.2 %, kd49 7.77, firstContact med 26, towersAtContact mean 1.72, share with 1 tower 38 %
+  v16: n 1637, diverge<50 4.2 %, kd49 7.77, firstContact med 26, towersAtContact mean 1.71, share with 1 tower 38 %
+  v17: n 1637, diverge<50 6.6 %, kd49 6.50, firstContact med 26, towersAtContact mean 1.71, share with 1 tower 38 %
+
+== levels on v17's scripts by bot
+  v11: n 269 kd0 0.99 kd25 12.12 kd49 13.12 +- 0.78 | contact<50 in 255, towersAtContact 1: 47 %, 2: 53 %; kd49 with 1 tower 17.51 (n 120), with 2+ 10.46 (n 134)
+  v12: n 269 kd0 0.82 kd25 8.49 kd49 9.31 +- 0.64 | contact<50 in 255, towersAtContact 1: 40 %, 2: 59 %; kd49 with 1 tower 13.93 (n 103), with 2+ 6.86 (n 150)
+  v13: n 269 kd0 0.82 kd25 8.13 kd49 8.95 +- 0.64 | contact<50 in 254, towersAtContact 1: 41 %, 2: 59 %; kd49 with 1 tower 13.85 (n 103), with 2+ 6.31 (n 149)
+  v14: n 269 kd0 0.82 kd25 8.17 kd49 9.00 +- 0.65 | contact<50 in 254, towersAtContact 1: 41 %, 2: 59 %; kd49 with 1 tower 13.94 (n 103), with 2+ 6.34 (n 149)
+  v15: n 269 kd0 0.87 kd25 8.27 kd49 9.14 +- 0.66 | contact<50 in 255, towersAtContact 1: 40 %, 2: 59 %; kd49 with 1 tower 14.04 (n 103), with 2+ 6.48 (n 150)
+  v16: n 269 kd0 0.87 kd25 8.27 kd49 9.14 +- 0.66 | contact<50 in 255, towersAtContact 1: 40 %, 2: 59 %; kd49 with 1 tower 14.04 (n 103), with 2+ 6.49 (n 150)
+  v17: n 269 kd0 0.86 kd25 6.26 kd49 7.12 +- 0.49 | contact<50 in 255, towersAtContact 1: 40 %, 2: 59 %; kd49 with 1 tower 11.37 (n 103), with 2+ 4.73 (n 150)
+
+== within-script effect of having two towers at the first contact
+  all Gold scripts, bots v12,v13,v14,v15,v16 | kd49 ~ two_d: scripts 1554 (two differs across bots in 50), rows 7770: two = -5.66 +- 1.39
+  all Gold scripts, bots v12,v13,v14,v15,v16 | kd49 ~ two_d+firstContact_d: scripts 1554 (two differs across bots in 50), rows 7770: two = -5.24 +- 1.36 ; firstContact -0.88 +- 0.21
+  all Gold scripts, bots v12,v13,v14,v15,v16 | kd99 ~ two_d: scripts 1554 (two differs across bots in 50), rows 7770: two = -4.55 +- 1.81
+  all Gold scripts, bots v12,v13,v14,v15,v16 | kd99 ~ two_d+firstContact_d: scripts 1554 (two differs across bots in 50), rows 7770: two = -3.83 +- 1.72 ; firstContact -1.51 +- 0.30
+  all Gold scripts, bots v13,v14,v15,v16 | kd49 ~ two_d: scripts 1554 (two differs across bots in 50), rows 6216: two = -5.65 +- 1.40
+  all Gold scripts, bots v13,v14,v15,v16 | kd49 ~ two_d+firstContact_d: scripts 1554 (two differs across bots in 50), rows 6216: two = -5.21 +- 1.36 ; firstContact -0.91 +- 0.22
+  all Gold scripts, bots v13,v14,v15,v16 | kd99 ~ two_d: scripts 1554 (two differs across bots in 50), rows 6216: two = -4.31 +- 1.78
+  all Gold scripts, bots v13,v14,v15,v16 | kd99 ~ two_d+firstContact_d: scripts 1554 (two differs across bots in 50), rows 6216: two = -3.59 +- 1.69 ; firstContact -1.52 +- 0.31
+  all Gold scripts, bots v14,v15 | kd49 ~ two_d: scripts 1555 (two differs across bots in 50), rows 3110: two = -5.69 +- 1.41
+  all Gold scripts, bots v14,v15 | kd49 ~ two_d+firstContact_d: scripts 1555 (two differs across bots in 50), rows 3110: two = -5.25 +- 1.38 ; firstContact -0.91 +- 0.22
+  all Gold scripts, bots v14,v15 | kd99 ~ two_d: scripts 1555 (two differs across bots in 50), rows 3110: two = -4.73 +- 1.74
+  all Gold scripts, bots v14,v15 | kd99 ~ two_d+firstContact_d: scripts 1555 (two differs across bots in 50), rows 3110: two = -4.01 +- 1.65 ; firstContact -1.53 +- 0.31
+  all Gold scripts, bots v15,v16 | kd49 ~ two_d: scripts 1559 (two differs across bots in 0), rows 3118: two = +0.00 +- 0.00
+  all Gold scripts, bots v15,v16 | kd49 ~ two_d+firstContact_d: scripts 1559 (two differs across bots in 0), rows 3118: two = +0.00 +- 0.00 ; firstContact +0.00 +- 0.00
+  all Gold scripts, bots v15,v16 | kd99 ~ two_d: scripts 1559 (two differs across bots in 0), rows 3118: two = +0.00 +- 0.00
+  all Gold scripts, bots v15,v16 | kd99 ~ two_d+firstContact_d: scripts 1559 (two differs across bots in 0), rows 3118: two = +0.00 +- 0.00 ; firstContact +0.11 +- 0.05
+  all Gold scripts, bots v11,v12 | kd49 ~ two_d: scripts 1558 (two differs across bots in 212), rows 3116: two = -14.93 +- 0.90
+  all Gold scripts, bots v11,v12 | kd49 ~ two_d+firstContact_d: scripts 1558 (two differs across bots in 212), rows 3116: two = -12.15 +- 0.98 ; firstContact -1.68 +- 0.30
+  all Gold scripts, bots v11,v12 | kd99 ~ two_d: scripts 1558 (two differs across bots in 212), rows 3116: two = -12.52 +- 1.05
+  all Gold scripts, bots v11,v12 | kd99 ~ two_d+firstContact_d: scripts 1558 (two differs across bots in 212), rows 3116: two = -9.74 +- 1.13 ; firstContact -1.67 +- 0.31
+  all Gold scripts, bots v16,v17 | kd49 ~ two_d: scripts 1561 (two differs across bots in 0), rows 3122: two = +0.00 +- 0.00
+  all Gold scripts, bots v16,v17 | kd49 ~ two_d+firstContact_d: scripts 1561 (two differs across bots in 0), rows 3122: two = +0.00 +- 0.00 ; firstContact +0.00 +- 0.00
+  all Gold scripts, bots v16,v17 | kd99 ~ two_d: scripts 1561 (two differs across bots in 0), rows 3122: two = +0.00 +- 0.00
+  all Gold scripts, bots v16,v17 | kd99 ~ two_d+firstContact_d: scripts 1561 (two differs across bots in 0), rows 3122: two = +0.00 +- 0.00 ; firstContact +0.00 +- 0.00
+  v17's scripts, bots v12,v13,v14,v15,v16 | kd49 ~ two_d: scripts 254 (two differs across bots in 12), rows 1270: two = -3.78 +- 2.10
+  v17's scripts, bots v12,v13,v14,v15,v16 | kd49 ~ two_d+firstContact_d: scripts 254 (two differs across bots in 12), rows 1270: two = -3.34 +- 2.37 ; firstContact -0.75 +- 0.46
+  v17's scripts, bots v12,v13,v14,v15,v16 | kd99 ~ two_d: scripts 254 (two differs across bots in 12), rows 1270: two = -4.03 +- 2.55
+  v17's scripts, bots v12,v13,v14,v15,v16 | kd99 ~ two_d+firstContact_d: scripts 254 (two differs across bots in 12), rows 1270: two = -2.87 +- 3.13 ; firstContact -1.98 +- 0.79
+  v15-v17 scripts, bots v12,v13,v14,v15,v16 | kd49 ~ two_d: scripts 799 (two differs across bots in 25), rows 3995: two = -6.69 +- 2.23
+  v15-v17 scripts, bots v12,v13,v14,v15,v16 | kd49 ~ two_d+firstContact_d: scripts 799 (two differs across bots in 25), rows 3995: two = -6.28 +- 2.18 ; firstContact -0.99 +- 0.30
+  v15-v17 scripts, bots v12,v13,v14,v15,v16 | kd99 ~ two_d: scripts 799 (two differs across bots in 25), rows 3995: two = -5.41 +- 3.02
+  v15-v17 scripts, bots v12,v13,v14,v15,v16 | kd99 ~ two_d+firstContact_d: scripts 799 (two differs across bots in 25), rows 3995: two = -4.62 +- 2.87 ; firstContact -1.89 +- 0.42
+  v17's scripts, bots v14,v15 | kd49 ~ two_d: scripts 254 (two differs across bots in 12), rows 508: two = -3.42 +- 2.21
+  v17's scripts, bots v14,v15 | kd49 ~ two_d+firstContact_d: scripts 254 (two differs across bots in 12), rows 508: two = -2.96 +- 2.48 ; firstContact -0.78 +- 0.50
+  v17's scripts, bots v14,v15 | kd99 ~ two_d: scripts 254 (two differs across bots in 12), rows 508: two = -3.17 +- 2.41
+  v17's scripts, bots v14,v15 | kd99 ~ two_d+firstContact_d: scripts 254 (two differs across bots in 12), rows 508: two = -1.92 +- 3.12 ; firstContact -2.13 +- 0.82
+  v15-v17 scripts, bots v14,v15 | kd49 ~ two_d: scripts 799 (two differs across bots in 25), rows 1598: two = -6.52 +- 2.26
+  v15-v17 scripts, bots v14,v15 | kd49 ~ two_d+firstContact_d: scripts 799 (two differs across bots in 25), rows 1598: two = -6.09 +- 2.21 ; firstContact -1.05 +- 0.33
+  v15-v17 scripts, bots v14,v15 | kd99 ~ two_d: scripts 799 (two differs across bots in 25), rows 1598: two = -5.15 +- 2.95
+  v15-v17 scripts, bots v14,v15 | kd99 ~ two_d+firstContact_d: scripts 799 (two differs across bots in 25), rows 1598: two = -4.32 +- 2.82 ; firstContact -2.01 +- 0.45
+
+== pairwise on the same script: one bot with 1 tower at contact, the other with 2+ (kd49 difference: one-tower bot less two-tower bot)
+  v14 vs v15: v14 has 1 & v15 has 2+: n 26, diff 3.85 +- 1.60; reverse: n 24, diff 7.67 +- 2.39; pooled (1-tower bot less 2-tower bot) n 50: 5.68 +- 1.43; same tower class n 1505: a-b -0.10 +- 0.13; c1 diff in pooled -0.46
+  v13 vs v14: v13 has 1 & v14 has 2+: n 0, diff -; reverse: n 0, diff -; pooled (1-tower bot less 2-tower bot) n 0: -; same tower class n 1556: a-b 0.01 +- 0.02; c1 diff in pooled nan
+  v12 vs v13: v12 has 1 & v13 has 2+: n 0, diff -; reverse: n 0, diff -; pooled (1-tower bot less 2-tower bot) n 0: -; same tower class n 1556: a-b 0.27 +- 0.04; c1 diff in pooled nan
+  v15 vs v16: v15 has 1 & v16 has 2+: n 0, diff -; reverse: n 0, diff -; pooled (1-tower bot less 2-tower bot) n 0: -; same tower class n 1559: a-b -0.00 +- 0.00; c1 diff in pooled nan
+  v16 vs v17: v16 has 1 & v17 has 2+: n 0, diff -; reverse: n 0, diff -; pooled (1-tower bot less 2-tower bot) n 0: -; same tower class n 1561: a-b 1.33 +- 0.11; c1 diff in pooled nan
+  v12 vs v15: v12 has 1 & v15 has 2+: n 26, diff 3.73 +- 1.52; reverse: n 24, diff 7.79 +- 2.36; pooled (1-tower bot less 2-tower bot) n 50: 5.68 +- 1.40; same tower class n 1506: a-b 0.20 +- 0.14; c1 diff in pooled -0.46
+  v12 vs v16: v12 has 1 & v16 has 2+: n 26, diff 3.73 +- 1.52; reverse: n 24, diff 7.79 +- 2.36; pooled (1-tower bot less 2-tower bot) n 50: 5.68 +- 1.40; same tower class n 1507: a-b 0.19 +- 0.14; c1 diff in pooled -0.46

@@ -1,0 +1,133 @@
+== (2) timeline, v17, 270 games ==
+ openings (first 5 builds; M mine, B barracks, T tower): [('MMBTT', 247), ('MMBMT', 22), ('M', 1)]
+ opponents' openings (first 3): [('MMB', 157), ('MMM', 44), ('MMT', 26), ('MBT', 19), ('MBM', 9), ('BMM', 4), ('BTT', 3), ('BMT', 3), ('', 2), ('T', 1)]
+  first mine                                     n 270 (100%) mean    0.1  q10     0 q25     0 median     0 q75     0 q90     1
+  second mine                                    n 269 (100%) mean    3.9  q10     2 q25     3 median     4 q75     5 q90     5
+  third mine                                     n 240 (89%) mean   89.2  q10    39 q25    71 median    92 q75   107 q90   137
+  knight barracks                                n 269 (100%) mean    8.4  q10     6 q25     7 median     8 q75     9 q90    11
+  our first knight release                       n 269 (100%) mean    9.4  q10     7 q25     8 median     9 q75    10 q90    12
+  first tower built                              n 269 (100%) mean   13.3  q10    11 q25    12 median    13 q75    14 q90    16
+  first tower known at >=700 HP                  n 267 (99%) mean   22.4  q10    18 q25    19 median    20 q75    22 q90    24
+  second tower built                             n 269 (100%) mean   23.9  q10    21 q25    22 median    24 q75    25 q90    27
+  third tower built                              n 260 (96%) mean   50.1  q10    32 q25    38 median    46 q75    54 q90    70
+  fourth tower built                             n 251 (93%) mean   73.0  q10    47 q25    55 median    63 q75    82 q90   116
+  ENEMY knight barracks built                    n 266 (99%) mean   14.1  q10     5 q25     9 median    12 q75    16 q90    20
+  ENEMY first knight release                     n 266 (99%) mean   15.3  q10     6 q25    10 median    13 q75    17 q90    21
+    its distance to our queen                    n 266 (99%) mean 1018.3  q10   670 q25   852 median   988 q75  1199 q90  1352
+  ENEMY second knight release                    n 264 (98%) mean   26.2  q10    17 q25    19 median    22 q75    26 q90    40
+  ENEMY third knight release                     n 262 (97%) mean   49.0  q10    29 q25    32 median    39 q75    56 q90    76
+  first enemy knight within 800                  n 265 (98%) mean   21.9  q10    15 q25    18 median    20 q75    23 q90    27
+  first enemy knight within 500                  n 265 (98%) mean   24.7  q10    19 q25    20 median    23 q75    25 q90    29
+  first contact (knight within 250)              n 265 (98%) mean   27.8  q10    21 q25    23 median    26 q75    29 q90    33
+  second tower built by turn 50: 269 games; third by 50: 167; first tower at 700 by 50: 259
+  towers standing at turn 15: mean 0.76; 0:64 1:205 2:0 3:0 4+:0 ; tower HP sum 269; mines 2.08 income 4.32
+  towers standing at turn 20: mean 1.01; 0:2 1:263 2:4 3:0 4+:0 ; tower HP sum 678; mines 2.08 income 4.32
+  towers standing at turn 25: mean 1.65; 0:0 1:94 2:175 3:0 4+:0 ; tower HP sum 913; mines 2.07 income 4.29
+  towers standing at turn 30: mean 2.01; 0:0 1:5 2:255 3:9 4+:0 ; tower HP sum 1126; mines 2.07 income 4.29
+  towers standing at turn 35: mean 2.14; 0:0 1:2 2:224 3:40 4+:0 ; tower HP sum 1270; mines 2.08 income 4.28
+  towers standing at turn 40: mean 2.28; 0:0 1:0 2:193 3:68 4+:3 ; tower HP sum 1387; mines 2.08 income 4.29
+  towers standing at turn 50: mean 2.78; 0:0 1:0 2:97 3:129 4+:38 ; tower HP sum 1693; mines 2.12 income 4.39
+  gaps: contact - tower1 14.5 (median 13); contact - tower2 3.8 (median 2); contact - enemy release 12.8 (median 12); tower1 - enemy release -2.0
+  enemy knight releases before turn 50: 0: 10 games (4%), 1: 16 games (6%), 2: 60 games (22%), 3: 109 games (40%), 4: 68 games (25%), 5: 7 games (3%)
+  enemy knights released before turn 50: 0: 10, 4: 15, 8: 61, 12: 109, 16: 67, 20+: 8 ; mean 11.4
+  enemy knights released before turn 35: 0: 15, 4: 21, 8: 149, 12: 85
+  share with 4 knights exactly before t50: 6%; 8+: 91%; 12+: 68%; none: 4%
+  gap between the enemy's 1st and 2nd release: mean 11.2 median 5 q25 5 q75 12; share with the 2nd release within 12 turns of the 1st: 74%
+  enemy's first release has 2 barracks (8 knights at once): 1 games
+
+  HP on turns 0-49 by enemy knights released before turn 50:
+     0  knights:  10 games  kd0_49 0.0 (0.0..0.0)  kd25_49 0.0  won 80%  rating 17.09  1st release turn 79.0 dist 821
+     4  knights:  15 games  kd0_49 3.3 (1.3..5.4)  kd25_49 1.3  won 67%  rating 19.97  1st release turn 17.2 dist 1193
+     8  knights:  61 games  kd0_49 5.6 (4.3..7.1)  kd25_49 4.2  won 69%  rating 20.53  1st release turn 12.5 dist 1006
+    12  knights: 109 games  kd0_49 7.8 (6.3..9.2)  kd25_49 7.0  won 61%  rating 20.97  1st release turn 13.0 dist 1014
+    16+ knights:  75 games  kd0_49 9.0 (6.9..11.2)  kd25_49 8.6  won 69%  rating 19.74  1st release turn 15.3 dist 1015
+
+== (3) the state at the first contact (knight within 250) ==
+  games with a first contact before turn 50: 255 of 270; no contact before 50: 15 (their kd0_49 0.0, won 87%)
+  towers standing at contact                     n 255 (100%) mean    1.6  q10     1 q25     1 median     2 q75     2 q90     2
+  towers covering her at contact                 n 255 (100%) mean    1.6  q10     1 q25     1 median     2 q75     2 q90     2
+  tower HP sum at contact                        n 255 (100%) mean 1018.2  q10   752 q25   764 median   956 q75  1228 q90  1412
+  first tower HP at contact (T==1 games)         n 103 (40%) mean  722.5  q10   676 q25   752 median   760 q75   764 q90   768
+  nearest tower's HP at contact                  n 253 (99%) mean  573.8  q10   292 q25   388 median   676 q75   760 q90   771
+  queen's distance to nearest own tower          n 253 (99%) mean  121.9  q10    95 q25   101 median   110 q75   122 q90   162
+  knights within 500 at contact                  n 255 (100%) mean    3.7  q10     3 q25     3 median     4 q75     4 q90     4
+  income at contact                              n 255 (100%) mean    4.3  q10     3 q25     4 median     4 q75     5 q90     6
+  gold at contact                                n 255 (100%) mean   39.9  q10    11 q25    20 median    36 q75    61 q90    75
+  top-ups before contact                         n 255 (100%) mean    7.7  q10     6 q25     6 median     6 q75     9 q90    11
+  what she does on the contact turn: [('kite', 144), ('walk-tower', 78), ('stand-build', 27), ('stand-topup', 6)]
+  what she does when a knight is first within 500: [('stand-topup', 111), ('walk-tower', 90), ('stand-build', 32), ('move', 22)]
+  what she does when a knight is first within 800: [('stand-topup', 127), ('walk-tower', 86), ('move', 22), ('stand-build', 20)]
+  what she does on the enemy's release turn: [('stand-topup', 90), ('walk-tower', 70), ('stand-build', 58), ('move', 35), ('walk-barracks', 5), ('walk-mine', 2)]
+
+  -- own towers standing at the first contact --
+    two towers at contact                        144 (54%) kd0_49   4.9 ( 3.8.. 6.0) kd25_49   4.9 ep1  5.2 | won  72% deaths 19 lostRaces 22 | rating 20.42 startHp 61 c1 27 eRel1 15.0 eDist 967 | (reference)
+    no tower                                       2 ( 1%) kd0_49  17.0 ( nan.. nan) kd25_49   4.0 ep1 17.0 | won  50% deaths  0 lostRaces  1 | rating 19.06 startHp 80 c1 18 eRel1 4.0 eDist 1454 | 
+    one tower                                    103 (38%) kd0_49  11.4 ( 9.8..13.1) kd25_49   9.4 ep1 11.6 | won  53% deaths 15 lostRaces 33 | rating 20.54 startHp 59 c1 23 eRel1 10.2 eDist 1089 | 
+    three or more                                  6 ( 2%) kd0_49   0.7 ( 0.0.. 1.3) kd25_49   0.7 ep1  1.7 | won 100% deaths  0 lostRaces  0 | rating 21.29 startHp 52 c1 37 eRel1 22.7 eDist 966 | 
+    no contact before 50                          14 ( 5%) kd0_49   0.0 ( 0.0.. 0.0) kd25_49   0.0 ep1  0.8 | won  86% deaths  2 lostRaces  0 | rating 17.50 startHp 59 c1 71 eRel1 63.8 eDist 975 | 
+
+  -- the second tower against the first contact --
+    2nd tower 3+ turns before contact            107 (40%) kd0_49   4.7 ( 3.5.. 6.0) kd25_49   4.7 ep1  5.3 | won  76% deaths 14 lostRaces 12 | rating 20.37 startHp 64 c1 28 eRel1 16.4 eDist 944 | (reference)
+    within 2 turns either way                    117 (43%) kd0_49   8.4 ( 7.0.. 9.8) kd25_49   7.7 ep1  8.4 | won  57% deaths 16 lostRaces 34 | rating 20.63 startHp 57 c1 24 eRel1 11.6 eDist 1044 | 
+    3+ turns after contact                        31 (12%) kd0_49  13.9 (11.0..17.6) kd25_49   9.1 ep1 14.1 | won  55% deaths  4 lostRaces 10 | rating 20.28 startHp 60 c1 21 eRel1 7.8 eDist 1193 | 
+    no 2nd tower                                   0
+
+  -- what she does on the first contact turn --
+    kiting (MOVE)                                144 (54%) kd0_49   4.9 ( 3.9.. 6.0) kd25_49   4.9 ep1  5.3 | won  72% deaths 19 lostRaces 22 | rating 20.47 startHp 61 c1 27 eRel1 15.6 eDist 952 | (reference)
+    standing: top-up of the tower she touches      6 ( 2%) kd0_49   0.0 ( 0.0.. 0.0) kd25_49   0.0 ep1  0.0 | won 100% deaths  0 lostRaces  0 | rating 20.28 startHp 67 c1 26 eRel1 7.5 eDist 1322 | 
+    standing: build on the site she touches       27 (10%) kd0_49  10.7 ( 7.7..14.0) kd25_49  10.3 ep1 10.3 | won  52% deaths  5 lostRaces  8 | rating 20.85 startHp 53 c1 24 eRel1 11.4 eDist 1051 | 
+    walking to a tower site                       78 (29%) kd0_49  11.7 (10.0..13.7) kd25_49   8.9 ep1 12.1 | won  54% deaths 10 lostRaces 26 | rating 20.39 startHp 62 c1 23 eRel1 9.7 eDist 1112 | 
+    walking to a mine/barracks site                0
+
+  -- one tower at contact: its HP --
+    one tower, its HP >= 600                      93 (35%) kd0_49  11.4 ( 9.7..13.2) kd25_49   9.9 ep1 11.6 | won  52% deaths 14 lostRaces 31 | rating 20.50 startHp 60 c1 23 eRel1 10.6 eDist 1081 | (reference)
+    one tower, 400-599                             4 ( 1%) kd0_49  13.2 ( 7.0..19.5) kd25_49   6.0 ep1 13.2 | won  75% deaths  1 lostRaces  0 | rating 21.00 startHp 34 c1 20 eRel1 7.8 eDist 1096 | logit vs ref at equal rating +1.11 SE 1.18 (z +0.9) = +3.47 rating pts
+    one tower, < 400                               6 ( 2%) kd0_49  10.0 ( 8.5..11.3) kd25_49   3.0 ep1  9.5 | won  67% deaths  0 lostRaces  2 | rating 20.89 startHp 66 c1 19 eRel1 6.3 eDist 1210 | logit vs ref at equal rating +0.71 SE 0.91 (z +0.8) = +2.23 rating pts
+
+  -- two towers at contact: HP sum --
+    two towers, HP sum >= 1100                   101 (38%) kd0_49   4.9 ( 3.8.. 6.3) kd25_49   4.9 ep1  5.5 | won  74% deaths 14 lostRaces 12 | rating 20.31 startHp 64 c1 28 eRel1 16.1 eDist 943 | (reference)
+    two towers, 800-1099                          43 (16%) kd0_49   4.9 ( 3.1.. 6.9) kd25_49   4.9 ep1  4.6 | won  65% deaths  5 lostRaces 10 | rating 20.68 startHp 54 c1 25 eRel1 12.4 eDist 1024 | 
+    two towers, < 800                              0
+
+  -- own towers covering her at the first contact --
+    covered by 2+ own towers at contact          150 (56%) kd0_49   4.7 ( 3.8.. 5.8) kd25_49   4.7 ep1  5.1 | won  73% deaths 19 lostRaces 22 | rating 20.46 startHp 61 c1 27 eRel1 15.3 eDist 967 | (reference)
+    covered by 1                                 103 (38%) kd0_49  11.4 ( 9.8..13.1) kd25_49   9.4 ep1 11.6 | won  53% deaths 15 lostRaces 33 | rating 20.54 startHp 59 c1 23 eRel1 10.2 eDist 1089 | logit vs ref at equal rating -0.87 SE 0.28 (z -3.1) = -2.72 rating pts
+    covered by none                                2 ( 1%) kd0_49  17.0 ( nan.. nan) kd25_49   4.0 ep1 17.0 | won  50% deaths  0 lostRaces  1 | rating 19.06 startHp 80 c1 18 eRel1 4.0 eDist 1454 | logit vs ref at equal rating -1.34 SE 1.44 (z -0.9) = -4.19 rating pts
+
+  -- queen's distance to her nearest tower at the first contact --
+    nearest tower within 130                     197 (73%) kd0_49   5.9 ( 5.0.. 6.8) kd25_49   5.2 ep1  6.1 | won  66% deaths 27 lostRaces 39 | rating 20.63 startHp 61 c1 27 eRel1 13.6 eDist 1012 | (reference)
+    130-250                                       52 (19%) kd0_49  12.9 (10.2..15.9) kd25_49  11.8 ep1 13.4 | won  58% deaths  6 lostRaces 16 | rating 19.85 startHp 57 c1 23 eRel1 12.1 eDist 1034 | 
+    250-400                                        3 ( 1%) kd0_49  11.3 ( nan.. nan) kd25_49  11.3 ep1 11.3 | won 100% deaths  0 lostRaces  0 | rating 21.13 startHp 53 c1 25 eRel1 11.7 eDist 1074 | 
+    > 400                                          1 ( 0%) kd0_49  15.0 ( nan.. nan) kd25_49  15.0 ep1 15.0 | won   0% deaths  1 lostRaces  0 | rating 25.17 startHp 25 c1 25 eRel1 13.0 eDist 906 | 
+
+  -- the first contact's turn --
+    contact turn >= 30                            39 (14%) kd0_49   4.6 ( 2.6.. 6.7) kd25_49   4.6 ep1  7.0 | won  72% deaths  6 lostRaces  5 | rating 20.42 startHp 69 c1 32 eRel1 19.9 eDist 921 | (reference)
+    25-29                                        113 (42%) kd0_49   7.3 ( 5.7.. 9.0) kd25_49   7.3 ep1  7.3 | won  69% deaths 18 lostRaces 17 | rating 20.32 startHp 59 c1 27 eRel1 14.7 eDist 946 | logit vs ref at equal rating -0.14 SE 0.42 (z -0.3) = -0.45 rating pts
+    20-24                                         94 (35%) kd0_49   8.5 ( 7.2..10.0) kd25_49   7.0 ep1  8.2 | won  57% deaths  8 lostRaces 32 | rating 20.63 startHp 57 c1 23 eRel1 9.3 eDist 1120 | logit vs ref at equal rating -0.63 SE 0.42 (z -1.5) = -1.97 rating pts
+    < 20                                           9 ( 3%) kd0_49  12.0 ( 8.7..16.0) kd25_49   2.3 ep1 12.0 | won  56% deaths  2 lostRaces  2 | rating 21.15 startHp 63 c1 19 eRel1 4.1 eDist 1348 | logit vs ref at equal rating -0.62 SE 0.77 (z -0.8) = -1.94 rating pts
+
+  -- knights within 500 at contact --
+    4 knights or fewer within 500 at contact     247 (92%) kd0_49   7.7 ( 6.7.. 8.7) kd25_49   6.8 ep1  8.0 | won  64% deaths 34 lostRaces 55 | rating 20.49 startHp 60 c1 26 eRel1 13.2 eDist 1016 | (reference)
+    5-8                                            8 ( 3%) kd0_49   1.2 ( 0.0.. 3.0) kd25_49   1.2 ep1  1.2 | won  88% deaths  0 lostRaces  1 | rating 20.06 startHp 68 c1 29 eRel1 12.5 eDist 1150 | 
+    9+                                             0
+
+  -- towers at contact x class: games, kd0_49, won --
+    T=1  stand-build   26 games kd0_49  10.7 (SE 1.7) won  54% c1 24 rating 20.95 nearT 183 thp 758
+    T=1  walk-tower    77 games kd0_49  11.6 (SE 1.0) won  53% c1 23 rating 20.40 nearT 132 thp 711
+    T=2  kite         138 games kd0_49   5.1 (SE 0.6) won  70% c1 27 rating 20.43 nearT 105 thp 1213
+    T=2  stand-topup    6 games kd0_49   0.0 (SE 0.0) won 100% c1 26 rating 20.28 nearT 108 thp 1067
+    T=3+ kite           6 games kd0_49   0.7 (SE 0.4) won 100% c1 37 rating 21.29 nearT 115 thp 1913
+
+  turns between the first tower and the first contact (252 games, 11.9 turns a game): stand-topup 7.81, walk-tower 2.77, move 0.65, stand-build 0.62, walk-mine 0.01
+    with 1 tower(s) at contact (102 games, 8.0 turns): stand-topup 5.64, walk-tower 1.96, move 0.42 ; top-ups before contact 5.6 ; tower1 at turn 14.1, contact 23.1, enemy release 10.2 dist 1089
+    with 2 tower(s) at contact (144 games, 14.1 turns): stand-topup 9.02, walk-tower 3.26, stand-build 1.00, move 0.78 ; top-ups before contact 9.0 ; tower1 at turn 12.6, contact 27.7, enemy release 15.0 dist 967
+
+  where the HP goes on turns 0-49 (per game; contact turns or turns with damage):
+    by the turn's class: kite 4.37 HP on 8.56 turns (0.51/turn); stand-topup 0.93 HP on 1.72 turns (0.54/turn); walk-tower 1.23 HP on 1.35 turns (0.91/turn); stand-build 0.56 HP on 0.46 turns (1.21/turn)
+    by own towers covering her: 0: 0.03 HP on 0.02 turns (1.60/turn); 1: 2.27 HP on 2.63 turns (0.86/turn); 2: 4.74 HP on 9.03 turns (0.52/turn); 3+: 0.06 HP on 0.41 turns (0.14/turn)
+    by own towers standing: 0: 0.03 HP; 1: 1.10 HP; 2: 5.62 HP; 3+: 0.34 HP
+
+  where the HP goes on turns 50-74 (per game; contact turns or turns with damage):
+    by the turn's class: kite 0.61 HP on 4.23 turns (0.14/turn); stand-topup 0.16 HP on 0.96 turns (0.17/turn); walk-tower 0.08 HP on 0.20 turns (0.40/turn); stand-build 0.02 HP on 0.01 turns (1.25/turn)
+    by own towers covering her: 1: 0.13 HP on 0.34 turns (0.38/turn); 2: 0.59 HP on 2.21 turns (0.26/turn); 3+: 0.15 HP on 2.84 turns (0.05/turn)
+    by own towers standing: 1: 0.00 HP; 2: 0.50 HP; 3+: 0.36 HP

@@ -1,0 +1,121 @@
+scripts 1368
+control v16 kd0-49 +7.50 +- 0.50 (n 1368)  v17 +6.38 +- 0.41 (n 1368)
+v17 less v16 0-49 -1.12 +- 0.22 (n 1368)
+
+== v16?WAVE_TOWER_HP=600
+ all 0-49 -0.59 +- 0.22 (n 1368) boot -0.80..-0.38 | 50-99 -0.08 +- 0.17 (n 1368) | div50 12.7%
+ control one tower at contact: -1.67 +- 0.43 (n 516)  50-99 -0.27 +- 0.29 (n 516)
+ control two+ towers at contact: +0.07 +- 0.24 (n 790)  50-99 +0.03 +- 0.23 (n 790)
+ converted one->two: 94 (6.9% of scripts) -2.23 +- 0.98 (n 94) | not converted -1.55 +- 0.48 (n 422)
+ undiverged both -0.57 +- 0.23 (n 1182)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -1.67 +- 0.43 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -0.29 +- 0.19 (n 1368) | additive floored -0.43 +- 0.20 (n 1368)
+  contact 0-21 -0.86 +- 0.39 (n 187)  50-99 -0.22 +- 0.16 (n 187)
+  contact 22-24 -1.38 +- 0.55 (n 314)  50-99 -0.32 +- 0.39 (n 314)
+  contact 25-27 -0.55 +- 0.47 (n 407)  50-99 +0.12 +- 0.41 (n 407)
+  contact 28-31 -0.06 +- 0.45 (n 270)  50-99 -0.06 +- 0.41 (n 270)
+  contact 32-49 +0.16 +- 0.29 (n 128)  50-99 -0.05 +- 0.16 (n 128)
+
+== v16?WAVE_TOWER_HP=500
+ all 0-49 -1.20 +- 0.26 (n 1368) boot -1.47..-0.95 | 50-99 -0.14 +- 0.19 (n 1368) | div50 14.8%
+ control one tower at contact: -3.25 +- 0.54 (n 516)  50-99 -0.19 +- 0.38 (n 516)
+ control two+ towers at contact: +0.04 +- 0.23 (n 790)  50-99 -0.12 +- 0.22 (n 790)
+ converted one->two: 187 (13.7% of scripts) -4.96 +- 1.07 (n 187) | not converted -2.27 +- 0.56 (n 329)
+ undiverged both -1.18 +- 0.27 (n 1147)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -3.25 +- 0.54 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -0.78 +- 0.21 (n 1368) | additive floored -0.96 +- 0.23 (n 1368)
+  contact 0-21 -1.97 +- 0.54 (n 187)  50-99 +0.04 +- 0.29 (n 187)
+  contact 22-24 -2.48 +- 0.65 (n 314)  50-99 -0.25 +- 0.54 (n 314)
+  contact 25-27 -1.10 +- 0.51 (n 407)  50-99 -0.14 +- 0.39 (n 407)
+  contact 28-31 -0.28 +- 0.56 (n 270)  50-99 -0.26 +- 0.35 (n 270)
+  contact 32-49 +0.23 +- 0.32 (n 128)  50-99 +0.04 +- 0.17 (n 128)
+
+== v16?WAVE_TOWER_HP=400
+ all 0-49 -1.46 +- 0.29 (n 1368) boot -1.76..-1.16 | 50-99 -0.18 +- 0.18 (n 1368) | div50 16.0%
+ control one tower at contact: -4.16 +- 0.59 (n 516)  50-99 -0.19 +- 0.36 (n 516)
+ control two+ towers at contact: +0.19 +- 0.25 (n 790)  50-99 -0.18 +- 0.22 (n 790)
+ converted one->two: 260 (19.0% of scripts) -5.52 +- 0.87 (n 260) | not converted -2.78 +- 0.77 (n 256)
+ undiverged both -1.40 +- 0.31 (n 1133)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -4.16 +- 0.59 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -1.01 +- 0.24 (n 1368) | additive floored -1.18 +- 0.26 (n 1368)
+  contact 0-21 -2.79 +- 0.68 (n 187)  50-99 -0.13 +- 0.24 (n 187)
+  contact 22-24 -3.36 +- 0.73 (n 314)  50-99 -0.35 +- 0.46 (n 314)
+  contact 25-27 -1.12 +- 0.55 (n 407)  50-99 -0.14 +- 0.42 (n 407)
+  contact 28-31 +0.06 +- 0.61 (n 270)  50-99 -0.16 +- 0.38 (n 270)
+  contact 32-49 +0.16 +- 0.37 (n 128)  50-99 -0.03 +- 0.17 (n 128)
+
+== v16?WAVE_TOWER_HP=300
+ all 0-49 -1.44 +- 0.32 (n 1368) boot -1.76..-1.15 | 50-99 +0.04 +- 0.22 (n 1368) | div50 18.0%
+ control one tower at contact: -4.72 +- 0.63 (n 516)  50-99 +0.11 +- 0.43 (n 516)
+ control two+ towers at contact: +0.58 +- 0.27 (n 790)  50-99 +0.00 +- 0.27 (n 790)
+ converted one->two: 331 (24.2% of scripts) -5.92 +- 0.79 (n 331) | not converted -2.58 +- 0.99 (n 185)
+ undiverged both -1.46 +- 0.34 (n 1112)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -4.72 +- 0.63 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -0.98 +- 0.27 (n 1368) | additive floored -1.17 +- 0.29 (n 1368)
+  contact 0-21 -3.73 +- 0.85 (n 187)  50-99 +0.44 +- 0.50 (n 187)
+  contact 22-24 -3.49 +- 0.85 (n 314)  50-99 -0.33 +- 0.52 (n 314)
+  contact 25-27 -0.96 +- 0.56 (n 407)  50-99 +0.27 +- 0.54 (n 407)
+  contact 28-31 +0.62 +- 0.51 (n 270)  50-99 -0.09 +- 0.36 (n 270)
+  contact 32-49 +0.32 +- 0.55 (n 128)  50-99 -0.03 +- 0.17 (n 128)
+
+== v16?WAVE_TOWERS=2
+ all 0-49 -1.56 +- 0.37 (n 1368) boot -1.92..-1.18 | 50-99 -0.00 +- 0.21 (n 1368) | div50 23.0%
+ control one tower at contact: -5.84 +- 0.71 (n 516)  50-99 -0.10 +- 0.42 (n 516)
+ control two+ towers at contact: +1.12 +- 0.31 (n 790)  50-99 +0.07 +- 0.25 (n 790)
+ converted one->two: 480 (35.1% of scripts) -6.01 +- 0.72 (n 480) | not converted -3.64 +- 3.36 (n 36)
+ undiverged both -1.48 +- 0.41 (n 1040)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -5.84 +- 0.71 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -1.04 +- 0.32 (n 1368) | additive floored -1.25 +- 0.34 (n 1368)
+  contact 0-21 -6.97 +- 1.05 (n 187)  50-99 +0.57 +- 0.58 (n 187)
+  contact 22-24 -3.23 +- 0.91 (n 314)  50-99 -0.56 +- 0.51 (n 314)
+  contact 25-27 -0.14 +- 0.64 (n 407)  50-99 +0.18 +- 0.44 (n 407)
+  contact 28-31 +0.76 +- 0.61 (n 270)  50-99 -0.02 +- 0.43 (n 270)
+  contact 32-49 +0.30 +- 0.57 (n 128)  50-99 -0.02 +- 0.18 (n 128)
+
+== v16?INCOME_TARGET=2
+ all 0-49 -1.15 +- 0.24 (n 1368) boot -1.40..-0.91 | 50-99 -0.17 +- 0.11 (n 1368) | div50 8.6%
+ control one tower at contact: -2.91 +- 0.60 (n 516)  50-99 -0.33 +- 0.21 (n 516)
+ control two+ towers at contact: -0.09 +- 0.09 (n 790)  50-99 -0.01 +- 0.05 (n 790)
+ converted one->two: 90 (6.6% of scripts) -13.17 +- 2.06 (n 90) | not converted -0.74 +- 0.32 (n 426)
+ undiverged both -0.81 +- 0.22 (n 1250)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -2.91 +- 0.60 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -0.91 +- 0.20 (n 1368) | additive floored -0.96 +- 0.20 (n 1368)
+  contact 0-21 -3.02 +- 1.00 (n 187)  50-99 -0.30 +- 0.29 (n 187)
+  contact 22-24 -1.88 +- 0.66 (n 314)  50-99 -0.29 +- 0.26 (n 314)
+  contact 25-27 -0.86 +- 0.38 (n 407)  50-99 -0.08 +- 0.13 (n 407)
+  contact 28-31 -0.14 +- 0.12 (n 270)  50-99 -0.01 +- 0.07 (n 270)
+  contact 32-49 -0.22 +- 0.47 (n 128)  50-99 -0.01 +- 0.27 (n 128)
+
+== v16?INCOME_TARGET=2;WAVE_TOWER_HP=500
+ all 0-49 -2.21 +- 0.34 (n 1368) boot -2.54..-1.89 | 50-99 -0.33 +- 0.22 (n 1368) | div50 18.7%
+ control one tower at contact: -5.82 +- 0.71 (n 516)  50-99 -0.50 +- 0.44 (n 516)
+ control two+ towers at contact: -0.03 +- 0.25 (n 790)  50-99 -0.18 +- 0.22 (n 790)
+ converted one->two: 269 (19.7% of scripts) -8.15 +- 1.13 (n 269) | not converted -3.28 +- 0.72 (n 247)
+ undiverged both -1.85 +- 0.35 (n 1094)
+ scripts where v17 meets the wave with one tower (516): v16-base arm effect -5.82 +- 0.71 (n 516) ; v17 already saved there -1.86 +- 0.38 (n 516)
+ composition onto v17: proportional -1.63 +- 0.28 (n 1368) | additive floored -1.81 +- 0.30 (n 1368)
+  contact 0-21 -5.28 +- 1.06 (n 187)  50-99 -0.42 +- 0.54 (n 187)
+  contact 22-24 -4.13 +- 0.85 (n 314)  50-99 -0.50 +- 0.59 (n 314)
+  contact 25-27 -1.57 +- 0.59 (n 407)  50-99 -0.18 +- 0.40 (n 407)
+  contact 28-31 -0.37 +- 0.57 (n 270)  50-99 -0.36 +- 0.34 (n 270)
+  contact 32-49 +0.01 +- 0.58 (n 128)  50-99 +0.03 +- 0.32 (n 128)
+
+== v17 base arms
+current?TOWER_HP=600 all 0-49 -0.49 +- 0.20 (n 1368) 50-99 +0.38 +- 0.20 (n 1368)
+   one tower: -1.36 +- 0.33 (n 516) 50-99 +0.31 +- 0.29 (n 516)
+   two+     : +0.05 +- 0.25 (n 790) 50-99 +0.40 +- 0.28 (n 790)
+   undiverged both -0.43 +- 0.22 (n 1126)  diverged -0.76 +- 0.48 (n 242)
+current?TOWER_HP=500 all 0-49 -0.94 +- 0.24 (n 1368) 50-99 +0.44 +- 0.21 (n 1368)
+   one tower: -2.56 +- 0.41 (n 516) 50-99 +0.44 +- 0.29 (n 516)
+   two+     : +0.04 +- 0.30 (n 790) 50-99 +0.42 +- 0.29 (n 790)
+   undiverged both -0.94 +- 0.26 (n 1102)  diverged -0.94 +- 0.62 (n 266)
+current?INCOME_TARGET=2 all 0-49 -0.89 +- 0.19 (n 1368) 50-99 -0.09 +- 0.08 (n 1368)
+   one tower: -2.27 +- 0.48 (n 516) 50-99 -0.16 +- 0.14 (n 516)
+   two+     : -0.05 +- 0.07 (n 790) 50-99 -0.01 +- 0.06 (n 790)
+   undiverged both -0.63 +- 0.18 (n 1206)  diverged -2.80 +- 0.93 (n 162)
+current?KITE_SIM_TOP=24 all 0-49 -0.55 +- 0.15 (n 1368) 50-99 +0.15 +- 0.17 (n 1368)
+   one tower: -0.59 +- 0.24 (n 516) 50-99 +0.22 +- 0.28 (n 516)
+   two+     : -0.58 +- 0.20 (n 790) 50-99 +0.16 +- 0.23 (n 790)
+   undiverged both -0.51 +- 0.15 (n 1239)  diverged -1.01 +- 0.60 (n 129)
+
+v17 on dev scripts: one tower +10.40 +- 0.70 (n 516)  two+ +4.25 +- 0.45 (n 790)  share one 37.7%

@@ -1,0 +1,38 @@
+probe C:/Disk_D/Programming/CG/cg-contest-code-royale/replays/study/gold-v17-2026-11-14/local-v17-vs-v16 games with an own tower 400 of 400
+contact before 50: 400  one tower or none at the contact: 181  two+: 219
+  one: kd0-49 7.40 +- 0.48  kd0-99 7.99 +- 0.51  kd up to t2 2.01  c 22.7 rel1 8.4 dist1 1255 t1 14.2 knights on board at c 5.80 knightHP within 500 at c 49.8 rating 0.00 won 0.586 (n 181)
+  two: kd0-49 0.58 +- 0.10  kd0-99 0.97 +- 0.14  kd up to t2 0.00  c 26.8 rel1 9.6 dist1 1321 t1 12.4 knights on board at c 6.20 knightHP within 500 at c 35.1 rating 0.00 won 0.541 (n 219)
+  gap one - two kd0-49: 6.83 (boot 95% 5.86..7.76)
+
+cliff by t2 - c:
+  5+ before  n  48 kd0-49  0.06 +- 0.04  Tc mean 2.00  c 31.2  rel1 10.2  knights at c 5.75  kHP500 at c 25  won 0.54
+  3-4 before n  61 kd0-49  0.21 +- 0.06  Tc mean 2.00  c 26.2  rel1 9.5  knights at c 6.46  kHP500 at c 33  won 0.47
+  2 before   n  49 kd0-49  0.47 +- 0.12  Tc mean 2.00  c 25.6  rel1 9.4  knights at c 6.04  kHP500 at c 37  won 0.64
+  1 before   n  61 kd0-49  1.43 +- 0.31  Tc mean 2.00  c 25.0  rel1 9.4  knights at c 6.41  kHP500 at c 43  won 0.53
+  same turn  n  52 kd0-49  2.81 +- 0.44  Tc mean 1.00  c 23.1  rel1 8.3  knights at c 5.94  kHP500 at c 49  won 0.47
+  1 after    n  50 kd0-49  6.52 +- 0.69  Tc mean 1.00  c 22.9  rel1 8.6  knights at c 6.28  kHP500 at c 50  won 0.71
+  2 after    n  42 kd0-49  8.71 +- 0.75  Tc mean 1.00  c 22.7  rel1 8.4  knights at c 5.57  kHP500 at c 49  won 0.58
+  3-4 after  n  35 kd0-49 13.49 +- 1.37  Tc mean 1.00  c 22.0  rel1 8.2  knights at c 5.14  kHP500 at c 51  won 0.61
+  5+ after   n   2 kd0-49 15.00 +- 2.00  Tc mean 1.00  c 21.5  rel1 7.5  knights at c 6.00  kHP500 at c 58  won 0.00
+
+kd0-49 by contact turn and class:
+  c  0-19: one n   5 12.20 +- 1.53 | two n   0   nan +- nan
+  c 20-21: one n  43  6.91 +- 0.74 | two n   0   nan +- nan
+  c 22-23: one n  79  8.29 +- 0.75 | two n  24  1.04 +- 0.32
+  c 24-25: one n  43  5.49 +- 0.78 | two n  59  0.56 +- 0.15
+  c 26-27: one n   9  9.89 +- 4.42 | two n  70  0.57 +- 0.19
+  c 28-30: one n   2  1.00 +- 0.00 | two n  43  0.63 +- 0.30
+  c 31-49: one n   0   nan +- nan | two n  23  0.04 +- 0.04
+  OLS late only                                          late coef +6.83 +- 0.45 (SE)  n 400   others 
+  OLS late + c                                           late coef +6.27 +- 0.55 (SE)  n 400   others -0.137(0.078)
+Traceback (most recent call last):
+  File "C:\Users\garus\AppData\Local\Temp\claude\6e9fb17ea8b4948e\768d7fbc-6839-4e2a-abe6-921822a7b70e\scratchpad\wf\refute-rollout\probe_check.py", line 219, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\garus\AppData\Local\Temp\claude\6e9fb17ea8b4948e\768d7fbc-6839-4e2a-abe6-921822a7b70e\scratchpad\wf\refute-rollout\probe_check.py", line 176, in main
+    b, s = ols(y, [cols(x) for x in rows])
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garus\AppData\Local\Temp\claude\6e9fb17ea8b4948e\768d7fbc-6839-4e2a-abe6-921822a7b70e\scratchpad\wf\refute-rollout\probe_check.py", line 56, in ols
+    M[c] = [v / d for v in M[c]]
+            ~~^~~
+ZeroDivisionError: division by zero

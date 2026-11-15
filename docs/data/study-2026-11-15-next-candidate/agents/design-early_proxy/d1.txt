@@ -1,0 +1,96 @@
+=== arena v17: 270 games ===
+ kd 0-49: 7.09 +- 0.49 (n 270) ; 25-49 6.24 +- 0.47 (n 270) ; 50-99 1.78 +- 0.21 (n 270)
+   bootstrap 95% of kd 0-49: 6.16..8.07
+ first contact T<=1           n 105 (38.9%)  kd0-49 11.48 +- 0.82 (n 105)  contact turn 23.0
+ first contact T>=2           n 150 (55.6%)  kd0-49 4.73 +- 0.52 (n 150)  contact turn 28.0
+ first contact no contact<50  n  15 (5.6%)  kd0-49 0.00 +- 0.00 (n 15)  contact turn 73.8
+ second tower 3+ before     n 107 (39.6%)  kd0-49 4.68 +- 0.63 (n 107)
+ second tower 0-2 before    n  69 (25.6%)  kd0-49 7.06 +- 0.93 (n 69)
+ second tower after         n  79 (29.3%)  kd0-49 11.73 +- 0.95 (n 79)
+ second tower no contact<50 n  15 (5.6%)  kd0-49 0.00 +- 0.00 (n 15)
+ orders: [('MMBTT', 247), ('MMBMT', 22), ('M', 1)]
+ order MMBT..  n 247  kd0-49 6.70 +- 0.50 (n 247)  t1 13.0  t2 23.9  contact 28.3  T<=1 at contact 36%
+ order MMBM..  n  22  kd0-49 11.86 +- 1.85 (n 22)  t1 16.2  t2 24.5  contact 22.3  T<=1 at contact 95%
+ t1 13.3 +- 0.1 (n 269) ; t2 23.9 +- 0.1 (n 269) ; pumps of tower 1 before leaving 5.75 +- 0.06 (n 269) ; leave turn 20.0 +- 0.1 (n 269)
+ turns: knights seen 20.0 ; within 1000 20.8 ; 800 21.9 ; 500 24.7 ; contact 27.8 (means over games having each)
+
+=== arena v16: 270 games ===
+ kd 0-49: 8.09 +- 0.57 (n 270) ; 25-49 7.22 +- 0.56 (n 270) ; 50-99 2.64 +- 0.37 (n 270)
+   bootstrap 95% of kd 0-49: 6.93..9.28
+ first contact T<=1           n 105 (38.9%)  kd0-49 13.10 +- 1.01 (n 105)  contact turn 23.0
+ first contact T>=2           n 152 (56.3%)  kd0-49 5.31 +- 0.60 (n 152)  contact turn 28.5
+ first contact no contact<50  n  13 (4.8%)  kd0-49 0.00 +- 0.00 (n 13)  contact turn 72.6
+ second tower 3+ before     n 114 (42.2%)  kd0-49 5.43 +- 0.69 (n 114)
+ second tower 0-2 before    n  60 (22.2%)  kd0-49 6.07 +- 0.99 (n 60)
+ second tower after         n  83 (30.7%)  kd0-49 14.46 +- 1.16 (n 83)
+ second tower no contact<50 n  13 (4.8%)  kd0-49 0.00 +- 0.00 (n 13)
+ orders: [('MMBTT', 236), ('MMBMT', 31), ('M', 2), ('', 1)]
+ order MMBT..  n 236  kd0-49 7.55 +- 0.61 (n 236)  t1 13.0  t2 23.9  contact 28.1  T<=1 at contact 35%
+ order MMBM..  n  31  kd0-49 12.97 +- 1.65 (n 31)  t1 17.2  t2 26.2  contact 25.9  T<=1 at contact 83%
+ t1 13.5 +- 0.1 (n 267) ; t2 24.2 +- 0.2 (n 267) ; pumps of tower 1 before leaving 5.64 +- 0.06 (n 267) ; leave turn 20.1 +- 0.1 (n 267)
+ turns: knights seen 19.9 ; within 1000 20.7 ; 800 21.8 ; 500 24.6 ; contact 27.8 (means over games having each)
+
+=== local v17 vs v16: 400 games ===
+ kd 0-49: 3.67 +- 0.28 (n 400) ; 25-49 2.93 +- 0.24 (n 400) ; 50-99 0.48 +- 0.07 (n 400)
+   bootstrap 95% of kd 0-49: 3.13..4.29
+ first contact T<=1           n 181 (45.2%)  kd0-49 7.40 +- 0.48 (n 181)  contact turn 22.7
+ first contact T>=2           n 219 (54.8%)  kd0-49 0.58 +- 0.10 (n 219)  contact turn 26.8
+ first contact no contact<50  n   0 (0.0%)  kd0-49 nan +- nan (n 0)  contact turn nan
+ second tower 3+ before     n 109 (27.2%)  kd0-49 0.15 +- 0.04 (n 109)
+ second tower 0-2 before    n 162 (40.5%)  kd0-49 1.58 +- 0.20 (n 162)
+ second tower after         n 129 (32.2%)  kd0-49 9.26 +- 0.58 (n 129)
+ second tower no contact<50 n   0 (0.0%)  kd0-49 nan +- nan (n 0)
+ orders: [('MMBTT', 354), ('MMBMT', 46)]
+ order MMBT..  n 354  kd0-49 3.06 +- 0.29 (n 354)  t1 12.6  t2 23.5  contact 25.2  T<=1 at contact 39%
+ order MMBM..  n  46  kd0-49 8.35 +- 0.77 (n 46)  t1 17.7  t2 25.2  contact 22.8  T<=1 at contact 96%
+ t1 13.2 +- 0.1 (n 400) ; t2 23.7 +- 0.1 (n 400) ; pumps of tower 1 before leaving 5.62 +- 0.06 (n 400) ; leave turn 19.9 +- 0.1 (n 400)
+ turns: knights seen 14.1 ; within 1000 16.1 ; 800 18.2 ; 500 21.6 ; contact 25.0 (means over games having each)
+
+=== local v17 vs rival1: 400 games ===
+ kd 0-49: 6.68 +- 0.38 (n 400) ; 25-49 6.26 +- 0.36 (n 400) ; 50-99 1.17 +- 0.12 (n 400)
+   bootstrap 95% of kd 0-49: 5.95..7.45
+ first contact T<=1           n 139 (34.8%)  kd0-49 11.57 +- 0.75 (n 139)  contact turn 23.6
+ first contact T>=2           n 257 (64.2%)  kd0-49 4.14 +- 0.33 (n 257)  contact turn 25.9
+ first contact no contact<50  n   4 (1.0%)  kd0-49 0.00 +- 0.00 (n 4)  contact turn 70.8
+ second tower 3+ before     n 135 (33.8%)  kd0-49 3.30 +- 0.43 (n 135)
+ second tower 0-2 before    n 169 (42.2%)  kd0-49 5.80 +- 0.43 (n 169)
+ second tower after         n  92 (23.0%)  kd0-49 13.52 +- 1.00 (n 92)
+ second tower no contact<50 n   4 (1.0%)  kd0-49 0.00 +- 0.00 (n 4)
+ orders: [('MMBTT', 354), ('MMBMT', 46)]
+ order MMBT..  n 354  kd0-49 6.05 +- 0.39 (n 354)  t1 12.6  t2 23.7  contact 25.9  T<=1 at contact 27%
+ order MMBM..  n  46  kd0-49 11.50 +- 1.16 (n 46)  t1 17.7  t2 25.4  contact 23.0  T<=1 at contact 96%
+ t1 13.2 +- 0.1 (n 400) ; t2 23.9 +- 0.1 (n 400) ; pumps of tower 1 before leaving 5.65 +- 0.06 (n 400) ; leave turn 19.9 +- 0.1 (n 400)
+ turns: knights seen 18.5 ; within 1000 18.7 ; 800 19.7 ; 500 22.6 ; contact 25.6 (means over games having each)
+
+=== local v17 vs field: 400 games ===
+ kd 0-49: 5.52 +- 0.23 (n 400) ; 25-49 1.98 +- 0.11 (n 400) ; 50-99 0.27 +- 0.05 (n 400)
+   bootstrap 95% of kd 0-49: 5.08..6.01
+ first contact T<=1           n 348 (87.0%)  kd0-49 6.34 +- 0.24 (n 348)  contact turn 20.9
+ first contact T>=2           n  51 (12.8%)  kd0-49 0.02 +- 0.02 (n 51)  contact turn 25.9
+ first contact no contact<50  n   1 (0.2%)  kd0-49 0.00 +- nan (n 1)  contact turn nan
+ second tower 3+ before     n  14 (3.5%)  kd0-49 0.00 +- 0.00 (n 14)
+ second tower 0-2 before    n  78 (19.5%)  kd0-49 0.53 +- 0.13 (n 78)
+ second tower after         n 307 (76.8%)  kd0-49 7.06 +- 0.24 (n 307)
+ second tower no contact<50 n   1 (0.2%)  kd0-49 0.00 +- nan (n 1)
+ orders: [('MMBTT', 354), ('MMBMT', 46)]
+ order MMBT..  n 354  kd0-49 4.90 +- 0.22 (n 354)  t1 12.6  t2 23.0  contact 21.8  T<=1 at contact 86%
+ order MMBM..  n  46  kd0-49 10.35 +- 0.77 (n 46)  t1 17.7  t2 23.2  contact 20.0  T<=1 at contact 100%
+ t1 13.2 +- 0.1 (n 400) ; t2 23.0 +- 0.1 (n 400) ; pumps of tower 1 before leaving 5.15 +- 0.09 (n 400) ; leave turn 19.4 +- 0.1 (n 400)
+ turns: knights seen 9.8 ; within 1000 12.7 ; 800 14.8 ; 500 18.2 ; contact 21.6 (means over games having each)
+
+=== local v17 vs rival: 400 games ===
+ kd 0-49: 3.02 +- 0.25 (n 400) ; 25-49 2.60 +- 0.22 (n 400) ; 50-99 0.52 +- 0.08 (n 400)
+   bootstrap 95% of kd 0-49: 2.56..3.54
+ first contact T<=1           n 139 (34.8%)  kd0-49 7.78 +- 0.51 (n 139)  contact turn 23.1
+ first contact T>=2           n 261 (65.2%)  kd0-49 0.48 +- 0.08 (n 261)  contact turn 27.4
+ first contact no contact<50  n   0 (0.0%)  kd0-49 nan +- nan (n 0)  contact turn nan
+ second tower 3+ before     n 161 (40.2%)  kd0-49 0.20 +- 0.04 (n 161)
+ second tower 0-2 before    n 134 (33.5%)  kd0-49 1.75 +- 0.23 (n 134)
+ second tower after         n 105 (26.2%)  kd0-49 8.95 +- 0.61 (n 105)
+ second tower no contact<50 n   0 (0.0%)  kd0-49 nan +- nan (n 0)
+ orders: [('MMBTT', 354), ('MMBMT', 46)]
+ order MMBT..  n 354  kd0-49 2.48 +- 0.26 (n 354)  t1 12.6  t2 23.6  contact 26.2  T<=1 at contact 27%
+ order MMBM..  n  46  kd0-49 7.13 +- 0.65 (n 46)  t1 17.7  t2 25.8  contact 23.8  T<=1 at contact 93%
+ t1 13.2 +- 0.1 (n 400) ; t2 23.9 +- 0.1 (n 400) ; pumps of tower 1 before leaving 5.67 +- 0.05 (n 400) ; leave turn 19.9 +- 0.1 (n 400)
+ turns: knights seen 14.9 ; within 1000 16.9 ; 800 19.1 ; 500 22.5 ; contact 25.9 (means over games having each)
+

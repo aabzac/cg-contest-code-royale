@@ -3,7 +3,8 @@
 Usage (from the repository root, in the worktree or the main checkout; Python 3.10+, Git, the JDK of the build):
   python -B -I tools/freeze.py vNN "K=v[,K2=v]" "<what the version is, one sentence>" --block K
          [--ru "<the visualizer's description in Russian>"] [--experiment docs/data/exp-...] [--screen "<the screen's verdict>"]
-         [--opp v01] [--games 30] [--seed-base 5000] [--main <main checkout>] [--no-commit] [--no-merge] [--skip-checks] [--dry-run]
+         [--opp v01] [--games 30] [--seed-base 5000] [--main <main checkout>] [--kit <cg-agent-kit checkout>]
+         [--co-author "<name> <email>"] [--no-commit] [--no-merge] [--skip-checks] [--dry-run]
 
 What it does, each step timed and printed:
   1. the defaults: cr/bot/current/Params.java gets the new values (the old ones go into the version-chain tests);
@@ -14,7 +15,8 @@ What it does, each step timed and printed:
      visualizer's fallback and docs, the version ranges of .ai/project.md; MainBotTest (the old values appended to every
      older parameter string, a constant for the previous version, its test renamed to withVPREVParams..., a new
      withDefaultsCurrentPlaysAsVNN on the fixture seeds and the screen block's first maps), BotFactoryTest (the chain through
-     restricted(), the live defaults, the version list), LocalGamesTest (the count and the default opponent);
+     restricted(), the live defaults, the version list), LocalGamesTest (the count and the default opponent); then the kit's
+     synchronizer (.ai/sync.py sync . --source <kit>), so that AGENTS.md follows .ai/project.md (since 2026-11-15);
   3. the targeted tests (MainBotTest, BotFactoryTest, StrategyParamsTest, LocalGamesTest): a test that pins an older
      default fails here and is left to the human (the script stops and names it);
   4. the identity: current at its defaults against vNN repeats vNN's mirror on 100 development maps;
@@ -271,7 +273,8 @@ def main_bot_test(text, version, prev, old_values, description, block):
 
 
 def factory_test(text, version, prev, changes, old_values, prev_params, live_fields=()):
-    """The chain: the previous snapshot restricted to the live fields, with the changed values, is the new snapshot (every
+    """The chain: the previous snapshot restricted to the new snapshot's fields (the live fields at the freeze; the frozen
+    snapshot's keys in the test, so parameters added to the live class later do not touch it), with the changed values, is the new snapshot (every
     live key the previous snapshot lacks gets its value from before the freeze through restricted's third argument: a
     changed key its old value, a key added since and left as it is (2026-11-14, KITE_SIM's weights) its default); the live
     defaults are the new snapshot; the version joins the list of versions with their own Params class."""
@@ -286,8 +289,8 @@ def factory_test(text, version, prev, changes, old_values, prev_params, live_fie
     before = dict(live_fields)
     before.update(old_values)
     missing = ", ".join('"%s", "%s"' % (k, before[k]) for k in keys)
-    chain = ('        assertEquals(restricted(BotFactory.params("%s"), new cr.bot.current.Params().toString(), java.util.Map.of(%s))%s, BotFactory.params("%s"));'
-             % (prev, missing, "".join('.replace("%s=%s", "%s=%s")' % (k, old_values[k], k, v) for k, v in changes), version)) + nl \
+    chain = ('        assertEquals(restricted(BotFactory.params("%s"), BotFactory.params("%s"), java.util.Map.of(%s))%s, BotFactory.params("%s"));'
+             % (prev, version, missing, "".join('.replace("%s=%s", "%s=%s")' % (k, old_values[k], k, v) for k, v in changes), version)) + nl \
         + '        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("%s"), "the live defaults are %s\'s until the next champion");' % (version, version) + nl
     text = pat.sub(lambda m: chain, text)
     own = re.compile(r'(OWN_PARAMS = new String\[\]\{)([^}]*)\}')
@@ -398,6 +401,21 @@ class Freeze:
         for f, s in self.new_files.items():
             write(f, s)
 
+    def resync(self):
+        """AGENTS.md is generated from .ai/project.md, which the transformations edit: the kit's synchronizer rebuilds it (the
+        v17 freeze left that to a later commit)."""
+        self.step("the kit's synchronizer: AGENTS.md follows .ai/project.md")
+        script, kit = os.path.join(".ai", "sync.py"), self.a.kit
+        if not os.path.exists(script) or not kit or not os.path.isdir(kit):
+            print("   skipped: no .ai/sync.py or no kit checkout at %s; run the synchronizer by hand" % kit)
+            self.facts["sync"] = "the kit's synchronizer was not run (no kit checkout): `AGENTS.md` waits for it"
+            return
+        r = subprocess.run([sys.executable, "-B", "-I", script, "sync", ".", "--source", kit], cwd=ROOT, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        check(r.returncode == 0, "the kit's synchronizer failed: " + (r.stdout + r.stderr)[-600:])
+        print("   " + (r.stdout.strip().splitlines() or ["done"])[-1])
+        self.facts["sync"] = "`AGENTS.md` regenerated from `.ai/project.md` by the kit's synchronizer"
+
     # 3: the targeted tests
     def targeted_tests(self):
         self.step("the targeted tests (MainBotTest, BotFactoryTest, StrategyParamsTest, LocalGamesTest)")
@@ -488,10 +506,10 @@ class Freeze:
         entry = nl + "## %s — Freeze %s: %s (%s); frozen by `tools/freeze.py`" % (self.today, v, a.description, self.params_text) + nl + nl \
             + wrap("The user's decision. `tools/freeze.py %s \"%s\" --block %d`%s: the defaults in `cr.bot.current.Params`, the copy `cr.bot.%s` (GreedyBot, RoutePlanner, "
                    "Params, the diff against `current` that every frozen copy has), `versions/%s.properties` (the fields of the new Params with their defaults; %s's chain through restricted()), "
-                   "`BotFactory`, `LocalGames` with the visualizer's fallback and docs, the version ranges of `.ai/project.md`, the version-chain tests "
+                   "`BotFactory`, `LocalGames` with the visualizer's fallback and docs, the version ranges of `.ai/project.md` (%s), the version-chain tests "
                    "(`withDefaultsCurrentPlaysAs%s`, %s's test renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, "
                    "`LocalGamesTest`). %s. %s. %s; %s; %s. %s"
-                   % (v, a.params, a.block, (" (experiment %s)" % a.experiment) if a.experiment else "", v, v, p, v.upper(), p,
+                   % (v, a.params, a.block, (" (experiment %s)" % a.experiment) if a.experiment else "", v, v, p, f.get("sync", "not resynchronized"), v.upper(), p,
                       f["tests"], f["identity"], "`./gradlew submit`: %d characters of %d, build `%s`, config `%s`, sha256 `%s`" % (f["chars"], f["limit"], f["build"], f["config"], f["sha"]),
                       f["proccheck"], f["playsas"], "The kept copy `%s`." % f["kept"].replace("\\", "/"))) + nl
         self.devlog_entry = entry
@@ -521,9 +539,10 @@ class Freeze:
         rebuilt = hashlib.sha256(read(os.path.join(export, "build/submit/Player.java")).encode("ascii")).hexdigest()
         check(rebuilt == self.facts["sha"], "the clean export of the staged tree rebuilds other bytes (%s): the artifact is not reproducible from the commit" % rebuilt[:8])
         msg = os.path.join(tmp, "msg.txt")
-        write(msg, "Freeze %s: %s (%s)\n\n%s\n\nThe artifact %s (%d chars, build %s, config %s) is rebuilt by a clean export of this tree; %s; %s.\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>\n"
+        write(msg, "Freeze %s: %s (%s)\n\n%s\n\nThe artifact %s (%d chars, build %s, config %s) is rebuilt by a clean export of this tree; %s; %s.\n\nCo-Authored-By: %s\n"
               % (self.version, self.a.description, self.params_text, wrap(self.devlog_entry.strip().split("\n\n", 1)[1] if "\n\n" in self.devlog_entry.strip() else ""),
-                 self.facts["sha"][:8], self.facts["chars"], self.facts["build"], self.facts["config"], self.facts["proccheck"], self.facts["playsas"]))
+                 self.facts["sha"][:8], self.facts["chars"], self.facts["build"], self.facts["config"], self.facts["proccheck"], self.facts["playsas"],
+                 self.a.co_author))
         r = self.git("commit", "-q", "-F", msg)
         check(r.returncode == 0, "git commit failed: " + r.stderr)
         self.facts["commit"] = self.git("rev-parse", "--short", "HEAD").stdout.strip()
@@ -554,6 +573,7 @@ class Freeze:
             return
         check(self.a.block is not None, "--block K (the screen block's k) is required: the new identity test plays its first maps")
         self.write_all()
+        self.resync()
         tmp = tempfile.mkdtemp(prefix="freeze-")
         try:
             if not self.a.skip_checks:
@@ -599,11 +619,15 @@ def main(argv=None):
     ap.add_argument("--games", type=int, default=30, help="the procCheck maps (default 30)")
     ap.add_argument("--seed-base", type=int, default=5000)
     ap.add_argument("--main", default=main_checkout_default(), help="the main checkout (default: the worktree's parent repository, or this directory)")
+    ap.add_argument("--kit", help="the cg-agent-kit checkout for the synchronizer (default: cg-agent-kit beside the main checkout)")
+    ap.add_argument("--co-author", default="Claude Fable 5.2 <noreply@anthropic.com>", help="the commit's Co-Authored-By line (the session's model)")
     ap.add_argument("--no-commit", action="store_true")
     ap.add_argument("--no-merge", action="store_true")
     ap.add_argument("--skip-checks", action="store_true", help="no tests, identity, artifact (then --no-commit is implied)")
     ap.add_argument("--dry-run", action="store_true", help="show the transformations, write nothing, run nothing")
     args = ap.parse_args(argv)
+    if not args.kit:
+        args.kit = os.path.join(os.path.dirname(os.path.abspath(args.main)), "cg-agent-kit")
     try:
         Freeze(args).run()
     except FreezeError as e:

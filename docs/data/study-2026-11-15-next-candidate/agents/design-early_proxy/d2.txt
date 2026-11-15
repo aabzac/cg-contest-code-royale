@@ -1,0 +1,120 @@
+=== arena v17 ===
+ lead bins (contact - second tower's build turn): <=-3: 13.87 (n 31) | -2..-1: 10.35 (n 48) | 0..2: 7.06 (n 69) | 3..5: 4.83 (n 58) | 6+: 4.51 (n 49)
+ games modelled: 255 of 270 ; mean kd0-49 all 7.09
+ static cap 600 (5 pumps) while a wave is coming mean shift 0.87 turns, games shifted 221, class moved  65, model kd0-49 change -0.59 HP a game
+ static cap 500 (4 pumps) while a wave is coming mean shift 1.74 turns, games shifted 229, class moved 131, model kd0-49 change -1.07 HP a game
+ static cap 400 (3 pumps) while a wave is coming mean shift 2.57 turns, games shifted 233, class moved 180, model kd0-49 change -1.49 HP a game
+ static cap 300 (2 pumps) while a wave is coming mean shift 3.40 turns, games shifted 240, class moved 186, model kd0-49 change -1.78 HP a game
+ leave when a knight is within 800, min 2 pumps mean shift 1.15 turns, games shifted 113, class moved  84, model kd0-49 change -1.17 HP a game
+ leave when a knight is within 800, min 3 pumps mean shift 0.97 turns, games shifted 110, class moved  82, model kd0-49 change -1.02 HP a game
+ leave when a knight is within 900, min 2 pumps mean shift 1.42 turns, games shifted 130, class moved 103, model kd0-49 change -1.35 HP a game
+ leave when a knight is within 900, min 3 pumps mean shift 1.20 turns, games shifted 127, class moved 101, model kd0-49 change -1.17 HP a game
+ leave when a knight is within 1000, min 2 pumps mean shift 1.64 turns, games shifted 140, class moved 119, model kd0-49 change -1.49 HP a game
+ leave when a knight is within 1000, min 3 pumps mean shift 1.35 turns, games shifted 137, class moved 117, model kd0-49 change -1.25 HP a game
+ leave when a knight is within 1100, min 2 pumps mean shift 1.77 turns, games shifted 145, class moved 123, model kd0-49 change -1.51 HP a game
+ leave when a knight is within 1100, min 3 pumps mean shift 1.43 turns, games shifted 142, class moved 121, model kd0-49 change -1.26 HP a game
+ leave when a knight is within 1200, min 2 pumps mean shift 1.82 turns, games shifted 146, class moved 125, model kd0-49 change -1.51 HP a game
+ leave when a knight is within 1200, min 3 pumps mean shift 1.47 turns, games shifted 143, class moved 123, model kd0-49 change -1.26 HP a game
+ leave when a knight is within 1400, min 2 pumps mean shift 1.85 turns, games shifted 146, class moved 125, model kd0-49 change -1.51 HP a game
+ leave when a knight is within 1400, min 3 pumps mean shift 1.49 turns, games shifted 143, class moved 123, model kd0-49 change -1.26 HP a game
+ at the actual leave turn a knight is on the board in 173 of 255 games; distance quartiles [199.0, 396.0, 584.0, 734.0, 831.0]
+ pumps of tower 1 made with a knight within 800: 1.37 a game; games with 1+: 118, 2+: 95, 3+: 61
+ pumps of tower 1 made with a knight within 1000: 2.02 a game; games with 1+: 145, 2+: 130, 3+: 98
+ pumps of tower 1 made with a knight within 1200: 2.29 a game; games with 1+: 151, 2+: 142, 3+: 111
+
+=== arena v16 ===
+ lead bins (contact - second tower's build turn): <=-3: 15.68 (n 34) | -2..-1: 13.61 (n 49) | 0..2: 6.07 (n 60) | 3..5: 6.15 (n 73) | 6+: 4.15 (n 41)
+ games modelled: 257 of 270 ; mean kd0-49 all 8.09
+ static cap 600 (5 pumps) while a wave is coming mean shift 0.78 turns, games shifted 201, class moved  54, model kd0-49 change -0.75 HP a game
+ static cap 500 (4 pumps) while a wave is coming mean shift 1.58 turns, games shifted 213, class moved 114, model kd0-49 change -1.33 HP a game
+ static cap 400 (3 pumps) while a wave is coming mean shift 2.40 turns, games shifted 225, class moved 177, model kd0-49 change -2.02 HP a game
+ static cap 300 (2 pumps) while a wave is coming mean shift 3.24 turns, games shifted 237, class moved 187, model kd0-49 change -2.38 HP a game
+ leave when a knight is within 800, min 2 pumps mean shift 1.04 turns, games shifted 112, class moved  82, model kd0-49 change -1.72 HP a game
+ leave when a knight is within 800, min 3 pumps mean shift 0.84 turns, games shifted 106, class moved  76, model kd0-49 change -1.50 HP a game
+ leave when a knight is within 900, min 2 pumps mean shift 1.29 turns, games shifted 123, class moved 102, model kd0-49 change -1.75 HP a game
+ leave when a knight is within 900, min 3 pumps mean shift 1.05 turns, games shifted 117, class moved  96, model kd0-49 change -1.53 HP a game
+ leave when a knight is within 1000, min 2 pumps mean shift 1.48 turns, games shifted 134, class moved 109, model kd0-49 change -1.77 HP a game
+ leave when a knight is within 1000, min 3 pumps mean shift 1.18 turns, games shifted 128, class moved 103, model kd0-49 change -1.55 HP a game
+ leave when a knight is within 1100, min 2 pumps mean shift 1.58 turns, games shifted 136, class moved 114, model kd0-49 change -1.82 HP a game
+ leave when a knight is within 1100, min 3 pumps mean shift 1.23 turns, games shifted 130, class moved 108, model kd0-49 change -1.59 HP a game
+ leave when a knight is within 1200, min 2 pumps mean shift 1.62 turns, games shifted 136, class moved 116, model kd0-49 change -1.84 HP a game
+ leave when a knight is within 1200, min 3 pumps mean shift 1.25 turns, games shifted 130, class moved 110, model kd0-49 change -1.60 HP a game
+ leave when a knight is within 1400, min 2 pumps mean shift 1.63 turns, games shifted 137, class moved 116, model kd0-49 change -1.84 HP a game
+ leave when a knight is within 1400, min 3 pumps mean shift 1.25 turns, games shifted 130, class moved 110, model kd0-49 change -1.60 HP a game
+ at the actual leave turn a knight is on the board in 165 of 257 games; distance quartiles [216.0, 326.0, 559.0, 714.0, 843.0]
+ pumps of tower 1 made with a knight within 800: 1.29 a game; games with 1+: 115, 2+: 89, 3+: 62
+ pumps of tower 1 made with a knight within 1000: 1.89 a game; games with 1+: 137, 2+: 118, 3+: 97
+ pumps of tower 1 made with a knight within 1200: 2.12 a game; games with 1+: 139, 2+: 125, 3+: 106
+
+=== local v17 vs v16 ===
+ lead bins (contact - second tower's build turn): <=-3: 13.57 (n 37) | -2..-1: 7.52 (n 92) | 0..2: 1.58 (n 162) | 3..5: 0.20 (n 71) | 6+: 0.05 (n 38)
+ games modelled: 400 of 400 ; mean kd0-49 all 3.67
+ static cap 600 (5 pumps) while a wave is coming mean shift 0.86 turns, games shifted 346, class moved 111, model kd0-49 change -0.99 HP a game
+ static cap 500 (4 pumps) while a wave is coming mean shift 1.77 turns, games shifted 363, class moved 230, model kd0-49 change -1.80 HP a game
+ static cap 400 (3 pumps) while a wave is coming mean shift 2.70 turns, games shifted 370, class moved 333, model kd0-49 change -2.28 HP a game
+ static cap 300 (2 pumps) while a wave is coming mean shift 3.63 turns, games shifted 382, class moved 340, model kd0-49 change -2.63 HP a game
+ leave when a knight is within 800, min 2 pumps mean shift 1.50 turns, games shifted 252, class moved 176, model kd0-49 change -2.10 HP a game
+ leave when a knight is within 800, min 3 pumps mean shift 1.32 turns, games shifted 246, class moved 170, model kd0-49 change -1.89 HP a game
+ leave when a knight is within 900, min 2 pumps mean shift 2.16 turns, games shifted 325, class moved 241, model kd0-49 change -2.42 HP a game
+ leave when a knight is within 900, min 3 pumps mean shift 1.83 turns, games shifted 319, class moved 235, model kd0-49 change -2.12 HP a game
+ leave when a knight is within 1000, min 2 pumps mean shift 2.73 turns, games shifted 348, class moved 307, model kd0-49 change -2.59 HP a game
+ leave when a knight is within 1000, min 3 pumps mean shift 2.25 turns, games shifted 342, class moved 301, model kd0-49 change -2.26 HP a game
+ leave when a knight is within 1100, min 2 pumps mean shift 3.14 turns, games shifted 361, class moved 336, model kd0-49 change -2.61 HP a game
+ leave when a knight is within 1100, min 3 pumps mean shift 2.50 turns, games shifted 355, class moved 330, model kd0-49 change -2.27 HP a game
+ leave when a knight is within 1200, min 2 pumps mean shift 3.42 turns, games shifted 374, class moved 339, model kd0-49 change -2.62 HP a game
+ leave when a knight is within 1200, min 3 pumps mean shift 2.61 turns, games shifted 365, class moved 333, model kd0-49 change -2.28 HP a game
+ leave when a knight is within 1400, min 2 pumps mean shift 3.61 turns, games shifted 382, class moved 340, model kd0-49 change -2.62 HP a game
+ leave when a knight is within 1400, min 3 pumps mean shift 2.70 turns, games shifted 370, class moved 333, model kd0-49 change -2.28 HP a game
+ at the actual leave turn a knight is on the board in 400 of 400 games; distance quartiles [246.0, 455.0, 625.0, 751.0, 885.0]
+ pumps of tower 1 made with a knight within 800: 1.73 a game; games with 1+: 266, 2+: 192, 3+: 127
+ pumps of tower 1 made with a knight within 1000: 3.27 a game; games with 1+: 362, 2+: 336, 3+: 259
+ pumps of tower 1 made with a knight within 1200: 4.33 a game; games with 1+: 390, 2+: 368, 3+: 350
+
+=== local v17 vs rival1 ===
+ lead bins (contact - second tower's build turn): <=-3: 16.62 (n 32) | -2..-1: 11.87 (n 60) | 0..2: 5.80 (n 169) | 3..5: 3.33 (n 130) | 6+: 2.60 (n 5)
+ games modelled: 396 of 400 ; mean kd0-49 all 6.68
+ static cap 600 (5 pumps) while a wave is coming mean shift 0.82 turns, games shifted 323, class moved 112, model kd0-49 change -0.85 HP a game
+ static cap 500 (4 pumps) while a wave is coming mean shift 1.62 turns, games shifted 339, class moved 216, model kd0-49 change -1.61 HP a game
+ static cap 400 (3 pumps) while a wave is coming mean shift 2.44 turns, games shifted 352, class moved 323, model kd0-49 change -2.19 HP a game
+ static cap 300 (2 pumps) while a wave is coming mean shift 3.26 turns, games shifted 361, class moved 335, model kd0-49 change -2.55 HP a game
+ leave when a knight is within 800, min 2 pumps mean shift 0.95 turns, games shifted 184, class moved 111, model kd0-49 change -1.38 HP a game
+ leave when a knight is within 800, min 3 pumps mean shift 0.85 turns, games shifted 180, class moved 107, model kd0-49 change -1.19 HP a game
+ leave when a knight is within 900, min 2 pumps mean shift 1.36 turns, games shifted 222, class moved 161, model kd0-49 change -1.71 HP a game
+ leave when a knight is within 900, min 3 pumps mean shift 1.20 turns, games shifted 218, class moved 155, model kd0-49 change -1.51 HP a game
+ leave when a knight is within 1000, min 2 pumps mean shift 1.61 turns, games shifted 237, class moved 198, model kd0-49 change -1.91 HP a game
+ leave when a knight is within 1000, min 3 pumps mean shift 1.38 turns, games shifted 233, class moved 192, model kd0-49 change -1.69 HP a game
+ leave when a knight is within 1100, min 2 pumps mean shift 1.71 turns, games shifted 240, class moved 200, model kd0-49 change -1.93 HP a game
+ leave when a knight is within 1100, min 3 pumps mean shift 1.44 turns, games shifted 236, class moved 194, model kd0-49 change -1.70 HP a game
+ leave when a knight is within 1200, min 2 pumps mean shift 1.71 turns, games shifted 240, class moved 200, model kd0-49 change -1.93 HP a game
+ leave when a knight is within 1200, min 3 pumps mean shift 1.44 turns, games shifted 236, class moved 194, model kd0-49 change -1.70 HP a game
+ leave when a knight is within 1400, min 2 pumps mean shift 1.71 turns, games shifted 240, class moved 200, model kd0-49 change -1.93 HP a game
+ leave when a knight is within 1400, min 3 pumps mean shift 1.44 turns, games shifted 236, class moved 194, model kd0-49 change -1.70 HP a game
+ at the actual leave turn a knight is on the board in 299 of 396 games; distance quartiles [235.0, 478.0, 631.0, 734.0, 838.0]
+ pumps of tower 1 made with a knight within 800: 1.13 a game; games with 1+: 195, 2+: 126, 3+: 64
+ pumps of tower 1 made with a knight within 1000: 1.86 a game; games with 1+: 248, 2+: 204, 3+: 152
+ pumps of tower 1 made with a knight within 1200: 2.01 a game; games with 1+: 251, 2+: 210, 3+: 167
+
+=== local v17 vs field ===
+ lead bins (contact - second tower's build turn): <=-3: 9.73 (n 139) | -2..-1: 4.86 (n 168) | 0..2: 0.53 (n 78) | 3..5: 0.00 (n 10) | 6+: 0.00 (n 4)
+ games modelled: 399 of 400 ; mean kd0-49 all 5.52
+ static cap 600 (5 pumps) while a wave is coming mean shift 0.73 turns, games shifted 291, class moved 122, model kd0-49 change -1.23 HP a game
+ static cap 500 (4 pumps) while a wave is coming mean shift 1.54 turns, games shifted 322, class moved 251, model kd0-49 change -2.42 HP a game
+ static cap 400 (3 pumps) while a wave is coming mean shift 2.38 turns, games shifted 338, class moved 327, model kd0-49 change -3.28 HP a game
+ static cap 300 (2 pumps) while a wave is coming mean shift 3.29 turns, games shifted 362, class moved 341, model kd0-49 change -3.85 HP a game
+ leave when a knight is within 800, min 2 pumps mean shift 2.96 turns, games shifted 360, class moved 328, model kd0-49 change -3.79 HP a game
+ leave when a knight is within 800, min 3 pumps mean shift 2.27 turns, games shifted 336, class moved 314, model kd0-49 change -3.25 HP a game
+ leave when a knight is within 900, min 2 pumps mean shift 3.19 turns, games shifted 362, class moved 339, model kd0-49 change -3.84 HP a game
+ leave when a knight is within 900, min 3 pumps mean shift 2.37 turns, games shifted 338, class moved 325, model kd0-49 change -3.28 HP a game
+ leave when a knight is within 1000, min 2 pumps mean shift 3.28 turns, games shifted 362, class moved 341, model kd0-49 change -3.85 HP a game
+ leave when a knight is within 1000, min 3 pumps mean shift 2.38 turns, games shifted 338, class moved 327, model kd0-49 change -3.28 HP a game
+ leave when a knight is within 1100, min 2 pumps mean shift 3.29 turns, games shifted 362, class moved 341, model kd0-49 change -3.85 HP a game
+ leave when a knight is within 1100, min 3 pumps mean shift 2.38 turns, games shifted 338, class moved 327, model kd0-49 change -3.28 HP a game
+ leave when a knight is within 1200, min 2 pumps mean shift 3.29 turns, games shifted 362, class moved 341, model kd0-49 change -3.85 HP a game
+ leave when a knight is within 1200, min 3 pumps mean shift 2.38 turns, games shifted 338, class moved 327, model kd0-49 change -3.28 HP a game
+ leave when a knight is within 1400, min 2 pumps mean shift 3.29 turns, games shifted 362, class moved 341, model kd0-49 change -3.85 HP a game
+ leave when a knight is within 1400, min 3 pumps mean shift 2.38 turns, games shifted 338, class moved 327, model kd0-49 change -3.28 HP a game
+ at the actual leave turn a knight is on the board in 399 of 399 games; distance quartiles [189.0, 233.0, 346.0, 445.0, 554.0]
+ pumps of tower 1 made with a knight within 800: 3.79 a game; games with 1+: 372, 2+: 357, 3+: 324
+ pumps of tower 1 made with a knight within 1000: 4.85 a game; games with 1+: 374, 2+: 368, 3+: 361
+ pumps of tower 1 made with a knight within 1200: 5.14 a game; games with 1+: 374, 2+: 368, 3+: 362
+

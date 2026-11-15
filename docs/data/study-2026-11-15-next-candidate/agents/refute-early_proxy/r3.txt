@@ -1,0 +1,58 @@
+v16 arena games in manifests: 270 ; wins 161
+scripts of v16 with a real result: 266
+control replay ends with the real final HPs in 266 of 266
+real classes: {'death': 52, 'kill': 48, 'race': 166, 'other': 0}
+  races with |margin| <= 1: 10 (lost among them 4)
+  races with |margin| <= 2: 18 (lost among them 9)
+  races with |margin| <= 3: 29 (lost among them 13)
+  races with |margin| <= 5: 40 (lost among them 18)
+  races with |margin| <= 10: 65 (lost among them 28)
+
+-- calibration: v17 less v16 on v16's scripts (retro.csv)
+  mean change of hp50: +1.35
+  v17 less v16 by hp50                                 net wins  -3.0 of 266 (boot 95% -8..+2) gained 2 lost 5 -> per 270: -3.0 = -0.15 points at 0.05
+  mean change of hp100: +2.16
+  v17 less v16 by hp100                                net wins  -2.0 of 266 (boot 95% -8..+4) gained 4 lost 6 -> per 270: -2.0 = -0.10 points at 0.05
+  mean change of hp150: +4.15
+  v17 less v16 by hp150                                net wins  -3.0 of 266 (boot 95% -11..+5) gained 7 lost 10 -> per 270: -3.0 = -0.15 points at 0.05
+  mean change of hp200: +7.72
+  v17 less v16 by hp200                                net wins  +2.0 of 266 (boot 95% -7..+12) gained 13 lost 11 -> per 270: +2.0 = +0.10 points at 0.05
+  arena: v17 178 wins of 270 against v16's 161 (+17), rating +1.00 +- 0.59 (performance) / +1.39 (placement means)
+
+-- the proposal's arms less v16 on v16's scripts (proxy-dev-v16.csv)
+  v16?WAVE_TOWER_HP=500 by hp50 (mean +1.26)           net wins  +1.0 of 266 (boot 95% -3..+5) gained 3 lost 2 -> per 270: +1.0 = +0.05 points at 0.05
+  v16?WAVE_TOWER_HP=500 by hp100 (mean +1.36)          net wins  +2.0 of 266 (boot 95% -3..+8) gained 5 lost 3 -> per 270: +2.0 = +0.10 points at 0.05
+      real death n  52: hp50 change +1.83 +- 1.33 ; scripts with +10 HP or more: 6
+      real kill  n  48: hp50 change +0.88 +- 1.32 ; scripts with +10 HP or more: 4
+      real race  n 166: hp50 change +1.20 +- 0.82 ; scripts with +10 HP or more: 9
+      lost races 57: mean hp50 change +2.56 ; won races 106: +0.50
+  v16?WAVE_TOWER_HP=400 by hp50 (mean +1.64)           net wins  +7.0 of 266 (boot 95% +1..+14) gained 9 lost 2 -> per 270: +7.1 = +0.36 points at 0.05
+  v16?WAVE_TOWER_HP=400 by hp100 (mean +1.79)          net wins  +5.0 of 266 (boot 95% -1..+12) gained 8 lost 3 -> per 270: +5.1 = +0.25 points at 0.05
+      real death n  52: hp50 change +2.06 +- 1.51 ; scripts with +10 HP or more: 7
+      real kill  n  48: hp50 change +0.40 +- 1.34 ; scripts with +10 HP or more: 3
+      real race  n 166: hp50 change +1.86 +- 0.91 ; scripts with +10 HP or more: 12
+      lost races 57: mean hp50 change +4.42 ; won races 106: +0.66
+  v16?INCOME_TARGET=2 by hp50 (mean +1.09)             net wins  +6.0 of 266 (boot 95% +2..+11) gained 6 lost 0 -> per 270: +6.1 = +0.30 points at 0.05
+  v16?INCOME_TARGET=2 by hp100 (mean +1.09)            net wins  +7.0 of 266 (boot 95% +2..+12) gained 7 lost 0 -> per 270: +7.1 = +0.36 points at 0.05
+      real death n  52: hp50 change +1.33 +- 1.31 ; scripts with +10 HP or more: 3
+      real kill  n  48: hp50 change +0.60 +- 0.90 ; scripts with +10 HP or more: 1
+      real race  n 166: hp50 change +1.16 +- 0.60 ; scripts with +10 HP or more: 12
+      lost races 57: mean hp50 change +2.40 ; won races 106: +0.53
+  v16?INCOME_TARGET=2;WAVE_TOWER_HP=500 by hp50 (mean +2.09) net wins  +9.0 of 266 (boot 95% +2..+16) gained 11 lost 2 -> per 270: +9.1 = +0.46 points at 0.05
+  v16?INCOME_TARGET=2;WAVE_TOWER_HP=500 by hp100 (mean +2.31) net wins  +9.0 of 266 (boot 95% +2..+17) gained 12 lost 3 -> per 270: +9.1 = +0.46 points at 0.05
+      real death n  52: hp50 change +2.85 +- 1.72 ; scripts with +10 HP or more: 8
+      real kill  n  48: hp50 change +1.52 +- 1.52 ; scripts with +10 HP or more: 5
+      real race  n 166: hp50 change +2.02 +- 0.99 ; scripts with +10 HP or more: 17
+      lost races 57: mean hp50 change +4.63 ; won races 106: +0.67
+  v16?WAVE_TOWERS=2 by hp50 (mean +2.17)               net wins +14.0 of 266 (boot 95% +6..+23) gained 17 lost 3 -> per 270: +14.2 = +0.71 points at 0.05
+  v16?WAVE_TOWERS=2 by hp100 (mean +2.21)              net wins +12.0 of 266 (boot 95% +4..+20) gained 15 lost 3 -> per 270: +12.2 = +0.61 points at 0.05
+      real death n  52: hp50 change +2.25 +- 1.96 ; scripts with +10 HP or more: 10
+      real kill  n  48: hp50 change +0.44 +- 1.93 ; scripts with +10 HP or more: 3
+      real race  n 166: hp50 change +2.65 +- 1.12 ; scripts with +10 HP or more: 19
+      lost races 57: mean hp50 change +5.63 ; won races 106: +1.20
+  v16?TOWER_HP=500 by hp50 (mean +0.81)                net wins  +3.0 of 266 (boot 95% -2..+8) gained 5 lost 2 -> per 270: +3.0 = +0.15 points at 0.05
+  v16?TOWER_HP=500 by hp100 (mean +0.67)               net wins  +0.0 of 266 (boot 95% -7..+7) gained 6 lost 6 -> per 270: +0.0 = +0.00 points at 0.05
+      real death n  52: hp50 change +1.21 +- 2.41 ; scripts with +10 HP or more: 7
+      real kill  n  48: hp50 change +0.92 +- 1.33 ; scripts with +10 HP or more: 3
+      real race  n 166: hp50 change +0.65 +- 1.10 ; scripts with +10 HP or more: 9
+      lost races 57: mean hp50 change +1.35 ; won races 106: +0.28

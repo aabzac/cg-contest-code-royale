@@ -1,0 +1,183 @@
+
+==============================================================================================================
+v17: 270 games; won 178, deaths 36, lost races 56, won races 132
+
+## 2. Lost races: where the HP goes
+tOpen (last turn after which our HP stays below theirs) by phase 0-49/50-99/100-149/150-199/200-249: [38, 1, 1, 9, 6]; equal at the end (lost by rank): 1
+class | n | margin (their HP less ours) | per phase: our kd / their kd (deficit) for turns 0-49, 50-99, 100-149, 150-199, 200-249 | from t50: ours, theirs
+won race                                     | 132 | -19.7 | 5.2/14.1 (-8.9) | 1.2/3.2 (-2.0) | 1.1/3.2 (-2.0) | 1.4/4.2 (-2.8) | 1.2/4.3 (-3.1) | 5.0 +- 0.7, 14.9 +- 1.2
+lost race, gap opens before t50              |  38 | +9.7 | 12.6/4.8 (+7.8) | 2.8/1.3 (+1.5) | 1.2/0.7 (+0.5) | 1.0/0.9 (+0.1) | 0.9/1.3 (-0.3) | 5.9 +- 1.2, 4.2 +- 1.0
+lost race, gap opens from t50 (late bleed)   |  18 | +8.3 | 7.3/15.2 (-7.8) | 2.4/2.8 (-0.4) | 4.3/3.7 (+0.6) | 12.6/1.2 (+11.4) | 5.9/1.4 (+4.5) | 25.2 +- 6.2, 9.0 +- 2.9
+death                                        |  36 | +22.5 | 10.5/19.2 (-8.7) | 3.1/11.0 (-7.9) | 19.2/5.4 (+13.8) | 16.8/1.3 (+15.6) | 10.2/0.7 (+9.6) | 49.4 +- 4.2, 18.4 +- 2.5
+
+Contact turns from t50 (k250 > 0), by class: turns a game, kd a game; cover (own towers covering her) share of contact turns 0/1/2/3+ and kd per contact turn at each; own towers T, thpSum, towers under 700 HP (towersLow); the enemy knights within 250
+won race                                     | 31.8 turns, 5.0 kd | cover 0: 0 % @ 1.00; 1: 5 % @ 0.58; 2: 24 % @ 0.29; 3+: 71 % @ 0.08 | T 4.01 thpSum 2300 low 2.75 | k250 1.73, knights' HP within 250 18
+lost race, gap opens before t50              | 32.9 turns, 5.9 kd | cover 0: 0 % @ 0.00; 1: 6 % @ 0.39; 2: 25 % @ 0.37; 3+: 69 % @ 0.09 | T 4.06 thpSum 2260 low 2.84 | k250 1.72, knights' HP within 250 18
+lost race, gap opens from t50 (late bleed)   | 52.2 turns, 25.2 kd | cover 0: 0 % @ 2.50; 1: 18 % @ 1.20; 2: 36 % @ 0.41; 3+: 46 % @ 0.24 | T 3.47 thpSum 1790 low 2.53 | k250 2.26, knights' HP within 250 22
+death                                        | 59.0 turns, 49.4 kd | cover 0: 3 % @ 2.36; 1: 31 % @ 1.48; 2: 43 % @ 0.59; 3+: 23 % @ 0.23 | T 2.59 thpSum 1340 low 1.95 | k250 3.08, knights' HP within 250 30
+
+kd from t50 by the queen's command on the turn (a game): top-up of the touched tower (under 700 / 700+), BUILD walk to an own tower, BUILD on/to a free site (TOWER / MINE / BARRACKS), MINE upgrade on an own mine, MOVE, WAIT
+won race                                     | topup<700 37.0 turns (1.8 contact) 0.58 kd; topup700+ 46.0 turns (3.2 contact) 0.20 kd; walk to tower 20.7 turns (0.7 contact) 0.33 kd; free:TOWER 15.6 turns (0.3 contact) 0.26 kd; free:MINE 17.4 turns (0.0 contact) 0.00 kd; free:BARRA 7.0 turns (0.0 contact) 0.00 kd; own mine 4.4 turns (0.0 contact) 0.00 kd; MOVE 51.8 turns (25.9 contact) 3.60 kd
+lost race, gap opens before t50              | topup<700 37.3 turns (1.6 contact) 0.47 kd; topup700+ 39.5 turns (1.6 contact) 0.11 kd; walk to tower 19.5 turns (1.0 contact) 0.47 kd; free:TOWER 17.9 turns (0.1 contact) 0.11 kd; free:MINE 19.2 turns (0.0 contact) 0.00 kd; free:BARRA 7.9 turns (0.0 contact) 0.00 kd; own mine 3.7 turns (0.0 contact) 0.00 kd; MOVE 55.0 turns (28.6 contact) 4.76 kd
+lost race, gap opens from t50 (late bleed)   | topup<700 36.5 turns (3.3 contact) 1.28 kd; topup700+ 28.6 turns (3.3 contact) 0.22 kd; walk to tower 15.7 turns (1.4 contact) 1.28 kd; free:TOWER 19.3 turns (2.9 contact) 6.00 kd; free:MINE 20.4 turns (0.0 contact) 0.00 kd; free:BARRA 7.0 turns (0.0 contact) 0.00 kd; own mine 4.3 turns (0.0 contact) 0.00 kd; MOVE 68.1 turns (41.3 contact) 16.39 kd
+death                                        | topup<700 21.6 turns (3.9 contact) 3.75 kd; topup700+ 11.4 turns (2.8 contact) 0.61 kd; walk to tower 7.7 turns (2.1 contact) 1.75 kd; free:TOWER 15.3 turns (7.8 contact) 16.64 kd; free:MINE 9.1 turns (0.0 contact) 0.00 kd; free:BARRA 3.6 turns (0.0 contact) 0.00 kd; own mine 2.5 turns (0.0 contact) 0.00 kd; MOVE 58.1 turns (42.3 contact) 26.69 kd
+
+## 3. Turns from t50 with two own towers or fewer
+games with such a turn: 126 of 270 (10+ such turns: 95); turns: 17.2 a game (10.1 % of the turns from t50); HP lost to knights on them 7.19 a game (95 % 5.17..9.44) of 12.37 from t50 (58 %); all kd of the game 19.46
+  never  games  97, turns 7.8 a game (contact 2.9), kd 1.09 a game, 0.140 a turn, 0.371 a contact turn
+  giant  games  40, turns 7.6 a game (contact 4.7), kd 5.45 a game, 0.717 a turn, 1.153 a contact turn
+  melt   games  17, turns 1.8 a game (contact 0.9), kd 0.66 a game, 0.369 a turn, 0.691 a contact turn
+  why 'never' (the line never passed 2 up to the turn): the queen's state on those turns
+    knight within 250 (defence/kiting)                       37.6 %
+    knight within 500 (the hold, LADDER_CLEAR)               18.5 %
+    MOVE/other, no knight within 500                         16.6 %
+    walking to a new tower site                              14.9 %
+    mine (income phase or errand), no knight within 500       9.2 %
+    top-up, no knight within 500 (<700)                       3.2 %
+  result by the turns from t50 with T <= 2: none / 1-29 / 30+
+      0-  0: n 138, won 100 (72 %), deaths 7, lost races 31, enemy giants in 16, rating 20.33, kd from t50 4.8
+      1- 29: n  70, won  49 (70 %), deaths 5, lost races 16, enemy giants in 16, rating 19.97, kd from t50 8.8
+     30-999: n  56, won  23 (41 %), deaths 24, lost races 9, enemy giants in 33, rating 21.02, kd from t50 36.7
+  counterfactual, half the kd on those turns saved: lost races flipped 6, deaths survived 28 (ahead of the opponent then: 15)
+  counterfactual, all of it saved: lost races flipped 7, deaths survived 28 (ahead: 24)
+  own towers standing at t50/75/100/150/200 (games alive): t50 2.78 (T<=2 in 37 %, n 264); t75 3.64 (T<=2 in 10 %, n 259); t100 3.98 (T<=2 in 8 %, n 249); t150 4.54 (T<=2 in 9 %, n 229); t200 4.90 (T<=2 in 9 %, n 208)
+
+## 5. Tower upkeep and errands (from t50)
+top-ups of the touched tower from t50: 64.3 a game (+- 2.0); at 700+ HP: 32.6 (+- 1.7); at 790+: 26.9; at 700+ while another own tower is under 400 HP: 23.8
+towers lost from t50: melt 0.54 a game (games with one 117), giants 0.99 a game; melted towers: 147, of them 105 melted while she topped up another tower on 5+ of the 20 turns before (66 with 5+ of those top-ups at 700+)
+towers built on a free site from t50: 3.06 a game; mines built from t50: 2.20 a game
+  t100 (n 249): towers 3.98, thpSum 2436 (617 a tower), under 700 HP 2.68, weakest 446; turns of range left before the weakest melts 112
+  t150 (n 228): towers 4.56, thpSum 2538 (549 a tower), under 700 HP 3.42, weakest 341; turns of range left before the weakest melts 85
+  t200 (n 208): towers 4.90, thpSum 2498 (508 a tower), under 700 HP 3.63, weakest 246; turns of range left before the weakest melts 62
+  t240 (n 189): towers 4.84, thpSum 2428 (511 a tower), under 700 HP 3.47, weakest 218; turns of range left before the weakest melts 55
+contact episodes that start from t50 (k250 > 0 after a clear turn), by her state on the turn before the first contact turn:
+  all: 2271 episodes (8.4 a game), kd 1.42 an episode, 4.1 turns
+  touching an own tower                      n 1610 (5.96 a game), kd 1.09 an episode (95 % 0.84..1.37), 3.8 turns, cover at the start 3.28 (uncovered 0 %), knights within 250 at the start 1.42 (HP 15); kd a game 6.50
+  walking to an own tower                    n  281 (1.04 a game), kd 1.78 an episode (95 % 0.91..2.88), 4.3 turns, cover at the start 3.33 (uncovered 0 %), knights within 250 at the start 1.48 (HP 15); kd a game 1.85
+  mine walk (errand or income phase)         n  225 (0.83 a game), kd 2.98 an episode (95 % 2.01..4.27), 5.4 turns, cover at the start 2.65 (uncovered 1 %), knights within 250 at the start 1.55 (HP 21); kd a game 2.48
+  MOVE/other off the towers                  n  140 (0.52 a game), kd 1.48 an episode (95 % 0.66..2.57), 4.1 turns, cover at the start 3.26 (uncovered 1 %), knights within 250 at the start 1.42 (HP 16); kd a game 0.77
+  walking to a free site (tower/barracks)    n   15 (0.06 a game), kd 6.27 an episode (95 % 1.47..13.20), 7.2 turns, cover at the start 2.80 (uncovered 0 %), knights within 250 at the start 2.40 (HP 46); kd a game 0.35
+  mine walk (errand or income phase) less 'touching an own tower': +1.89 HP an episode (95 % +0.85..+3.17); excess a game 1.57
+  walking to a free site (tower/barracks) less 'touching an own tower': +5.18 HP an episode (95 % +0.57..+12.28); excess a game 0.29
+  MOVE/other off the towers less 'touching an own tower': +0.39 HP an episode (95 % -0.45..+1.53); excess a game 0.20
+
+## 6. The last 50 turns
+games with both queens alive at t200: 208
+  lead at t200: n 136, won 125 (92 %), deaths 6, lost races 5, kills 7; gap at t200 +19.0 (median +16); HP lost t200-249 ours 3.74 theirs 4.36
+  level at t200: n 5, won 4 (80 %), deaths 0, lost races 1, kills 0; gap at t200 +0.0 (median +0); HP lost t200-249 ours 0.00 theirs 4.40
+  trail at t200: n 67, won 10 (15 %), deaths 7, lost races 50, kills 0; gap at t200 -10.4 (median -7); HP lost t200-249 ours 2.76 theirs 3.15
+  trailing at t200 by: 1-5 HP 25, 6-10 19, 11-20 13, 21+ 10; of those within 5: won 8 of 25; within 10: won 9 of 44
+  trail (n 67): the queen's turns 200-249: top-up 700+ 28 %; MOVE 23 %; top-up <700 16 %; walk to own tower 13 %; free site: MINE 11 %; free site: TOWER 6 %; other build (MINE) 3 %; free site: BARRACKS-KNIGHT 1 %
+    at t200: our income 2.97 theirs 4.42; gold ours 75 theirs 62; our barracks 1.70, towers 4.79 theirs 5.03; our knights alive 1.6 theirs 2.2
+    knights released from t200: ours 6.5 theirs 9.0; our gold unspent at the end (games to t249, n 60): 80 (80+ in 30 games, 160+ in 1); our last release at turn 217 (median)
+    contact turns 200-249: 7.0 a game, kd 2.73 a game, cover 2.89, uncovered 0.2 %; enemy giants out in 10 games
+  lead (n 136): the queen's turns 200-249: top-up 700+ 42 %; MOVE 23 %; walk to own tower 15 %; top-up <700 14 %; free site: MINE 4 %; other build (MINE) 2 %; free site: TOWER 0 %
+    at t200: our income 2.82 theirs 5.09; gold ours 71 theirs 75; our barracks 1.76, towers 4.91 theirs 4.88; our knights alive 1.7 theirs 2.3
+    knights released from t200: ours 5.8 theirs 11.2; our gold unspent at the end (games to t249, n 123): 65 (80+ in 43 games, 160+ in 1); our last release at turn 218 (median)
+    contact turns 200-249: 8.2 a game, kd 3.71 a game, cover 2.62, uncovered 3.3 %; enemy giants out in 27 games
+  lead at t200 and lost: 11 (deaths 6, lost races 5); lead at t200 18.7; HP lost 200-249 ours 29.9 theirs 1.8; enemy giants in 9; own towers at t200 3.27; the opp's income at t200 11.0 ours 1.6
+    lead +39 at t200 -> end 1:25 (race), turns 250; towers at t200 2 -> end 2; kd 200+ 63 (cover0 0, on BUILD turns 11, on MOVE 52); giants yes; rating 13.5
+    lead +33 at t200 -> end 0:10 (death), turns 248; towers at t200 3 -> end 1; kd 200+ 54 (cover0 40, on BUILD turns 23, on MOVE 31); giants yes; rating 13.3
+    lead +1 at t200 -> end 40:42 (race), turns 250; towers at t200 4 -> end 3; kd 200+ 3 (cover0 0, on BUILD turns 0, on MOVE 3); giants yes; rating 19.2
+    lead +2 at t200 -> end 92:93 (race), turns 250; towers at t200 6 -> end 4; kd 200+ 3 (cover0 0, on BUILD turns 1, on MOVE 2); giants yes; rating 19.0
+    lead +1 at t200 -> end 17:20 (race), turns 250; towers at t200 4 -> end 4; kd 200+ 6 (cover0 0, on BUILD turns 0, on MOVE 6); giants yes; rating 23.8
+    lead +15 at t200 -> end 0:16 (death), turns 247; towers at t200 3 -> end 2; kd 200+ 37 (cover0 0, on BUILD turns 10, on MOVE 27); giants no; rating 23.1
+    lead +11 at t200 -> end 13:15 (race), turns 250; towers at t200 5 -> end 6; kd 200+ 13 (cover0 0, on BUILD turns 1, on MOVE 12); giants no; rating 18.8
+    lead +23 at t200 -> end 0:7 (death), turns 224; towers at t200 2 -> end 1; kd 200+ 30 (cover0 10, on BUILD turns 15, on MOVE 15); giants yes; rating 23.6
+    lead +20 at t200 -> end 0:20 (death), turns 230; towers at t200 3 -> end 1; kd 200+ 41 (cover0 0, on BUILD turns 22, on MOVE 19); giants yes; rating 21.4
+    lead +21 at t200 -> end 0:13 (death), turns 212; towers at t200 1 -> end 0; kd 200+ 33 (cover0 20, on BUILD turns 14, on MOVE 19); giants yes; rating 22.3
+    lead +40 at t200 -> end 0:5 (death), turns 240; towers at t200 3 -> end 2; kd 200+ 45 (cover0 3, on BUILD turns 4, on MOVE 41); giants yes; rating 23.8
+  trail at t200 and won: 10
+
+==============================================================================================================
+v16: 270 games; won 161, deaths 52, lost races 57, won races 109
+
+## 2. Lost races: where the HP goes
+tOpen (last turn after which our HP stays below theirs) by phase 0-49/50-99/100-149/150-199/200-249: [33, 6, 6, 5, 7]; equal at the end (lost by rank): 0
+class | n | margin (their HP less ours) | per phase: our kd / their kd (deficit) for turns 0-49, 50-99, 100-149, 150-199, 200-249 | from t50: ours, theirs
+won race                                     | 109 | -20.0 | 5.0/14.0 (-9.0) | 1.5/4.1 (-2.6) | 1.7/3.1 (-1.5) | 1.3/4.0 (-2.7) | 0.6/3.9 (-3.3) | 5.1 +- 0.7, 15.2 +- 1.4
+lost race, gap opens before t50              |  33 | +14.1 | 16.9/4.9 (+12.0) | 3.0/1.2 (+1.8) | 0.5/1.5 (-1.0) | 2.5/0.6 (+1.8) | 2.6/2.4 (+0.3) | 8.6 +- 2.2, 5.7 +- 1.1
+lost race, gap opens from t50 (late bleed)   |  24 | +13.4 | 6.5/13.5 (-7.0) | 4.1/2.8 (+1.3) | 9.5/2.0 (+7.5) | 8.1/2.9 (+5.2) | 7.8/1.4 (+6.4) | 29.5 +- 4.5, 9.1 +- 1.9
+death                                        |  52 | +27.5 | 11.7/21.4 (-9.7) | 5.0/7.5 (-2.6) | 17.8/4.7 (+13.2) | 20.2/0.7 (+19.6) | 7.1/0.7 (+6.4) | 50.1 +- 3.9, 13.5 +- 1.9
+
+Contact turns from t50 (k250 > 0), by class: turns a game, kd a game; cover (own towers covering her) share of contact turns 0/1/2/3+ and kd per contact turn at each; own towers T, thpSum, towers under 700 HP (towersLow); the enemy knights within 250
+won race                                     | 34.9 turns, 5.1 kd | cover 0: 0 % @ 0.00; 1: 4 % @ 0.54; 2: 32 % @ 0.18; 3+: 64 % @ 0.11 | T 3.73 thpSum 2194 low 2.47 | k250 1.76, knights' HP within 250 18
+lost race, gap opens before t50              | 31.6 turns, 8.6 kd | cover 0: 0 % @ 1.00; 1: 9 % @ 0.58; 2: 33 % @ 0.43; 3+: 58 % @ 0.13 | T 3.91 thpSum 2143 low 2.80 | k250 1.95, knights' HP within 250 19
+lost race, gap opens from t50 (late bleed)   | 53.0 turns, 29.5 kd | cover 0: 1 % @ 2.50; 1: 10 % @ 1.15; 2: 33 % @ 0.73; 3+: 56 % @ 0.32 | T 4.17 thpSum 2229 low 3.15 | k250 2.52, knights' HP within 250 29
+death                                        | 54.5 turns, 50.1 kd | cover 0: 3 % @ 2.01; 1: 24 % @ 1.44; 2: 48 % @ 0.80; 3+: 25 % @ 0.50 | T 2.71 thpSum 1434 low 1.96 | k250 3.17, knights' HP within 250 33
+
+kd from t50 by the queen's command on the turn (a game): top-up of the touched tower (under 700 / 700+), BUILD walk to an own tower, BUILD on/to a free site (TOWER / MINE / BARRACKS), MINE upgrade on an own mine, MOVE, WAIT
+won race                                     | topup<700 35.1 turns (0.6 contact) 0.12 kd; topup700+ 40.8 turns (1.1 contact) 0.17 kd; walk to tower 20.1 turns (0.4 contact) 0.23 kd; free:TOWER 14.7 turns (0.3 contact) 0.33 kd; free:MINE 16.7 turns (0.0 contact) 0.00 kd; free:BARRA 7.0 turns (0.0 contact) 0.00 kd; own mine 4.3 turns (0.0 contact) 0.00 kd; MOVE 61.3 turns (32.5 contact) 4.29 kd
+lost race, gap opens before t50              | topup<700 39.2 turns (0.7 contact) 0.33 kd; topup700+ 35.3 turns (1.3 contact) 0.97 kd; walk to tower 21.7 turns (0.8 contact) 0.67 kd; free:TOWER 16.6 turns (0.3 contact) 0.30 kd; free:MINE 23.0 turns (0.0 contact) 0.00 kd; free:BARRA 7.0 turns (0.0 contact) 0.00 kd; own mine 4.4 turns (0.0 contact) 0.00 kd; MOVE 52.9 turns (28.5 contact) 6.30 kd
+lost race, gap opens from t50 (late bleed)   | topup<700 38.8 turns (1.6 contact) 3.08 kd; topup700+ 23.3 turns (1.1 contact) 0.42 kd; walk to tower 14.4 turns (1.4 contact) 1.33 kd; free:TOWER 18.4 turns (2.2 contact) 4.38 kd; free:MINE 21.8 turns (0.0 contact) 0.00 kd; free:BARRA 5.9 turns (0.0 contact) 0.00 kd; own mine 3.7 turns (0.0 contact) 0.00 kd; MOVE 73.8 turns (46.7 contact) 20.25 kd
+death                                        | topup<700 17.5 turns (2.8 contact) 6.12 kd; topup700+ 9.8 turns (2.0 contact) 3.06 kd; walk to tower 7.2 turns (1.8 contact) 3.85 kd; free:TOWER 12.7 turns (6.6 contact) 13.46 kd; free:MINE 8.3 turns (0.0 contact) 0.00 kd; free:BARRA 3.5 turns (0.0 contact) 0.00 kd; own mine 1.8 turns (0.0 contact) 0.00 kd; MOVE 55.9 turns (41.2 contact) 23.63 kd
+
+## 3. Turns from t50 with two own towers or fewer
+games with such a turn: 131 of 270 (10+ such turns: 88); turns: 19.9 a game (12.4 % of the turns from t50); HP lost to knights on them 6.24 a game (95 % 4.29..8.48) of 16.26 from t50 (38 %); all kd of the game 24.34
+  never  games 109, turns 13.9 a game (contact 5.3), kd 1.80 a game, 0.129 a turn, 0.337 a contact turn
+  giant  games  28, turns 5.2 a game (contact 3.5), kd 4.21 a game, 0.818 a turn, 1.211 a contact turn
+  melt   games   7, turns 0.8 a game (contact 0.3), kd 0.23 a game, 0.288 a turn, 0.840 a contact turn
+  why 'never' (the line never passed 2 up to the turn): the queen's state on those turns
+    knight within 250 (defence/kiting)                       38.2 %
+    knight within 500 (the hold, LADDER_CLEAR)               20.3 %
+    MOVE/other, no knight within 500                         16.2 %
+    mine (income phase or errand), no knight within 500      11.3 %
+    walking to a new tower site                              10.7 %
+    top-up, no knight within 500 (<700)                       3.1 %
+    top-up, no knight within 500 (700+)                       0.2 %
+  result by the turns from t50 with T <= 2: none / 1-29 / 30+
+      0-  0: n 124, won  84 (68 %), deaths 10, lost races 30, enemy giants in 13, rating 20.39, kd from t50 9.4
+      1- 29: n  75, won  44 (59 %), deaths 13, lost races 18, enemy giants in 18, rating 20.66, kd from t50 15.3
+     30-999: n  56, won  21 (38 %), deaths 26, lost races 9, enemy giants in 25, rating 20.60, kd from t50 37.1
+  counterfactual, half the kd on those turns saved: lost races flipped 1, deaths survived 33 (ahead of the opponent then: 15)
+  counterfactual, all of it saved: lost races flipped 5, deaths survived 35 (ahead: 21)
+  own towers standing at t50/75/100/150/200 (games alive): t50 2.70 (T<=2 in 43 %, n 255); t75 3.47 (T<=2 in 15 %, n 250); t100 3.85 (T<=2 in 12 %, n 240); t150 4.39 (T<=2 in 12 %, n 220); t200 4.97 (T<=2 in 6 %, n 189)
+
+## 5. Tower upkeep and errands (from t50)
+top-ups of the touched tower from t50: 55.4 a game (+- 1.9); at 700+ HP: 26.4 (+- 1.4); at 790+: 21.2; at 700+ while another own tower is under 400 HP: 17.6
+towers lost from t50: melt 0.41 a game (games with one 94), giants 0.97 a game; melted towers: 112, of them 78 melted while she topped up another tower on 5+ of the 20 turns before (38 with 5+ of those top-ups at 700+)
+towers built on a free site from t50: 3.01 a game; mines built from t50: 1.95 a game
+  t100 (n 240): towers 3.85, thpSum 2361 (616 a tower), under 700 HP 2.63, weakest 454; turns of range left before the weakest melts 113
+  t150 (n 218): towers 4.43, thpSum 2496 (564 a tower), under 700 HP 3.28, weakest 360; turns of range left before the weakest melts 90
+  t200 (n 189): towers 4.97, thpSum 2556 (520 a tower), under 700 HP 3.74, weakest 262; turns of range left before the weakest melts 66
+  t240 (n 170): towers 4.92, thpSum 2470 (508 a tower), under 700 HP 3.62, weakest 211; turns of range left before the weakest melts 53
+contact episodes that start from t50 (k250 > 0 after a clear turn), by her state on the turn before the first contact turn:
+  all: 2024 episodes (7.5 a game), kd 2.06 an episode, 4.7 turns
+  touching an own tower                      n 1522 (5.64 a game), kd 1.73 an episode (95 % 1.35..2.14), 4.4 turns, cover at the start 3.10 (uncovered 0 %), knights within 250 at the start 1.42 (HP 15); kd a game 9.76
+  mine walk (errand or income phase)         n  227 (0.84 a game), kd 3.47 an episode (95 % 2.35..4.81), 5.9 turns, cover at the start 2.61 (uncovered 1 %), knights within 250 at the start 1.53 (HP 21); kd a game 2.91
+  walking to an own tower                    n  157 (0.58 a game), kd 1.43 an episode (95 % 0.83..2.13), 4.5 turns, cover at the start 3.38 (uncovered 0 %), knights within 250 at the start 1.44 (HP 16); kd a game 0.83
+  MOVE/other off the towers                  n  101 (0.37 a game), kd 3.08 an episode (95 % 1.63..4.94), 5.1 turns, cover at the start 3.66 (uncovered 0 %), knights within 250 at the start 1.45 (HP 17); kd a game 1.15
+  walking to a free site (tower/barracks)    n   17 (0.06 a game), kd 12.12 an episode (95 % 6.59..18.47), 12.0 turns, cover at the start 2.47 (uncovered 0 %), knights within 250 at the start 2.29 (HP 53); kd a game 0.76
+  mine walk (errand or income phase) less 'touching an own tower': +1.74 HP an episode (95 % +0.49..+3.22); excess a game 1.46
+  walking to a free site (tower/barracks) less 'touching an own tower': +10.39 HP an episode (95 % +4.74..+16.82); excess a game 0.65
+  MOVE/other off the towers less 'touching an own tower': +1.35 HP an episode (95 % -0.24..+3.24); excess a game 0.50
+
+## 6. The last 50 turns
+games with both queens alive at t200: 189
+  lead at t200: n 123, won 110 (89 %), deaths 7, lost races 6, kills 8; gap at t200 +18.2 (median +14); HP lost t200-249 ours 3.85 theirs 4.46
+  level at t200: n 3, won 2 (67 %), deaths 0, lost races 1, kills 0; gap at t200 +0.0 (median +0); HP lost t200-249 ours 0.33 theirs 1.33
+  trail at t200: n 63, won 6 (10 %), deaths 7, lost races 50, kills 1; gap at t200 -15.1 (median -10); HP lost t200-249 ours 4.67 theirs 2.37
+  trailing at t200 by: 1-5 HP 19, 6-10 14, 11-20 12, 21+ 18; of those within 5: won 5 of 19; within 10: won 6 of 33
+  trail (n 63): the queen's turns 200-249: MOVE 31 %; top-up 700+ 17 %; top-up <700 17 %; free site: MINE 14 %; walk to own tower 12 %; free site: TOWER 5 %; other build (MINE) 2 %; free site: BARRACKS-KNIGHT 1 %
+    at t200: our income 2.83 theirs 4.95; gold ours 81 theirs 67; our barracks 1.76, towers 5.05 theirs 4.92; our knights alive 1.2 theirs 2.3
+    knights released from t200: ours 6.3 theirs 8.9; our gold unspent at the end (games to t249, n 55): 68 (80+ in 20 games, 160+ in 0); our last release at turn 213 (median)
+    contact turns 200-249: 9.7 a game, kd 4.67 a game, cover 2.53, uncovered 1.1 %; enemy giants out in 8 games
+  lead (n 123): the queen's turns 200-249: top-up 700+ 41 %; MOVE 25 %; walk to own tower 15 %; top-up <700 14 %; free site: MINE 4 %; other build (MINE) 1 %; free site: TOWER 1 %
+    at t200: our income 2.99 theirs 4.28; gold ours 75 theirs 72; our barracks 1.78, towers 4.93 theirs 4.87; our knights alive 1.7 theirs 1.8
+    knights released from t200: ours 5.9 theirs 10.0; our gold unspent at the end (games to t249, n 108): 71 (80+ in 42 games, 160+ in 0); our last release at turn 213 (median)
+    contact turns 200-249: 7.5 a game, kd 3.39 a game, cover 2.64, uncovered 1.1 %; enemy giants out in 15 games
+  lead at t200 and lost: 13 (deaths 7, lost races 6); lead at t200 15.8; HP lost 200-249 ours 30.9 theirs 3.2; enemy giants in 5; own towers at t200 3.77; the opp's income at t200 7.1 ours 2.0
+    lead +43 at t200 -> end 0:23 (death), turns 247; towers at t200 3 -> end 3; kd 200+ 11 (cover0 0, on BUILD turns 11, on MOVE 0); giants no; rating 16.5
+    lead +2 at t200 -> end 0:20 (death), turns 239; towers at t200 2 -> end 3; kd 200+ 22 (cover0 6, on BUILD turns 6, on MOVE 16); giants no; rating 16.8
+    lead +11 at t200 -> end 33:36 (race), turns 250; towers at t200 3 -> end 4; kd 200+ 14 (cover0 0, on BUILD turns 9, on MOVE 5); giants yes; rating 21.8
+    lead +14 at t200 -> end 0:22 (death), turns 243; towers at t200 3 -> end 3; kd 200+ 36 (cover0 0, on BUILD turns 9, on MOVE 27); giants no; rating 19.1
+    lead +3 at t200 -> end 40:52 (race), turns 250; towers at t200 3 -> end 3; kd 200+ 15 (cover0 0, on BUILD turns 5, on MOVE 10); giants no; rating 20.4
+    lead +2 at t200 -> end 31:36 (race), turns 250; towers at t200 6 -> end 5; kd 200+ 7 (cover0 0, on BUILD turns 0, on MOVE 7); giants no; rating 21.3
+    lead +32 at t200 -> end 0:32 (death), turns 238; towers at t200 3 -> end 2; kd 200+ 67 (cover0 0, on BUILD turns 41, on MOVE 26); giants yes; rating 23.2
+    lead +34 at t200 -> end 0:4 (death), turns 244; towers at t200 2 -> end 0; kd 200+ 38 (cover0 9, on BUILD turns 11, on MOVE 27); giants yes; rating 23.3
+    lead +23 at t200 -> end 53:55 (race), turns 250; towers at t200 5 -> end 4; kd 200+ 42 (cover0 4, on BUILD turns 6, on MOVE 36); giants yes; rating 19.2
+    lead +13 at t200 -> end 0:2 (death), turns 227; towers at t200 3 -> end 2; kd 200+ 25 (cover0 0, on BUILD turns 15, on MOVE 10); giants yes; rating 21.4
+    lead +8 at t200 -> end 33:34 (race), turns 250; towers at t200 6 -> end 5; kd 200+ 9 (cover0 0, on BUILD turns 0, on MOVE 9); giants no; rating 21.3
+    lead +2 at t200 -> end 43:54 (race), turns 250; towers at t200 6 -> end 6; kd 200+ 13 (cover0 0, on BUILD turns 0, on MOVE 13); giants no; rating 21.4
+    lead +19 at t200 -> end 0:18 (death), turns 226; towers at t200 4 -> end 4; kd 200+ 48 (cover0 0, on BUILD turns 16, on MOVE 32); giants no; rating 21.8
+  trail at t200 and won: 6

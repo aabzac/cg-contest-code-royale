@@ -1,0 +1,56 @@
+==================== v17
+B1. The enemy queen's cover (her own towers covering her) by phase: share of turns at 0 / 1 / 2 / 3 / 4+
+   t 50- 99: 3% 18% 37% 31% 11% | mean 2.32 | her towers 3.29
+   t100-149: 3% 14% 27% 33% 22% | mean 2.61 | her towers 4.05
+   t150-199: 4% 10% 26% 30% 30% | mean 2.85 | her towers 4.70
+   t200-249: 4% 9% 20% 27% 39% | mean 3.04 | her towers 5.18
+   from t50, lost races  : cover<=1 on 9.9% of turns, 0 on 1.6%; mean 2.98
+   from t50, won races   : cover<=1 on 14.2% of turns, 0 on 2.3%; mean 2.78
+   from t50, lost deaths : cover<=1 on 31.2% of turns, 0 on 11.1%; mean 2.04
+   from t50, rated 22+   : cover<=1 on 22.4% of turns, 0 on 5.7%; mean 2.45
+   from t50, rated <20   : cover<=1 on 15.3% of turns, 0 on 3.0%; mean 2.78
+B2. persistence over 11 turns (from t50): P(cover<=1 at t+11 | <=1 at t) = 0.52 (n=7129); P(<=1 at t+11 | >=3 at t) = 0.05; P(<=2 | <=1) = 0.84; base rate <=1: 0.17
+B2. persistence over 16 turns (from t50): P(cover<=1 at t+16 | <=1 at t) = 0.46 (n=6839); P(<=1 at t+16 | >=3 at t) = 0.07; P(<=2 | <=1) = 0.80; base rate <=1: 0.16
+B3. our releases from t50: damage by her cover at the release: <=1: n=250 dmg 6.34 (5.30..7.43); >=2: n=1029 dmg 2.16 (1.91..2.41)
+    of the releases at cover<=1, she is at <=1 at the arrival in 51%; damage then 8.52, else 4.08
+    within a game (games with both kinds, n=118): damage at cover<=1 less at cover>=2: 2.61 (1.56..3.72)
+    lost races: at cover<=1 n=35 (12%) dmg 1.83; at >=2 n=256 dmg 0.90; by dist<800: low 4.00 (n=8) high 1.25 (n=83)
+    won races : at cover<=1 n=126 (17%) dmg 5.18; at >=2 n=617 dmg 2.08; by dist<800: low 7.98 (n=51) high 3.72 (n=204)
+B4. held turns (two barracks idle, gold 80-159) from t50: 12515 (46.4/game); the enemy queen at cover<=1 on 14.2% of them (0: 2.9%); nearest barracks 683 away (median)
+    games with held turns: 199; with a held turn at cover<=1: 130 (48% of all games), mean 13.7 such turns in them; with a held turn and her within 500 of a barracks: 124
+    held stretches: 544 (2.01/game), mean length 23.0 turns; with a turn at cover<=1: 37%
+      lost races : 2.39 stretches/game, 19% with an exposed turn -> 0.46 exposure openings a game
+      won races  : 2.54 stretches/game, 38% with an exposed turn -> 0.95 exposure openings a game
+      lost deaths: 0.86 stretches/game, 58% with an exposed turn -> 0.50 exposure openings a game
+C. The kill shot: held turns with the enemy queen at <=10 / <=20 HP: 1013 / 2962 turns in 32 / 66 games; results of those games: {'won race': 36, 'won kill': 20, 'lost death': 5, 'lost race': 5}
+   lost games (n=92) by the enemy queen's HP at the end: <=5: 4, <=10: 16, <=20: 28 (deaths among them: 3, 12, 20)
+   of the 28 lost games with her at <=20 at the end: 9 had held turns (in time) with her at <=20: mean 59.8 such turns; her HP at the end in them: [3, 5, 7, 9, 10, 14, 14, 15, 20]
+
+==================== v16
+B1. The enemy queen's cover (her own towers covering her) by phase: share of turns at 0 / 1 / 2 / 3 / 4+
+   t 50- 99: 3% 16% 37% 32% 12% | mean 2.36 | her towers 3.32
+   t100-149: 5% 15% 30% 30% 20% | mean 2.51 | her towers 4.01
+   t150-199: 4% 12% 26% 30% 28% | mean 2.82 | her towers 4.63
+   t200-249: 5% 10% 22% 29% 34% | mean 2.96 | her towers 5.10
+   from t50, lost races  : cover<=1 on 9.9% of turns, 0 on 1.6%; mean 3.01
+   from t50, won races   : cover<=1 on 15.2% of turns, 0 on 2.8%; mean 2.70
+   from t50, lost deaths : cover<=1 on 31.3% of turns, 0 on 10.5%; mean 1.98
+   from t50, rated 22+   : cover<=1 on 19.8% of turns, 0 on 4.1%; mean 2.41
+   from t50, rated <20   : cover<=1 on 20.3% of turns, 0 on 5.4%; mean 2.72
+B2. persistence over 11 turns (from t50): P(cover<=1 at t+11 | <=1 at t) = 0.51 (n=6917); P(<=1 at t+11 | >=3 at t) = 0.06; P(<=2 | <=1) = 0.84; base rate <=1: 0.17
+B2. persistence over 16 turns (from t50): P(cover<=1 at t+16 | <=1 at t) = 0.45 (n=6608); P(<=1 at t+16 | >=3 at t) = 0.08; P(<=2 | <=1) = 0.79; base rate <=1: 0.17
+B3. our releases from t50: damage by her cover at the release: <=1: n=221 dmg 6.47 (5.32..7.68); >=2: n=966 dmg 2.15 (1.91..2.43)
+    of the releases at cover<=1, she is at <=1 at the arrival in 44%; damage then 8.88, else 4.54
+    within a game (games with both kinds, n=108): damage at cover<=1 less at cover>=2: 2.59 (1.29..3.94)
+    lost races: at cover<=1 n=34 (11%) dmg 1.56; at >=2 n=263 dmg 1.17; by dist<800: low 1.50 (n=8) high 1.82 (n=93)
+    won races : at cover<=1 n=94 (16%) dmg 5.84; at >=2 n=505 dmg 2.12; by dist<800: low 9.21 (n=38) high 4.11 (n=138)
+B4. held turns (two barracks idle, gold 80-159) from t50: 11220 (41.6/game); the enemy queen at cover<=1 on 15.4% of them (0: 4.1%); nearest barracks 670 away (median)
+    games with held turns: 185; with a held turn at cover<=1: 116 (43% of all games), mean 14.9 such turns in them; with a held turn and her within 500 of a barracks: 119
+    held stretches: 489 (1.81/game), mean length 22.9 turns; with a turn at cover<=1: 36%
+      lost races : 2.65 stretches/game, 22% with an exposed turn -> 0.58 exposure openings a game
+      won races  : 2.36 stretches/game, 36% with an exposed turn -> 0.86 exposure openings a game
+      lost deaths: 0.48 stretches/game, 72% with an exposed turn -> 0.35 exposure openings a game
+C. The kill shot: held turns with the enemy queen at <=10 / <=20 HP: 860 / 2299 turns in 28 / 58 games; results of those games: {'won race': 28, 'won kill': 22, 'lost death': 5, 'lost race': 3}
+   lost games (n=109) by the enemy queen's HP at the end: <=5: 7, <=10: 11, <=20: 28 (deaths among them: 7, 11, 24)
+   of the 28 lost games with her at <=20 at the end: 6 had held turns (in time) with her at <=20: mean 42.8 such turns; her HP at the end in them: [2, 2, 10, 13, 13, 18]
+

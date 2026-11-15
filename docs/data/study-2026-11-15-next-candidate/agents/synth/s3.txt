@@ -1,0 +1,10 @@
+static cap 500                                             0-49 -1.20 +- 0.26 | 0-99 -1.34 +- 0.32 | onto v17 (additive, floored) -0.96 +- 0.23 | applied in 100%
+static cap 400                                             0-49 -1.46 +- 0.29 | 0-99 -1.64 +- 0.35 | onto v17 (additive, floored) -1.18 +- 0.26 | applied in 100%
+cap 500 only where contact <= 27                           0-49 -1.17 +- 0.23 | 0-99 -1.26 +- 0.28 | onto v17 (additive, floored) -0.99 +- 0.21 | applied in 66%
+cap 400 only where contact <= 27                           0-49 -1.49 +- 0.26 | 0-99 -1.63 +- 0.31 | onto v17 (additive, floored) -1.26 +- 0.24 | applied in 66%
+cap 400 where contact <= 24, 500 at 25-27, none later      0-49 -1.48 +- 0.26 | 0-99 -1.62 +- 0.29 | onto v17 (additive, floored) -1.25 +- 0.23 | applied in 66%
+cap 300 <22, 400 at 22-24, 500 at 25-27, none later        0-49 -1.61 +- 0.27 | 0-99 -1.67 +- 0.31 | onto v17 (additive, floored) -1.36 +- 0.24 | applied in 66%
+cap 400 where contact <= 24, 600 at 25-27, none later      0-49 -1.32 +- 0.25 | 0-99 -1.38 +- 0.29 | onto v17 (additive, floored) -1.12 +- 0.23 | applied in 66%
+same as line 5 but edges one turn early (23 / 26)          0-49 -1.35 +- 0.24 | 0-99 -1.46 +- 0.28 | onto v17 (additive, floored) -1.16 +- 0.22 | applied in 56%
+same as line 5 but edges one turn late (25 / 28)           0-49 -1.57 +- 0.28 | 0-99 -1.73 +- 0.32 | onto v17 (additive, floored) -1.31 +- 0.25 | applied in 73%
+share of scripts by control contact turn: <22 14%, 22-24 23%, 25-27 30%, 28+ 32%, none 1%

@@ -1,0 +1,109 @@
+### current?WAVE_TOWER_HP=500 (set 1)
+direct vs v17: S = 0.5395 (95 % CI 0.5120..0.5670, SD 0.314)
+direct vs v17: changed maps 462 of 500 (92.4 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+vs rival1: delta     0.0235 (95 % CI -0.0097..0.0567, SD 0.379)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0}
+vs field: delta     0.0040 (95 % CI -0.0015..0.0095, SD 0.063)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+### current?WAVE_TOWER_HP=400 (set 1)
+direct vs v17: S = 0.5555 (95 % CI 0.5253..0.5857, SD 0.345)
+direct vs v17: changed maps 470 of 500 (94.0 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 3, 'extraLines': 0}
+vs rival1: delta     0.0215 (95 % CI -0.0117..0.0547, SD 0.378)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 12, 'extraLines': 0}
+vs field: delta     0.0060 (95 % CI -0.0002..0.0122, SD 0.071)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400 (set 1)
+direct vs v17: S = 0.5855 (95 % CI 0.5599..0.6111, SD 0.292)
+direct vs v17: changed maps 380 of 500 (76.0 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 1, 'extraLines': 0}
+vs rival1: delta     0.0190 (95 % CI -0.0092..0.0472, SD 0.322)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 8, 'extraLines': 0}
+vs field: delta     0.0060 (95 % CI -0.0002..0.0122, SD 0.071)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=300 (set 1)
+direct vs v17: S = 0.5735 (95 % CI 0.5477..0.5993, SD 0.295)
+direct vs v17: changed maps 384 of 500 (76.8 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+vs rival1: delta     0.0175 (95 % CI -0.0111..0.0461, SD 0.326)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 13, 'extraLines': 0}
+vs field: delta     0.0020 (95 % CI -0.0053..0.0093, SD 0.084)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+### current?WAVE_LEAD=1,WAVE_TOWER_HP=400 (set 1)
+direct vs v17: S = 0.5820 (95 % CI 0.5573..0.6067, SD 0.281)
+direct vs v17: changed maps 319 of 500 (63.8 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 5, 'extraLines': 0}
+vs rival1: delta     0.0135 (95 % CI -0.0099..0.0369, SD 0.267)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 16, 'extraLines': 0}
+vs field: delta     0.0060 (95 % CI -0.0002..0.0122, SD 0.071)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0}
+### current?WAVE_LEAD=3,WAVE_TOWER_HP=400 (set 1)
+direct vs v17: S = 0.5640 (95 % CI 0.5353..0.5927, SD 0.327)
+direct vs v17: changed maps 425 of 500 (85.0 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0}
+vs rival1: delta     0.0270 (95 % CI -0.0023..0.0563, SD 0.335)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 21, 'extraLines': 0}
+vs field: delta     0.0060 (95 % CI -0.0002..0.0122, SD 0.071)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 3, 'extraLines': 0}
+### current?MINE_WAIT=30 (set 1)
+direct vs v17: S = 0.5200 (95 % CI 0.5084..0.5316, SD 0.133)
+direct vs v17: changed maps 51 of 500 (10.2 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+vs rival1: delta     0.0070 (95 % CI -0.0066..0.0206, SD 0.156)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 10, 'extraLines': 0}
+vs field: delta     0.0040 (95 % CI -0.0008..0.0088, SD 0.055)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30 (set 1)
+direct vs v17: S = 0.5930 (95 % CI 0.5662..0.6198, SD 0.306)
+direct vs v17: changed maps 403 of 500 (80.6 %)
+direct vs v17: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+vs rival1: delta     0.0270 (95 % CI -0.0037..0.0577, SD 0.350)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+vs field: delta     0.0090 (95 % CI 0.0020..0.0160, SD 0.080)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400 (set 1)
+vs rival: delta     -0.0040 (95 % CI -0.0218..0.0138, SD 0.203)
+vs rival: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 9, 'extraLines': 0}
+### current?WAVE_LEAD=3,WAVE_TOWER_HP=400 (set 1)
+vs rival: delta     -0.0045 (95 % CI -0.0230..0.0140, SD 0.211)
+vs rival: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30 (set 1)
+vs rival: delta     -0.0090 (95 % CI -0.0288..0.0108, SD 0.226)
+vs rival: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400 (set 1)
+vs boss: delta     0.0000 (95 % CI 0.0000..0.0000, SD 0.000)
+vs boss: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+### current?WAVE_LEAD=3,WAVE_TOWER_HP=400 (set 1)
+vs boss: delta     0.0000 (95 % CI 0.0000..0.0000, SD 0.000)
+vs boss: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30 (set 1)
+vs boss: delta     0.0000 (95 % CI 0.0000..0.0000, SD 0.000)
+vs boss: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400 (set 2)
+vs rival1: delta     0.0300 (95 % CI 0.0038..0.0562, SD 0.299)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 13, 'extraLines': 0}
+### current?WAVE_LEAD=3,WAVE_TOWER_HP=400 (set 2)
+vs rival1: delta     0.0305 (95 % CI 0.0025..0.0585, SD 0.320)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 10, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30 (set 2)
+vs rival1: delta     0.0430 (95 % CI 0.0145..0.0715, SD 0.325)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 13, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400 (set 3)
+vs rival1: delta     0.0220 (95 % CI -0.0046..0.0486, SD 0.303)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 8, 'extraLines': 0}
+### current?WAVE_LEAD=3,WAVE_TOWER_HP=400 (set 3)
+vs rival1: delta     0.0315 (95 % CI 0.0014..0.0616, SD 0.343)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30 (set 3)
+vs rival1: delta     0.0220 (95 % CI -0.0064..0.0504, SD 0.324)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400 (set 4)
+vs rival1: delta     0.0120 (95 % CI -0.0136..0.0376, SD 0.292)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+### current?WAVE_LEAD=3,WAVE_TOWER_HP=400 (set 4)
+vs rival1: delta     0.0180 (95 % CI -0.0112..0.0472, SD 0.333)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 11, 'extraLines': 0}
+### current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30 (set 4)
+vs rival1: delta     0.0235 (95 % CI -0.0042..0.0512, SD 0.316)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 5, 'extraLines': 0}

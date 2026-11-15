@@ -1,0 +1,11 @@
+v17 doubles n=437: total 4.19; forward-alone window ending 1/2/3 turns before lagmin(back): 2.51 / 2.14 / 1.76; damage before the forward group can hit (older knights) 0.29; previous release median 40 turns before (under 30: 18%)
+   lost races n=103 total 1.38 pre1 1.09 pre2 1.02 pre3 0.90 early 0.05
+   won races  n=281 total 4.02 pre1 2.48 pre2 2.12 pre3 1.75 early 0.28
+   low-model gain per game (2*pre - total, summed over a game's doubles; all 270 games): window -1: 1.33 (0.56..2.08); window -3: -1.11 (-1.97..-0.30)
+v16 doubles n=395: total 4.45; forward-alone window ending 1/2/3 turns before lagmin(back): 2.51 / 2.12 / 1.70; damage before the forward group can hit (older knights) 0.28; previous release median 40 turns before (under 30: 19%)
+   lost races n=127 total 1.65 pre1 1.35 pre2 1.20 pre3 1.03 early 0.10
+   won races  n=205 total 4.53 pre1 2.43 pre2 2.05 pre3 1.64 early 0.29
+   low-model gain per game (2*pre - total, summed over a game's doubles; all 270 games): window -1: 0.85 (0.11..1.56); window -3: -1.54 (-2.49..-0.67)
+v17 second knight barracks: n=205 of 270 games; built at turn median 94; fwd mean 0.453, below 0.30 in 2%, 0.30-0.45 48%, 0.45+ 50%; first barracks fwd 0.225; enemy queen dist at build: second 712, first 1247
+   our knight barracks lost: 40 (0.15/game), causes {'queen': 40}
+   games with a second barracks by result: {'won race': 110, 'lost race': 48, 'won kill': 28, 'lost death': 18, 'tie-lost': 1} (of {'won race': 132, 'lost race': 55, 'won kill': 45, 'lost death': 36, 'removed': 1, 'tie-lost': 1})

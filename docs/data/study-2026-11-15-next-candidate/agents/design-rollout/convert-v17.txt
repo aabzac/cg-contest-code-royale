@@ -1,0 +1,35 @@
+=== current?TOWER_HP=500 less v17 (1368 scripts)
+  converted: 1 tower -> 2+ at the first contact  n  188 (13.7 %)  control kd0-49  9.02  arm less control: 0-49 -3.97 +- 0.78   50-99 +0.14 +- 0.49   100-249 (ctx) +0.56 +- 1.45   contribution to the mean -0.55  diverged<50 21 %
+  not converted: 1 tower in both                 n  328 (24.0 %)  control kd0-49 11.20  arm less control: 0-49 -1.75 +- 0.44   50-99 +0.61 +- 0.36   100-249 (ctx) +1.35 +- 1.07   contribution to the mean -0.42  diverged<50 13 %
+  2+ towers in both                              n  787 (57.5 %)  control kd0-49  4.23  arm less control: 0-49 -0.02 +- 0.29   50-99 +0.41 +- 0.30   100-249 (ctx) +0.86 +- 0.81   contribution to the mean -0.01  diverged<50 19 %
+  lost: 2+ towers -> 1                           n    3 ( 0.2 %)  control kd0-49 10.33  arm less control: 0-49 +14.33 +- 12.62   50-99 +3.00 +- 4.08   100-249 (ctx) -1.00 +- 1.96   contribution to the mean +0.03  diverged<50 33 %
+  control: no contact before 50                  n   62 ( 4.5 %)  control kd0-49  0.00  arm less control: 0-49 +0.00 +- 0.00   50-99 +0.82 +- 1.14   100-249 (ctx) -0.13 +- 2.58   contribution to the mean +0.00  diverged<50 3 %
+  all: -0.94 +- 0.24
+=== current?TOWER_HP=600 less v17 (1368 scripts)
+  converted: 1 tower -> 2+ at the first contact  n   95 ( 6.9 %)  control kd0-49  8.52  arm less control: 0-49 -1.80 +- 1.04   50-99 -0.04 +- 0.93   100-249 (ctx) -0.65 +- 1.94   contribution to the mean -0.12  diverged<50 18 %
+  not converted: 1 tower in both                 n  421 (30.8 %)  control kd0-49 10.83  arm less control: 0-49 -1.27 +- 0.33   50-99 +0.38 +- 0.29   100-249 (ctx) +0.01 +- 0.84   contribution to the mean -0.39  diverged<50 15 %
+  2+ towers in both                              n  786 (57.5 %)  control kd0-49  4.26  arm less control: 0-49 -0.01 +- 0.25   50-99 +0.40 +- 0.28   100-249 (ctx) +0.12 +- 0.70   contribution to the mean -0.01  diverged<50 17 %
+  lost: 2+ towers -> 1                           n    4 ( 0.3 %)  control kd0-49  3.25  arm less control: 0-49 +11.50 +- 6.53   50-99 -0.25 +- 0.49   100-249 (ctx) +5.50 +- 12.20   contribution to the mean +0.03  diverged<50 25 %
+  control: no contact before 50                  n   62 ( 4.5 %)  control kd0-49  0.00  arm less control: 0-49 +0.00 +- 0.00   50-99 +0.74 +- 1.26   100-249 (ctx) +1.19 +- 3.11   contribution to the mean +0.00  diverged<50 3 %
+  all: -0.49 +- 0.20
+=== current?INCOME_TARGET=2 less v17 (1368 scripts)
+  converted: 1 tower -> 2+ at the first contact  n   90 ( 6.6 %)  control kd0-49 11.63  arm less control: 0-49 -9.80 +- 1.61   50-99 -0.82 +- 0.72   100-249 (ctx) -1.84 +- 2.92   contribution to the mean -0.64  diverged<50 43 %
+  not converted: 1 tower in both                 n  426 (31.1 %)  control kd0-49 10.14  arm less control: 0-49 -0.68 +- 0.30   50-99 -0.03 +- 0.06   100-249 (ctx) -0.06 +- 0.14   contribution to the mean -0.21  diverged<50 11 %
+  2+ towers in both                              n  790 (57.7 %)  control kd0-49  4.25  arm less control: 0-49 -0.05 +- 0.07   50-99 -0.01 +- 0.06   100-249 (ctx) -0.23 +- 0.24   contribution to the mean -0.03  diverged<50 9 %
+  control: no contact before 50                  n   62 ( 4.5 %)  control kd0-49  0.00  arm less control: 0-49 +0.00 +- 0.00   50-99 -0.56 +- 1.02   100-249 (ctx) -0.19 +- 0.68   contribution to the mean +0.00  diverged<50 3 %
+  all: -0.89 +- 0.19
+=== current?KITE_SIM_TOP=24 less v17 (1368 scripts)
+  not converted: 1 tower in both                 n  516 (37.7 %)  control kd0-49 10.40  arm less control: 0-49 -0.59 +- 0.24   50-99 +0.22 +- 0.28   100-249 (ctx) -0.02 +- 0.83   contribution to the mean -0.22  diverged<50 9 %
+  2+ towers in both                              n  790 (57.7 %)  control kd0-49  4.25  arm less control: 0-49 -0.58 +- 0.20   50-99 +0.16 +- 0.23   100-249 (ctx) -0.65 +- 0.71   contribution to the mean -0.33  diverged<50 8 %
+  control: no contact before 50                  n   62 ( 4.5 %)  control kd0-49  0.00  arm less control: 0-49 +0.00 +- 0.00   50-99 -0.52 +- 0.59   100-249 (ctx) +0.74 +- 1.15   contribution to the mean +0.00  diverged<50 2 %
+  all: -0.55 +- 0.15
+=== current?KITE_SIM_TOP=16 less v17 (1368 scripts)
+  not converted: 1 tower in both                 n  516 (37.7 %)  control kd0-49 10.40  arm less control: 0-49 -0.46 +- 0.23   50-99 +0.23 +- 0.29   100-249 (ctx) -0.03 +- 0.76   contribution to the mean -0.17  diverged<50 9 %
+  2+ towers in both                              n  790 (57.7 %)  control kd0-49  4.25  arm less control: 0-49 -0.42 +- 0.18   50-99 -0.02 +- 0.21   100-249 (ctx) -0.58 +- 0.71   contribution to the mean -0.24  diverged<50 8 %
+  control: no contact before 50                  n   62 ( 4.5 %)  control kd0-49  0.00  arm less control: 0-49 +0.00 +- 0.00   50-99 -0.48 +- 0.64   100-249 (ctx) +0.76 +- 1.23   contribution to the mean +0.00  diverged<50 2 %
+  all: -0.42 +- 0.14
+=== current?THREAT_TOWERS_NEAR=1 less v17 (1368 scripts)
+  not converted: 1 tower in both                 n  516 (37.7 %)  control kd0-49 10.40  arm less control: 0-49 +0.04 +- 0.64   50-99 +1.87 +- 0.55   100-249 (ctx) -0.37 +- 0.82   contribution to the mean +0.01  diverged<50 12 %
+  2+ towers in both                              n  790 (57.7 %)  control kd0-49  4.25  arm less control: 0-49 +0.05 +- 0.16   50-99 -0.02 +- 0.12   100-249 (ctx) -0.44 +- 0.48   contribution to the mean +0.03  diverged<50 7 %
+  control: no contact before 50                  n   62 ( 4.5 %)  control kd0-49  0.00  arm less control: 0-49 +0.00 +- 0.00   50-99 +0.00 +- 0.00   100-249 (ctx) -0.08 +- 0.18   contribution to the mean +0.00  diverged<50 2 %
+  all: +0.04 +- 0.26

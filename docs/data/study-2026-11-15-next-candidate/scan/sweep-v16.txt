@@ -1,0 +1,40 @@
+### v16?WAVE_TOWER_HP=500 (control v16)
+direct: S = 0.5665 (95 % CI 0.5373..0.5957, SD 0.333)
+direct: changed maps 459 of 500 (91.8 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6353, 6750, 7147, 7544, 7941]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: delta     0.0160 (95 % CI -0.0174..0.0494, SD 0.381)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     -0.0040 (95 % CI -0.0123..0.0043, SD 0.095)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs field: gate delta >= -0.01   pass
+### v16?WAVE_TOWER_HP=400 (control v16)
+direct: S = 0.5585 (95 % CI 0.5289..0.5881, SD 0.338)
+direct: changed maps 466 of 500 (93.2 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6750, 7147, 7544, 7941, 8338]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: delta     0.0130 (95 % CI -0.0209..0.0469, SD 0.387)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     0.0045 (95 % CI -0.0032..0.0122, SD 0.087)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 1, 'extraLines': 0} [133790]
+vs field: gate delta >= -0.01   pass
+### v16?INCOME_TARGET=2 (control v16)
+direct: S = 0.5210 (95 % CI 0.5072..0.5348, SD 0.157)
+direct: changed maps 97 of 500 (19.4 %) [1589, 2780, 3177, 3574, 5956, 8735, 9132, 10720, 13102, 13499, 14690, 19851, 21439, 22233, 23424, 24615, 25806, 29776, 30173, 31761]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0} [56772, 80195]
+vs rival1: delta     0.0085 (95 % CI -0.0092..0.0262, SD 0.202)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0} [2383, 2780]
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     0.0020 (95 % CI -0.0028..0.0068, SD 0.055)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs field: gate delta >= -0.01   pass
+### v16?INCOME_TARGET=2,WAVE_TOWER_HP=500 (control v16)
+direct: S = 0.5835 (95 % CI 0.5531..0.6139, SD 0.347)
+direct: changed maps 489 of 500 (97.8 %) [1, 398, 795, 1192, 1589, 1986, 2383, 2780, 3177, 3574, 3971, 4368, 4765, 5162, 5559, 5956, 6353, 6750, 7147, 7544]
+direct: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: delta     0.0235 (95 % CI -0.0123..0.0593, SD 0.409)
+vs rival1: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs rival1: gate delta >= -0.01   pass
+vs field: delta     -0.0010 (95 % CI -0.0096..0.0076, SD 0.098)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0} [2780, 36525]
+vs field: gate delta >= -0.01   pass

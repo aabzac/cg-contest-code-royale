@@ -1,0 +1,84 @@
+== v17: HP lost to knights by 5-turn window (mean a game), us | them
+  t15-19: us 0.04 HP, contact turns 0.05, HP/contact turn 0.92, T 0.90, cov on contact turns 0.69 | them 0.06 HP, contact 0.15, T 0.64
+  t20-24: us 0.81 HP, contact turns 1.01, HP/contact turn 0.80, T 1.18, cov on contact turns 1.34 | them 1.76 HP, contact 2.10, T 1.12
+  t25-29: us 1.61 HP, contact turns 2.64, HP/contact turn 0.61, T 1.85, cov on contact turns 1.81 | them 4.99 HP, contact 3.78, T 1.69
+  t30-34: us 1.54 HP, contact turns 2.78, HP/contact turn 0.55, T 2.07, cov on contact turns 1.84 | them 4.15 HP, contact 2.98, T 2.13
+  t35-39: us 1.56 HP, contact turns 2.70, HP/contact turn 0.58, T 2.21, cov on contact turns 1.86 | them 2.77 HP, contact 2.52, T 2.47
+  t40-44: us 0.90 HP, contact turns 1.54, HP/contact turn 0.58, T 2.36, cov on contact turns 1.92 | them 0.65 HP, contact 0.97, T 2.66
+  t45-49: us 0.64 HP, contact turns 1.37, HP/contact turn 0.46, T 2.61, cov on contact turns 1.96 | them 0.46 HP, contact 0.83, T 2.79
+  t50-54: us 0.29 HP, contact turns 1.04, HP/contact turn 0.28, T 2.84, cov on contact turns 2.29 | them 0.52 HP, contact 1.08, T 2.91
+  t55-59: us 0.15 HP, contact turns 0.91, HP/contact turn 0.16, T 3.08, cov on contact turns 2.45 | them 0.55 HP, contact 0.92, T 3.04
+  t60-64: us 0.16 HP, contact turns 1.14, HP/contact turn 0.14, T 3.28, cov on contact turns 2.70 | them 0.54 HP, contact 1.11, T 3.15
+  t65-69: us 0.11 HP, contact turns 1.14, HP/contact turn 0.10, T 3.44, cov on contact turns 2.81 | them 0.71 HP, contact 1.02, T 3.24
+  t70-74: us 0.16 HP, contact turns 1.17, HP/contact turn 0.14, T 3.58, cov on contact turns 2.91 | them 0.44 HP, contact 1.04, T 3.28
+  t75-79: us 0.19 HP, contact turns 1.12, HP/contact turn 0.17, T 3.67, cov on contact turns 2.77 | them 0.59 HP, contact 1.05, T 3.34
+  t80-84: us 0.20 HP, contact turns 1.03, HP/contact turn 0.19, T 3.75, cov on contact turns 2.93 | them 0.36 HP, contact 0.62, T 3.39
+  t85-89: us 0.17 HP, contact turns 0.97, HP/contact turn 0.17, T 3.82, cov on contact turns 3.06 | them 0.36 HP, contact 0.54, T 3.46
+  t90-94: us 0.14 HP, contact turns 0.99, HP/contact turn 0.14, T 3.88, cov on contact turns 3.00 | them 0.64 HP, contact 0.91, T 3.53
+  t95-99: us 0.22 HP, contact turns 1.00, HP/contact turn 0.22, T 3.95, cov on contact turns 2.84 | them 0.63 HP, contact 0.81, T 3.62
+
+== the opponents' knight releases against us, by index (waves.csv; damage = our queen's HP lost on contact turns within 35 turns of the release, windows overlap)
+| release # | games with it <t75 | turn (median) | barracks | distance | our towers then | our tower HP then | damage within 35 turns | contact turns |
+| 1 | 262 | 13 | 1.00 | 1021 | 0.65 | 337 | 7.68 +- 0.53 | 13.0 |
+| 2 | 259 | 22 | 1.00 | 966 | 1.56 | 940 | 6.74 +- 0.56 | 13.6 |
+| 3 | 234 | 38 | 1.01 | 973 | 2.54 | 1527 | 4.18 +- 0.52 | 11.6 |
+| 4 | 173 | 52 | 1.01 | 975 | 2.82 | 1735 | 2.48 +- 0.42 | 10.7 |
+| 5 | 105 | 63 | 1.03 | 971 | 2.84 | 1750 | 1.98 +- 0.45 | 10.6 |
+| 6 | 43 | 68 | 1.02 | 989 | 2.86 | 1772 | 2.58 +- 0.72 | 10.3 |
+  knights per release (4 x barracks): [(1, 768), (2, 2)]
+  gap between releases 1->2: 11.20 +- 0.81 ; 2->3: 22.71 +- 1.45
+
+== our contact episodes by index (start < t75): start turn, length, HP, towers at the start, cover, the activity the turn before
+| episode # | games with it <t50 | <t75 | start (median) | length | HP | HP/turn | towers at start | cover at start | knights within 500 | their HP sum | prev act: topup/walk/kite-or-move/build |
+| 1 | 255 | 260 | 26 | 8.8 | 6.81 +- 0.54 | 0.77 | 1.65 | 1.65 | 3.65 | 54 | 145/83/8/24 |
+| 2 | 185 | 248 | 41 | 4.4 | 1.06 +- 0.18 | 0.24 | 2.49 | 2.25 | 3.30 | 44 | 193/41/10/4 |
+| 3 | 74 | 202 | 54 | 3.5 | 0.33 +- 0.08 | 0.09 | 2.85 | 2.63 | 3.07 | 42 | 148/41/13/0 |
+| 4 | 19 | 131 | 61 | 3.5 | 0.45 +- 0.11 | 0.13 | 3.07 | 2.83 | 2.91 | 39 | 87/36/5/3 |
+| 5 | 2 | 67 | 66 | 3.1 | 0.34 +- 0.11 | 0.11 | 3.04 | 2.82 | 3.04 | 40 | 56/8/2/1 |
+| 6 | 1 | 28 | 69 | 3.0 | 0.36 +- 0.29 | 0.12 | 2.68 | 2.61 | 2.71 | 37 | 18/8/2/0 |
+
+== HP by turns since the first contact (games with c1 < 50): mean HP a game in each window, by towers at c1
+  all (n 255): 0-4: 2.16 HP (4.6 contact turns, T 1.80); 5-9: 2.50 HP (3.4 contact turns, T 2.06); 10-14: 1.91 HP (2.5 contact turns, T 2.18); 15-19: 0.82 HP (1.6 contact turns, T 2.32); 20-29: 0.57 HP (2.2 contact turns, T 2.69); 30-49: 0.51 HP (4.4 contact turns, T 3.34)
+  1 tower at c1 (n 103): 0-4: 4.48 HP (5.0 contact turns, T 1.47); 5-9: 3.90 HP (3.4 contact turns, T 2.01); 10-14: 1.99 HP (2.3 contact turns, T 2.16); 15-19: 0.59 HP (1.5 contact turns, T 2.30); 20-29: 0.74 HP (2.3 contact turns, T 2.69); 30-49: 0.45 HP (4.3 contact turns, T 3.35)
+  2 towers at c1 (n 144): 0-4: 0.49 HP (4.4 contact turns, T 2.00); 5-9: 1.51 HP (3.4 contact turns, T 2.04); 10-14: 1.92 HP (2.7 contact turns, T 2.14); 15-19: 1.01 HP (1.7 contact turns, T 2.29); 20-29: 0.49 HP (2.1 contact turns, T 2.64); 30-49: 0.58 HP (4.5 contact turns, T 3.29)
+
+== kd 0-49 split by the turn the second release's knights arrive (eRel2 + c1 - eRel1 as the travel time)
+  second wave's arrival turn (estimate): 38.99 +- 0.92
+  HP before the second wave arrives: 2.97 +- 0.27 ; from its arrival to t49: 4.12 +- 0.40 ; from its arrival to t74: 4.98 +- 0.49
+  1 tower at c1 (n 103): before the 2nd wave 6.61, after 4.76
+  2 towers at c1 (n 144): before the 2nd wave 0.58, after 4.32
+  by the gap between their 1st and 2nd release:
+    gap 0-5: n 136, kd0-49 8.08 +- 0.79, before2 1.15, after2 6.93, kd50-74 1.39, won 68 %, rating 20.27, T at c1 2.01
+    gap 6-8: n 32, kd0-49 6.47 +- 1.30, before2 3.00, after2 3.47, kd50-74 0.41, won 66 %, rating 20.17, T at c1 1.59
+    gap 9-11: n 21, kd0-49 7.43 +- 1.78, before2 5.90, after2 1.52, kd50-74 0.29, won 67 %, rating 20.84, T at c1 1.43
+    gap 12-15: n 21, kd0-49 3.71 +- 0.94, before2 3.43, after2 0.29, kd50-74 0.05, won 52 %, rating 20.88, T at c1 1.52
+    gap 16-98: n 53, kd0-49 7.06 +- 0.78, before2 6.64, after2 0.42, kd50-74 0.47, won 62 %, rating 20.71, T at c1 1.23
+
+== what our queen's turns go to (share of turns in the window)
+  t10-14: topup 25 %, walk>newTower 41 %, buildTower 15 %, upgrade 2 %, move 8 %, buildBarracks 5 %, walk>barracks 2 %
+  t15-19: topup 76 %, walk>newTower 15 %, buildTower 5 %, move 4 %
+  t20-24: topup 27 %, kite 6 %, walk>newTower 46 %, buildTower 13 %, move 8 %
+  t25-29: topup 36 %, kite 40 %, walk>newTower 12 %, buildTower 7 %, walk>ownTower 1 %, move 3 %
+  t30-34: topup 37 %, kite 41 %, walk>newTower 8 %, buildTower 3 %, walk>ownTower 6 %, move 6 %
+  t35-39: topup 36 %, kite 39 %, walk>newTower 7 %, buildTower 3 %, walk>ownTower 5 %, walk>newMine 2 %, move 8 %
+  t40-44: topup 36 %, kite 25 %, walk>newTower 15 %, buildTower 4 %, walk>ownTower 3 %, walk>newMine 1 %, move 15 %
+  t45-49: topup 39 %, kite 22 %, walk>newTower 11 %, buildTower 6 %, walk>ownTower 4 %, walk>newMine 1 %, move 15 %, walk>barracks 1 %
+  t50-54: topup 41 %, kite 16 %, walk>newTower 13 %, buildTower 4 %, walk>ownTower 3 %, walk>newMine 2 %, move 17 %, walk>barracks 2 %
+  t55-59: topup 38 %, kite 15 %, walk>newTower 10 %, buildTower 5 %, walk>ownTower 5 %, walk>newMine 1 %, move 18 %, walk>barracks 5 %
+  t60-64: topup 38 %, kite 18 %, walk>newTower 11 %, buildTower 4 %, walk>ownTower 5 %, walk>newMine 1 %, move 16 %, walk>barracks 6 %
+  t65-69: topup 32 %, kite 19 %, walk>newTower 12 %, buildTower 3 %, walk>ownTower 5 %, walk>newMine 1 %, move 18 %, buildBarracks 1 %, walk>barracks 8 %
+  t70-74: topup 34 %, kite 19 %, walk>newTower 9 %, buildTower 3 %, walk>ownTower 5 %, walk>newMine 4 %, move 16 %, buildBarracks 2 %, walk>barracks 7 %
+  top-ups on turns 25-49: 9.08 a game; of a tower at >=700: 1.80; with a knight within 250: 1.67; within 500: 4.62; none within 800: 3.57
+  top-ups on turns 13-24: 6.10 a game; of a tower at >=700: 0.00; at >=600: 0.93; with enemy knights on the board: 2.61
+
+== the third tower (us): built at 50.13 +- 1.21 (them 45.18 +- 1.65)
+  tower3 at t0-32: n 30, kd0-49 5.83 +- 1.39, kd25-34 n/a, kd50-74 0.60 +- 0.29, won 57 %, rating 20.58, c1 32.8, eKn50 8.8, T at c1 2.07
+  tower3 at t33-37: n 35, kd0-49 5.14 +- 1.02, kd25-34 n/a, kd50-74 0.49 +- 0.25, won 77 %, rating 19.81, c1 32.4, eKn50 8.1, T at c1 1.94
+  tower3 at t38-44: n 51, kd0-49 6.67 +- 1.02, kd25-34 n/a, kd50-74 0.61 +- 0.31, won 73 %, rating 20.37, c1 25.0, eKn50 11.5, T at c1 1.57
+  tower3 at t45-54: n 80, kd0-49 5.78 +- 0.68, kd25-34 n/a, kd50-74 0.31 +- 0.09, won 57 %, rating 21.06, c1 25.7, eKn50 11.3, T at c1 1.62
+  tower3 at t55-998: n 74, kd0-49 10.24 +- 1.18, kd25-34 n/a, kd50-74 1.93 +- 0.51, won 69 %, rating 19.67, c1 27.8, eKn50 14.2, T at c1 1.67
+  contact turns t30-49 by towers standing: T=1: 0.06 turns a game, 1.62 HP a turn, T=2: 7.34 turns a game, 0.57 HP a turn, T=3: 0.94 turns a game, 0.36 HP a turn, T=4: 0.05 turns a game, 0.07 HP a turn
+  contact turns t30-49 by cover: cov=1: 1.45 turns a game, 0.77 HP a turn, cov=2: 6.53 turns a game, 0.53 HP a turn, cov=3: 0.39 turns a game, 0.14 HP a turn, cov=4: 0.03 turns a game, 0.14 HP a turn
+  contact turns t50-74 by cover: cov=1: 0.34 turns a game, 0.38 HP a turn, cov=2: 2.21 turns a game, 0.26 HP a turn, cov=3: 1.83 turns a game, 0.06 HP a turn, cov=4: 1.01 turns a game, 0.03 HP a turn
+  contact turns t20-29 by cover: cov=0: 0.00 turns a game, 0.00 HP a turn, cov=1: 1.15 turns a game, 0.98 HP a turn, cov=2: 2.50 turns a game, 0.51 HP a turn
+  contact turns t25-49: 11.04 a game; with a better-covered point within 180: 17 %, within 300: 18 %; a free covered site standing (covFree>0): 100 %, nearest 273 away

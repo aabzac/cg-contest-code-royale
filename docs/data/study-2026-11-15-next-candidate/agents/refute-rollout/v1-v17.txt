@@ -1,0 +1,55 @@
+probe-v17 games 269 contact<50 255 late (t2>=c) 105 = 39.0 % early 150
+  T at contact <=1: 105  T>=2: 150
+  kd0-49 late 11.48 +- 0.82  early 4.73 +- 0.52  diff 6.74 (boot 95% 4.92..8.75)
+  5+ before    n  61 kd49  4.57 +- 0.83  c 30.7  rel1 17.9  reld 934  knights@c 6.8  won 82%
+  3-4 before   n  46 kd49  4.83 +- 0.97  c 27.0  rel1 14.5  reld 958  knights@c 6.5  won 67%
+  1-2 before   n  43 kd49  4.86 +- 0.96  c 25.3  rel1 12.4  reld 1024  knights@c 5.4  won 65%
+  on contact   n  26 kd49 10.69 +- 1.67  c 24.0  rel1 11.6  reld 1043  knights@c 5.9  won 54%
+  1 after      n  25 kd49 10.84 +- 1.62  c 23.7  rel1 11.5  reld 1042  knights@c 5.4  won 68%
+  2 after      n  23 kd49  9.83 +- 1.38  c 23.2  rel1 10.2  reld 1084  knights@c 5.2  won 35%
+  3-4 after    n  26 kd49 12.23 +- 1.43  c 21.0  rel1 7.0  reld 1208  knights@c 4.6  won 50%
+  5+ after     n   5 kd49 22.40 +- 6.92  c 24.0  rel1 11.8  reld 1119  knights@c 6.4  won 80%
+
+== confound: the same split inside strata of the first contact turn
+  contact  0-20: late n  16 kd49  9.81 +- 1.33 | early n   0 kd49   nan +- 0.00
+  contact 21-22: late n  27 kd49  9.11 +- 1.32 | early n   3 kd49  1.00 +- 0.58
+  contact 23-24: late n  37 kd49 11.62 +- 1.24 | early n  20 kd49  3.75 +- 1.20
+  contact 25-26: late n  14 kd49 13.79 +- 2.09 | early n  26 kd49  4.31 +- 1.16
+  contact 27-29: late n   9 kd49 15.89 +- 5.68 | early n  64 kd49  5.86 +- 0.90
+  contact 30-49: late n   2 kd49 18.00 +- 3.00 | early n  37 kd49  3.92 +- 0.99
+== confound: inside strata of the enemy knights on the board at the contact
+  knights 0-4: late n  69 kd49 10.58 +- 1.04 | early n  47 kd49  7.06 +- 1.13
+  knights 5-8: late n  36 kd49 13.19 +- 1.28 | early n 101 kd49  3.74 +- 0.54
+  knights 9-99: late n   0 kd49   nan +- 0.00 | early n   2 kd49  0.00 +- 0.00
+== confound: by the enemy's first release distance
+  release dist    0- 899: late n  25 kd49 16.68 +- 2.18 | early n  62 kd49  8.77 +- 0.96
+  release dist  900-1099: late n  29 kd49 11.62 +- 1.28 | early n  40 kd49  3.55 +- 0.65
+  release dist 1100-1299: late n  25 kd49 11.44 +- 1.45 | early n  37 kd49  0.65 +- 0.23
+  release dist 1300-9999: late n  26 kd49  6.35 +- 0.94 | early n  11 kd49  0.00 +- 0.00
+
+== OLS kd0-49 ~ late + covariates (HC1 SE), n 255
+  const           +27.975 +- 5.559
+  late             +6.889 +- 1.385
+  contact turn     -0.332 +- 0.138
+  knights@c        +0.216 +- 0.218
+  t1               +0.339 +- 0.254
+  opp rating       -0.149 +- 0.127
+  release dist     -0.017 +- 0.002
+== logit win ~ late + opp rating + contact turn + knights@c, n 255
+  const            +0.681 +- 0.141 (per unit)
+  late             -0.848 +- 0.352 (per unit)
+  opp rating       -0.204 +- 0.056 (per unit)
+  contact turn     +0.003 +- 0.046 (per unit)
+  knights@c        +0.015 +- 0.078 (per unit)
+  wins late 56 of 105 (53.3 %), early 109 of 150 (72.7 %)
+
+== the first tower when she leaves (late games): top-ups {0: 3, 1: 1, 2: 4, 3: 3, 4: 2, 5: 6, 6: 86, 7: 0}
+   hp at leave (nearTHp on the leave turn), by top-ups: {1: 292.0, 2: 388.0, 3: 484.0, 4: 580.0, 5: 676.0, 6: 772.0}
+   contact turn less leave turn: {-5: 0, -4: 1, -3: 0, -2: 0, -1: 1, 0: 22, 1: 14, 2: 21, 3: 26, 4: 7, 5: 7, 6: 1, 7: 3, 8: 0, 9: 1, 10: 0, 11: 0, 12: 0, 13: 1, 14: 0}
+== convertible late games by arithmetic: skip k = t2 - c + LEAD top-ups, KEEP top-ups left (HP after KEEP top-ups ~ 200 + 96 KEEP: 2 -> 388, 3 -> 484, 4 -> 580)
+  lead 1 keep 2 (floor 300: she tops up while below it):  80 convertible = 29.7 % of 269 games; knights on the board by the earlier leave turn 72
+  lead 1 keep 3 (floor 400: she tops up while below it):  68 convertible = 25.3 % of 269 games; knights on the board by the earlier leave turn 60
+  lead 1 keep 4 (floor 500: she tops up while below it):  50 convertible = 18.6 % of 269 games; knights on the board by the earlier leave turn 47
+  lead 2 keep 2 (floor 300: she tops up while below it):  68 convertible = 25.3 % of 269 games; knights on the board by the earlier leave turn 56
+  lead 2 keep 3 (floor 400: she tops up while below it):  50 convertible = 18.6 % of 269 games; knights on the board by the earlier leave turn 43
+  lead 2 keep 4 (floor 500: she tops up while below it):  26 convertible = 9.7 % of 269 games; knights on the board by the earlier leave turn 24

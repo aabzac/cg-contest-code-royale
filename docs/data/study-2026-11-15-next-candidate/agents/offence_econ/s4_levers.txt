@@ -1,0 +1,84 @@
+==================== v17
+a. Our releases t100-230: one barracks vs two, by the nearest releasing barracks' distance to the enemy queen (exclusive damage)
+   dist    0- 500: 1 barracks n= 13 dmg 10.23 (4.85..17.00) zero 15% covArr 1.54 | 2 barracks n= 91 dmg 8.01 (6.47..9.69) zero 18% covArr 2.70
+   dist  500- 700: 1 barracks n= 27 dmg 6.81 (4.22..9.70) zero 33% covArr 2.37 | 2 barracks n=139 dmg 3.22 (2.38..4.23) zero 45% covArr 3.37
+   dist  700- 900: 1 barracks n= 53 dmg 3.13 (1.87..4.60) zero 53% covArr 2.85 | 2 barracks n= 98 dmg 2.94 (1.94..4.04) zero 53% covArr 3.12
+   dist  900-1100: 1 barracks n= 72 dmg 1.62 (0.86..2.47) zero 74% covArr 2.97 | 2 barracks n= 34 dmg 2.44 (1.15..4.06) zero 62% covArr 2.97
+   dist 1100-1300: 1 barracks n=100 dmg 1.26 (0.78..1.86) zero 67% covArr 2.79 | 2 barracks n=  8 dmg 0.12 (0.00..0.38) zero 88% covArr 2.25
+   dist 1300-3000: 1 barracks n= 71 dmg 0.94 (0.45..1.52) zero 79% covArr 2.92 | 2 barracks n=  1 dmg - zero 100% covArr 3.00
+   their releases t100-230 by distance, one barracks: 0-500 n=43 dmg 2.33; 500-700 n=181 dmg 2.70; 700-900 n=341 dmg 1.69; 900-1100 n=432 dmg 2.77; 1100-1300 n=221 dmg 2.38; 1300-3000 n=118 dmg 3.11
+
+b. End-game per lost race (v needed HP to flip): gold at 249, since when >= 80, the last releases, greedy counterfactual from turn 190 / 215
+  lost needed<=3   n= 17 | 2 barracks at the end 14 | gold249>=80: 10; stranded (80+ held since a turn from which the nearest barracks still hits): 7, median slack 20 turns | games with a too-late release t190+: 3 (gold 24/game), of them 80 gold was there in time: 2
+                         in-time barracks-trainings actual -> greedy: from t150 2.29 -> 2.94 (games with +1 or more: 11, +2 or more: 0); from t190 1.18 -> 1.82 (+1: 11, +2: 0); from t215 0.47 -> 1.12 (+1: 11)
+  lost needed<=5   n= 27 | 2 barracks at the end 22 | gold249>=80: 15; stranded (80+ held since a turn from which the nearest barracks still hits): 12, median slack 20 turns | games with a too-late release t190+: 5 (gold 24/game), of them 80 gold was there in time: 3
+                         in-time barracks-trainings actual -> greedy: from t150 2.74 -> 3.41 (games with +1 or more: 18, +2 or more: 0); from t190 1.22 -> 1.89 (+1: 18, +2: 0); from t215 0.48 -> 1.15 (+1: 18)
+  lost needed<=10  n= 37 | 2 barracks at the end 31 | gold249>=80: 19; stranded (80+ held since a turn from which the nearest barracks still hits): 14, median slack 20 turns | games with a too-late release t190+: 6 (gold 22/game), of them 80 gold was there in time: 4
+                         in-time barracks-trainings actual -> greedy: from t150 2.97 -> 3.57 (games with +1 or more: 22, +2 or more: 0); from t190 1.38 -> 1.97 (+1: 22, +2: 0); from t215 0.57 -> 1.16 (+1: 22)
+  lost all         n= 56 | 2 barracks at the end 46 | gold249>=80: 29; stranded (80+ held since a turn from which the nearest barracks still hits): 20, median slack 19 turns | games with a too-late release t190+: 12 (gold 30/game), of them 80 gold was there in time: 9
+                         in-time barracks-trainings actual -> greedy: from t150 2.95 -> 3.57 (games with +1 or more: 35, +2 or more: 0); from t190 1.38 -> 2.00 (+1: 35, +2: 0); from t215 0.52 -> 1.14 (+1: 35)
+  won |m|<=5       n= 28 | 2 barracks at the end 20 | gold249>=80: 10; stranded (80+ held since a turn from which the nearest barracks still hits): 7, median slack 9 turns | games with a too-late release t190+: 7 (gold 31/game), of them 80 gold was there in time: 3
+                         in-time barracks-trainings actual -> greedy: from t150 3.54 -> 3.93 (games with +1 or more: 11, +2 or more: 0); from t190 1.39 -> 1.79 (+1: 11, +2: 0); from t215 0.61 -> 1.00 (+1: 11)
+  won all          n=132 | 2 barracks at the end 98 | gold249>=80: 45; stranded (80+ held since a turn from which the nearest barracks still hits): 30, median slack 15 turns | games with a too-late release t190+: 30 (gold 28/game), of them 80 gold was there in time: 15
+                         in-time barracks-trainings actual -> greedy: from t150 3.33 -> 3.70 (games with +1 or more: 50, +2 or more: 0); from t190 1.61 -> 1.99 (+1: 50, +2: 0); from t215 0.70 -> 1.08 (+1: 50)
+  lost races, needed vs extra in-time trainings under greedy from t190 (rows needed, columns extra 0/1/2+):
+     needed  0- 1 n= 2: extra0 0, extra1 2, extra2+ 0 | stranded 2
+     needed  2- 2 n= 6: extra0 2, extra1 4, extra2+ 0 | stranded 1
+     needed  3- 3 n= 9: extra0 4, extra1 5, extra2+ 0 | stranded 4
+     needed  4- 5 n=10: extra0 3, extra1 7, extra2+ 0 | stranded 5
+     needed  6-10 n=10: extra0 6, extra1 4, extra2+ 0 | stranded 2
+     needed 11-99 n=19: extra0 6, extra1 13, extra2+ 0 | stranded 6
+
+c. Exclusive damage of our in-time releases from turn 170 (the flip arithmetic's draw), by result and barracks
+   all races                n=269 mean 3.09 (2.46..3.74) | P(>=1) 0.45 P(>=2) 0.36 P(>=3) 0.29 P(>=4) 0.27 P(>=5) 0.24 P(>=8) 0.16 P(>=10) 0.12 | dist 774 covArr 3.15
+   lost races               n= 74 mean 1.36 (0.74..2.16) | P(>=1) 0.28 P(>=2) 0.20 P(>=3) 0.18 P(>=4) 0.16 P(>=5) 0.11 P(>=8) 0.05 P(>=10) 0.03 | dist 799 covArr 3.46
+   lost races, 2 barracks   n= 50 mean 1.28 (0.50..2.26) | P(>=1) 0.26 P(>=2) 0.18 P(>=3) 0.16 P(>=4) 0.14 P(>=5) 0.10 P(>=8) 0.04 P(>=10) 0.04 | dist 631 covArr 3.60
+   lost races, 1 barracks   n= 24 mean 1.54 (0.54..2.75) | P(>=1) 0.33 P(>=2) 0.25 P(>=3) 0.21 P(>=4) 0.21 P(>=5) 0.12 P(>=8) 0.08 P(>=10) 0.00 | dist 1150 covArr 3.17
+   won races, 2 barracks    n=136 mean 4.03 (3.10..5.10) | P(>=1) 0.60 P(>=2) 0.47 P(>=3) 0.37 P(>=4) 0.33 P(>=5) 0.30 P(>=8) 0.20 P(>=10) 0.15 | dist 665 covArr 3.10
+   won races, 1 barracks    n= 59 mean 3.07 (1.66..4.69) | P(>=1) 0.32 P(>=2) 0.29 P(>=3) 0.27 P(>=4) 0.25 P(>=5) 0.25 P(>=8) 0.19 P(>=10) 0.14 | dist 994 covArr 2.90
+   expected flips, greedy from 215: lost races with an extra in-time training 35; sum P(damage >= needed): 3.57 (draw: a late release in lost races), 1.81 (half of it: 4 knights), 6.75 (draw: all races)
+   expected flips, greedy from 190: lost races with an extra in-time training 35; sum P(damage >= needed): 3.57 (draw: a late release in lost races), 1.81 (half of it: 4 knights), 6.75 (draw: all races)
+   expected flips, greedy from 150: lost races with an extra in-time training 35; sum P(damage >= needed): 3.57 (draw: a late release in lost races), 1.81 (half of it: 4 knights), 6.75 (draw: all races)
+
+==================== v16
+a. Our releases t100-230: one barracks vs two, by the nearest releasing barracks' distance to the enemy queen (exclusive damage)
+   dist    0- 500: 1 barracks n=  6 dmg 3.17 (0.50..6.17) zero 50% covArr 1.67 | 2 barracks n=101 dmg 7.94 (6.42..9.66) zero 26% covArr 2.99
+   dist  500- 700: 1 barracks n= 23 dmg 7.04 (3.91..10.70) zero 30% covArr 1.70 | 2 barracks n=113 dmg 3.88 (2.77..5.11) zero 49% covArr 3.28
+   dist  700- 900: 1 barracks n= 34 dmg 3.38 (1.82..5.21) zero 53% covArr 2.68 | 2 barracks n= 88 dmg 2.86 (1.82..4.08) zero 56% covArr 3.27
+   dist  900-1100: 1 barracks n= 70 dmg 2.11 (1.43..2.81) zero 54% covArr 2.66 | 2 barracks n= 35 dmg 2.34 (0.97..3.97) zero 63% covArr 2.80
+   dist 1100-1300: 1 barracks n= 87 dmg 1.05 (0.56..1.67) zero 72% covArr 2.77 | 2 barracks n=  7 dmg 1.57 (0.57..2.71) zero 43% covArr 2.86
+   dist 1300-3000: 1 barracks n= 69 dmg 0.78 (0.42..1.23) zero 72% covArr 2.93 | 2 barracks n=  0 dmg - zero 0% covArr 0.00
+   their releases t100-230 by distance, one barracks: 0-500 n=59 dmg 8.12; 500-700 n=158 dmg 5.22; 700-900 n=286 dmg 3.47; 900-1100 n=378 dmg 2.29; 1100-1300 n=221 dmg 2.00; 1300-3000 n=115 dmg 3.58
+
+b. End-game per lost race (v needed HP to flip): gold at 249, since when >= 80, the last releases, greedy counterfactual from turn 190 / 215
+  lost needed<=3   n= 12 | 2 barracks at the end 11 | gold249>=80: 7; stranded (80+ held since a turn from which the nearest barracks still hits): 5, median slack 10 turns | games with a too-late release t190+: 0 (gold 0/game), of them 80 gold was there in time: 0
+                         in-time barracks-trainings actual -> greedy: from t150 3.58 -> 4.00 (games with +1 or more: 5, +2 or more: 0); from t190 2.08 -> 2.50 (+1: 5, +2: 0); from t215 0.83 -> 1.25 (+1: 5)
+  lost needed<=5   n= 16 | 2 barracks at the end 15 | gold249>=80: 9; stranded (80+ held since a turn from which the nearest barracks still hits): 6, median slack 10 turns | games with a too-late release t190+: 0 (gold 0/game), of them 80 gold was there in time: 0
+                         in-time barracks-trainings actual -> greedy: from t150 3.56 -> 3.94 (games with +1 or more: 6, +2 or more: 0); from t190 2.06 -> 2.44 (+1: 6, +2: 0); from t215 0.75 -> 1.12 (+1: 6)
+  lost needed<=10  n= 28 | 2 barracks at the end 25 | gold249>=80: 12; stranded (80+ held since a turn from which the nearest barracks still hits): 8, median slack 10 turns | games with a too-late release t190+: 4 (gold 20/game), of them 80 gold was there in time: 3
+                         in-time barracks-trainings actual -> greedy: from t150 3.54 -> 3.96 (games with +1 or more: 12, +2 or more: 0); from t190 1.89 -> 2.32 (+1: 12, +2: 0); from t215 0.71 -> 1.14 (+1: 12)
+  lost all         n= 57 | 2 barracks at the end 48 | gold249>=80: 23; stranded (80+ held since a turn from which the nearest barracks still hits): 17, median slack 15 turns | games with a too-late release t190+: 13 (gold 34/game), of them 80 gold was there in time: 11
+                         in-time barracks-trainings actual -> greedy: from t150 2.95 -> 3.46 (games with +1 or more: 29, +2 or more: 0); from t190 1.56 -> 2.07 (+1: 29, +2: 0); from t215 0.60 -> 1.11 (+1: 29)
+  won |m|<=5       n= 22 | 2 barracks at the end 15 | gold249>=80: 5; stranded (80+ held since a turn from which the nearest barracks still hits): 5, median slack 25 turns | games with a too-late release t190+: 5 (gold 33/game), of them 80 gold was there in time: 4
+                         in-time barracks-trainings actual -> greedy: from t150 2.91 -> 3.36 (games with +1 or more: 10, +2 or more: 0); from t190 1.32 -> 1.77 (+1: 10, +2: 0); from t215 0.45 -> 0.91 (+1: 10)
+  won all          n=109 | 2 barracks at the end 84 | gold249>=80: 40; stranded (80+ held since a turn from which the nearest barracks still hits): 31, median slack 21 turns | games with a too-late release t190+: 19 (gold 22/game), of them 80 gold was there in time: 10
+                         in-time barracks-trainings actual -> greedy: from t150 3.15 -> 3.61 (games with +1 or more: 50, +2 or more: 0); from t190 1.62 -> 2.08 (+1: 50, +2: 0); from t215 0.66 -> 1.12 (+1: 50)
+  lost races, needed vs extra in-time trainings under greedy from t190 (rows needed, columns extra 0/1/2+):
+     needed  0- 1 n= 3: extra0 1, extra1 2, extra2+ 0 | stranded 2
+     needed  2- 2 n= 5: extra0 3, extra1 2, extra2+ 0 | stranded 2
+     needed  3- 3 n= 4: extra0 3, extra1 1, extra2+ 0 | stranded 1
+     needed  4- 5 n= 4: extra0 3, extra1 1, extra2+ 0 | stranded 1
+     needed  6-10 n=12: extra0 6, extra1 6, extra2+ 0 | stranded 2
+     needed 11-99 n=29: extra0 12, extra1 17, extra2+ 0 | stranded 9
+
+c. Exclusive damage of our in-time releases from turn 170 (the flip arithmetic's draw), by result and barracks
+   all races                n=229 mean 3.42 (2.69..4.25) | P(>=1) 0.45 P(>=2) 0.37 P(>=3) 0.32 P(>=4) 0.28 P(>=5) 0.25 P(>=8) 0.17 P(>=10) 0.13 | dist 764 covArr 3.27
+   lost races               n= 69 mean 1.81 (0.94..2.72) | P(>=1) 0.26 P(>=2) 0.23 P(>=3) 0.22 P(>=4) 0.16 P(>=5) 0.13 P(>=8) 0.10 P(>=10) 0.09 | dist 774 covArr 3.70
+   lost races, 2 barracks   n= 55 mean 2.13 (1.04..3.33) | P(>=1) 0.27 P(>=2) 0.25 P(>=3) 0.24 P(>=4) 0.18 P(>=5) 0.16 P(>=8) 0.13 P(>=10) 0.11 | dist 648 covArr 3.71
+   lost races, 1 barracks   n= 14 mean 0.57 (0.00..1.29) | P(>=1) 0.21 P(>=2) 0.14 P(>=3) 0.14 P(>=4) 0.07 P(>=5) 0.00 P(>=8) 0.00 P(>=10) 0.00 | dist 1268 covArr 3.64
+   won races, 2 barracks    n=120 mean 4.96 (3.67..6.40) | P(>=1) 0.58 P(>=2) 0.46 P(>=3) 0.41 P(>=4) 0.38 P(>=5) 0.34 P(>=8) 0.27 P(>=10) 0.20 | dist 652 covArr 3.16
+   won races, 1 barracks    n= 37 mean 1.62 (0.86..2.41) | P(>=1) 0.38 P(>=2) 0.32 P(>=3) 0.24 P(>=4) 0.22 P(>=5) 0.19 P(>=8) 0.03 P(>=10) 0.00 | dist 1105 covArr 2.70
+   expected flips, greedy from 215: lost races with an extra in-time training 29; sum P(damage >= needed): 2.33 (draw: a late release in lost races), 1.20 (half of it: 4 knights), 4.12 (draw: all races)
+   expected flips, greedy from 190: lost races with an extra in-time training 29; sum P(damage >= needed): 2.33 (draw: a late release in lost races), 1.20 (half of it: 4 knights), 4.12 (draw: all races)
+   expected flips, greedy from 150: lost races with an extra in-time training 29; sum P(damage >= needed): 2.33 (draw: a late release in lost races), 1.20 (half of it: 4 knights), 4.12 (draw: all races)
+

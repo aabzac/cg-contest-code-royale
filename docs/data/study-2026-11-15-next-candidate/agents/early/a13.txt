@@ -1,0 +1,40 @@
+== v17: 269 games ==
+  -- own towers standing at the first contact --
+    two or more                                    150 (56%) kd0_49   4.7 ( 3.8.. 5.8) | won  73% | deaths 19, lost races 22 | rating 20.46 | (reference)
+    one or none                                    105 (39%) kd0_49  11.5 ( 9.9..13.2) | won  53% | deaths 15, lost races 34 | rating 20.51 | at equal rating -0.88 logit (SE 0.28, z -3.2) = -2.76 rating points in those games
+    no contact before turn 50                       14 ( 5%) kd0_49   0.0 ( 0.0.. 0.0) | won  86% | deaths  2, lost races  0 | rating 17.50 | at equal rating +0.46 logit (SE 0.81, z +0.6) = +1.44 rating points in those games
+  -- the second tower against the first contact --
+    built 3+ turns before                          107 (40%) kd0_49   4.7 ( 3.5.. 6.0) | won  76% | deaths 14, lost races 12 | rating 20.37 | (reference)
+    0-2 turns before                                69 (26%) kd0_49   7.1 ( 5.3.. 8.9) | won  61% | deaths 10, lost races 17 | rating 20.78 | at equal rating -0.64 logit (SE 0.34, z -1.9) = -2.03 rating points in those games
+    after the contact                               79 (29%) kd0_49  11.7 (10.0..13.6) | won  53% | deaths 10, lost races 27 | rating 20.36 | at equal rating -1.07 logit (SE 0.33, z -3.2) = -3.36 rating points in those games
+  -- what she does on the first contact turn --
+    kiting or topping up at her towers             150 (56%) kd0_49   4.7 ( 3.8.. 5.8) | won  73% | deaths 19, lost races 22 | rating 20.46 | (reference)
+    walking to the second tower's site              78 (29%) kd0_49  11.7 (10.0..13.7) | won  54% | deaths 10, lost races 26 | rating 20.39 | at equal rating -0.88 logit (SE 0.30, z -2.9) = -2.76 rating points in those games
+    building on the site she touches                27 (10%) kd0_49  10.7 ( 7.7..14.0) | won  52% | deaths  5, lost races  8 | rating 20.85 | at equal rating -0.87 logit (SE 0.45, z -1.9) = -2.73 rating points in those games
+  -- the first contact's turn --
+    turn 27 or later                               112 (42%) kd0_49   6.2 ( 4.7.. 7.9) | won  73% | deaths 15, lost races 15 | rating 20.23 | (reference)
+    turns 24-26                                     66 (25%) kd0_49   7.3 ( 5.6.. 9.1) | won  62% | deaths 12, lost races 13 | rating 20.62 | at equal rating -0.46 logit (SE 0.34, z -1.3) = -1.44 rating points in those games
+    before turn 24                                  77 (29%) kd0_49   9.5 ( 8.1..11.1) | won  55% | deaths  7, lost races 28 | rating 20.72 | at equal rating -0.78 logit (SE 0.32, z -2.4) = -2.46 rating points in those games
+    contact turns 22-23: one tower  34 games 12.0 HP (SE 1.3) won 53% | two  10 games 2.5 HP (SE 1.1) won 60%
+    contact turns 24-25: one tower  21 games 11.1 HP (SE 1.7) won 52% | two  23 games 4.2 HP (SE 1.2) won 74%
+    contact turns 26-27: one tower  11 games 11.9 HP (SE 3.2) won 64% | two  48 games 5.9 HP (SE 1.1) won 75%
+== v15-v17 pooled: 803 games ==
+  -- own towers standing at the first contact --
+    two or more                                    463 (58%) kd0_49   5.3 ( 4.7.. 5.9) | won  69% | deaths 81, lost races 61 | rating 20.26 | (reference)
+    one or none                                    306 (38%) kd0_49  12.5 (11.5..13.6) | won  52% | deaths 45, lost races 103 | rating 20.45 | at equal rating -0.77 logit (SE 0.16, z -4.8) = -2.42 rating points in those games
+    no contact before turn 50                       34 ( 4%) kd0_49   0.0 ( 0.0.. 0.0) | won  82% | deaths  6, lost races  0 | rating 17.80 | at equal rating +0.39 logit (SE 0.48, z +0.8) = +1.21 rating points in those games
+  -- the second tower against the first contact --
+    built 3+ turns before                          316 (39%) kd0_49   5.3 ( 4.5.. 6.1) | won  71% | deaths 53, lost races 39 | rating 20.21 | (reference)
+    0-2 turns before                               211 (26%) kd0_49   6.8 ( 5.8.. 8.0) | won  63% | deaths 38, lost races 41 | rating 20.49 | at equal rating -0.34 logit (SE 0.20, z -1.7) = -1.06 rating points in those games
+    after the contact                              242 (30%) kd0_49  13.1 (11.9..14.3) | won  51% | deaths 35, lost races 84 | rating 20.35 | at equal rating -0.89 logit (SE 0.19, z -4.8) = -2.81 rating points in those games
+  -- what she does on the first contact turn --
+    kiting or topping up at her towers             462 (58%) kd0_49   5.3 ( 4.6.. 6.0) | won  69% | deaths 81, lost races 60 | rating 20.27 | (reference)
+    walking to the second tower's site             240 (30%) kd0_49  13.0 (11.8..14.3) | won  50% | deaths 35, lost races 84 | rating 20.35 | at equal rating -0.85 logit (SE 0.17, z -5.0) = -2.68 rating points in those games
+    building on the site she touches                67 ( 8%) kd0_49  10.5 ( 8.6..12.5) | won  55% | deaths 10, lost races 20 | rating 20.73 | at equal rating -0.56 logit (SE 0.28, z -2.0) = -1.75 rating points in those games
+  -- the first contact's turn --
+    turn 27 or later                               318 (40%) kd0_49   6.6 ( 5.7.. 7.6) | won  69% | deaths 56, lost races 41 | rating 20.13 | (reference)
+    turns 24-26                                    227 (28%) kd0_49   8.2 ( 7.0.. 9.4) | won  59% | deaths 45, lost races 49 | rating 20.50 | at equal rating -0.42 logit (SE 0.19, z -2.2) = -1.31 rating points in those games
+    before turn 24                                 224 (28%) kd0_49  10.3 ( 9.1..11.5) | won  56% | deaths 25, lost races 74 | rating 20.45 | at equal rating -0.58 logit (SE 0.19, z -3.1) = -1.81 rating points in those games
+    contact turns 22-23: one tower  91 games 12.7 HP (SE 1.0) won 51% | two  31 games 2.7 HP (SE 0.9) won 77%
+    contact turns 24-25: one tower  65 games 13.1 HP (SE 1.1) won 42% | two  87 games 4.6 HP (SE 0.7) won 70%
+    contact turns 26-27: one tower  33 games 14.4 HP (SE 2.3) won 61% | two 124 games 6.0 HP (SE 0.7) won 65%

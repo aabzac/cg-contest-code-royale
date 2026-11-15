@@ -1,0 +1,25 @@
+probe-v16 games 267 with a contact before 50: 257
+
+== kd0-49 and share won by t2 - c (second tower's build turn less first contact turn)
+  5+ before            n  53  kd0-49  5.06 +- 1.14  kd0-99  9.91  won 66 % (n 53)  opp rating 20.41  top-ups before leaving 5.83  t1 12.5  leave 19.3  contact 31.9  knights on board 24.0
+  3-4 before           n  61  kd0-49  5.75 +- 0.84  kd0-99  7.84  won 59 % (n 61)  opp rating 20.69  top-ups before leaving 5.93  t1 12.8  leave 19.7  contact 27.5  knights on board 20.1
+  1-2 before           n  38  kd0-49  4.95 +- 1.19  kd0-99  7.34  won 74 % (n 38)  opp rating 20.27  top-ups before leaving 5.92  t1 13.2  leave 20.1  contact 25.3  knights on board 17.9
+  on the contact turn  n  22  kd0-49  8.00 +- 1.70  kd0-99 10.86  won 73 % (n 22)  opp rating 20.74  top-ups before leaving 5.82  t1 13.7  leave 20.5  contact 24.9  knights on board 17.5
+  1 after              n  27  kd0-49 13.37 +- 1.79  kd0-99 15.89  won 52 % (n 27)  opp rating 20.97  top-ups before leaving 6.00  t1 14.0  leave 21.0  contact 24.1  knights on board 17.1
+  2 after              n  22  kd0-49 13.91 +- 2.33  kd0-99 15.86  won 36 % (n 22)  opp rating 20.41  top-ups before leaving 5.45  t1 14.8  leave 21.2  contact 22.9  knights on board 14.7
+  3-4 after            n  31  kd0-49 14.03 +- 1.80  kd0-99 14.74  won 42 % (n 31)  opp rating 20.64  top-ups before leaving 4.19  t1 15.3  leave 20.5  contact 20.8  knights on board 11.7
+  5+ after             n   3  kd0-49 32.67 +- 6.94  kd0-99 36.67  won 0 % (n 3)  opp rating 18.23  top-ups before leaving 4.33  t1 16.0  leave 21.3  contact 23.3  knights on board 17.3
+
+== the command on the leave turn (cmd:what:targetKind), all games
+   {'B:TOWER:F': 191, 'M:1635:311:N': 1, 'M:269:720:N': 1, 'M:1659:215:N': 1, 'M:160:683:N': 1, 'M:316:600:N': 1, 'M:297:742:N': 1, 'M:1085:762:N': 1, 'M:1389:621:N': 1, 'M:1576:305:N': 1, 'M:315:631:N': 1, 'M:1651:335:N': 1, 'M:1533:367:N': 1, 'M:316:619:N': 1, 'M:1653:560:N': 1, 'M:278:579:N': 1, 'M:350:709:N': 1, 'M:249:787:N': 1, 'M:1614:259:N': 1, 'M:638:263:N': 1, 'M:1602:313:N': 1, 'M:1679:549:N': 1, 'M:123:651:N': 1, 'M:352:598:N': 1, 'M:343:657:N': 1, 'M:1589:346:N': 1, 'M:1707:535:N': 1, 'M:548:446:N': 1, 'M:1406:651:N': 1, 'M:1662:457:N': 1, 'M:1463:592:N': 1, 'M:250:659:N': 1, 'M:740:294:N': 1, 'M:1545:256:N': 1, 'M:639:478:N': 1, 'M:1670:292:N': 1, 'M:1383:522:N': 1, 'M:353:740:N': 1, 'M:664:354:N': 1, 'M:1776:379:N': 1, 'M:1426:645:N': 1, 'M:1420:521:N': 1, 'M:1421:494:N': 1, 'M:1635:420:N': 1, 'M:1644:295:N': 1, 'M:302:384:N': 1, 'M:171:730:N': 1, 'M:453:404:N': 1, 'M:186:645:N': 1, 'M:141:630:N': 1, 'M:273:638:N': 1, 'M:268:693:N': 1, 'M:1685:324:N': 1, 'M:182:638:N': 1, 'M:1672:307:N': 1, 'M:1557:538:N': 1, 'M:1702:282:N': 1, 'M:287:693:N': 1, 'M:1591:631:N': 1, 'M:1529:377:N': 1, 'M:306:434:N': 1, 'M:510:481:N': 1, 'M:285:696:N': 1, 'M:283:679:N': 1, 'M:1798:419:N': 1, 'M:311:651:N': 1, 'M:297:540:N': 1, 'M:256:706:N': 1, 'M:566:646:N': 1, 'M:1633:646:N': 1, 'M:1651:304:N': 1, 'M:431:452:N': 1, 'M:311:365:N': 1, 'M:364:530:N': 1, 'M:231:659:N': 1, 'M:238:671:N': 1, 'M:1552:509:N': 1}
+   income on the leave turn: {3: 66, 4: 86, 5: 78, 6: 37}
+
+== an exact trigger: the second tower LEAD turn(s) before the contact, first tower left with >= KEEP top-ups (200 + 100 per top-up less the melt)
+  lead 1, keep >= 1 top-ups:  84 of 105 late games convertible (31.5 % of all 267 games); knights on the board by then  71; on the board or within 5 turns of it (barracks training)  84; top-ups skipped 2.35 in them
+  lead 1, keep >= 2 top-ups:  76 of 105 late games convertible (28.5 % of all 267 games); knights on the board by then  64; on the board or within 5 turns of it (barracks training)  76; top-ups skipped 2.21 in them
+  lead 1, keep >= 3 top-ups:  62 of 105 late games convertible (23.2 % of all 267 games); knights on the board by then  53; on the board or within 5 turns of it (barracks training)  62; top-ups skipped 1.89 in them
+  lead 2, keep >= 1 top-ups:  76 of 105 late games convertible (28.5 % of all 267 games); knights on the board by then  55; on the board or within 5 turns of it (barracks training)  76; top-ups skipped 3.21 in them
+  lead 2, keep >= 2 top-ups:  62 of 105 late games convertible (23.2 % of all 267 games); knights on the board by then  46; on the board or within 5 turns of it (barracks training)  62; top-ups skipped 2.89 in them
+  lead 2, keep >= 3 top-ups:  48 of 105 late games convertible (18.0 % of all 267 games); knights on the board by then  33; on the board or within 5 turns of it (barracks training)  48; top-ups skipped 2.56 in them
+
+   games where the second tower already stands before the contact: 152 + no contact before 50: 10 = 61 % of games where a static cap pays for nothing

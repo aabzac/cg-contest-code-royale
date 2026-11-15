@@ -5522,3 +5522,124 @@ Gold games, take the older scripts as context, and use the candidate's own later
     OK). The csvs stay out of Git, so their hashes are still of the bytes on disk.
   - The committed forward summaries were written from LF files and keep their hashes. A rerun in the worktree repeats all
     six byte for byte, and a rerun on the main checkout's CRLF summaries differs only in the path.
+
+## 2026-11-15 — The next candidate after v17: the second tower before the first wave (`docs/data/study-2026-11-15-next-candidate/`)
+
+The user's "Выбери следующего кандидата для улучшения стратегии бота". No bot code changed, no P2 block used; v17's own
+269 Gold games (G6's scripts) were read by no candidate arm.
+- **The proxy scan** (`scan/proxy-scan.txt`; `cgCounter` on the 1,368 Gold scripts of v11-v16): 45 one-at-a-time changes of
+  v17's parameters (633 s) and 13 arms of the retired first-wave flags on the frozen v16, which still accepts them (141 s).
+  The HP before turn 50 answers to the opening's tempo: `INCOME_TARGET=2` −0.89 ± 0.19, `TOWER_HP=500` −0.94 on 0-49 with
+  +0.44 back on 50-99, `KITE_SIM_TOP=24` −0.55; 30 arms within ± 0.3. On v16: `WAVE_TOWER_HP=500` −1.20 ± 0.26 on 0-49 and
+  −1.34 on 0-99 (400: −1.46 and −1.64), `INCOME_TARGET=2` −1.15, both −2.21 and −2.54; all of the cap's saving in the 536
+  scripts the control meets with one tower (−3.13 ± 0.52; +0.04 with two), in every era, the same on undiverged scripts.
+- **The local pilot** (`scan/sweep-v16.txt`, `scan/sweep-v17.txt`; 500 development maps, the mirror, `rival1`, `field`):
+  `v16?WAVE_TOWER_HP=500` S 0.5665 (0.5373..0.5957) against v16, `rival1` +1.6 pp, `field` −0.4 pp (over v12 on 2026-11-09:
+  0.5025); 400: 0.5585; with `INCOME_TARGET=2` 0.5835; `current?INCOME_TARGET=2` 0.5325 (0.5191..0.5459) against v17. A
+  lower threshold for every tower loses (`current?TOWER_HP=500` 0.4525, `rival1` −9.6 pp); `KITE_SIM_TOP=24` is level
+  (0.5020). Slow turns in the reports are not judged: the workflow's agents ran beside the series.
+- **The workflow** (`workflow.js`, run `wf_f7b2c3bc-fc0`, 12 agents, 5.6 M subagent tokens; two pauses at the usage limit):
+  five readers, three designers by domain, a skeptic each, a synthesizer. v17's 92 losses: 56 races (38 open before turn
+  50; 28 lost by 5 HP or less) and 36 deaths (23 with enemy giants). The first contact comes with one own tower in 105 of
+  270 games: 11.48 ± 0.82 HP by turn 50 and 53.3 % won, against 4.44 and 73.1 % with two (`scan/cls.txt`, the
+  orchestrator's check). Two designers reached this class independently; the skeptics weakened the size (+0.3..+0.45
+  points: the proxy reads the locally refuted relatives of the cap as gains too, so its slope is an upper bound for a
+  lever that trades tower HP) and left the mechanism standing. Beyond the proxy no opening is sized above about 0.4 points.
+- **The choice**: the first tower's top-ups end early when the visible wave would arrive before the second tower (the
+  wave's ETA against the walk and the build, with an HP floor; `WAVE_LEAD` with `WAVE_TOWER_HP`), the static cap 400/500
+  as the reference arm, `MINE_WAIT` (the third mine after the second tower) as its own arm. Expected on v17 (inferred):
+  −0.8..−1.2 HP on turns 0-49 on the development scripts, mirror S 0.53-0.56, the arena about +0.45 points (+0.25..+0.8).
+  The arms, bars, selection rule and tripwires are the synthesizer's (`workflow-result.json`, `synth`). Runner-up as a
+  rider: `TRAIN_END` (+0.15 points). The experiment waits for the user's go-ahead.
+- Raw files: `replays/study/next-candidate-2026-11-15/` and `replays/bench/study-2026-11-15-next-candidate/` in the main
+  checkout (sha256 in the README). Records: this entry, `docs/STATUS.md` (Next step, Waiting on the user), `docs/PLAN.md`,
+  `docs/SUMMARY.md`.
+
+## 2026-11-15 — The second tower before the first wave passes the P2 screen with G6 (`docs/data/exp-2026-11-15-wave-lead/`)
+
+The user's "Да, начинай" on the candidate chosen the same day. The hypothesis, the arms, the bars, the selection rule and
+the tripwires were written into the experiment's README before any run on v17's base; v17's own 269 Gold games were read
+once, by G6.
+- **The flags** (`cr.bot.current.Params`, 0 = off; `current` plays as v17: 0 of 100 development maps changed):
+  `WAVE_TOWER_HP=H` (while fewer than two own towers stand and the wave condition holds, the touched tower is topped up
+  only below H), `WAVE_LEAD=L` (the wave condition: 0, v16's retired static one; L > 0, the ladder's next target is a
+  tower site and the knights' straight-line ETA to it, from the board or from a training barracks, is below the walk plus
+  the build plus L turns), `MINE_WAIT=T` (the ladder's third mine waits for turn T and two own towers). Tests:
+  `StrategyParamsTest.waveTowerHpEndsTheFirstTowersTopUpsWhileAWaveComes`,
+  `waveLeadLeavesTheFirstTowerOnlyWhenTheWaveWouldBeatTheSecond`, `mineWaitPutsTheThirdMineAfterTheSecondTower`.
+  `BotFactoryTest`'s chain v16 → v17 took its keys from the live parameter class and broke with the first parameter added
+  after a freeze with its own `Params`; it now takes v17's own snapshot's, and `tools/freeze.py` writes the chain that way
+  (`tools/tests/test_freeze.py`).
+- **The development sweep** (seeds 1 + 397 k, k < 500; against v17, `rival1`, `field`; the proxy on the 1,368 Gold scripts
+  of v11-v16): every wave arm beats v17 in the mirror (the static caps 0.5395 and 0.5555, the ETA arms 0.5640-0.5855) and
+  saves 1.17-1.53 HP to knights on turns 0-49 on the proxy, as much as on v16's base (the predicted 0.8 overlap with the
+  kiting rollout is not there). The ETA form changes fewer maps and scripts than the static cap (76 % against 94 %, 54 %
+  against 78 %) and loses more than v17 in 9 % of the scripts against 17 %. `MINE_WAIT=30` alone: 0.5200 (0.5084..0.5316)
+  with 10 % of the maps changed, the proxy −0.88 ± 0.19. By the written rule X = `WAVE_LEAD=2,WAVE_TOWER_HP=400`
+  (0.5855, the proxy −1.46 ± 0.20), and M passed its own bar, so X+M ran: **0.5930 (0.5662..0.6198)**, the proxy
+  **−2.19 ± 0.27** on turns 0-49 and −2.09 on 0-99 (the two rules add up), all of it where v17 meets the wave with one
+  tower (−5.19 ± 0.55; two towers −0.26).
+- **The arms taken further** (E1, E4 = lead 3, X+M): `rival1` on 2,000 development maps +2.08, +2.67 and +2.89 pp, each
+  interval above zero; R0 −0.40, −0.45 and −0.90 pp; `boss` 0; the deaths level (`pool.txt`). The probe (400 games a cell,
+  `mech-rival1.txt`, `mech-v17.txt`): first contacts with one own tower 34.7 % → 13.3 %, 11.3 % and 5.0 % against `rival1`
+  (45.3 % → 17.7 %, 17.5 %, 9.0 % in the mirror), the second tower 1.2-2.1 turns sooner and before the contact in 87-95 %
+  of the games (65 %), the HP by turn 50 −1.35, −1.47 and −2.40; the summed tower HP 3-4 % lower in the mirror and level
+  against `rival1`, the HP on turns 100-249 up 0.4-1.3 for E1 and X+M inside its intervals, the gold 2.8 % lower at turn 100
+  and 1.2-2.2 % at turn 150 with `MINE_WAIT`. Every bar and tripwire holds for the three; by the selection rule X+M goes.
+- **The P2 screen** on screen-pv3 block 11 (reserved in the ledger before the run), `current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30`
+  against v17: G1 **S 0.5627 (0.5487..0.5768)**, 1,581 of 2,000 maps changed; G2 `boss` 0.0000; G4 `field` +0.0004
+  (−0.0025..+0.0033); G5 `rival1` **+0.0276 (+0.0139..+0.0413)**; G6 on v17's 269 Gold scripts **−2.34 HP (−2.97..−1.71)**
+  on turns 0-49 (limit +0.5), the cover 99.93 % against 99.92 %, the opponent diverged by turn 50 in 13.4 % of the
+  scripts, the expected points +1.53 as context; G0 by quiet repeats at 2 threads (the same 12,000 games, no slow turn;
+  35 slow turns at 8 threads); G3 skipped. **The candidate passes and is the local champion by P2**; S is below the 0.60
+  upload recommendation, as v12-v17 were.
+- **Checks**: the artifact with the arm's parameters as a process, 30 maps against v01 and against `boss`: 120/120
+  identical to `current`, no timeout, later turns at most 11.3 ms (89,719 characters of 100,000; informational, the freeze
+  repeats it); `./gradlew test` 170 tests, 0 failures, 4 skipped (the arena replays live in the main checkout); the tools'
+  tests 91 OK. The raw reports are copied to the main checkout's `replays/bench/exp-2026-11-15-wave-lead/` (273 MB).
+- **Open**: the price of the thinner first tower and of the postponed mine against the strong field after turn ~75 is
+  shown by no local instrument; the proxy's points per HP were fitted on steps that traded nothing (expected arena size
+  between +0.6 and +1.5 points by the two routes, below M). The defaults, the freeze (v18) and the upload are the user's
+  decisions; the flags stay off, `current` plays as v17. `TRAIN_END` was not asked for and is not in the candidate.
+
+## 2026-11-15 — Before the v18 freeze: the tests that assumed v17's ladder and pump, and two fixes of `tools/freeze.py`
+
+The user's "Да, v18" on the candidate that passed P2 (the entry above). Before the freeze command, with nothing running:
+- **A trial run of the whole suite with v18's defaults** (`WAVE_LEAD=2`, `WAVE_TOWER_HP=400`, `MINE_WAIT=30` set by hand in
+  `cr.bot.current.Params`, then restored), with the four replays `CgAttributeTest` reads copied into the worktree's
+  gitignored `replays/` (v17's freeze met two such failures only in the main checkout afterwards). Beside the version-chain
+  tests the freeze rewrites (`MainBotTest`, `BotFactoryTest`), nine tests pinned v17's rules without saying so and now
+  spell them out:
+  - `MINE_WAIT=0` where the ladder's mine phase is the subject or the fixture: with `MINES_FIRST=0` the wait holds from
+    turn 0, so the old openings would take towers first. `RoutePlannerTest` (every spec of the v02/v03 ladders, 16),
+    `LegScanTest` and `StallScanTest` (the ROUTE=0 audit games; also `WAVE_TOWER_HP=0`), `StrategyParamsTest`
+    (`minesFirstOpensWithAMineThenTheBarracks`' v04 line, `siteNearChoosesTheTowersSites`' ladder, `ANCHOR_PLAIN` with
+    `WAVE_TOWER_HP=0,WAVE_LEAD=0` for the anchor's and the wave rule's tests, the v17 line of the mine-wait test);
+  - `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker`: the artifact of today's sources that plays as v16 now
+    spells out `KITE_SIM=0,WAVE_TOWER_HP=0,MINE_WAIT=0` (it passed without them on its two games; the pin keeps its meaning).
+  With v18's defaults only the version-chain tests fail; with v17's all 170 pass (1 skipped: `CgStudyTest` wants a
+  replay the worktree lacks).
+- **`tools/freeze.py`**: after writing its files it runs the kit's synchronizer (`.ai/sync.py sync . --source <kit>`, the
+  kit beside the main checkout or `--kit`), so that `AGENTS.md` follows the version ranges it edits in `.ai/project.md`
+  inside the freeze commit (v17's freeze left that to the next commit); the commit's Co-Authored-By line is an argument
+  (`--co-author`, the session's model by default) instead of a fixed model name. The chain fix of the experiment's entry
+  (the keys of a frozen version's own snapshot) is in the same tool. `tools/tests/test_freeze.py`: 9 OK; the dry run of
+  the v18 freeze shows the expected edits.
+- Line endings: the Python replacements had left three lone LF in `StrategyParamsTest` and one in `StallScanTest` (CRLF
+  files); normalized.
+
+## 2026-11-15 — Freeze v18: the second tower before the first wave (while one own tower stands, its top-ups end from 400 HP when the visible knight wave's straight-line ETA to the next tower site is below the walk and the build plus 2 turns; the ladder's third mine waits for turn 30 and two own towers) (WAVE_LEAD=2, WAVE_TOWER_HP=400, MINE_WAIT=30); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v18 "WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30" --block 11` (experiment
+  docs/data/exp-2026-11-15-wave-lead): the defaults in `cr.bot.current.Params`, the copy `cr.bot.v18` (GreedyBot,
+  RoutePlanner, Params, the diff against `current` that every frozen copy has), `versions/v18.properties` (the fields
+  of the new Params with their defaults; v17's chain through restricted()), `BotFactory`, `LocalGames` with the
+  visualizer's fallback and docs, the version ranges of `.ai/project.md` (`AGENTS.md` regenerated from
+  `.ai/project.md` by the kit's synchronizer), the version-chain tests (`withDefaultsCurrentPlaysAsV18`, v17's test
+  renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`).
+  the targeted tests pass. current at its defaults repeats v18's mirror game for game on the 100 development maps 1 +
+  397 k (0 of 200 games differ). `./gradlew submit`: 89680 characters of 100000, build `5d5644b7`, config `51d6d491`,
+  sha256 `fed75a5a47d9b1480c742be0c653d3e5b180ad5036a7e8beb085fb3e6652f111`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 135.7 ms, later 9.4 ms; playsAs v18: 6 of 6 games the
+  same, told from 18 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/fed75a5a/Player.java`.

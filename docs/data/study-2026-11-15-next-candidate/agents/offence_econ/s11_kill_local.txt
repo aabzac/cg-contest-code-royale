@@ -1,0 +1,35 @@
+(a) doubles in lost deaths, v17+v16: n=34 total 7.88 (5.35..10.71) pre 3.41 (2.26..4.62) post 4.47 (2.56..6.59)
+  v17 model low : deaths 36, with doubles 14; expected deaths turned into kills 1.5; (her HP at our death, doubles, P): 
+  v17 model mid : deaths 36, with doubles 14; expected deaths turned into kills 3.2; (her HP at our death, doubles, P): [(3, 1, np.float64(0.23)), (3, 2, np.float64(0.9)), (5, 2, np.float64(0.64)), (7, 2, np.float64(0.66)), (9, 1, np.float64(0.03)), (10, 3, np.float64(0.59)), (20, 2, np.float64(0.06)), (21, 1, np.float64(0.03)), (23, 1, np.float64(0.03)), (27, 1, np.float64(0.03)), (36, 1, np.float64(0.0)), (40, 1, np.float64(0.0))]
+  v17 model high: deaths 36, with doubles 14; expected deaths turned into kills 5.0; (her HP at our death, doubles, P): 
+  v16 model low : deaths 52, with doubles 9; expected deaths turned into kills 0.2; (her HP at our death, doubles, P): 
+  v16 model mid : deaths 52, with doubles 9; expected deaths turned into kills 1.0; (her HP at our death, doubles, P): [(2, 2, np.float64(0.67)), (11, 1, np.float64(0.03)), (13, 1, np.float64(0.03)), (15, 2, np.float64(0.2)), (24, 2, np.float64(0.05)), (26, 1, np.float64(0.0)), (33, 1, np.float64(0.0)), (40, 1, np.float64(0.0)), (62, 1, np.float64(0.0))]
+  v16 model high: deaths 52, with doubles 9; expected deaths turned into kills 2.1; (her HP at our death, doubles, P): 
+
+(b) the distance gradient, arena and local
+  arena v17+v16 doubles n=832: total ~ const +19.587 (se 1.086), fwd/100 -1.071 (se 0.102), gap/100 -0.608 (se 0.128), cover -1.914 (se 0.150)
+  arena v17+v16 singles from t50 n=1634: total ~ const +10.826 (se 0.522), dist/100 -0.546 (se 0.042), cover -0.967 (se 0.095); mean 2.28 at dist 1143
+  local vs rival1 doubles n=591: total ~ const +23.617 (se 2.106), fwd/100 -1.032 (se 0.198), gap/100 -0.565 (se 0.278), cover -3.442 (se 0.454)
+        singles from t50 n=1498: total ~ const +7.134 (se 0.649), dist/100 -0.307 (se 0.054), cover -0.769 (se 0.112); mean 1.77 at dist 1165
+        model low : forward release 3.15; per double -0.50 (-7%); per game -0.74 HP
+        model mid : forward release 4.98; per double +3.15 (+46%); per game +4.66 HP
+        model high: forward release 6.80; per double +6.80 (+100%); per game +10.05 HP
+        local lost races 83 of 400 games: margin <=3: 14, <=5: 23, <=10: 37; draws 1
+  local vs rival  doubles n=810: total ~ const +19.109 (se 1.653), fwd/100 -0.952 (se 0.148), gap/100 -0.132 (se 0.200), cover -2.776 (se 0.344)
+        singles from t50 n=1378: total ~ const +8.540 (se 0.693), dist/100 -0.315 (se 0.054), cover -1.443 (se 0.119); mean 1.72 at dist 1142
+        model low : forward release 2.92; per double -0.18 (-3%); per game -0.37 HP
+        model mid : forward release 4.47; per double +2.92 (+48%); per game +5.91 HP
+        model high: forward release 6.02; per double +6.02 (+100%); per game +12.18 HP
+        local lost races 19 of 400 games: margin <=3: 7, <=5: 8, <=10: 12; draws 4
+  local vs field  doubles n=400: total ~ const +33.456 (se 2.719), fwd/100 -1.616 (se 0.240), gap/100 -0.992 (se 0.293), cover -2.587 (se 0.553)
+        singles from t50 n=1323: total ~ const +13.608 (se 0.859), dist/100 -0.496 (se 0.070), cover -1.540 (se 0.167); mean 4.35 at dist 1069
+        model low : forward release 6.54; per double +1.88 (+17%); per game +1.88 HP
+        model mid : forward release 8.86; per double +6.54 (+58%); per game +6.54 HP
+        model high: forward release 11.19; per double +11.19 (+100%); per game +11.19 HP
+        local lost races 7 of 400 games: margin <=3: 1, <=5: 1, <=10: 3; draws 0
+  local vs v16    doubles n=995: total ~ const +9.939 (se 0.910), fwd/100 -0.552 (se 0.084), gap/100 -0.157 (se 0.103), cover -1.160 (se 0.133)
+        singles from t50 n=1349: total ~ const +1.518 (se 0.255), dist/100 -0.045 (se 0.020), cover -0.265 (se 0.034); mean 0.25 at dist 1160
+        model low : forward release 0.82; per double +0.15 (+10%); per game +0.38 HP
+        model mid : forward release 1.15; per double +0.82 (+55%); per game +2.04 HP
+        model high: forward release 1.48; per double +1.48 (+100%); per game +3.69 HP
+        local lost races 200 of 400 games: margin <=3: 130, <=5: 160, <=10: 177; draws 55

@@ -1,0 +1,27 @@
+our K releases from turn 50 with a full 35-turn window: 2100 | one barracks 1474 | two 626
+check: recorded dist equals the nearest live barracks' distance within 2: 100.0%
+
+M1. Per knight released: knight-contact-turns (knights within 250 of the enemy queen, summed over the window), damage; by barracks released
+  1 barracks n=1474: dist near 1161 far 1161 | knight-contact-turns per knight 2.19 | damage per knight 0.654 | peak knights within 250: mean 1.77, P(peak>=5) 0.00 | eTow 3.59 hp/tow 511 cover 2.42
+  2 barracks n= 626: dist near 644 far 1124 | knight-contact-turns per knight 1.87 | damage per knight 0.556 | peak knights within 250: mean 2.58, P(peak>=5) 0.07 | eTow 4.64 hp/tow 534 cover 2.89
+
+M2. Two-barracks releases by the gap between the two barracks' distances to the enemy queen (the groups arrive gap/100 turns apart)
+  gap    0- 200 n= 31: damage 5.26 (2.42..8.48) zero 39% | kct 19.2 peak 3.48 P(peak>=5) 0.29 | dNear 884 dFar 984 eTow 5.03 hp/tow 506 cover 2.55
+  gap  200- 400 n=150: damage 5.49 (4.21..6.94) zero 39% | kct 17.1 peak 2.79 P(peak>=5) 0.13 | dNear 715 dFar 1037 eTow 4.68 hp/tow 531 cover 2.83
+  gap  400- 600 n=298: damage 3.86 (3.16..4.59) zero 47% | kct 13.8 peak 2.39 P(peak>=5) 0.04 | dNear 626 dFar 1114 eTow 4.61 hp/tow 536 cover 2.90
+  gap  600- 800 n=126: damage 4.42 (3.42..5.52) zero 37% | kct 14.5 peak 2.55 P(peak>=5) 0.02 | dNear 571 dFar 1249 eTow 4.68 hp/tow 542 cover 3.09
+  gap  800-2000 n= 21: damage 4.29 (2.19..6.71) zero 43% | kct 13.3 peak 2.67 P(peak>=5) 0.00 | dNear 469 dFar 1344 eTow 3.95 hp/tow 520 cover 2.71
+  OLS damage ~ gap/100 + meanDist/100 + eTowers + hpTow/100 + cover (n=626): const +27.754 (se 1.956); gap/100 -0.131 (se 0.137); meanDist/100 -1.235 (se 0.121); eTow -0.514 (se 0.192); hpTow/100 -1.112 (se 0.212); cover -1.190 (se 0.247)
+  OLS kct ~ gap/100 + meanDist/100 + eTowers + hpTow/100 + cover (n=626): const +71.294 (se 3.986); gap/100 -0.533 (se 0.279); meanDist/100 -3.055 (se 0.246); eTow -1.107 (se 0.392); hpTow/100 -2.492 (se 0.431); cover -2.871 (se 0.504)
+  OLS peak ~ gap/100 + meanDist/100 + eTowers + hpTow/100 + cover (n=626): const +7.696 (se 0.439); gap/100 -0.077 (se 0.031); meanDist/100 -0.314 (se 0.027); eTow -0.094 (se 0.043); hpTow/100 -0.147 (se 0.047); cover -0.257 (se 0.055)
+
+M3. Damage by the peak of our knights within 250 of the enemy queen at once (all our releases from turn 50), at the enemy's tower count
+  0-2 towers peak 0-0: n= 22 dmg 0.00 kct 0.0 | peak 1-2: n=144 dmg 1.09 kct 6.3 | peak 3-4: n= 90 dmg 6.61 kct 22.2 | peak 5-8: n=  7 dmg 30.29 kct 57.3 |
+  3-4 towers peak 0-0: n=206 dmg 0.00 kct 0.0 | peak 1-2: n=612 dmg 0.78 kct 5.6 | peak 3-4: n=428 dmg 7.27 kct 20.0 | peak 5-8: n= 23 dmg 21.43 kct 49.9 |
+  5+ towers  peak 0-0: n=108 dmg 0.00 kct 0.0 | peak 1-2: n=242 dmg 0.56 kct 4.5 | peak 3-4: n=201 dmg 5.82 kct 19.6 | peak 5-8: n= 17 dmg 16.94 kct 47.4 |
+
+M4. HP the enemy queen loses per contact turn by the number of our knights within 250 and her cover (all turns from 50, v16+v17)
+  cover 0-1 k=1: n=  823 0.30 HP/turn (0.299 per knight) | k=2: n=  611 0.64 HP/turn (0.321 per knight) | k=3+: n=  898 1.34 HP/turn (0.388 per knight) | k=5+: n=   90 2.26 HP/turn (0.379 per knight) |
+  cover 2   k=1: n= 1584 0.22 HP/turn (0.224 per knight) | k=2: n= 1176 0.58 HP/turn (0.289 per knight) | k=3+: n= 1103 1.25 HP/turn (0.378 per knight) | k=5+: n=  104 2.38 HP/turn (0.407 per knight) |
+  cover 3   k=1: n= 1645 0.23 HP/turn (0.229 per knight) | k=2: n= 1146 0.67 HP/turn (0.335 per knight) | k=3+: n=  838 1.13 HP/turn (0.344 per knight) | k=5+: n=   48 2.04 HP/turn (0.375 per knight) |
+  cover 4+  k=1: n=  999 0.16 HP/turn (0.158 per knight) | k=2: n=  671 0.47 HP/turn (0.236 per knight) | k=3+: n=  417 0.80 HP/turn (0.243 per knight) | k=5+: n=   24 1.54 HP/turn (0.278 per knight) |

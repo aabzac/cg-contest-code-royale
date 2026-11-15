@@ -1,0 +1,43 @@
+==============================================================================================================
+v17: the towers standing at turn 100 (games running then) and turns 50-99
+   T <= 2  n  21: won   8 expected  13.2 (-2.52 SD), died  7 (33.3 %); T at t50 2.29; towers built 50-99 0.10, lost 0.38; their income at t100 5.0, their knight releases 50-99 3.62; ours kd 50-99 4.9; mines at t100 1.43, income 2.76, barracks 1.05
+           turns 50-99 (of 50): contact (knight within 250) 21.1, hold pump (>=700, knight within 500) 5.9, walk (waypoint) 5.6, hold walk to a tower (knight within 500) 4.5, walk to a MINE site 4.5, pump a low tower (<700) 3.1, walk to a TOWER site 2.4, upgrade a mine 0.9, build MINE 0.7, hold move (knight within 500) 0.6, idle pump (>=700) 0.2, walk to a BARRACKS site 0.2
+   T == 3  n  52: won  30 expected  33.8 (-1.20 SD), died 12 (23.1 %); T at t50 2.46; towers built 50-99 0.98, lost 0.44; their income at t100 5.8, their knight releases 50-99 3.17; ours kd 50-99 2.0; mines at t100 1.71, income 3.27, barracks 1.08
+           turns 50-99 (of 50): contact (knight within 250) 13.8, pump a low tower (<700) 8.5, walk (waypoint) 7.2, walk to a MINE site 5.0, hold pump (>=700, knight within 500) 4.4, walk to a TOWER site 3.9, hold walk to a tower (knight within 500) 2.2, walk to a BARRACKS site 1.3, build TOWER 1.0, hold move (knight within 500) 1.0, upgrade a mine 0.9, build MINE 0.7
+   T == 4  n 112: won  77 expected  74.6 (+0.52 SD), died 10 ( 8.9 %); T at t50 2.75; towers built 50-99 1.34, lost 0.09; their income at t100 4.6, their knight releases 50-99 2.57; ours kd 50-99 1.3; mines at t100 1.97, income 3.58, barracks 1.29
+           turns 50-99 (of 50): pump a low tower (<700) 11.2, contact (knight within 250) 10.6, walk (waypoint) 8.1, walk to a TOWER site 4.1, walk to a MINE site 3.6, walk to a BARRACKS site 3.3, hold pump (>=700, knight within 500) 2.8, hold walk to a tower (knight within 500) 2.2, build TOWER 1.3, upgrade a mine 0.9, hold move (knight within 500) 0.8, build MINE 0.7
+   T >= 5  n  64: won  45 expected  41.5 (+0.96 SD), died  4 ( 6.2 %); T at t50 3.19; towers built 50-99 2.27, lost 0.08; their income at t100 4.3, their knight releases 50-99 1.23; ours kd 50-99 1.0; mines at t100 2.06, income 3.25, barracks 1.98
+           turns 50-99 (of 50): pump a low tower (<700) 16.0, walk (waypoint) 7.4, walk to a TOWER site 7.2, contact (knight within 250) 5.6, walk to a BARRACKS site 3.6, walk to a MINE site 2.3, build TOWER 2.2, hold pump (>=700, knight within 500) 1.2, hold walk to a tower (knight within 500) 1.0, build BARRACKS 1.0, hold move (knight within 500) 0.7, walk to a tower 0.6
+v17: seat
+   won: seat 0 104 of 148, seat 1 74 of 122; Fisher two-sided p 0.121 | deaths: 16 of 148, 20 of 122, p 0.209 | against 22+: deaths seat 0 7 of 50, seat 1 15 of 40, p 0.014
+   giant games by seat: seat 0 35 (deaths 9), seat 1 30 (deaths 14)
+v17: low-damage races (both queens lose <= 10 HP to knights over the game, 250 turns)
+   38 games: won 21, expected 23.4; lost 17 with margins [0, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 4, 5, 5, 6, 6, 7]; won margins [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 6, 8, 8, 8, 10, 14]; opponents of the losses: {'NitMpez': 4, 'Aiwa': 4, 'Dingodino': 1, 'FrankR': 1, 'Sami_YC': 1, 'Magus': 1, 'Dridriun': 1, '_proton': 1}
+   in them: ours kd<50 2.92 (lost 4.41, won 1.71), theirs kd<50 2.08 (lost 1.12, won 2.86); our first contact with T<=1: lost 65 %, won 33 %
+==============================================================================================================
+v16: the towers standing at turn 100 (games running then) and turns 50-99
+   T <= 2  n  28: won  14 expected  16.4 (-0.95 SD), died 11 (39.3 %); T at t50 2.14; towers built 50-99 0.21, lost 0.36; their income at t100 5.8, their knight releases 50-99 3.82; ours kd 50-99 3.4; mines at t100 1.46, income 2.36, barracks 1.00
+           turns 50-99 (of 50): contact (knight within 250) 20.2, walk (waypoint) 6.6, hold pump (>=700, knight within 500) 6.5, pump a low tower (<700) 4.1, walk to a MINE site 3.6, hold walk to a tower (knight within 500) 3.3, walk to a TOWER site 3.1, hold move (knight within 500) 0.8, upgrade a mine 0.5, build MINE 0.4, walk to a BARRACKS site 0.2, build TOWER 0.2
+   T == 3  n  48: won  25 expected  29.0 (-1.24 SD), died 15 (31.2 %); T at t50 2.44; towers built 50-99 0.90, lost 0.33; their income at t100 6.4, their knight releases 50-99 3.27; ours kd 50-99 3.8; mines at t100 1.54, income 2.75, barracks 1.02
+           turns 50-99 (of 50): contact (knight within 250) 14.9, pump a low tower (<700) 7.6, walk (waypoint) 7.0, walk to a MINE site 4.8, hold pump (>=700, knight within 500) 4.5, walk to a TOWER site 4.1, hold walk to a tower (knight within 500) 2.7, upgrade a mine 0.9, walk to a BARRACKS site 0.9, build TOWER 0.8, hold move (knight within 500) 0.7, build MINE 0.6
+   T == 4  n 112: won  65 expected  65.2 (-0.04 SD), died 14 (12.5 %); T at t50 2.78; towers built 50-99 1.37, lost 0.14; their income at t100 4.5, their knight releases 50-99 2.32; ours kd 50-99 1.9; mines at t100 1.98, income 3.48, barracks 1.34
+           turns 50-99 (of 50): pump a low tower (<700) 12.7, contact (knight within 250) 10.3, walk (waypoint) 7.6, walk to a TOWER site 4.3, walk to a BARRACKS site 3.7, walk to a MINE site 2.9, hold pump (>=700, knight within 500) 2.5, hold walk to a tower (knight within 500) 2.0, build TOWER 1.4, upgrade a mine 0.9, hold move (knight within 500) 0.8, build MINE 0.6
+   T >= 5  n  52: won  34 expected  31.4 (+0.78 SD), died  5 ( 9.6 %); T at t50 3.04; towers built 50-99 2.35, lost 0.08; their income at t100 4.7, their knight releases 50-99 1.63; ours kd 50-99 1.8; mines at t100 2.04, income 3.48, barracks 1.92
+           turns 50-99 (of 50): pump a low tower (<700) 15.3, walk (waypoint) 7.5, walk to a TOWER site 6.7, contact (knight within 250) 6.7, walk to a BARRACKS site 3.8, build TOWER 2.3, walk to a MINE site 1.8, hold pump (>=700, knight within 500) 1.4, hold move (knight within 500) 1.2, build BARRACKS 1.0, hold walk to a tower (knight within 500) 0.9, walk to a tower 0.6
+v16: seat
+   won: seat 0 87 of 143, seat 1 74 of 127; Fisher two-sided p 0.710 | deaths: 27 of 143, 25 of 127, p 0.878 | against 22+: deaths seat 0 11 of 32, seat 1 9 of 27, p 1.000
+   giant games by seat: seat 0 29 (deaths 16), seat 1 27 (deaths 9)
+v16: low-damage races (both queens lose <= 10 HP to knights over the game, 250 turns)
+   29 games: won 16, expected 15.9; lost 13 with margins [1, 1, 1, 2, 2, 2, 5, 5, 6, 6, 7, 7, 9]; won margins [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 8, 8, 10, 18]; opponents of the losses: {'Aiwa': 3, 'Konstanta': 2, 'NitMpez': 2, 'Counterbalance': 1, 'elsek': 1, 'ruu': 1, 'Neumann': 1, 'SherlockTD': 1}
+   in them: ours kd<50 2.41 (lost 4.46, won 0.75), theirs kd<50 1.24 (lost 0.69, won 1.69); our first contact with T<=1: lost 62 %, won 25 %
+==============================================================================================================
+Pooled v16 + v17 by band: games, won, expected (each at its own fitted rating)
+   <17    n  61 won  52 expected  55.3 (-3.3, -1.49 SD)
+   17-20  n 108 won  84 expected  84.1 (-0.1, -0.01 SD)
+   20-22  n 222 won 133 expected 130.6 (+2.4, +0.34 SD)
+   22+    n 149 won  70 expected  69.1 (+0.9, +0.16 SD)
+v17 band 17-20: lost races by the towers at our first contact: {1: 8, 2: 5, 0: 1}; all 60 games: first contact with T <= 1 in 25, won 14 of them (expected 20.1)
+   v17 <17    first contact with T<=1: n 11, won  9 (expected 10.3), lost races  2, deaths  0 | T>=2 or none: n 23, won 22 (expected 21.1), lost races  0, deaths  1
+   v17 17-20  first contact with T<=1: n 25, won 14 (expected 20.1), lost races  9, deaths  2 | T>=2 or none: n 35, won 30 (expected 28.0), lost races  5, deaths  0
+   v17 20-22  first contact with T<=1: n 32, won 17 (expected 20.7), lost races 11, deaths  4 | T>=2 or none: n 54, won 37 (expected 34.5), lost races 10, deaths  7
+   v17 22+    first contact with T<=1: n 37, won 16 (expected 17.0), lost races 12, deaths  9 | T>=2 or none: n 53, won 33 (expected 26.3), lost races  7, deaths 13

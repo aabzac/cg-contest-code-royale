@@ -1,0 +1,45 @@
+(a) doubles from t50, v17+v16, n=832: total damage ~ const +19.587 (se 1.086), fwd dist/100 -1.071 (se 0.102), gap/100 -0.608 (se 0.128), her cover at release -1.914 (se 0.150)
+    gap    0- 200 n= 41: fwd dist 901 total 4.73 (2.71..7.27) pre 1.15 post 3.59
+    gap  200- 400 n=201: fwd dist 698 total 5.62 (4.46..6.77) pre 2.32 post 3.29
+    gap  400- 600 n=391: fwd dist 629 total 3.72 (3.13..4.36) pre 2.32 post 1.40
+    gap  600-2000 n=199: fwd dist 562 total 4.08 (3.22..4.93) pre 3.35 post 0.73
+
+(b) Mines built from turn 50 (v17's games): by forwardness; fate within the game
+  us  : n=593 (2.20/game); killed by creeps 34% (median life 11 turns, gold left 205 of 256), exhausted 29%, alive at the end 37%
+      fwd 0.00-0.25 n=  73 (12%): killed by creeps 8%, within 15 turns 5%; covered at build 85%; site gold 197, maxMine 1.96
+      fwd 0.25-0.35 n= 186 (31%): killed by creeps 35%, within 15 turns 24%; covered at build 90%; site gold 246, maxMine 2.52
+      fwd 0.35-0.45 n= 269 (45%): killed by creeps 42%, within 15 turns 24%; covered at build 96%; site gold 251, maxMine 2.83
+      fwd 0.45-1.00 n=  65 (11%): killed by creeps 25%, within 15 turns 12%; covered at build 94%; site gold 286, maxMine 3.42
+      covered at build                              n= 548: killed by creeps 33%, within 15 turns 20%
+      not covered                                   n=  45: killed by creeps 38%, within 15 turns 27%
+      enemy knight within 500 of our queen at build n=  44: killed by creeps 52%, within 15 turns 50%
+      none within 500                               n= 549: killed by creeps 32%, within 15 turns 18%
+      gold on the sites we mined from t50: 541/game; left under mines the creeps killed: 152/game (28%); queen turns spent on them (build + upgrades ~ maxMine): 2.2/game
+  them: n=1233 (4.57/game); killed by creeps 27% (median life 15 turns, gold left 201 of 255), exhausted 23%, alive at the end 46%
+      fwd 0.00-0.25 n= 268 (22%): killed by creeps 12%, within 15 turns 6%; covered at build 87%; site gold 207, maxMine 2.01
+      fwd 0.25-0.35 n= 363 (29%): killed by creeps 25%, within 15 turns 9%; covered at build 88%; site gold 226, maxMine 2.37
+      fwd 0.35-0.45 n= 353 (29%): killed by creeps 36%, within 15 turns 20%; covered at build 84%; site gold 256, maxMine 2.94
+      fwd 0.45-1.00 n= 249 (20%): killed by creeps 33%, within 15 turns 20%; covered at build 59%; site gold 280, maxMine 3.22
+      covered at build                              n= 997: killed by creeps 30%, within 15 turns 15%
+      not covered                                   n= 236: killed by creeps 15%, within 15 turns 9%
+      enemy knight within 500 of our queen at build n=  68: killed by creeps 44%, within 15 turns 32%
+      none within 500                               n=1165: killed by creeps 26%, within 15 turns 13%
+
+(c) v17's opponents by rating band: results, economy and waves (means; SE over games)
+  <17   n= 34 won 91% (deaths 1, lost races 2, kills 13) | their income t50 5.03 t100 3.79 t150 4.54 t200 5.79 (ours 4.69 3.21 3.23 2.33) | their mines built 6.76 (from t50 4.21), upgrades 8.88 | towers t100 3.86 t200 4.54, tower HP/tower t100 494 (ours 634)
+          their K releases 10.79/game (per 100 turns 5.28; knights 46.8), from t50 7.71; release dist median 989; first release t 19.3 from 1069, first barracks fwd 0.301; giants in 15% of games (first at t 149); dmg per release from t50 1.78 (ours on them 5.01); our HP lost to knights t0-49 5.65, t50+ 9.94; theirs 21.41, 22.06
+          their queen: MOVE turns 39%, top-ups of a tower >=700 6.9/game (ours 31.6), cover from t50 <=1 on 21% of turns; contact turns from t50 23.8/game (ours 34.2); their mines lost to our knights 1.41/game, ours to theirs 1.06; their bank mean 78 (ours 63); their second K barracks in 41% of games
+  17-20 n= 60 won 73% (deaths 2, lost races 14, kills 8) | their income t50 4.29 t100 4.30 t150 4.02 t200 4.21 (ours 4.37 3.62 3.44 3.08) | their mines built 6.22 (from t50 3.75), upgrades 7.68 | towers t100 3.98 t200 5.15, tower HP/tower t100 522 (ours 626)
+          their K releases 10.68/game (per 100 turns 4.64; knights 46.4), from t50 8.03; release dist median 1001; first release t 15.0 from 1046, first barracks fwd 0.306; giants in 18% of games (first at t 173); dmg per release from t50 0.76 (ours on them 2.68); our HP lost to knights t0-49 7.13, t50+ 5.62; theirs 14.88, 14.23
+          their queen: MOVE turns 43%, top-ups of a tower >=700 7.0/game (ours 43.5), cover from t50 <=1 on 13% of turns; contact turns from t50 22.4/game (ours 30.4); their mines lost to our knights 1.10/game, ours to theirs 0.80; their bank mean 68 (ours 65); their second K barracks in 40% of games
+  20-22 n= 86 won 63% (deaths 11, lost races 21, kills 10) | their income t50 4.42 t100 4.44 t150 4.70 t200 4.06 (ours 4.42 3.11 3.53 3.14) | their mines built 6.95 (from t50 4.50), upgrades 9.23 | towers t100 3.82 t200 5.07, tower HP/tower t100 511 (ours 609)
+          their K releases 11.09/game (per 100 turns 4.92; knights 48.0), from t50 8.03; release dist median 912; first release t 14.1 from 996, first barracks fwd 0.342; giants in 9% of games (first at t 82); dmg per release from t50 2.00 (ours on them 2.27); our HP lost to knights t0-49 8.27, t50+ 13.29; theirs 14.23, 12.00
+          their queen: MOVE turns 45%, top-ups of a tower >=700 4.0/game (ours 37.5), cover from t50 <=1 on 13% of turns; contact turns from t50 24.2/game (ours 34.2); their mines lost to our knights 1.65/game, ours to theirs 0.79; their bank mean 67 (ours 64); their second K barracks in 53% of games
+  22+   n= 90 won 54% (deaths 22, lost races 19, kills 14) | their income t50 4.81 t100 5.87 t150 6.60 t200 5.69 (ours 4.26 3.48 2.96 2.76) | their mines built 8.02 (from t50 5.31), upgrades 10.68 | towers t100 3.20 t200 4.79, tower HP/tower t100 538 (ours 613)
+          their K releases 12.23/game (per 100 turns 5.80; knights 50.6), from t50 9.53; release dist median 932; first release t 15.0 from 1003, first barracks fwd 0.332; giants in 46% of games (first at t 77); dmg per release from t50 2.74 (ours on them 3.24); our HP lost to knights t0-49 6.49, t50+ 16.91; theirs 12.89, 15.47
+          their queen: MOVE turns 41%, top-ups of a tower >=700 7.6/game (ours 26.4), cover from t50 <=1 on 22% of turns; contact turns from t50 23.3/game (ours 38.5); their mines lost to our knights 1.66/game, ours to theirs 0.82; their bank mean 70 (ours 63); their second K barracks in 39% of games
+
+(d) v17 by the opponents' giants
+  giants=0 n=205 won 71% rating 19.96 deaths 13 lost races 46
+  giants=1 n= 65 won 49% rating 21.49 deaths 23 lost races 10
+  logit won ~ const +4.810 (se 1.133), rating -0.192 (se 0.054), oppGiants -0.703 (se 0.306)

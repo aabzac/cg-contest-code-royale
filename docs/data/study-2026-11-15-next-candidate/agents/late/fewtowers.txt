@@ -1,0 +1,157 @@
+==============================================================================================================
+v17: 270 games. From turn 50: HP to knights 12.37 a game; on turns with <=2 own towers: 7.19 a game (95% 5.17..9.44; 58% of the from-50 HP), 17.2 turns a game, in 126 games (47%)
+  by own towers standing (turns >= 50): T: turns a game, contact share, HP a game, HP per contact turn
+    T=0  turns 0.2, contact 55%, HP 0.39, HP/contact turn 2.865
+    T=1  turns 1.5, contact 79%, HP 2.24, HP/contact turn 1.936
+    T=2  turns 15.5, contact 47%, HP 4.56, HP/contact turn 0.623
+    T=3  turns 27.2, contact 27%, HP 1.46, HP/contact turn 0.198
+    T=4  turns 53.9, contact 21%, HP 2.10, HP/contact turn 0.190
+    T=5  turns 25.4, contact 14%, HP 0.87, HP/contact turn 0.237
+    T=6+ turns 45.8, contact 9%, HP 0.74, HP/contact turn 0.182
+  why <=2 towers (turns >= 50): reason: turns a game, HP a game, games
+    destroyed by giants        turns 7.8, HP 5.53, games 39
+    never built a third        turns 7.2, HP 0.80, games 90
+    melted (not topped up)     turns 1.8, HP 0.86, games 13
+    other                      turns 0.3, HP 0.01, games 91
+  the queen's turns with <=2 towers: move 7.8 (0.48 HP/turn), deadTop 2.1 (0.07 HP/turn), walkNewT 1.9 (0.92 HP/turn), topup 1.9 (0.27 HP/turn), walkT 1.1 (0.24 HP/turn), walkMine 1.0 (0.00 HP/turn), newT 0.8 (0.95 HP/turn), mine 0.6 (0.00 HP/turn), barr 0.0 (0.00 HP/turn)
+  HP on <=2-tower turns a game by result: lost death 38.9 (n=36), lost race 5.1 (n=56), won kill 2.7 (n=45), won race 1.0 (n=132), won removed 0.0 (n=1)
+  contact turns from turn 50 by the queen's command and the own towers covering her: turns a game (HP per turn)
+    move (kiting)            cov 0: 0.09 (2.00) | cov 1: 2.60 (0.87) | cov 2: 9.04 (0.39) | cov 3+: 15.87 (0.10) | cov all: 27.60 (0.27)
+    defence walk/new tower   cov 0: 0.18 (2.41) | cov 1: 1.37 (1.85) | cov 2: 0.00 (2.00) | cov 3+: 0.00 (0.00) | cov all: 1.56 (1.91)
+    top-up <700              cov 0: 0.01 (1.00) | cov 1: 0.37 (1.01) | cov 2: 0.76 (0.52) | cov 3+: 0.95 (0.23) | cov all: 2.09 (0.48)
+    top-up >=700             cov 0: 0.00 (0.00) | cov 1: 0.01 (0.50) | cov 2: 0.72 (0.21) | cov 3+: 1.89 (0.05) | cov all: 2.62 (0.09)
+    walk to tower            cov 0: 0.01 (1.50) | cov 1: 0.17 (0.79) | cov 2: 0.43 (0.67) | cov 3+: 0.33 (0.47) | cov all: 0.93 (0.63)
+    other                    cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 0.00 (0.00)
+  defence walk/new tower under contact from turn 50: 1.56 turns and 2.97 HP a game (24% of the from-50 HP)
+    enemy giant on the board   move 5.21 turns a game (0.51 HP/turn), defence walk/new tower 1.11 (2.08), other 1.11 (0.57)
+    no giant on the board      move 22.39 turns a game (0.22 HP/turn), defence walk/new tower 0.44 (1.48), other 4.53 (0.26)
+==============================================================================================================
+v16: 270 games. From turn 50: HP to knights 16.26 a game; on turns with <=2 own towers: 6.24 a game (95% 4.29..8.48; 38% of the from-50 HP), 19.9 turns a game, in 131 games (49%)
+  by own towers standing (turns >= 50): T: turns a game, contact share, HP a game, HP per contact turn
+    T=0  turns 0.1, contact 93%, HP 0.26, HP/contact turn 2.464
+    T=1  turns 1.2, contact 77%, HP 1.56, HP/contact turn 1.709
+    T=2  turns 18.6, contact 43%, HP 4.43, HP/contact turn 0.549
+    T=3  turns 31.0, contact 32%, HP 4.33, HP/contact turn 0.438
+    T=4  turns 43.9, contact 20%, HP 2.47, HP/contact turn 0.280
+    T=5  turns 25.3, contact 17%, HP 2.15, HP/contact turn 0.500
+    T=6+ turns 39.9, contact 9%, HP 1.07, HP/contact turn 0.283
+  why <=2 towers (turns >= 50): reason: turns a game, HP a game, games
+    never built a third        turns 13.5, HP 1.76, games 102
+    destroyed by giants        turns 5.2, HP 4.43, games 30
+    melted (not topped up)     turns 0.8, HP 0.02, games 7
+    other                      turns 0.4, HP 0.03, games 100
+  the queen's turns with <=2 towers: move 9.6 (0.26 HP/turn), deadTop 2.7 (0.21 HP/turn), walkNewT 2.0 (0.60 HP/turn), topup 1.5 (0.37 HP/turn), walkMine 1.4 (0.00 HP/turn), walkT 1.2 (0.39 HP/turn), newT 0.9 (1.06 HP/turn), mine 0.6 (0.00 HP/turn)
+  HP on <=2-tower turns a game by result: lost death 26.5 (n=52), lost race 2.9 (n=57), won kill 0.7 (n=48), won race 1.0 (n=109), won removed 0.0 (n=4)
+  contact turns from turn 50 by the queen's command and the own towers covering her: turns a game (HP per turn)
+    move (kiting)            cov 0: 0.01 (2.00) | cov 1: 2.46 (0.72) | cov 2: 11.67 (0.39) | cov 3+: 16.97 (0.18) | cov all: 31.11 (0.30)
+    defence walk/new tower   cov 0: 0.39 (2.03) | cov 1: 1.33 (1.87) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 1.72 (1.90)
+    top-up <700              cov 0: 0.00 (0.00) | cov 1: 0.24 (1.92) | cov 2: 0.54 (1.89) | cov 3+: 0.29 (0.40) | cov all: 1.07 (1.50)
+    top-up >=700             cov 0: 0.00 (0.00) | cov 1: 0.02 (2.00) | cov 2: 0.59 (0.94) | cov 3+: 0.58 (0.40) | cov all: 1.19 (0.70)
+    walk to tower            cov 0: 0.01 (1.50) | cov 1: 0.14 (1.03) | cov 2: 0.40 (1.61) | cov 3+: 0.22 (1.27) | cov all: 0.76 (1.41)
+    other                    cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 0.00 (0.00)
+  defence walk/new tower under contact from turn 50: 1.72 turns and 3.27 HP a game (20% of the from-50 HP)
+    enemy giant on the board   move 3.99 turns a game (0.50 HP/turn), defence walk/new tower 1.21 (2.08), other 0.77 (1.71)
+    no giant on the board      move 27.13 turns a game (0.28 HP/turn), defence walk/new tower 0.51 (1.48), other 2.26 (0.97)
+==============================================================================================================
+local-v17-vs-rival1: 400 games. From turn 50: HP to knights 11.07 a game; on turns with <=2 own towers: 4.96 a game (95% 3.75..6.22; 45% of the from-50 HP), 26.3 turns a game, in 254 games (64%)
+  by own towers standing (turns >= 50): T: turns a game, contact share, HP a game, HP per contact turn
+    T=0  turns 0.3, contact 91%, HP 0.35, HP/contact turn 1.458
+    T=1  turns 2.6, contact 63%, HP 1.72, HP/contact turn 1.070
+    T=2  turns 23.5, contact 37%, HP 2.89, HP/contact turn 0.331
+    T=3  turns 46.0, contact 29%, HP 2.38, HP/contact turn 0.181
+    T=4  turns 61.8, contact 21%, HP 2.21, HP/contact turn 0.167
+    T=5  turns 26.8, contact 15%, HP 1.23, HP/contact turn 0.302
+    T=6+ turns 18.1, contact 9%, HP 0.28, HP/contact turn 0.182
+  why <=2 towers (turns >= 50): reason: turns a game, HP a game, games
+    never built a third        turns 12.8, HP 0.44, games 170
+    destroyed by giants        turns 10.0, HP 4.33, games 123
+    melted (not topped up)     turns 3.0, HP 0.18, games 27
+    other                      turns 0.4, HP 0.01, games 172
+  the queen's turns with <=2 towers: move 10.9 (0.19 HP/turn), deadTop 3.7 (0.03 HP/turn), topup 3.0 (0.13 HP/turn), walkNewT 2.5 (0.56 HP/turn), walkMine 2.1 (0.00 HP/turn), walkT 1.8 (0.10 HP/turn), mine 1.3 (0.00 HP/turn), newT 1.1 (0.75 HP/turn)
+  HP on <=2-tower turns a game by result: lost death 21.3 (n=34), lost race 11.0 (n=82), won kill 1.2 (n=74), won race 1.3 (n=210)
+  contact turns from turn 50 by the queen's command and the own towers covering her: turns a game (HP per turn)
+    move (kiting)            cov 0: 0.14 (1.28) | cov 1: 3.84 (0.48) | cov 2: 11.70 (0.22) | cov 3+: 18.03 (0.07) | cov all: 33.71 (0.17)
+    defence walk/new tower   cov 0: 0.54 (1.82) | cov 1: 1.70 (1.57) | cov 2: 0.01 (0.50) | cov 3+: 0.00 (0.00) | cov all: 2.25 (1.62)
+    top-up <700              cov 0: 0.00 (0.00) | cov 1: 0.47 (0.71) | cov 2: 0.83 (0.54) | cov 3+: 1.02 (0.14) | cov all: 2.33 (0.40)
+    top-up >=700             cov 0: 0.00 (0.00) | cov 1: 0.07 (0.41) | cov 2: 0.87 (0.13) | cov 3+: 2.34 (0.04) | cov all: 3.28 (0.07)
+    walk to tower            cov 0: 0.01 (1.67) | cov 1: 0.28 (0.62) | cov 2: 0.39 (0.55) | cov 3+: 0.36 (0.28) | cov all: 1.04 (0.48)
+    other                    cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.00 (1.00) | cov 3+: 0.00 (0.00) | cov all: 0.00 (1.00)
+  defence walk/new tower under contact from turn 50: 2.25 turns and 3.66 HP a game (33% of the from-50 HP)
+    enemy giant on the board   move 10.57 turns a game (0.32 HP/turn), defence walk/new tower 1.83 (1.70), other 1.63 (0.48)
+    no giant on the board      move 23.14 turns a game (0.10 HP/turn), defence walk/new tower 0.42 (1.29), other 5.02 (0.18)
+==============================================================================================================
+local-v17-vs-v16: 400 games. From turn 50: HP to knights 3.00 a game; on turns with <=2 own towers: 0.26 a game (95% 0.12..0.43; 9% of the from-50 HP), 7.4 turns a game, in 123 games (31%)
+  by own towers standing (turns >= 50): T: turns a game, contact share, HP a game, HP per contact turn
+    T=1  turns 0.1, contact 14%, HP 0.01, HP/contact turn 0.750
+    T=2  turns 7.3, contact 28%, HP 0.25, HP/contact turn 0.119
+    T=3  turns 22.9, contact 20%, HP 0.26, HP/contact turn 0.058
+    T=4  turns 55.3, contact 15%, HP 0.79, HP/contact turn 0.093
+    T=5  turns 35.3, contact 11%, HP 0.86, HP/contact turn 0.218
+    T=6+ turns 77.3, contact 9%, HP 0.83, HP/contact turn 0.121
+  why <=2 towers (turns >= 50): reason: turns a game, HP a game, games
+    never built a third        turns 6.2, HP 0.20, games 113
+    melted (not topped up)     turns 0.9, HP 0.05, games 10
+    other                      turns 0.3, HP 0.00, games 118
+  the queen's turns with <=2 towers: move 2.9 (0.05 HP/turn), walkNewT 1.0 (0.02 HP/turn), deadTop 0.9 (0.02 HP/turn), walkMine 0.8 (0.00 HP/turn), walkT 0.5 (0.07 HP/turn), mine 0.5 (0.00 HP/turn), topup 0.4 (0.05 HP/turn), newT 0.3 (0.03 HP/turn)
+  HP on <=2-tower turns a game by result: lost death 1.7 (n=3), lost race 0.4 (n=200), won kill 0.6 (n=5), won race 0.1 (n=192)
+  contact turns from turn 50 by the queen's command and the own towers covering her: turns a game (HP per turn)
+    move (kiting)            cov 0: 0.00 (0.00) | cov 1: 0.47 (0.47) | cov 2: 4.38 (0.21) | cov 3+: 16.18 (0.06) | cov all: 21.02 (0.10)
+    defence walk/new tower   cov 0: 0.01 (1.20) | cov 1: 0.20 (1.38) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (1.00) | cov all: 0.21 (1.36)
+    top-up <700              cov 0: 0.00 (0.00) | cov 1: 0.03 (0.40) | cov 2: 0.28 (0.59) | cov 3+: 1.13 (0.10) | cov all: 1.43 (0.20)
+    top-up >=700             cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.27 (0.06) | cov 3+: 2.37 (0.01) | cov all: 2.63 (0.02)
+    walk to tower            cov 0: 0.00 (0.00) | cov 1: 0.04 (0.64) | cov 2: 0.13 (0.81) | cov 3+: 0.36 (0.29) | cov all: 0.52 (0.44)
+    other                    cov 0: 0.00 (0.00) | cov 1: 0.00 (2.00) | cov 2: 0.00 (2.00) | cov 3+: 0.00 (0.00) | cov all: 0.01 (1.33)
+  defence walk/new tower under contact from turn 50: 0.21 turns and 0.29 HP a game (10% of the from-50 HP)
+    enemy giant on the board   move 0.00 turns a game (0.00 HP/turn), defence walk/new tower 0.00 (0.00), other 0.00 (0.00)
+    no giant on the board      move 21.02 turns a game (0.10 HP/turn), defence walk/new tower 0.21 (1.36), other 4.59 (0.12)
+==============================================================================================================
+local-v17-vs-field: 400 games. From turn 50: HP to knights 1.00 a game; on turns with <=2 own towers: 0.07 a game (95% 0.03..0.12; 7% of the from-50 HP), 5.1 turns a game, in 49 games (12%)
+  by own towers standing (turns >= 50): T: turns a game, contact share, HP a game, HP per contact turn
+    T=2  turns 5.1, contact 34%, HP 0.07, HP/contact turn 0.042
+    T=3  turns 27.5, contact 24%, HP 0.22, HP/contact turn 0.034
+    T=4  turns 82.4, contact 19%, HP 0.46, HP/contact turn 0.030
+    T=5  turns 22.5, contact 13%, HP 0.17, HP/contact turn 0.061
+    T=6+ turns 17.1, contact 10%, HP 0.07, HP/contact turn 0.041
+  why <=2 towers (turns >= 50): reason: turns a game, HP a game, games
+    never built a third        turns 4.3, HP 0.06, games 45
+    melted (not topped up)     turns 0.7, HP 0.01, games 3
+    other                      turns 0.1, HP 0.00, games 39
+  the queen's turns with <=2 towers: move 1.9 (0.02 HP/turn), deadTop 1.4 (0.01 HP/turn), walkMine 0.5 (0.00 HP/turn), walkT 0.5 (0.01 HP/turn), walkNewT 0.4 (0.02 HP/turn), mine 0.2 (0.00 HP/turn), topup 0.2 (0.04 HP/turn), newT 0.1 (0.05 HP/turn)
+  HP on <=2-tower turns a game by result: lost race 0.9 (n=7), won kill 0.0 (n=166), won race 0.1 (n=227)
+  contact turns from turn 50 by the queen's command and the own towers covering her: turns a game (HP per turn)
+    move (kiting)            cov 0: 0.00 (2.00) | cov 1: 0.33 (0.24) | cov 2: 3.71 (0.08) | cov 3+: 16.51 (0.01) | cov all: 20.56 (0.03)
+    defence walk/new tower   cov 0: 0.01 (0.67) | cov 1: 0.14 (0.83) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 0.14 (0.82)
+    top-up <700              cov 0: 0.00 (0.00) | cov 1: 0.01 (0.60) | cov 2: 0.19 (0.28) | cov 3+: 1.18 (0.01) | cov all: 1.38 (0.06)
+    top-up >=700             cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.45 (0.08) | cov 3+: 5.12 (0.01) | cov all: 5.56 (0.01)
+    walk to tower            cov 0: 0.00 (1.00) | cov 1: 0.02 (0.29) | cov 2: 0.21 (0.26) | cov 3+: 0.49 (0.11) | cov all: 0.72 (0.16)
+    other                    cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 0.00 (0.00)
+  defence walk/new tower under contact from turn 50: 0.14 turns and 0.12 HP a game (12% of the from-50 HP)
+    enemy giant on the board   move 0.00 turns a game (0.00 HP/turn), defence walk/new tower 0.00 (0.00), other 0.00 (0.00)
+    no giant on the board      move 20.56 turns a game (0.03 HP/turn), defence walk/new tower 0.14 (0.82), other 7.66 (0.03)
+==============================================================================================================
+local-v17-vs-rival: 400 games. From turn 50: HP to knights 3.06 a game; on turns with <=2 own towers: 1.07 a game (95% 0.66..1.53; 35% of the from-50 HP), 13.7 turns a game, in 184 games (46%)
+  by own towers standing (turns >= 50): T: turns a game, contact share, HP a game, HP per contact turn
+    T=0  turns 0.0, contact 67%, HP 0.01, HP/contact turn 1.500
+    T=1  turns 1.3, contact 46%, HP 0.33, HP/contact turn 0.537
+    T=2  turns 12.4, contact 34%, HP 0.74, HP/contact turn 0.178
+    T=3  turns 36.1, contact 22%, HP 0.67, HP/contact turn 0.084
+    T=4  turns 70.3, contact 17%, HP 0.74, HP/contact turn 0.064
+    T=5  turns 34.6, contact 11%, HP 0.50, HP/contact turn 0.130
+    T=6+ turns 25.1, contact 6%, HP 0.07, HP/contact turn 0.045
+  why <=2 towers (turns >= 50): reason: turns a game, HP a game, games
+    destroyed by giants        turns 8.0, HP 0.90, games 93
+    never built a third        turns 4.6, HP 0.11, games 101
+    melted (not topped up)     turns 0.9, HP 0.07, games 14
+    other                      turns 0.3, HP 0.00, games 110
+  the queen's turns with <=2 towers: move 5.2 (0.09 HP/turn), deadTop 2.2 (0.01 HP/turn), topup 1.9 (0.06 HP/turn), walkT 1.2 (0.04 HP/turn), walkMine 1.1 (0.00 HP/turn), walkNewT 1.1 (0.22 HP/turn), mine 0.6 (0.00 HP/turn), newT 0.5 (0.35 HP/turn)
+  HP on <=2-tower turns a game by result: lost death 12.6 (n=5), lost race 10.8 (n=19), won kill 0.1 (n=89), won race 0.5 (n=287)
+  contact turns from turn 50 by the queen's command and the own towers covering her: turns a game (HP per turn)
+    move (kiting)            cov 0: 0.01 (0.50) | cov 1: 1.79 (0.30) | cov 2: 6.46 (0.12) | cov 3+: 14.97 (0.03) | cov all: 23.23 (0.08)
+    defence walk/new tower   cov 0: 0.09 (1.18) | cov 1: 0.57 (1.07) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 0.66 (1.08)
+    top-up <700              cov 0: 0.00 (0.00) | cov 1: 0.23 (0.43) | cov 2: 0.55 (0.29) | cov 3+: 1.15 (0.03) | cov all: 1.93 (0.15)
+    top-up >=700             cov 0: 0.00 (0.00) | cov 1: 0.07 (0.17) | cov 2: 0.47 (0.06) | cov 3+: 2.68 (0.02) | cov all: 3.22 (0.03)
+    walk to tower            cov 0: 0.01 (0.60) | cov 1: 0.10 (0.40) | cov 2: 0.23 (0.47) | cov 3+: 0.42 (0.14) | cov all: 0.76 (0.28)
+    other                    cov 0: 0.00 (0.00) | cov 1: 0.00 (0.00) | cov 2: 0.00 (0.00) | cov 3+: 0.00 (0.00) | cov all: 0.00 (0.00)
+  defence walk/new tower under contact from turn 50: 0.66 turns and 0.71 HP a game (23% of the from-50 HP)
+    enemy giant on the board   move 5.96 turns a game (0.14 HP/turn), defence walk/new tower 0.34 (1.15), other 1.16 (0.18)
+    no giant on the board      move 17.26 turns a game (0.05 HP/turn), defence walk/new tower 0.32 (1.02), other 4.75 (0.08)

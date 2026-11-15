@@ -1,0 +1,20 @@
+own mines built from turn 50 with 20+ turns left and an enemy knight barracks standing (v16+v17): 992 | taken by a creep within 40 turns: 31.5%
+by the distance of the site to the line enemy barracks -> where our queen then stands:
+     0-  60: n=141 (14%) taken 79% (73..86) | mean distance to the queen's later spot 269, fwd 0.376
+    60- 120: n=130 (13%) taken 72% (64..79) | mean distance to the queen's later spot 282, fwd 0.376
+   120- 200: n=192 (19%) taken 38% (31..45) | mean distance to the queen's later spot 292, fwd 0.362
+   200- 300: n=227 (23%) taken 11% (7..16) | mean distance to the queen's later spot 358, fwd 0.367
+   300-2000: n=302 (30%) taken 3% (1..5) | mean distance to the queen's later spot 448, fwd 0.331
+by the distance to where the queen then stands:
+     0- 150: n= 48 taken 50% (35..65) dLine 80
+   150- 250: n=183 taken 42% (34..49) dLine 129
+   250- 350: n=281 taken 40% (34..46) dLine 184
+   350- 500: n=349 taken 22% (18..27) dLine 279
+   500-3000: n=131 taken 16% (10..22) dLine 361
+by where along the line the site projects (0 = at the enemy barracks, 1 = at/behind our queen):
+  0.00-0.50: n= 89 taken 43% (33..53) dLine 180 qDist 497
+  0.50-0.80: n=456 taken 45% (41..50) dLine 183 qDist 366
+  0.80-1.00: n=274 taken 23% (18..28) dLine 242 qDist 286
+  1.00-1.01: n=173 taken 3% (1..6) dLine 335 qDist 335
+logit taken ~ const +0.654 (se 0.285); dLine/100 -1.908 (se 0.139); qDist/100 +0.244 (se 0.090); enemy releases in the window +0.693 (se 0.076); behind the queen -2.070 (se 0.560)
+sites at or behind the queen's spot (projection past her): n=173 taken 3%; in front: n=819 taken 37%; in front and within 120 of the line: n=264 taken 77%; in front and 200+ off the line: n=386 taken 8%

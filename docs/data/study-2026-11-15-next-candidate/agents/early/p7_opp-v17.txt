@@ -1,0 +1,70 @@
+== v17: by the opponent's rating: THEM (meeting our first wave) | US (meeting theirs), same games
+| band | games | we won | kd0-49 them / us | kd25-49 them / us | kd50-99 them / us | c1 them / us | towers at c1 them / us | 1 tower or none at c1 % them / us | tower1 turn them / us | tower2 turn them / us | tower3 them / us | barracks them / us | release1 turn them / us | release dist (to the other queen) theirs / ours | releases<50 theirs / ours | mines t50 them / us | income t50 them / us | tower HP t50 them / us |
+| below 17 | 34 | 91 % | 21.4 / 5.6 | 20.1 / 5.5 | 8.3 / 1.5 | 23 / 27 | 1.18 / 1.63 | 74 / 37 | 18 / 13 | 25 / 24 | 36 / 50 | 13 / 9 | 15 / 10 | 1069 / 1237 | 3.09 / 3.50 | 2.31 / 2.09 | 5.03 / 4.69 | 1442 / 1601 |
+| 17-20 | 60 | 73 % | 14.9 / 7.1 | 13.2 / 6.4 | 3.4 / 2.0 | 24 / 25 | 1.30 / 1.55 | 63 / 45 | 14 / 13 | 24 / 24 | 35 / 44 | 11 / 8 | 12 / 10 | 1046 / 1245 | 2.65 / 3.27 | 2.25 / 2.12 | 4.29 / 4.37 | 1389 / 1728 |
+| 20-22 | 86 | 63 % | 14.2 / 8.3 | 12.1 / 7.1 | 3.8 / 2.2 | 22 / 26 | 1.18 / 1.66 | 67 / 38 | 15 / 13 | 25 / 24 | 38 / 45 | 13 / 8 | 14 / 9 | 996 / 1210 | 3.06 / 3.36 | 2.19 / 2.13 | 4.42 / 4.42 | 1393 / 1675 |
+| 22-24 | 75 | 56 % | 13.5 / 5.8 | 11.6 / 5.0 | 7.7 / 1.3 | 23 / 26 | 1.19 / 1.64 | 64 / 37 | 14 / 13 | 26 / 23 | 34 / 46 | 13 / 8 | 14 / 9 | 1013 / 1218 | 2.61 / 3.23 | 2.43 / 2.16 | 4.64 / 4.34 | 1303 / 1750 |
+| 24 and up | 15 | 47 % | 9.9 / 10.1 | 8.4 / 8.9 | 3.5 / 1.9 | 23 / 24 | 1.27 / 1.27 | 67 / 73 | 15 / 13 | 25 / 24 | 42 / 46 | 12 / 8 | 13 / 9 | 957 / 1140 | 3.13 / 3.07 | 2.87 / 2.00 | 5.67 / 3.87 | 998 / 1575 |
+| 22 and up | 90 | 54 % | 12.9 / 6.5 | 11.1 / 5.6 | 7.0 / 1.4 | 23 / 26 | 1.20 / 1.58 | 65 / 44 | 15 / 13 | 25 / 24 | 35 / 46 | 12 / 8 | 13 / 9 | 1003 / 1205 | 2.70 / 3.20 | 2.51 / 2.13 | 4.81 / 4.26 | 1252 / 1721 |
+| all | 270 | 66 % | 14.8 / 7.1 | 13.0 / 6.2 | 5.3 / 1.8 | 23 / 26 | 1.22 / 1.60 | 66 / 41 | 15 / 13 | 25 / 24 | 35 / 46 | 12 / 8 | 13 / 9 | 1018 / 1220 | 2.85 / 3.30 | 2.33 / 2.12 | 4.59 / 4.39 | 1350 / 1693 |
+
+== THEM by rating band: the state at their first contact with our wave and what the contact turns cost
+| band | games with c1<50 | class at c1: standing/walking/kiting % | activity the turn before: topup / walk>newTower / buildTower / mine-related / move % | HP per contact turn <t50: topup / walk / kite | contact turns <t50 | share of contact turns kiting | cover on contact turns 0/1/2/3+ % |
+| below 17 | 34 | 41/29/29 | 38 / 12 / 9 / 0 / 35 | 1.24 / 1.58 / 1.38 | 15.3 | 34 % | 2/41/46/10 |
+| 17-20 | 60 | 32/22/47 | 18 / 20 / 8 / 3 / 47 | 1.20 / 1.40 / 1.00 | 13.2 | 54 % | 9/33/46/11 |
+| 20-22 | 83 | 35/18/47 | 19 / 16 / 14 / 1 / 45 | 1.65 / 1.41 / 0.76 | 12.7 | 53 % | 5/45/44/7 |
+| 22-24 | 73 | 44/16/40 | 34 / 19 / 10 / 0 / 26 | 1.15 / 1.22 / 0.71 | 13.2 | 42 % | 7/44/37/13 |
+| 24 and up | 15 | 27/7/67 | 20 / 0 / 7 / 0 / 73 | 0.87 / 0.68 / 0.67 | 13.7 | 58 % | 5/56/29/10 |
+| 22 and up | 88 | 41/15/44 | 32 / 16 / 9 / 0 / 34 | 1.12 / 1.14 / 0.70 | 13.3 | 44 % | 6/46/36/12 |
+| all | 265 | 37/19/44 | 26 / 16 / 11 / 1 / 40 | 1.29 / 1.35 / 0.86 | 13.3 | 48 % | 6/42/42/10 |
+
+== US by the same bands
+| below 17 | 30 | 10/27/63 | 63 / 33 / 3 / - / 0 | 0.33 / 0.70 / 0.47 | 11.4 | 71 % | 0/34/64/2 |
+| 17-20 | 55 | 18/33/49 | 47 / 33 / 11 / - / 7 | 0.64 / 1.01 / 0.54 | 11.3 | 69 % | 0/20/76/3 |
+| 20-22 | 85 | 7/32/61 | 55 / 29 / 9 / - / 4 | 0.57 / 1.02 / 0.52 | 13.2 | 71 % | 0/21/73/6 |
+| 22-24 | 70 | 11/29/60 | 61 / 26 / 13 / - / 0 | 0.49 / 0.68 / 0.46 | 11.4 | 70 % | 0/17/81/2 |
+| 24 and up | 15 | 40/33/27 | 40 / 53 / 0 / - / 7 | 0.75 / 1.26 / 0.61 | 14.3 | 74 % | 0/27/73/0 |
+| 22 and up | 85 | 16/29/54 | 58 / 31 / 11 / - / 1 | 0.52 / 0.78 / 0.49 | 11.8 | 71 % | 0/19/80/1 |
+| all | 255 | 13/31/56 | 55 / 31 / 9 / - / 3 | 0.54 / 0.91 / 0.51 | 12.1 | 71 % | 0/22/75/3 |
+
+== opponents rated 22+: openings and what our first wave does to each
+  openings (first 4 builds): [('M-M-B-T', 57), ('M-B-T-T', 7), ('M-M-T-B', 6), ('M-M-M-B', 5), ('M-M-T-T', 4), ('M-B-M-T', 4), ('M-M-M-T', 2), ('M-M-T-M', 1)]
+    M-M-B-T: n 57, their kd0-49 12.6, our kd0-49 6.2, we won 54 %, their tower1 15, tower2 27, towers at c1 1.04, their release 13 from 1000
+    M-B-T-T: n 7, their kd0-49 0.1, our kd0-49 4.3, we won 29 %, their tower1 7, tower2 17, towers at c1 1.86, their release 5 from 1420
+    M-M-T-B: n 6, their kd0-49 17.5, our kd0-49 7.3, we won 83 %, their tower1 13, tower2 24, towers at c1 1.17, their release 18 from 764
+    M-M-M-B: n 5, their kd0-49 25.2, our kd0-49 10.6, we won 60 %, their tower1 20, tower2 26, towers at c1 0.60, their release 16 from 847
+    M-M-T-T: n 4, their kd0-49 19.2, our kd0-49 9.0, we won 75 %, their tower1 10, tower2 16, towers at c1 2.00, their release 24 from 542
+  by opponent (22+, >= 3 games): pseudo, games, rating, we won, their kd0-49, our kd0-49, their towers at c1, their tower2 turn, their release turn/dist, knights<50, their kd per contact turn
+    Temba              n 12  r 22.3  won  50 %  them 11.1  us 3.0  T@c1 1.92  t2 22  rel 8/1176  kn<50 5.7  HP/contact turn them 0.97 us 0.46  their kiting share 3 %
+    Aiwa               n 7  r 23.3  won  14 %  them 0.9  us 5.7  T@c1 1.29  t2 26  rel 6/1263  kn<50 12.0  HP/contact turn them 0.11 us 0.57  their kiting share 43 %
+    Donrico79          n 7  r 22.2  won  71 %  them 6.3  us 6.3  T@c1 1.14  t2 27  rel 10/1175  kn<50 13.7  HP/contact turn them 0.45 us 0.42  their kiting share 91 %
+    TetraktysPhi       n 7  r 22.8  won  86 %  them 18.9  us 7.6  T@c1 1.29  t2 23  rel 19/697  kn<50 10.3  HP/contact turn them 1.16 us 0.57  their kiting share 66 %
+    ChuOkupai          n 6  r 25.2  won  33 %  them 12.5  us 9.7  T@c1 0.83  t2 38  rel 12/893  kn<50 12.7  HP/contact turn them 0.79 us 0.65  their kiting share 36 %
+    cdurbin            n 6  r 22.3  won 100 %  them 3.5  us 2.3  T@c1 1.00  t2 27  rel 11/1123  kn<50 10.7  HP/contact turn them 0.48 us 0.26  their kiting share 89 %
+    40R15T3            n 5  r 22.9  won  80 %  them 30.2  us 12.0  T@c1 1.20  t2 22  rel 20/666  kn<50 14.4  HP/contact turn them 1.56 us 0.73  their kiting share 77 %
+    IFleeXyZz          n 5  r 22.1  won  40 %  them 23.6  us 4.6  T@c1 0.80  t2 28  rel 16/768  kn<50 10.4  HP/contact turn them 1.49 us 0.36  their kiting share 16 %
+    NitMpez            n 5  r 22.9  won  20 %  them 0.2  us 5.4  T@c1 2.00  t2 15  rel 4/1407  kn<50 7.2  HP/contact turn them 0.03 us 0.79  their kiting share 44 %
+    PACO_SponQy        n 5  r 23.6  won   0 %  them 25.4  us 10.4  T@c1 0.40  t2 31  rel 19/817  kn<50 12.8  HP/contact turn them 1.48 us 0.63  their kiting share 1 %
+    YALOKGAR           n 5  r 23.7  won  60 %  them 10.2  us 4.4  T@c1 0.40  t2 48  rel 17/997  kn<50 9.6  HP/contact turn them 0.61 us 0.52  their kiting share 62 %
+    Cadmiom            n 4  r 22.4  won 100 %  them 27.5  us 10.0  T@c1 0.75  t2 28  rel 16/751  kn<50 13.0  HP/contact turn them 1.72 us 0.66  their kiting share 9 %
+    sayelr             n 4  r 25.1  won  25 %  them 9.0  us 18.5  T@c1 2.00  t2 22  rel 13/929  kn<50 13.0  HP/contact turn them 0.97 us 1.07  their kiting share 73 %
+    yoyo_305           n 4  r 23.3  won  75 %  them 21.5  us 2.2  T@c1 1.00  t2 23  rel 12/1074  kn<50 8.0  HP/contact turn them 1.48 us 0.24  their kiting share 2 %
+
+== the early exchange: (their kd0-49) - (our kd0-49) by band, and the HP lead at t50
+  below 17: n 34, exchange +15.8 +- 2.2 HP in our favour; we lose more in 12 % of games; HP lead at t50 (ours - theirs) +15.2; start HP 59.0
+  17-20: n 60, exchange +7.8 +- 2.1 HP in our favour; we lose more in 30 % of games; HP lead at t50 (ours - theirs) +7.3; start HP 64.4
+  20-22: n 86, exchange +6.0 +- 1.5 HP in our favour; we lose more in 36 % of games; HP lead at t50 (ours - theirs) +5.5; start HP 58.5
+  22-24: n 75, exchange +7.7 +- 1.4 HP in our favour; we lose more in 27 % of games; HP lead at t50 (ours - theirs) +7.9; start HP 61.2
+  24 and up: n 15, exchange -0.1 +- 3.3 HP in our favour; we lose more in 40 % of games; HP lead at t50 (ours - theirs) -0.1; start HP 52.3
+  22 and up: n 90, exchange +6.4 +- 1.3 HP in our favour; we lose more in 29 % of games; HP lead at t50 (ours - theirs) +6.5; start HP 59.7
+  all: n 270, exchange +7.7 +- 0.9 HP in our favour; we lose more in 29 % of games; HP lead at t50 (ours - theirs) +7.4; start HP 60.3
+
+== THEM: towers at their first contact with our wave
+  0 towers: n 38 (14 %), their kd0-49 31.92 +- 2.47, they won 34 %, rating 20.83, c1 22.4
+  1 towers: n 138 (52 %), their kd0-49 14.88 +- 0.86, they won 35 %, rating 20.08, c1 22.8
+  2 towers: n 84 (32 %), their kd0-49 8.31 +- 1.03, they won 32 %, rating 20.56, c1 24.9
+  3+ towers: n 5 (2 %), their kd0-49 8.00 +- 6.54, they won 40 %, rating 18.57, c1 24.6
+  their t2 3+ before c1: n 61, their kd0-49 6.69 +- 1.12, they won 33 %, rating 20.55
+  1-2 before: n 28, their kd0-49 11.79 +- 2.07, they won 32 %, rating 20.22
+  0-2 after: n 52, their kd0-49 12.38 +- 1.28, they won 38 %, rating 19.38
+  3+ after or never: n 124, their kd0-49 21.15 +- 1.26, they won 33 %, rating 20.60

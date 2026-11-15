@@ -1,0 +1,24 @@
+== 1. race margins (ours minus hers) near zero
+ v17 races 188: lost by 1-3 20, won by 1-3 20, ties 1; lost by 1-5 27, won by 1-5 28; lost by 6-10 9, won by 6-10 22
+ v16 races 166: lost by 1-3 13, won by 1-3 13, ties 3; lost by 1-5 18, won by 1-5 19; lost by 6-10 10, won by 6-10 15
+ v16+v17: races 354, |margin| <= 3: 70 -> density 0.0282 of the races per HP of margin (SE 0.0034)
+ v16+v17: races 354, |margin| <= 5: 96 -> density 0.0247 of the races per HP of margin (SE 0.0025)
+ v16+v17: races 354, |margin| <= 8: 134 -> density 0.0223 of the races per HP of margin (SE 0.0019)
+== 2. pure addition: races gaining an in-time single under the end-only arm x E[damage] x density
+ v17: races 188, gaining 76; E[D] 0.70 (half a lost-race double): expected flips 1.31 of 270 games = +0.077 rating points at 0.059
+ v17: races 188, gaining 76; E[D] 1.32 (designer's lost-race singles): expected flips 2.47 of 270 games = +0.146 rating points at 0.059
+ v17: races 188, gaining 76; E[D] 1.99 (designer's all-race singles): expected flips 3.73 of 270 games = +0.220 rating points at 0.059
+ v17: races 188, gaining 76; E[D] 1.75 (half an all-race double 190-236): expected flips 3.28 of 270 games = +0.193 rating points at 0.059
+ v16: races 166, gaining 69; E[D] 0.70 (half a lost-race double): expected flips 1.19 of 270 games = +0.070 rating points at 0.059
+ v16: races 166, gaining 69; E[D] 1.32 (designer's lost-race singles): expected flips 2.25 of 270 games = +0.132 rating points at 0.059
+ v16: races 166, gaining 69; E[D] 1.99 (designer's all-race singles): expected flips 3.39 of 270 games = +0.200 rating points at 0.059
+ v16: races 166, gaining 69; E[D] 1.75 (half an all-race double 190-236): expected flips 2.98 of 270 games = +0.176 rating points at 0.059
+== 3. the kill-shot class
+ v17 deaths 36: her HP at our death <=10: 12, <=20: 20
+   deaths gaining an in-time batch under N=27: 6; (her HP at the end, our death turn, turns of the new orders): [(3, 180, [109, 155]), (5, 240, [191]), (14, 178, [135]), (21, 194, [176]), (27, 194, [162]), (55, 201, [81, 139, 182])]
+ v16 deaths 52: her HP at our death <=10: 11, <=20: 24
+   deaths gaining an in-time batch under N=27: 5; (her HP at the end, our death turn, turns of the new orders): [(2, 201, [126]), (10, 147, [121]), (28, 166, [104]), (44, 174, [103]), (62, 175, [131])]
+== 4. local probe games
+ local-v17-vs-v16: games 400 (sync replay exact in 400), races 392, lost races 145 (lost by <=3: 75, <=5: 105); races gaining an in-time single 154, lost ones 76; our releases 190-236 in races: singles n 44 mean 0.07, doubles n 343 mean 1.26 (zero 79 %); expected flips: single = half a local double 7.91, = a full local double 10.92 -> S +0.0198 .. +0.0273
+ local-v17-vs-rival1: games 400 (sync replay exact in 400), races 292, lost races 81 (lost by <=3: 13, <=5: 22); races gaining an in-time single 129, lost ones 40; our releases 190-236 in races: singles n 110 mean 3.26, doubles n 168 mean 7.10 (zero 31 %); expected flips: single = half a local double 7.39, = a full local double 11.87 -> S +0.0185 .. +0.0297
+ local-v17-vs-field: games 400 (sync replay exact in 400), races 234, lost races 7 (lost by <=3: 1, <=5: 1); races gaining an in-time single 69, lost ones 4; our releases 190-236 in races: singles n 92 mean 6.32, doubles n 85 mean 12.29 (zero 7 %); expected flips: single = half a local double 0.62, = a full local double 1.40 -> S +0.0016 .. +0.0035

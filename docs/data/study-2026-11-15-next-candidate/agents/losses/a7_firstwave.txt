@@ -1,0 +1,146 @@
+==============================================================================================================
+v17: the first wave on both sides
+   won races                          n 132 | their 1st release t14.3 from 1058, 2.96 before t50; our 1st contact t27.6 with T 1.78 (T<=1: 33 %), cover 1.77; our 1st episode 4.7 HP; our kd<50 5.2 on 11.5 contact turns
+                                            | our 1st release t9.3 from 1222, 3.32 before t50; their 1st contact t24.6 with T 1.33 (T<=1: 64 %), cover 1.26; their 1st episode 12.6 HP; their kd<50 14.1 on 13.4 contact turns; towers at t30 ours 2.02 theirs 2.03
+   lost races, gap opens < turn 50    n  38 | their 1st release t11.4 from 1046, 2.95 before t50; our 1st contact t23.8 with T 1.24 (T<=1: 74 %), cover 1.24; our 1st episode 12.1 HP; our kd<50 12.6 on 13.8 contact turns
+                                            | our 1st release t9.7 from 1227, 3.29 before t50; their 1st contact t25.7 with T 1.47 (T<=1: 55 %), cover 1.32; their 1st episode 4.3 HP; their kd<50 4.8 on 10.1 contact turns; towers at t30 ours 2.05 theirs 2.00
+   lost races, gap opens later        n  18 | their 1st release t13.6 from 1007, 3.00 before t50; our 1st contact t26.1 with T 1.67 (T<=1: 33 %), cover 1.67; our 1st episode 6.6 HP; our kd<50 7.3 on 13.4 contact turns
+                                            | our 1st release t9.6 from 1218, 3.33 before t50; their 1st contact t23.6 with T 1.00 (T<=1: 89 %), cover 1.00; their 1st episode 13.5 HP; their kd<50 15.2 on 13.3 contact turns; towers at t30 ours 2.00 theirs 1.83
+   won kills                          n  45 | their 1st release t20.0 from  984, 2.51 before t50; our 1st contact t31.1 with T 1.95 (T<=1: 32 %), cover 1.80; our 1st episode 4.4 HP; our kd<50 5.3 on 10.4 contact turns
+                                            | our 1st release t9.8 from 1200, 3.42 before t50; their 1st contact t23.2 with T 1.09 (T<=1: 67 %), cover 1.00; their 1st episode 19.7 HP; their kd<50 22.1 on 15.4 contact turns; towers at t30 ours 2.00 theirs 1.84
+   deaths                             n  36 | their 1st release t18.2 from  890, 2.78 before t50; our 1st contact t29.6 with T 1.72 (T<=1: 42 %), cover 1.64; our 1st episode 10.2 HP; our kd<50 10.5 on 14.1 contact turns
+                                            | our 1st release t8.9 from 1228, 3.19 before t50; their 1st contact t23.6 with T 1.14 (T<=1: 67 %), cover 1.08; their 1st episode 17.4 HP; their kd<50 19.2 on 14.0 contact turns; towers at t30 ours 1.97 theirs 1.92
+   all games                          n 270 | their 1st release t15.3 from 1018, 2.85 before t50; our 1st contact t27.8 with T 1.71 (T<=1: 40 %), cover 1.68; our 1st episode 6.6 HP; our kd<50 7.1 on 12.1 contact turns
+                                            | our 1st release t9.4 from 1220, 3.30 before t50; their 1st contact t24.3 with T 1.26 (T<=1: 65 %), cover 1.18; their 1st episode 13.3 HP; their kd<50 14.8 on 13.3 contact turns; towers at t30 ours 2.01 theirs 1.97
+   our first contact by own towers (all games): T=<=1: n 105, 1st episode 11.3 HP, kd<50 11.5, won 53 % (expected 65 %); T=2: n 144, 1st episode 4.0 HP, kd<50 4.9, won 72 % (expected 66 %); T=>=3: n 16, 1st episode 0.4 HP, kd<50 0.2, won 88 % (expected 68 %)
+   race result by the HP gap after turn 49 (races only): behind by 10+: n 14, won 3 (21 %); behind 4..9: n 33, won 15 (45 %); behind 1..3: n 20, won 9 (45 %); level: n 14, won 12 (86 %); ahead 1..3: n 13, won 8 (62 %); ahead 4..9: n 29, won 25 (86 %); ahead 10+: n 65, won 60 (92 %)
+   all games by the HP gap after turn 49: behind by 10+: n 19, won 21 %, died 21 %; behind 1..9: n 60, won 43 %, died 8 %; level: n 16, won 75 %, died 12 %; ahead 1..9: n 64, won 72 %, died 14 %; ahead 10+: n 105, won 80 %, died 15 %
+   races: HP change of the gap from turn 50 to the end (ours - theirs): mean +5.59 (lost races -6.52, won races +10.72); ours kd after 50 7.1, theirs 12.1
+v17: bands
+   <17    n  34: kd<50 ours 5.6 theirs 21.4; kd 50+ ours 9.9 theirs 22.1; lost races 2: early (tOpen<50) 1; margins [2, 24]
+     band <17, all games              n  34 | their 1st release t19.3 from 1069, 3.09 before t50; our 1st contact t32.3 with T 1.94 (T<=1: 33 %), cover 1.79; our 1st episode 4.9 HP; our kd<50 5.6 on 11.4 contact turns
+                                            | our 1st release t10.1 from 1237, 3.50 before t50; their 1st contact t23.7 with T 1.18 (T<=1: 74 %), cover 1.06; their 1st episode 19.3 HP; their kd<50 21.4 on 15.3 contact turns; towers at t30 ours 1.94 theirs 1.88
+   17-20  n  60: kd<50 ours 7.1 theirs 14.9; kd 50+ ours 5.6 theirs 14.2; lost races 14: early (tOpen<50) 9; margins [1, 1, 1, 2, 2, 4, 4, 5, 8, 10, 15, 16, 22, 35]
+     band 17-20, all games            n  60 | their 1st release t15.0 from 1046, 2.65 before t50; our 1st contact t26.9 with T 1.63 (T<=1: 44 %), cover 1.63; our 1st episode 7.1 HP; our kd<50 7.1 on 11.3 contact turns
+                                            | our 1st release t9.5 from 1245, 3.27 before t50; their 1st contact t23.9 with T 1.30 (T<=1: 63 %), cover 1.22; their 1st episode 12.9 HP; their kd<50 14.9 on 13.2 contact turns; towers at t30 ours 1.97 theirs 2.03
+   20-22  n  86: kd<50 ours 8.3 theirs 14.2; kd 50+ ours 13.3 theirs 12.0; lost races 21: early (tOpen<50) 13; margins [1, 1, 2, 3, 3, 3, 4, 5, 7, 7, 8, 11, 11, 12, 18, 18, 19, 25, 26, 28, 44]
+     band 20-22, all games            n  86 | their 1st release t14.1 from  996, 3.06 before t50; our 1st contact t26.6 with T 1.69 (T<=1: 37 %), cover 1.69; our 1st episode 7.3 HP; our kd<50 8.3 on 13.2 contact turns
+                                            | our 1st release t9.3 from 1210, 3.36 before t50; their 1st contact t24.4 with T 1.28 (T<=1: 65 %), cover 1.26; their 1st episode 13.4 HP; their kd<50 14.2 on 12.7 contact turns; towers at t30 ours 2.06 theirs 2.03
+   22+    n  90: kd<50 ours 6.5 theirs 12.9; kd 50+ ours 16.9 theirs 15.5; lost races 19: early (tOpen<50) 15; margins [0, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 6, 6, 7, 7, 11, 11, 14, 19]
+     band 22+, all games              n  90 | their 1st release t15.0 from 1003, 2.70 before t50; our 1st contact t27.7 with T 1.71 (T<=1: 42 %), cover 1.65; our 1st episode 6.2 HP; our kd<50 6.5 on 11.8 contact turns
+                                            | our 1st release t9.3 from 1205, 3.20 before t50; their 1st contact t24.7 with T 1.26 (T<=1: 64 %), cover 1.13; their 1st episode 11.2 HP; their kd<50 12.9 on 13.3 contact turns; towers at t30 ours 2.03 theirs 1.89
+v17: opponents met 3+ times: games, won, expected (diff); deaths, lost races; rating
+   IFleeXyZz                     8 games, won  2, expected  4.6 (-2.6); deaths 5, lost races 1; rating 22.01; giants in 8
+   Aiwa                          7 games, won  1, expected  3.2 (-2.2); deaths 0, lost races 6; rating 23.35; giants in 0
+   PACO_SponQy                   5 games, won  0, expected  2.2 (-2.2); deaths 5, lost races 0; rating 23.56; giants in 5
+   invi2k                        3 games, won  0, expected  1.9 (-1.9); deaths 1, lost races 2; rating 21.16; giants in 0
+   NitMpez                       5 games, won  1, expected  2.5 (-1.5); deaths 0, lost races 4; rating 22.89; giants in 0
+   PACO_Adel-Le-bogoss-du-59     3 games, won  1, expected  1.9 (-0.9); deaths 2, lost races 0; rating 21.34; giants in 3
+   Eeeval                        4 games, won  2, expected  2.6 (-0.6); deaths 0, lost races 2; rating 20.88; giants in 0
+   Temba                        12 games, won  6, expected  6.6 (-0.6); deaths 6, lost races 0; rating 22.27; giants in 11
+   Petras                        6 games, won  3, expected  3.5 (-0.5); deaths 0, lost races 3; rating 21.93; giants in 0
+   sayelr                        4 games, won  1, expected  1.3 (-0.3); deaths 3, lost races 0; rating 25.14; giants in 0
+   MooMooN                       5 games, won  3, expected  3.2 (-0.2); deaths 1, lost races 1; rating 21.00; giants in 0
+   MrKIP                         3 games, won  2, expected  2.0 (-0.0); deaths 1, lost races 0; rating 20.65; giants in 0
+   ChuOkupai                     6 games, won  2, expected  1.9 (+0.1); deaths 2, lost races 2; rating 25.22; giants in 5
+   _NikJ                         4 games, won  3, expected  2.6 (+0.4); deaths 0, lost races 1; rating 20.79; giants in 0
+   ... and the best:
+   Donrico79                     7 games, won  5, expected  3.9 (+1.1); rating 22.18
+   yoyo_305                      4 games, won  3, expected  1.9 (+1.1); rating 23.33
+   40R15T3                       5 games, won  4, expected  2.5 (+1.5); rating 22.94
+   Cadmiom                       4 games, won  4, expected  2.1 (+1.9); rating 22.44
+   TetraktysPhi                  7 games, won  6, expected  3.6 (+2.4); rating 22.77
+   cdurbin                       6 games, won  6, expected  3.3 (+2.7); rating 22.25
+v17: every loss to an opponent rated below 20 (below 17 first)
+   921619658 BrainSolver        12.20 s1 lost race  hp  45 end  12: 14 tOpen 42 | 1st contact t28 T1 ep 22 HP | kd ours 0 25 8 0 0 0 theirs 0 21 4 1 0 5 | t100 T 2|8 inc 2|0 | giants n
+   921605926 realize            13.33 s1 lost death hp  60 end   0: 10 tOpen 239 | 1st contact t26 T2 ep 0 HP | kd ours 0 0 0 6 0 54 theirs 0 7 16 8 8 11 | t100 T 4|6 inc 3|4 | giants y
+   921605838 nhanh              13.51 s0 lost race  hp  90 end   1: 25 tOpen 224 | 1st contact t23 T1 ep 17 HP | kd ours 0 17 3 0 6 63 theirs 2 48 4 11 0 0 | t100 T 4|3 inc 3|2 | giants y
+   921605835 Katia_S            17.22 s0 lost race  hp  75 end  32: 54 tOpen 155 | 1st contact t21 T1 ep 10 HP | kd ours 5 5 0 10 23 0 theirs 9 12 0 0 0 0 | t100 T 5|3 inc 4|10 | giants y
+   921619654 Dridriun           17.26 s1 lost race  hp  50 end  44: 45 tOpen 22 | 1st contact t22 T1 ep 6 HP | kd ours 3 3 0 0 0 0 theirs 0 4 1 0 0 0 | t100 T 4|5 inc 1|4 | giants n
+   921614087 isoborneol         17.48 s0 lost race  hp  70 end  39: 55 tOpen 31 | 1st contact t23 T1 ep 22 HP | kd ours 2 20 5 0 3 1 theirs 1 11 3 0 0 0 | t100 T 2|4 inc 1|4 | giants n
+   921607276 FrankR             17.80 s1 lost race  hp  55 end  45: 46 tOpen 160 | 1st contact t24 T1 ep 8 HP | kd ours 0 9 0 0 1 0 theirs 2 7 0 0 0 0 | t100 T 3|4 inc 3|8 | giants n
+   921605833 Franklin-Griffin   18.02 s0 lost death hp  40 end   0:  8 tOpen 155 | 1st contact t30 T1 ep 15 HP | kd ours 0 15 0 16 7 2 theirs 0 30 1 0 0 1 | t100 T 2|3 inc 2|6 | giants n
+   921614482 Kioljin            18.08 s0 lost race  hp  70 end  58: 66 tOpen 22 | 1st contact t21 T0 ep 12 HP | kd ours 5 7 0 0 0 0 theirs 0 2 1 1 0 0 | t100 T 4|4 inc 4|2 | giants n
+   921607724 Sami_YC            18.09 s0 lost race  hp  35 end  28: 33 tOpen 36 | 1st contact t24 T2 ep 0 HP | kd ours 0 5 0 2 0 0 theirs 0 0 0 0 2 0 | t100 T 3|3 inc 4|4 | giants y
+   921607225 Guan-Ying          18.29 s0 lost death hp  50 end   0: 26 tOpen 50 | 1st contact t34 T1 ep 50 HP | kd ours 0 21 29 0 0 0 theirs 0 21 3 0 0 0 | t100 T -|- inc -|- | giants n
+   921614311 Stilgart           18.84 s1 lost race  hp  45 end  13: 15 tOpen 225 | 1st contact t24 T2 ep 3 HP | kd ours 0 4 5 5 5 13 theirs 1 10 4 15 0 0 | t100 T 4|3 inc 2|4 | giants n
+   921620287 kiwijam            18.93 s0 lost race  hp  35 end  16: 31 tOpen 36 | 1st contact t29 T2 ep 13 HP | kd ours 0 13 6 0 0 0 theirs 0 4 0 0 0 0 | t100 T 4|5 inc 3|0 | giants n
+   921607157 Dingodino          18.96 s1 lost race  hp  95 end  92: 93 tOpen 235 | 1st contact t26 T2 ep 0 HP | kd ours 0 0 0 0 0 3 theirs 0 2 0 0 0 0 | t100 T 4|4 inc 5|2 | giants y
+   921614434 Sibwara            19.06 s1 lost race  hp  95 end  24: 28 tOpen 42 | 1st contact t28 T1 ep 53 HP | kd ours 0 49 15 0 4 3 theirs 6 26 13 0 0 16 | t100 T 4|4 inc 5|4 | giants n
+   921607088 fabianoliver.at    19.16 s1 lost race  hp  65 end  40: 42 tOpen 244 | 1st contact t25 T2 ep 16 HP | kd ours 0 17 2 2 1 3 theirs 2 12 1 7 1 0 | t100 T 3|4 inc 4|8 | giants y
+   921620757 Tyir               19.26 s0 lost race  hp  85 end  65: 75 tOpen 23 | 1st contact t23 T1 ep 17 HP | kd ours 2 15 2 1 0 0 theirs 0 6 4 0 0 0 | t100 T 5|5 inc 2|4 | giants n
+   921620555 Tanorion           19.36 s1 lost race  hp  45 end   9: 44 tOpen 24 | 1st contact t23 T1 ep 23 HP | kd ours 1 22 1 0 4 8 theirs 0 0 0 1 0 0 | t100 T 4|3 inc 4|6 | giants n
+   921619651 ruu                19.44 s0 lost race  hp  85 end  63: 67 tOpen 21 | 1st contact t20 T1 ep 8 HP | kd ours 6 2 0 0 0 0 theirs 0 0 0 18 0 0 | t100 T 5|7 inc 2|1 | giants n
+v17: every lost race against 22+
+   921623688 Aiwa               23.36 s1 hp  50 end  50: 50 tOpen None | 1st contact t24 T2 ep 0 HP; their 1st contact t35 T1 ep 0 HP | kd ours 0 0 0 0 0 0 theirs 0 0 0 0 0 0 | giants n
+   921619056 Aiwa               23.26 s0 hp  75 end  72: 74 tOpen 25 | 1st contact t22 T1 ep 3 HP; their 1st contact t27 T1 ep 0 HP | kd ours 0 3 0 0 0 0 theirs 0 0 0 0 0 1 | giants n
+   921612284 YALOKGAR           23.78 s1 hp  35 end  17: 20 tOpen 220 | 1st contact t28 T2 ep 8 HP; their 1st contact t27 T1 ep 3 HP | kd ours 0 8 1 3 0 6 theirs 0 7 3 0 3 2 | giants y
+   921612519 Konstanta          22.02 s1 hp  80 end  67: 70 tOpen 37 | 1st contact t26 T2 ep 7 HP; their 1st contact t25 T1 ep 4 HP | kd ours 0 8 0 2 3 0 theirs 0 4 1 2 3 0 | giants n
+   921616171 NitMpez            22.87 s0 hp  40 end  33: 36 tOpen 21 | 1st contact t18 T1 ep 7 HP; their 1st contact t21 T2 ep 0 HP | kd ours 5 2 0 0 0 0 theirs 0 0 0 1 3 0 | giants n
+   921618169 NitMpez            22.97 s0 hp  55 end  51: 54 tOpen 22 | 1st contact t21 T1 ep 4 HP; their 1st contact t29 T2 ep 0 HP | kd ours 2 2 0 0 0 0 theirs 0 0 0 0 0 1 | giants n
+   921622556 Petras             22.08 s0 hp  50 end  44: 47 tOpen 144 | 1st contact t22 T2 ep 1 HP; their 1st contact t23 T1 ep 2 HP | kd ours 0 1 0 5 0 0 theirs 0 2 0 1 0 0 | giants n
+   921623092 Aiwa               23.36 s1 hp  25 end  21: 24 tOpen 26 | 1st contact t22 T2 ep 1 HP; their 1st contact t28 T2 ep 0 HP | kd ours 0 2 2 0 0 0 theirs 0 0 0 1 0 0 | giants n
+   921624976 ?                  26.96 s0 hp  95 end  83: 86 tOpen 177 | 1st contact t20 T1 ep 7 HP; their 1st contact t18 T1 ep 9 HP | kd ours 4 3 0 2 3 0 theirs 7 2 0 0 0 0 | giants n
+   921615948 Donrico79          22.22 s0 hp  45 end  24: 28 tOpen 25 | 1st contact t25 T1 ep 14 HP; their 1st contact t26 T1 ep 1 HP | kd ours 0 17 0 1 0 3 theirs 0 1 0 0 1 15 | giants n
+   921616117 NitMpez            22.87 s1 hp  30 end  23: 27 tOpen 24 | 1st contact t23 T1 ep 7 HP; their 1st contact t29 T2 ep 0 HP | kd ours 1 6 0 0 0 0 theirs 0 0 1 2 0 0 | giants n
+   921622767 NitMpez            23.06 s1 hp  70 end  63: 69 tOpen 20 | 1st contact t20 T1 ep 7 HP; their 1st contact t20 T2 ep 1 HP | kd ours 6 1 0 0 0 0 theirs 1 0 0 0 0 0 | giants n
+   921626356 Aiwa               23.48 s0 hp  85 end  79: 85 tOpen 27 | 1st contact t24 T2 ep 3 HP; their 1st contact t28 T2 ep 0 HP | kd ours 0 3 1 2 0 0 theirs 0 0 0 0 0 0 | giants n
+   921618627 ChuOkupai          25.19 s1 hp  85 end  73: 80 tOpen 22 | 1st contact t21 T1 ep 8 HP; their 1st contact t24 T1 ep 1 HP | kd ours 3 5 0 3 1 0 theirs 0 2 3 0 0 0 | giants y
+   921623842 Aiwa               23.46 s0 hp  95 end  84: 91 tOpen 20 | 1st contact t19 T1 ep 11 HP; their 1st contact t25 T1 ep 2 HP | kd ours 9 2 0 0 0 0 theirs 0 3 0 0 0 1 | giants n
+   921616633 Donrico79          22.24 s0 hp  35 end   9: 20 tOpen 34 | 1st contact t22 T1 ep 9 HP; their 1st contact t21 T2 ep 4 HP | kd ours 0 9 4 6 6 1 theirs 0 4 8 0 3 0 | giants n
+   921618089 TetraktysPhi       22.85 s0 hp  50 end  24: 35 tOpen 41 | 1st contact t29 T2 ep 13 HP; their 1st contact t27 T1 ep 11 HP | kd ours 0 13 4 1 1 7 theirs 0 11 0 0 4 0 | giants n
+   921625636 ChuOkupai          25.27 s1 hp  30 end   7: 21 tOpen 26 | 1st contact t25 T1 ep 13 HP; their 1st contact t23 T1 ep 2 HP | kd ours 0 13 1 0 9 0 theirs 0 2 3 0 4 0 | giants y
+   921616276 Aiwa               23.16 s0 hp  65 end  43: 62 tOpen 27 | 1st contact t26 T1 ep 21 HP; their 1st contact t34 T0 ep 3 HP | kd ours 0 21 1 0 0 0 theirs 0 3 0 0 0 0 | giants n
+==============================================================================================================
+v16: the first wave on both sides
+   won races                          n 109 | their 1st release t14.7 from 1047, 3.07 before t50; our 1st contact t28.6 with T 1.80 (T<=1: 33 %), cover 1.78; our 1st episode 3.9 HP; our kd<50 5.0 on 11.8 contact turns
+                                            | our 1st release t9.2 from 1212, 3.33 before t50; their 1st contact t24.2 with T 1.31 (T<=1: 61 %), cover 1.22; their 1st episode 12.6 HP; their kd<50 14.0 on 12.6 contact turns; towers at t30 ours 2.00 theirs 2.00
+   lost races, gap opens < turn 50    n  33 | their 1st release t9.9 from 1119, 2.64 before t50; our 1st contact t22.8 with T 1.09 (T<=1: 91 %), cover 1.09; our 1st episode 17.7 HP; our kd<50 16.9 on 14.3 contact turns
+                                            | our 1st release t9.0 from 1242, 3.36 before t50; their 1st contact t33.9 with T 2.00 (T<=1: 48 %), cover 1.73; their 1st episode 4.1 HP; their kd<50 4.9 on 8.7 contact turns; towers at t30 ours 1.97 theirs 2.18
+   lost races, gap opens later        n  24 | their 1st release t15.8 from  884, 2.88 before t50; our 1st contact t27.7 with T 1.75 (T<=1: 29 %), cover 1.75; our 1st episode 5.9 HP; our kd<50 6.5 on 13.2 contact turns
+                                            | our 1st release t9.0 from 1235, 3.17 before t50; their 1st contact t22.4 with T 1.17 (T<=1: 75 %), cover 1.12; their 1st episode 12.3 HP; their kd<50 13.5 on 13.0 contact turns; towers at t30 ours 2.00 theirs 2.33
+   won kills                          n  48 | their 1st release t15.8 from  975, 2.62 before t50; our 1st contact t28.5 with T 1.79 (T<=1: 32 %), cover 1.70; our 1st episode 5.3 HP; our kd<50 6.3 on 10.8 contact turns
+                                            | our 1st release t9.6 from 1186, 3.08 before t50; their 1st contact t22.4 with T 1.02 (T<=1: 75 %), cover 0.94; their 1st episode 21.0 HP; their kd<50 23.1 on 15.0 contact turns; towers at t30 ours 1.98 theirs 1.94
+   deaths                             n  52 | their 1st release t17.5 from  889, 2.85 before t50; our 1st contact t28.9 with T 1.79 (T<=1: 33 %), cover 1.71; our 1st episode 12.9 HP; our kd<50 11.7 on 14.6 contact turns
+                                            | our 1st release t9.5 from 1212, 3.23 before t50; their 1st contact t23.6 with T 1.04 (T<=1: 81 %), cover 1.00; their 1st episode 19.3 HP; their kd<50 21.4 on 15.1 contact turns; towers at t30 ours 2.02 theirs 1.92
+   all games                          n 270 | their 1st release t14.9 from  997, 2.84 before t50; our 1st contact t27.8 with T 1.70 (T<=1: 39 %), cover 1.67; our 1st episode 7.7 HP; our kd<50 8.1 on 12.5 contact turns
+                                            | our 1st release t9.3 from 1213, 3.22 before t50; their 1st contact t24.8 with T 1.28 (T<=1: 67 %), cover 1.18; their 1st episode 14.1 HP; their kd<50 15.7 on 12.9 contact turns; towers at t30 ours 2.00 theirs 2.03
+   our first contact by own towers (all games): T=<=1: n 105, 1st episode 12.3 HP, kd<50 13.1, won 49 % (expected 58 %); T=2: n 149, 1st episode 4.3 HP, kd<50 5.4, won 66 % (expected 59 %); T=>=3: n 12, 1st episode 12.4 HP, kd<50 0.2, won 67 % (expected 62 %)
+   race result by the HP gap after turn 49 (races only): behind by 10+: n 20, won 2 (10 %); behind 4..9: n 18, won 7 (39 %); behind 1..3: n 17, won 11 (65 %); level: n 17, won 14 (82 %); ahead 1..3: n 21, won 16 (76 %); ahead 4..9: n 19, won 12 (63 %); ahead 10+: n 54, won 47 (87 %)
+   all games by the HP gap after turn 49: behind by 10+: n 25, won 12 %, died 16 %; behind 1..9: n 48, won 46 %, died 19 %; level: n 19, won 79 %, died 5 %; ahead 1..9: n 61, won 64 %, died 16 %; ahead 10+: n 103, won 69 %, died 24 %
+   races: HP change of the gap from turn 50 to the end (ours - theirs): mean +3.90 (lost races -9.79, won races +11.06); ours kd after 50 9.3, theirs 12.4
+v16: bands
+   <17    n  27: kd<50 ours 5.9 theirs 18.4; kd 50+ ours 11.9 theirs 15.1; lost races 2: early (tOpen<50) 2; margins [7, 24]
+     band <17, all games              n  27 | their 1st release t14.5 from 1125, 3.07 before t50; our 1st contact t28.3 with T 1.67 (T<=1: 38 %), cover 1.58; our 1st episode 6.3 HP; our kd<50 5.9 on 11.9 contact turns
+                                            | our 1st release t10.0 from 1277, 3.15 before t50; their 1st contact t34.1 with T 1.54 (T<=1: 58 %), cover 1.33; their 1st episode 16.5 HP; their kd<50 18.4 on 12.7 contact turns; towers at t30 ours 2.04 theirs 1.75
+   17-20  n  48: kd<50 ours 7.9 theirs 15.1; kd 50+ ours 7.2 theirs 18.8; lost races 5: early (tOpen<50) 4; margins [2, 7, 8, 23, 29]
+     band 17-20, all games            n  48 | their 1st release t14.3 from 1063, 2.96 before t50; our 1st contact t27.3 with T 1.77 (T<=1: 35 %), cover 1.73; our 1st episode 8.4 HP; our kd<50 7.9 on 12.2 contact turns
+                                            | our 1st release t9.2 from 1213, 3.25 before t50; their 1st contact t23.3 with T 1.35 (T<=1: 58 %), cover 1.19; their 1st episode 13.0 HP; their kd<50 15.1 on 12.5 contact turns; towers at t30 ours 1.96 theirs 2.04
+   20-22  n 136: kd<50 ours 7.6 theirs 16.1; kd 50+ ours 18.4 theirs 12.4; lost races 32: early (tOpen<50) 13; margins [1, 1, 1, 2, 2, 3, 3, 3, 5, 5, 5, 6, 7, 11, 11, 12, 12, 14, 16, 16, 16, 16, 20, 23, 27, 27, 30, 31, 31, 33, 49, 52]
+     band 20-22, all games            n 136 | their 1st release t15.7 from  941, 2.83 before t50; our 1st contact t27.8 with T 1.73 (T<=1: 36 %), cover 1.70; our 1st episode 6.9 HP; our kd<50 7.6 on 12.8 contact turns
+                                            | our 1st release t9.3 from 1202, 3.19 before t50; their 1st contact t23.4 with T 1.21 (T<=1: 70 %), cover 1.15; their 1st episode 14.7 HP; their kd<50 16.1 on 13.2 contact turns; towers at t30 ours 1.99 theirs 2.10
+   22+    n  59: kd<50 ours 10.3 theirs 14.0; kd 50+ ours 20.7 theirs 12.4; lost races 18: early (tOpen<50) 14; margins [1, 2, 2, 3, 5, 5, 6, 6, 8, 9, 9, 11, 13, 13, 15, 22, 22, 42]
+     band 22+, all games              n  59 | their 1st release t13.9 from 1021, 2.68 before t50; our 1st contact t28.0 with T 1.59 (T<=1: 51 %), cover 1.56; our 1st episode 9.8 HP; our kd<50 10.3 on 12.5 contact turns
+                                            | our 1st release t9.0 from 1211, 3.29 before t50; their 1st contact t25.3 with T 1.27 (T<=1: 71 %), cover 1.17; their 1st episode 12.6 HP; their kd<50 14.0 on 12.5 contact turns; towers at t30 ours 2.02 theirs 1.97
+v16: opponents met 3+ times: games, won, expected (diff); deaths, lost races; rating
+   IFleeXyZz                     9 games, won  2, expected  4.9 (-2.9); deaths 6, lost races 1; rating 21.38; giants in 8
+   Kristijonas                   6 games, won  1, expected  3.3 (-2.3); deaths 0, lost races 5; rating 21.22; giants in 0
+   yoyo_305                      5 games, won  0, expected  2.0 (-2.0); deaths 5, lost races 0; rating 23.11; giants in 5
+   Aiwa                          4 games, won  0, expected  1.7 (-1.7); deaths 0, lost races 4; rating 22.93; giants in 0
+   accorp                        6 games, won  2, expected  3.2 (-1.2); deaths 3, lost races 1; rating 21.57; giants in 0
+   Konstanta                    12 games, won  5, expected  6.1 (-1.1); deaths 2, lost races 5; rating 21.80; giants in 0
+   Petras                       10 games, won  4, expected  5.0 (-1.0); deaths 1, lost races 5; rating 21.95; giants in 0
+   Temba                        10 games, won  4, expected  4.8 (-0.8); deaths 6, lost races 0; rating 22.12; giants in 10
+   cdurbin                       6 games, won  2, expected  2.7 (-0.7); deaths 0, lost races 4; rating 22.45; giants in 3
+   PACO_Adel-Le-bogoss-du-59     3 games, won  1, expected  1.7 (-0.7); deaths 2, lost races 0; rating 21.07; giants in 2
+   TetraktysPhi                  4 games, won  1, expected  1.6 (-0.6); deaths 2, lost races 1; rating 23.01; giants in 0
+   YALOKGAR                      4 games, won  1, expected  1.4 (-0.4); deaths 1, lost races 2; rating 23.68; giants in 4
+   Wildum                        4 games, won  2, expected  2.4 (-0.4); deaths 1, lost races 1; rating 20.70; giants in 0
+   CrystalRushLearning           4 games, won  2, expected  2.3 (-0.3); deaths 1, lost races 1; rating 20.78; giants in 0
+   ... and the best:
+   _proton                       6 games, won  4, expected  3.0 (+1.0); rating 21.84
+   elsek                         5 games, won  4, expected  2.9 (+1.1); rating 20.89
+   MrKIP                         5 games, won  4, expected  2.9 (+1.1); rating 20.91
+   SherlockTD                    5 games, won  4, expected  2.9 (+1.1); rating 20.99
+   Taohbi                       13 games, won  8, expected  6.7 (+1.3); rating 21.66
+   Donrico79                    10 games, won  7, expected  4.5 (+2.5); rating 22.46

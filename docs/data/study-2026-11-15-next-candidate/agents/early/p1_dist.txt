@@ -1,0 +1,155 @@
+== v17: 270 games, won 178, died 36
+  us   kd0_25     mean 0.85 (0.59..1.16), q25/50/75/90 0/0/0/3, zero 79 %, >=5 8 %, >=10 1 %, >=20 0 %, max 21
+  us   kd25_50    mean 6.24 (5.37..7.17), q25/50/75/90 0/3/9/17, zero 30 %, >=5 45 %, >=10 24 %, >=20 8 %, max 49
+  us   kd0_50     mean 7.09 (6.17..8.11), q25/50/75/90 0/5/11/18, zero 28 %, >=5 51 %, >=10 30 %, >=20 9 %, max 49
+  us   kd50_75    mean 0.87 (0.57..1.20), q25/50/75/90 0/0/0/3, zero 77 %, >=5 6 %, >=10 2 %, >=20 0 %, max 29
+  us   kd75_100   mean 0.91 (0.68..1.17), q25/50/75/90 0/0/1/4, zero 71 %, >=5 8 %, >=10 1 %, >=20 0 %, max 13
+  us   kd50_100   mean 1.78 (1.37..2.21), q25/50/75/90 0/0/2/6, zero 59 %, >=5 16 %, >=10 4 %, >=20 0 %, max 29
+  us   kd0_100    mean 8.87 (7.74..10.06), q25/50/75/90 1/6/13/23, zero 22 %, >=5 59 %, >=10 33 %, >=20 14 %, max 64
+  us   kd100_250  mean 10.59 (8.32..13.06), q25/50/75/90 0/1/9/41, zero 44 %, >=5 35 %, >=10 25 %, >=20 16 %, max 93
+  them kd0_25     mean 1.81 (1.41..2.20), q25/50/75/90 0/0/3/6, zero 61 %, >=5 16 %, >=10 3 %, >=20 0 %, max 23
+  them kd25_50    mean 13.02 (11.59..14.50), q25/50/75/90 3/10/21/30, zero 14 %, >=5 70 %, >=10 53 %, >=20 27 %, max 57
+  them kd0_50     mean 14.83 (13.29..16.45), q25/50/75/90 4/12/23/33, zero 13 %, >=5 73 %, >=10 57 %, >=20 32 %, max 67
+  them kd50_100   mean 5.33 (4.32..6.37), q25/50/75/90 0/2/7/15, zero 39 %, >=5 34 %, >=10 20 %, >=20 5 %, max 57
+  share of the game's knight HP: 0-49 7.1 of 19.5; start HP 60.3; hp50 53.5
+    kd0-49 in [0,1):  75 games (28 %), won 88 %, died 7 %, lost race 5 %, opp rating 19.68, their kd0-49 13.5
+    kd0-49 in [1,5):  56 games (21 %), won 71 %, died 12 %, lost race 16 %, opp rating 20.74, their kd0-49 14.3
+    kd0-49 in [5,10):  58 games (21 %), won 60 %, died 14 %, lost race 26 %, opp rating 20.55, their kd0-49 13.7
+    kd0-49 in [10,15):  31 games (11 %), won 52 %, died 10 %, lost race 39 %, opp rating 20.63, their kd0-49 14.3
+    kd0-49 in [15,20):  25 games (9 %), won 44 %, died 24 %, lost race 32 %, opp rating 20.10, their kd0-49 17.0
+    kd0-49 in [20,30):  22 games (8 %), won 41 %, died 27 %, lost race 32 %, opp rating 20.74, their kd0-49 19.5
+    kd0-49 in [30,999):   3 games (1 %), won 33 %, died 33 %, lost race 33 %, opp rating 20.59, their kd0-49 32.3
+== v16: 270 games, won 161, died 52
+  us   kd0_25     mean 0.87 (0.58..1.17), q25/50/75/90 0/0/0/4, zero 82 %, >=5 8 %, >=10 1 %, >=20 0 %, max 17
+  us   kd25_50    mean 7.22 (6.11..8.33), q25/50/75/90 0/4/11/21, zero 29 %, >=5 46 %, >=10 30 %, >=20 11 %, max 45
+  us   kd0_50     mean 8.09 (6.96..9.22), q25/50/75/90 0/5/12/21, zero 26 %, >=5 53 %, >=10 34 %, >=20 12 %, max 45
+  us   kd50_75    mean 1.41 (0.90..2.08), q25/50/75/90 0/0/1/4, zero 74 %, >=5 9 %, >=10 3 %, >=20 1 %, max 61
+  us   kd75_100   mean 1.23 (0.86..1.64), q25/50/75/90 0/0/1/4, zero 74 %, >=5 9 %, >=10 4 %, >=20 1 %, max 26
+  us   kd50_100   mean 2.64 (1.98..3.40), q25/50/75/90 0/0/3/9, zero 58 %, >=5 18 %, >=10 9 %, >=20 1 %, max 62
+  us   kd0_100    mean 10.72 (9.37..12.13), q25/50/75/90 1/7/16/26, zero 18 %, >=5 63 %, >=10 42 %, >=20 20 %, max 65
+  us   kd100_250  mean 13.62 (10.99..16.42), q25/50/75/90 0/1/17/49, zero 47 %, >=5 40 %, >=10 32 %, >=20 23 %, max 97
+  them kd0_25     mean 2.05 (1.68..2.46), q25/50/75/90 0/0/3/6, zero 56 %, >=5 17 %, >=10 6 %, >=20 0 %, max 16
+  them kd25_50    mean 13.61 (12.07..15.19), q25/50/75/90 4/10/19/31, zero 16 %, >=5 73 %, >=10 53 %, >=20 25 %, max 78
+  them kd0_50     mean 15.66 (13.98..17.38), q25/50/75/90 4/13/24/33, zero 16 %, >=5 74 %, >=10 59 %, >=20 33 %, max 80
+  them kd50_100   mean 5.04 (4.06..6.09), q25/50/75/90 0/1/6/14, zero 42 %, >=5 33 %, >=10 17 %, >=20 8 %, max 61
+  share of the game's knight HP: 0-49 8.1 of 24.3; start HP 61.0; hp50 54.1
+    kd0-49 in [0,1):  69 games (26 %), won 78 %, died 10 %, lost race 12 %, opp rating 19.60, their kd0-49 12.3
+    kd0-49 in [1,5):  59 games (22 %), won 71 %, died 17 %, lost race 12 %, opp rating 20.35, their kd0-49 14.4
+    kd0-49 in [5,10):  51 games (19 %), won 61 %, died 22 %, lost race 18 %, opp rating 20.59, their kd0-49 18.5
+    kd0-49 in [10,15):  39 games (14 %), won 41 %, died 23 %, lost race 36 %, opp rating 20.90, their kd0-49 13.2
+    kd0-49 in [15,20):  19 games (7 %), won 42 %, died 26 %, lost race 32 %, opp rating 20.38, their kd0-49 17.5
+    kd0-49 in [20,30):  21 games (8 %), won 38 %, died 19 %, lost race 43 %, opp rating 20.47, their kd0-49 24.1
+    kd0-49 in [30,999):  12 games (4 %), won 17 %, died 50 %, lost race 33 %, opp rating 21.11, their kd0-49 19.5
+
+== logit(win) at equal opponent rating; coefficient per HP; rating points per HP = coef * 3.14
+-- v17: rating + kd0-49 (n=270, ll -148.8)
+  const                        +6.072  se 1.229  z +4.94
+  rating                       -0.227  se 0.057  z -3.98
+  kd0_50                       -0.095  se 0.019  z -4.95
+-- v17: rating + kd0-49 + dealt0-49 (n=270, ll -145.0)
+  const                        +5.427  se 1.281  z +4.24
+  rating                       -0.212  se 0.059  z -3.61
+  kd0_50                       -0.107  se 0.020  z -5.35
+  dealt0_50                    +0.032  se 0.012  z +2.63
+-- v17: rating + kd0-24 + kd25-49 + dealt (n=270, ll -144.8)
+  const                        +5.416  se 1.282  z +4.23
+  rating                       -0.214  se 0.059  z -3.63
+  kd0_25                       -0.070  se 0.055  z -1.27
+  kd25_50                      -0.112  se 0.021  z -5.22
+  dealt0_50                    +0.035  se 0.013  z +2.70
+-- v17: + startHp (n=270, ll -144.2)
+  const                        +5.976  se 1.370  z +4.36
+  rating                       -0.216  se 0.059  z -3.63
+  kd0_50                       -0.109  se 0.020  z -5.38
+  dealt0_50                    +0.036  se 0.013  z +2.85
+  startHp                      -0.009  se 0.007  z -1.30
+-- v17: + 50-99 (n=270, ll -141.6)
+  const                        +5.615  se 1.320  z +4.26
+  rating                       -0.219  se 0.061  z -3.61
+  kd0_50                       -0.093  se 0.021  z -4.49
+  kd50_100                     -0.120  se 0.052  z -2.31
+  dealt0_50                    +0.040  se 0.013  z +3.07
+  dealt50_100                  -0.009  se 0.016  z -0.54
+-- v16: rating + kd0-49 (n=270, ll -149.2)
+  const                        +9.392  se 1.785  z +5.26
+  rating                       -0.399  se 0.084  z -4.78
+  kd0_50                       -0.090  se 0.018  z -5.09
+-- v16: rating + kd0-49 + dealt0-49 (n=270, ll -147.2)
+  const                        +9.077  se 1.793  z +5.06
+  rating                       -0.396  se 0.084  z -4.72
+  kd0_50                       -0.098  se 0.019  z -5.25
+  dealt0_50                    +0.020  se 0.010  z +1.92
+-- v16: rating + kd0-24 + kd25-49 + dealt (n=270, ll -146.6)
+  const                        +9.502  se 1.843  z +5.15
+  rating                       -0.413  se 0.086  z -4.82
+  kd0_25                       -0.164  se 0.062  z -2.66
+  kd25_50                      -0.091  se 0.019  z -4.81
+  dealt0_50                    +0.016  se 0.011  z +1.49
+-- v16: + startHp (n=270, ll -142.0)
+  const                        +10.754  se 1.934  z +5.56
+  rating                       -0.419  se 0.086  z -4.85
+  kd0_50                       -0.103  se 0.019  z -5.31
+  dealt0_50                    +0.029  se 0.011  z +2.61
+  startHp                      -0.021  se 0.007  z -3.16
+-- v16: + 50-99 (n=270, ll -136.5)
+  const                        +11.156  se 2.030  z +5.50
+  rating                       -0.482  se 0.093  z -5.16
+  kd0_50                       -0.100  se 0.020  z -5.12
+  kd50_100                     -0.138  se 0.039  z -3.57
+  dealt0_50                    +0.025  se 0.011  z +2.26
+  dealt50_100                  +0.002  se 0.017  z +0.10
+-- v16+v17: rating + kd0-49 (n=540, ll -300.4)
+  const                        +7.149  se 1.012  z +7.07
+  rating                       -0.285  se 0.047  z -6.05
+  kd0_50                       -0.092  se 0.013  z -7.11
+-- v16+v17: rating + kd0-49 + dealt0-49 (n=540, ll -295.4)
+  const                        +6.702  se 1.034  z +6.48
+  rating                       -0.277  se 0.048  z -5.77
+  kd0_50                       -0.101  se 0.014  z -7.46
+  dealt0_50                    +0.024  se 0.008  z +3.08
+-- v16+v17: rating + kd0-24 + kd25-49 + dealt (n=540, ll -295.4)
+  const                        +6.713  se 1.040  z +6.46
+  rating                       -0.278  se 0.048  z -5.77
+  kd0_25                       -0.105  se 0.041  z -2.57
+  kd25_50                      -0.100  se 0.014  z -7.05
+  dealt0_50                    +0.024  se 0.008  z +2.90
+-- v16+v17: + startHp (n=540, ll -290.3)
+  const                        +7.735  se 1.114  z +6.95
+  rating                       -0.287  se 0.049  z -5.86
+  kd0_50                       -0.104  se 0.014  z -7.54
+  dealt0_50                    +0.031  se 0.008  z +3.72
+  startHp                      -0.015  se 0.005  z -3.15
+-- v16+v17: + 50-99 (n=540, ll -282.1)
+  const                        +7.548  se 1.111  z +6.79
+  rating                       -0.310  se 0.051  z -6.07
+  kd0_50                       -0.095  se 0.014  z -6.89
+  kd50_100                     -0.126  se 0.030  z -4.21
+  dealt0_50                    +0.030  se 0.008  z +3.63
+  dealt50_100                  -0.002  se 0.012  z -0.14
+-- v17 again for the price (n=270, ll -145.0)
+  const                        +5.427  se 1.281  z +4.24
+  rating                       -0.212  se 0.059  z -3.61
+  kd0_50                       -0.107  se 0.020  z -5.35
+  dealt0_50                    +0.032  se 0.012  z +2.63
+v17 price: -0.107 logit per HP (se 0.020) = -0.335 rating points per HP (se 0.063)
+-- pool again for the price (n=540, ll -295.4)
+  const                        +6.702  se 1.034  z +6.48
+  rating                       -0.277  se 0.048  z -5.77
+  kd0_50                       -0.101  se 0.014  z -7.46
+  dealt0_50                    +0.024  se 0.008  z +3.08
+pool price: -0.101 logit per HP (se 0.014) = -0.316 rating points per HP (se 0.042)
+v17 price bootstrap 95 %: -0.155..-0.067 logit per HP
+-- v17 games that reach turn 250 (races) (n=188, ll -90.0)
+  const                        +4.209  se 1.619  z +2.60
+  rating                       -0.149  se 0.074  z -2.01
+  kd0_50                       -0.149  se 0.029  z -5.14
+  dealt0_50                    +0.081  se 0.022  z +3.74
+-- v17 not died (n=234, ll -99.5)
+  const                        +3.599  se 1.500  z +2.40
+  rating                       -0.117  se 0.069  z -1.70
+  kd0_50                       -0.140  se 0.026  z -5.37
+  dealt0_50                    +0.095  se 0.021  z +4.51
+v17: mean p(1-p) 0.180 -> one HP saved on turns 0-49 in every game = +5.19 wins of 270 (inferred from the fitted logit)
+   capping kd0-49 at 15: saved 1.07 HP/game, predicted wins +6.3 of 270 (0.31 rating points at 0.05/flip) [model-implied, correlational]
+   capping kd0-49 at 10: saved 2.17 HP/game, predicted wins +13.1 of 270 (0.66 rating points at 0.05/flip) [model-implied, correlational]
+   capping kd0-49 at 5: saved 4.07 HP/game, predicted wins +23.9 of 270 (1.20 rating points at 0.05/flip) [model-implied, correlational]

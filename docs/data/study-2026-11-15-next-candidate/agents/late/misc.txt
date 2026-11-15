@@ -1,0 +1,74 @@
+==============================================================================================================
+v17: 270 games, 92 losses: deaths 36 (G 22, N 3, B 7, O 4), lost races 56 (early 38, late 18) | per 270: deaths 36.0 (G 22.0), late races 18.0, early races 38.0
+    giants seen in: deaths 23, early lost races 3, late lost races 7, wins 32 of 178
+    alive at 200: 208 (77%); trail 67 (won 10), lead 136 (lost 11: deaths 6, races 5; giants in 9)
+    late lost races: margin <=5 in 13 of 18; HP to knights by phase 50-99/100-149/150-199/200-249: 2.4 / 4.3 / 12.6 / 5.9
+v17 lost races by final margin: 0: 1, 1: 5, 2: 5, 3: 10, 4: 5, 5: 2, 6: 2, 7: 4, 8: 2, 10: 1, 11: 4, 12: 1, >12: 14
+    a swing of  1 HP (dealt + saved) flips  2 lost races (0.12 points at 0.059 a flip)
+    a swing of  2 HP (dealt + saved) flips  8 lost races (0.47 points at 0.059 a flip)
+    a swing of  3 HP (dealt + saved) flips 17 lost races (1.00 points at 0.059 a flip)
+    a swing of  4 HP (dealt + saved) flips 24 lost races (1.42 points at 0.059 a flip)
+    a swing of  5 HP (dealt + saved) flips 27 lost races (1.59 points at 0.059 a flip)
+    a swing of  6 HP (dealt + saved) flips 29 lost races (1.71 points at 0.059 a flip)
+    a swing of  8 HP (dealt + saved) flips 36 lost races (2.12 points at 0.059 a flip)
+    a swing of 10 HP (dealt + saved) flips 37 lost races (2.18 points at 0.059 a flip)
+    lost by <=5 (n=28): our HP lost on 200-249 1.3, dealt 2.6; on 150-199 lost 4.4, dealt 0.8; gold left at the end 84; gold >= 80 at the end in 15; knight batches on 200-249 1.25; barracks 1.71; idle dead top-ups on 200-249 15.5 turns
+    our knight releases on t190-204: 68, HP dealt per release (35-turn window, truncated by the end) 4.69, release distance 731
+    our knight releases on t205-219: 64, HP dealt per release (35-turn window, truncated by the end) 2.66, release distance 801
+    our knight releases on t220-229: 34, HP dealt per release (35-turn window, truncated by the end) 4.59, release distance 674
+    our knight releases on t230-239: 33, HP dealt per release (35-turn window, truncated by the end) 1.61, release distance 730
+    our knight releases on t240-249: 36, HP dealt per release (35-turn window, truncated by the end) 0.19, release distance 831
+    all games reaching 249: gold at the end 70 (>=80 in 39%, >=160 in 1%); with 2 barracks: gold in [80,160) on 19.4 turns of 200-249
+v17: turns on which a giant busts a tower (towers' HP sum down >= 60 in a turn, none lost, no top-up the turn before): 1282 (4.7 a game); the queen's distance to her lowest tower median 277; a knight within 250 of her on 59%, within 500 on 74%, none within 500 on 26%; her command: move 53%, walkT 12%, topup 12%, walkNewT 8%, walkMine 6%, mine 3%, deadTop 3%, newT 2%
+v17: the 50 turns after the first giant (65 giant games): a game: move 15.1, topup 10.8, deadTop 5.4, walkT 3.8, walkNewT 3.8, walkMine 2.9, mine 1.3, barr 1.3, newT 1.1 | contact turns 13.1, HP to knights 4.83, towers' HP sum change -938, towers -1.15, knight within 500 on 48% of turns
+    runs of turns with a giant on the board: 106 (1.6 a giant game), median 47 turns, quartiles 26..63
+==============================================================================================================
+v16: 270 games, 109 losses: deaths 52 (G 23, N 7, B 4, O 18), lost races 57 (early 33, late 24) | per 270: deaths 52.0 (G 23.0), late races 24.0, early races 33.0
+    giants seen in: deaths 25, early lost races 6, late lost races 4, wins 21 of 161
+    alive at 200: 189 (70%); trail 63 (won 6), lead 123 (lost 13: deaths 7, races 6; giants in 5)
+    late lost races: margin <=5 in 11 of 24; HP to knights by phase 50-99/100-149/150-199/200-249: 4.1 / 9.5 / 8.1 / 7.8
+v16 lost races by final margin: 1: 4, 2: 5, 3: 4, 5: 5, 6: 3, 7: 3, 8: 2, 9: 2, 11: 3, 12: 2, >12: 24
+    a swing of  1 HP (dealt + saved) flips  3 lost races (0.18 points at 0.059 a flip)
+    a swing of  2 HP (dealt + saved) flips  8 lost races (0.47 points at 0.059 a flip)
+    a swing of  3 HP (dealt + saved) flips 12 lost races (0.71 points at 0.059 a flip)
+    a swing of  4 HP (dealt + saved) flips 13 lost races (0.77 points at 0.059 a flip)
+    a swing of  5 HP (dealt + saved) flips 16 lost races (0.94 points at 0.059 a flip)
+    a swing of  6 HP (dealt + saved) flips 19 lost races (1.12 points at 0.059 a flip)
+    a swing of  8 HP (dealt + saved) flips 24 lost races (1.42 points at 0.059 a flip)
+    a swing of 10 HP (dealt + saved) flips 28 lost races (1.65 points at 0.059 a flip)
+    lost by <=5 (n=18): our HP lost on 200-249 4.3, dealt 2.2; on 150-199 lost 1.2, dealt 1.8; gold left at the end 80; gold >= 80 at the end in 9; knight batches on 200-249 1.56; barracks 1.89; idle dead top-ups on 200-249 8.9 turns
+    our knight releases on t190-204: 54, HP dealt per release (35-turn window, truncated by the end) 4.46, release distance 738
+    our knight releases on t205-219: 67, HP dealt per release (35-turn window, truncated by the end) 3.84, release distance 724
+    our knight releases on t220-229: 28, HP dealt per release (35-turn window, truncated by the end) 1.79, release distance 842
+    our knight releases on t230-239: 31, HP dealt per release (35-turn window, truncated by the end) 2.32, release distance 739
+    our knight releases on t240-249: 24, HP dealt per release (35-turn window, truncated by the end) 0.00, release distance 812
+    all games reaching 249: gold at the end 69 (>=80 in 38%, >=160 in 0%); with 2 barracks: gold in [80,160) on 20.5 turns of 200-249
+v16: turns on which a giant busts a tower (towers' HP sum down >= 60 in a turn, none lost, no top-up the turn before): 967 (3.6 a game); the queen's distance to her lowest tower median 282; a knight within 250 of her on 63%, within 500 on 78%, none within 500 on 22%; her command: move 57%, topup 11%, walkT 10%, walkNewT 10%, newT 4%, deadTop 2%, mine 2%, walkMine 2%
+v16: the 50 turns after the first giant (56 giant games): a game: move 15.3, topup 9.3, walkNewT 4.4, deadTop 4.3, walkT 3.3, barr 1.9, walkMine 1.6, newT 1.4, mine 1.0 | contact turns 14.2, HP to knights 8.41, towers' HP sum change -843, towers -0.84, knight within 500 on 51% of turns
+    runs of turns with a giant on the board: 84 (1.5 a giant game), median 40 turns, quartiles 30..57
+==============================================================================================================
+local counterparts (v17 as 'us')
+local-v17-vs-rival1: 400 games, 115 losses: deaths 34 (G 26, N 1, B 2, O 5), lost races 81 (early 34, late 47) | per 270: deaths 22.9 (G 17.6), late races 31.7, early races 22.9
+    giants seen in: deaths 29, early lost races 31, late lost races 47, wins 234 of 284
+    alive at 200: 343 (86%); trail 100 (won 20), lead 233 (lost 19: deaths 4, races 15; giants in 19)
+    late lost races: margin <=5 in 12 of 47; HP to knights by phase 50-99/100-149/150-199/200-249: 1.9 / 3.5 / 6.0 / 17.5
+local-v17-vs-rival1: turns on which a giant busts a tower (towers' HP sum down >= 60 in a turn, none lost, no top-up the turn before): 4875 (12.2 a game); the queen's distance to her lowest tower median 309; a knight within 250 of her on 44%, within 500 on 58%, none within 500 on 42%; her command: move 46%, walkNewT 12%, walkT 11%, topup 11%, walkMine 7%, mine 5%, newT 4%, deadTop 2%
+local-v17-vs-rival1: the 50 turns after the first giant (342 giant games): a game: topup 14.5, move 10.5, walkNewT 5.8, deadTop 4.4, walkT 3.9, walkMine 3.1, mine 2.5, newT 1.5, barr 1.4 | contact turns 6.5, HP to knights 2.02, towers' HP sum change -434, towers -0.23, knight within 500 on 24% of turns
+    runs of turns with a giant on the board: 425 (1.2 a giant game), median 51 turns, quartiles 29..77
+local-v17-vs-rival: 400 games, 20 losses: deaths 5 (G 3, N 1, B 0, O 1), lost races 15 (early 3, late 12) | per 270: deaths 3.4 (G 2.0), late races 8.1, early races 2.0
+    giants seen in: deaths 3, early lost races 3, late lost races 12, wins 313 of 376
+    alive at 200: 332 (83%); trail 19 (won 8), lead 307 (lost 8: deaths 2, races 4; giants in 8)
+    late lost races: margin <=5 in 3 of 12; HP to knights by phase 50-99/100-149/150-199/200-249: 1.8 / 1.7 / 12.5 / 9.5
+local-v17-vs-rival: turns on which a giant busts a tower (towers' HP sum down >= 60 in a turn, none lost, no top-up the turn before): 4010 (10.0 a game); the queen's distance to her lowest tower median 322; a knight within 250 of her on 31%, within 500 on 48%, none within 500 on 52%; her command: move 38%, walkT 17%, topup 13%, walkNewT 12%, walkMine 8%, mine 6%, newT 3%, deadTop 2%
+local-v17-vs-rival: the 50 turns after the first giant (335 giant games): a game: topup 14.5, move 7.9, walkNewT 5.7, deadTop 5.5, walkT 4.4, walkMine 3.6, mine 2.4, newT 1.3, barr 1.0 | contact turns 3.7, HP to knights 0.50, towers' HP sum change -475, towers -0.41, knight within 500 on 18% of turns
+    runs of turns with a giant on the board: 427 (1.3 a giant game), median 40 turns, quartiles 26..66
+local-v17-vs-v16: 400 games, 148 losses: deaths 3 (G 0, N 1, B 1, O 1), lost races 145 (early 54, late 91) | per 270: deaths 2.0 (G 0.0), late races 61.4, early races 36.5
+    giants seen in: deaths 0, early lost races 0, late lost races 0, wins 0 of 197
+    alive at 200: 395 (99%); trail 143 (won 9), lead 182 (lost 8: deaths 0, races 5; giants in 0)
+    late lost races: margin <=5 in 67 of 91; HP to knights by phase 50-99/100-149/150-199/200-249: 1.1 / 2.1 / 2.6 / 1.1
+local-v17-vs-v16: no busting turns
+local-v17-vs-field: 400 games, 7 losses: deaths 0 (G 0, N 0, B 0, O 0), lost races 7 (early 4, late 3) | per 270: deaths 0.0 (G 0.0), late races 2.0, early races 2.7
+    giants seen in: deaths 0, early lost races 0, late lost races 0, wins 0 of 393
+    alive at 200: 272 (68%); trail 7 (won 0), lead 265 (lost 0: deaths 0, races 0; giants in 0)
+    late lost races: margin <=5 in 0 of 3; HP to knights by phase 50-99/100-149/150-199/200-249: 1.7 / 15.0 / 8.3 / 3.7
+local-v17-vs-field: no busting turns

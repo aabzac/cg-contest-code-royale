@@ -1,0 +1,34 @@
+== logit(won ~ rating + after) on 255 games: after = -0.876 +- 0.278
+  all d>=0 games (upper bound)               105 games (38.9 % of 270): +19.6 wins (95 % +7.7..+31.6) = +0.98 rating points (+0.38..+1.58)
+  whole-window cap, 1 fewer top-ups           26 games (9.6 % of 270): +4.9 wins (95 % +1.9..+7.8) = +0.24 rating points (+0.10..+0.39)
+  whole-window cap, 2 fewer top-ups           51 games (18.9 % of 270): +9.3 wins (95 % +3.6..+14.9) = +0.47 rating points (+0.18..+0.75)
+  whole-window cap, 3 fewer top-ups           70 games (25.9 % of 270): +13.1 wins (95 % +5.1..+21.0) = +0.65 rating points (+0.26..+1.05)
+  ETA rule, min 2 top-ups, margin 2           45 games (16.7 % of 270): +8.6 wins (95 % +3.4..+13.7) = +0.43 rating points (+0.17..+0.69)
+  ETA rule, min 2 top-ups, margin 3           74 games (27.4 % of 270): +14.0 wins (95 % +5.5..+22.4) = +0.70 rating points (+0.27..+1.12)
+  ETA rule, min 3 top-ups, margin 2           40 games (14.8 % of 270): +7.6 wins (95 % +3.0..+12.2) = +0.38 rating points (+0.15..+0.61)
+  ETA rule, min 3 top-ups, margin 3           64 games (23.7 % of 270): +12.0 wins (95 % +4.7..+19.3) = +0.60 rating points (+0.23..+0.96)
+== logit(won ~ rating + after + c1 + eRel1Dist + eKn35 + eKn50 + startHp) on 255 games: after = -0.772 +- 0.364
+  all d>=0 games (upper bound)               105 games (38.9 % of 270): +16.8 wins (95 % +0.7..+31.9) = +0.84 rating points (+0.04..+1.60)
+  whole-window cap, 1 fewer top-ups           26 games (9.6 % of 270): +4.2 wins (95 % +0.2..+8.1) = +0.21 rating points (+0.01..+0.41)
+  whole-window cap, 2 fewer top-ups           51 games (18.9 % of 270): +8.0 wins (95 % +0.3..+15.5) = +0.40 rating points (+0.02..+0.78)
+  whole-window cap, 3 fewer top-ups           70 games (25.9 % of 270): +11.3 wins (95 % +0.5..+21.6) = +0.56 rating points (+0.02..+1.08)
+  ETA rule, min 2 top-ups, margin 2           45 games (16.7 % of 270): +7.2 wins (95 % +0.3..+13.8) = +0.36 rating points (+0.02..+0.69)
+  ETA rule, min 2 top-ups, margin 3           74 games (27.4 % of 270): +12.0 wins (95 % +0.5..+22.9) = +0.60 rating points (+0.03..+1.14)
+  ETA rule, min 3 top-ups, margin 2           40 games (14.8 % of 270): +6.4 wins (95 % +0.3..+12.3) = +0.32 rating points (+0.01..+0.62)
+  ETA rule, min 3 top-ups, margin 3           64 games (23.7 % of 270): +10.3 wins (95 % +0.4..+19.8) = +0.51 rating points (+0.02..+0.99)
+
+== by HP: conversions x 5.68 +- 1.43 HP (within-script estimate), priced at the v17 logit price and at the proxy's 0.67 points an HP
+  v17 price: -0.107 +- 0.020 logit an HP
+  all d>=0 games (upper bound)               2.21 HP a game (+- 0.56): +11.0 wins = +0.55 points by the logit price; +1.48 points at 0.67 an HP
+  whole-window cap, 1 fewer top-ups          0.55 HP a game (+- 0.14): +2.4 wins = +0.12 points by the logit price; +0.37 points at 0.67 an HP
+  whole-window cap, 2 fewer top-ups          1.07 HP a game (+- 0.27): +5.1 wins = +0.25 points by the logit price; +0.72 points at 0.67 an HP
+  whole-window cap, 3 fewer top-ups          1.47 HP a game (+- 0.37): +7.0 wins = +0.35 points by the logit price; +0.99 points at 0.67 an HP
+  ETA rule, min 2 top-ups, margin 2          0.95 HP a game (+- 0.24): +4.1 wins = +0.20 points by the logit price; +0.63 points at 0.67 an HP
+  ETA rule, min 2 top-ups, margin 3          1.56 HP a game (+- 0.39): +7.4 wins = +0.37 points by the logit price; +1.04 points at 0.67 an HP
+  ETA rule, min 3 top-ups, margin 2          0.84 HP a game (+- 0.21): +3.5 wins = +0.18 points by the logit price; +0.56 points at 0.67 an HP
+  ETA rule, min 3 top-ups, margin 3          1.35 HP a game (+- 0.34): +6.4 wins = +0.32 points by the logit price; +0.90 points at 0.67 an HP
+
+== results: d>=0 games (105): won 53.3 %, died 14.3 %, lost race 32.4 %; d<=-1 games (150): won 72.7 %, died 12.7 %, lost race 14.7 %
+   of v17's 92 losses, 49 are d>=0 games (53 %); of its 56 lost races, 34 (61 %); of its 36 deaths, 15
+   lost races within 10 HP: 37; of them d>=0: 22; with kd0-49 >= 6: 25
+   lost races within 6 HP: 30; of them d>=0: 17

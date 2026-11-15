@@ -1,0 +1,45 @@
+==================== v17
+Our releases from t50: doubles 437 (1.62/game; in 182 games), singles 842 (3.12/game)
+  doubles all        n=437 (1.62/game of that result): total 4.19 (3.54..4.88), forward alone (pre) 2.51 (2.14..2.92), post 1.69 (1.31..2.10); forward dist 648 back 1125; zero total 45%, zero pre 54%
+  doubles won race   n=281 (2.13/game of that result): total 4.02 (3.39..4.74), forward alone (pre) 2.48 (2.06..2.93), post 1.55 (1.17..1.99); forward dist 656 back 1122; zero total 41%, zero pre 50%
+  doubles lost race  n=103 (1.84/game of that result): total 1.38 (0.71..2.22), forward alone (pre) 1.09 (0.56..1.76), post 0.29 (0.05..0.72); forward dist 666 back 1192; zero total 70%, zero pre 76%
+  doubles won kill   n= 31 (0.69/game of that result): total 12.48 (8.32..16.84), forward alone (pre) 6.65 (4.55..8.77), post 5.84 (3.19..8.58); forward dist 552 back 1008; zero total 6%, zero pre 19%
+  doubles lost death n= 22 (0.61/game of that result): total 7.86 (4.64..11.82), forward alone (pre) 3.73 (2.09..5.68), post 4.14 (1.95..6.91); forward dist 588 back 1016; zero total 27%, zero pre 41%
+  singles from t100 (the back barracks alone, before the second stands): n=359 total 2.22 (1.71..2.73) dist 1061
+  model low : a forward release 2.51 HP; per double +0.82 HP (+20%); per game over all games +1.33 HP
+  model mid : a forward release 3.35 HP; per double +2.51 HP (+60%); per game over all games +4.06 HP
+  model high: a forward release 4.19 HP; per double +4.19 HP (+100%); per game over all games +6.79 HP
+  flips, model low : lost races flipped 6.6 of 56 (mean change +1.30 HP a lost race); won races lost 1.9 of 132 (mean change +1.68); net +4.7 games = +0.24 rating points at 0.05 a game
+  flips, model mid : lost races flipped 7.0 of 56 (mean change +1.80 HP a lost race); won races lost 0.2 of 132 (mean change +4.87); net +6.8 games = +0.34 rating points at 0.05 a game
+  flips, model high: lost races flipped 8.0 of 56 (mean change +2.31 HP a lost race); won races lost 0.0 of 132 (mean change +8.07); net +8.0 games = +0.40 rating points at 0.05 a game
+  reference, a uniform +k HP dealt in every lost race: +1: 2 flips, +2: 8 flips, +3: 17 flips, +4: 24 flips, +5: 27 flips, +6: 29 flips, +8: 36 flips, +10: 37 flips
+
+==================== v16
+Our releases from t50: doubles 395 (1.46/game; in 167 games), singles 792 (2.93/game)
+  doubles all        n=395 (1.46/game of that result): total 4.45 (3.77..5.15), forward alone (pre) 2.51 (2.14..2.91), post 1.93 (1.52..2.40); forward dist 638 back 1120; zero total 47%, zero pre 53%
+  doubles won race   n=205 (1.93/game of that result): total 4.53 (3.69..5.52), forward alone (pre) 2.43 (2.00..2.90), post 2.09 (1.51..2.79); forward dist 652 back 1108; zero total 42%, zero pre 50%
+  doubles lost race  n=127 (2.23/game of that result): total 1.65 (1.05..2.34), forward alone (pre) 1.35 (0.80..1.96), post 0.31 (0.16..0.49); forward dist 651 back 1181; zero total 70%, zero pre 74%
+  doubles won kill   n= 45 (0.94/game of that result): total 11.58 (8.98..14.40), forward alone (pre) 6.36 (4.82..8.22), post 5.22 (3.49..7.27); forward dist 561 back 1028; zero total 9%, zero pre 16%
+  doubles lost death n= 12 (0.23/game of that result): total 7.92 (4.42..11.67), forward alone (pre) 2.83 (1.67..3.92), post 5.08 (2.16..8.58); forward dist 581 back 981; zero total 17%, zero pre 25%
+  singles from t100 (the back barracks alone, before the second stands): n=304 total 1.94 (1.51..2.41) dist 1094
+  model low : a forward release 2.51 HP; per double +0.58 HP (+13%); per game over all games +0.85 HP
+  model mid : a forward release 3.48 HP; per double +2.51 HP (+57%); per game over all games +3.68 HP
+  model high: a forward release 4.45 HP; per double +4.45 HP (+100%); per game over all games +6.51 HP
+  flips, model low : lost races flipped 8.0 of 57 (mean change +2.06 HP a lost race); won races lost 0.3 of 109 (mean change +0.54); net +7.8 games = +0.39 rating points at 0.05 a game
+  flips, model mid : lost races flipped 9.1 of 57 (mean change +2.73 HP a lost race); won races lost 0.0 of 109 (mean change +4.44); net +9.1 games = +0.46 rating points at 0.05 a game
+  flips, model high: lost races flipped 10.5 of 57 (mean change +3.36 HP a lost race); won races lost 0.0 of 109 (mean change +8.36); net +10.5 games = +0.53 rating points at 0.05 a game
+  reference, a uniform +k HP dealt in every lost race: +1: 3 flips, +2: 8 flips, +3: 12 flips, +4: 13 flips, +5: 16 flips, +6: 19 flips, +8: 24 flips, +10: 28 flips
+
+Local games (v17 against each local opponent, 200 maps x 2 seats): the same split
+  vs rival1 games 400 won 71% races 73%: doubles 1.48/game total 6.80 (6.03..7.58) pre 3.15 (2.80..3.52) post 3.65 (3.14..4.14) (pre share 46%); fwd dist 611 back 1050; singles from t100 n=675 total 2.13; her cover from t50: <=1 on 14.9% of turns, mean 2.34
+        won race  doubles n=376 total 6.70 pre 3.21 post 3.50
+        lost race doubles n=117 total 1.73 pre 0.97 post 0.76
+  vs rival  games 400 won 94% races 76%: doubles 2.02/game total 6.02 (5.40..6.63) pre 2.92 (2.61..3.21) post 3.10 (2.69..3.51) (pre share 48%); fwd dist 610 back 1055; singles from t100 n=510 total 1.91; her cover from t50: <=1 on 13.5% of turns, mean 2.36
+        won race  doubles n=653 total 5.18 pre 2.57 post 2.61
+        lost race doubles n=31 total 0.77 pre 0.65 post 0.13
+  vs field  games 400 won 98% races 59%: doubles 1.00/game total 11.19 (10.26..12.12) pre 6.54 (6.01..7.08) post 4.66 (4.10..5.24) (pre share 58%); fwd dist 699 back 1104; singles from t100 n=599 total 4.17; her cover from t50: <=1 on 8.2% of turns, mean 2.59
+        won race  doubles n=257 total 9.91 pre 5.50 post 4.41
+        lost race doubles n=4 total 2.00 pre 0.25 post 1.75
+  vs v16    games 400 won 49% races 98%: doubles 2.49/game total 1.48 (1.20..1.80) pre 0.82 (0.66..0.99) post 0.67 (0.50..0.84) (pre share 55%); fwd dist 665 back 1115; singles from t100 n=491 total 0.32; her cover from t50: <=1 on 4.1% of turns, mean 3.31
+        won race  doubles n=495 total 2.59 pre 1.40 post 1.19
+        lost race doubles n=486 total 0.14 pre 0.11 post 0.03

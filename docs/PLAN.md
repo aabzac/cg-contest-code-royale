@@ -308,6 +308,23 @@
   built and validated on the v11-v16 Gold steps (V1, V3, V4 pass; H = 75, judged strictly at 50)
 - [x] PV7 (2026-11-15, the user's "Да, оформи PV7"): the replay proxy as gate G6 of P2, with the forward check after each
   upload (`docs/local-screen.md`, `tools/proxy_pair.py`, `docs/data/pv7-2026-11-15/`)
+- [x] The next candidate after v17 (2026-11-15, the user's "Выбери следующего кандидата"; `docs/data/study-2026-11-15-next-candidate/`):
+  a proxy scan of v17's parameters and of the retired first-wave flags, a local pilot, five readers, three designs, three
+  refutations; chosen: the second tower before the first wave
+- [x] The experiment on it (2026-11-15, the user's "Да, начинай"; `docs/data/exp-2026-11-15-wave-lead/`): `WAVE_TOWER_HP`,
+  `WAVE_LEAD` and `MINE_WAIT`, off by default. Every wave arm beats v17 on the development seeds and saves 1.2-1.5 HP on
+  the proxy; the ETA arm `WAVE_LEAD=2,WAVE_TOWER_HP=400` 0.5855 and −1.46, `MINE_WAIT=30` alone 0.5200 and −0.88, together
+  0.5930 and −2.19, `rival1` +2.89 pp on 2,000 maps. `current?WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30` **passes the P2
+  screen on screen-pv3 block 11** (S 0.5627, boss 0.0000, field +0.04 pp, rival1 +2.76 pp, G0 by quiet repeats, G3
+  skipped, G6 −2.34 HP on v17's Gold games): the local champion by P2
+- [x] `WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30` the `current` default and frozen as v18 (2026-11-15, the user's "Да, v18";
+  `tools/freeze.py`, which now resynchronizes `AGENTS.md`; the tests that assumed v17's ladder and pump pin them)
+- [ ] v18 on the arena, if the user decides (an exception, S 0.5627 below 0.60): `tools/arena.py follow v18 --selected v17`,
+  two placements and P1 against v17, then the proxy's forward check on its own games and the class share (first contacts
+  with one own tower, v17 38.9 %); BOTS' version row and the architecture page when P1 selects it
+- [ ] Riders and the backlog from the same study: `TRAIN_END` (the end-of-game single release, about +0.15 points),
+  `KITE_SIM` over more headings on a work budget, late mines off the knights' line, the defence rule's site, a giants'
+  answer with an opponent calibrated on v17's giant games (`synth.ranked_backlog`)
 - [x] `KITE_SIM` (2026-11-14, the user's "Да, KITE_SIM"; `docs/data/exp-2026-11-14-kite-sim/`): the kiting step by a 3-turn
   `Rules` rollout; `KITE_SIM=3` passes the development bar and the proxy and the P2 screen on screen-pv3 block 10: the local
   champion by P2

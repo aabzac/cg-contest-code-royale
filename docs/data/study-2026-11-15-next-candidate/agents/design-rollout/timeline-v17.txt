@@ -1,0 +1,64 @@
+probe probe-v17 games with an own tower: 269
+first contact before turn 50: 255
+
+== T<=1 at first contact n 105 kd0-49 11.48 +- 0.82
+   t1        mean 14.26  (n 105)
+   npre      mean 5.45  (n 105)
+   hp_leave  mean 722.97  (n 105)
+   leave     mean 20.70  (n 105)
+   t2        mean 24.79  (n 105)
+   c         mean 23.00  (n 105)
+   rel1      mean 10.12  (n 105)
+   kboard    mean 15.12  (n 105)
+   k800      mean 17.50  (n 105)
+
+== T>=2 at first contact n 150 kd0-49 4.73 +- 0.52
+   t1        mean 12.57  (n 150)
+   npre      mean 5.93  (n 150)
+   hp_leave  mean 769.60  (n 150)
+   leave     mean 19.51  (n 150)
+   t2        mean 23.31  (n 150)
+   c         mean 28.03  (n 150)
+   rel1      mean 15.29  (n 150)
+   kboard    mean 20.29  (n 150)
+   k800      mean 21.87  (n 150)
+
+== second tower's build turn less first contact turn (lead = c - t2), all games with a contact before 50
+  after contact (lead<=0)  n 105  kd0-49 11.48 +- 0.82   pumps before leaving 5.45  hp at leave 723  leave turn 20.7  release 10.1
+  1-2 before               n  43  kd0-49 4.86 +- 0.96   pumps before leaving 5.98  hp at leave 774  leave turn 19.8  release 12.4
+  3-4 before               n  46  kd0-49 4.83 +- 0.97   pumps before leaving 5.98  hp at leave 774  leave turn 19.4  release 14.5
+  5+ before                n  61  kd0-49 4.57 +- 0.83   pumps before leaving 5.87  hp at leave 763  leave turn 19.4  release 17.9
+
+class means: {'after contact (lead<=0)': 11.48, '1-2 before': 4.86, '3-4 before': 4.83, '5+ before': 4.57}
+  lead>=1 wanted, keeping >=0 top-ups: convertible games  92 of 255 (34 % of all 269); knights on the board at the earlier leave turn in  80
+  lead>=1 wanted, keeping >=1 top-ups: convertible games  87 of 255 (32 % of all 269); knights on the board at the earlier leave turn in  77
+  lead>=1 wanted, keeping >=2 top-ups: convertible games  80 of 255 (30 % of all 269); knights on the board at the earlier leave turn in  72
+  lead>=1 wanted, keeping >=3 top-ups: convertible games  68 of 255 (25 % of all 269); knights on the board at the earlier leave turn in  60
+  lead>=3 wanted, keeping >=0 top-ups: convertible games 123 of 255 (46 % of all 269); knights on the board at the earlier leave turn in  81
+  lead>=3 wanted, keeping >=1 top-ups: convertible games 111 of 255 (41 % of all 269); knights on the board at the earlier leave turn in  74
+  lead>=3 wanted, keeping >=2 top-ups: convertible games  93 of 255 (35 % of all 269); knights on the board at the earlier leave turn in  62
+  lead>=3 wanted, keeping >=3 top-ups: convertible games  69 of 255 (26 % of all 269); knights on the board at the earlier leave turn in  45
+  lead>=5 wanted, keeping >=0 top-ups: convertible games 139 of 255 (52 % of all 269); knights on the board at the earlier leave turn in  46
+  lead>=5 wanted, keeping >=1 top-ups: convertible games 115 of 255 (43 % of all 269); knights on the board at the earlier leave turn in  40
+  lead>=5 wanted, keeping >=2 top-ups: convertible games  88 of 255 (33 % of all 269); knights on the board at the earlier leave turn in  32
+  lead>=5 wanted, keeping >=3 top-ups: convertible games  67 of 255 (25 % of all 269); knights on the board at the earlier leave turn in  26
+
+== expected kd0-49 per game if every convertible game got a lead of L (class means, correlational; all games as the base)
+  L=3 keep>=1 visible=False: -1.69 HP a game (-2.01..-1.34), games changed 111
+  L=3 keep>=1 visible=True: -1.14 HP a game (-1.44..-0.87), games changed 74
+  L=3 keep>=2 visible=False: -1.24 HP a game (-1.54..-0.95), games changed 93
+  L=3 keep>=2 visible=True: -0.84 HP a game (-1.09..-0.60), games changed 62
+  L=3 keep>=3 visible=False: -0.65 HP a game (-0.89..-0.40), games changed 69
+  L=3 keep>=3 visible=True: -0.42 HP a game (-0.62..-0.25), games changed 45
+  L=5 keep>=1 visible=False: -0.76 HP a game (-1.01..-0.52), games changed 115
+  L=5 keep>=1 visible=True: -0.24 HP a game (-0.39..-0.11), games changed 40
+  L=5 keep>=2 visible=False: -0.09 HP a game (-0.10..-0.07), games changed 88
+  L=5 keep>=2 visible=True: -0.03 HP a game (-0.04..-0.02), games changed 32
+  L=5 keep>=3 visible=False: -0.07 HP a game (-0.08..-0.05), games changed 67
+  L=5 keep>=3 visible=True: -0.03 HP a game (-0.04..-0.02), games changed 26
+
+== after-contact games: turns the second tower stands after the first contact, top-ups before leaving
+  t2 - c: {0: 26, 1: 25, 2: 23, 3: 16, 4: 10, 5: 3, 6: 1, 8: 1}
+  top-ups before leaving: {0: 3, 1: 1, 2: 4, 3: 3, 4: 2, 5: 6, 6: 86}
+  leave turn less first turn with enemy knights on the board: {-3: 2, -2: 1, -1: 1, 0: 3, 1: 1, 2: 14, 3: 9, 4: 12, 5: 19, 6: 8, 7: 3, 8: 7, 9: 4, 10: 8, 11: 4, 12: 9}
+  contact turn less leave turn: {-3: 1, -1: 1, 0: 22, 1: 14, 2: 21, 3: 26, 4: 7, 5: 7, 6: 1, 7: 3, 9: 1, 12: 1}

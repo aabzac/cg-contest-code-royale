@@ -1,0 +1,49 @@
+====================================================================================================
+v17
+  lostrace n= 56 | enemy queen's HP at the end: <=5: 1, <=10: 4, <=20: 8, mean 47.3 | games with sync-held turns while she had <=20 HP: 5 (mean held turns there 74.0); <=10 HP: 2
+  death    n= 36 | enemy queen's HP at the end: <=5: 3, <=10: 12, <=20: 20, mean 22.5 | games with sync-held turns while she had <=20 HP: 5 (mean held turns there 46.0); <=10 HP: 3
+  wonrace  n=132 | enemy queen's HP at the end: <=5: 6, <=10: 16, <=20: 50, mean 33.6 | games with sync-held turns while she had <=20 HP: 36 (mean held turns there 53.4); <=10 HP: 9
+  kill     n= 45 | enemy queen's HP at the end: <=5: 45, <=10: 45, <=20: 45, mean 0.0 | games with sync-held turns while she had <=20 HP: 20 (mean held turns there 22.2); <=10 HP: 18
+  lost games with the enemy queen at <= 10 HP at the end: 16 of 92; the list (res, our HP, her HP, sync-held turns while she had <= 20):
+     921612555 death      0:3   held20 0, turn she first had <=20: 131, length 153
+     921615234 death      0:3   held20 53, turn she first had <=20: 24, length 180
+     921605832 lostrace   2:4   held20 0, turn she first had <=20: 134, length 250
+     921624866 death      0:5   held20 68, turn she first had <=20: 127, length 240
+     921623043 death      0:6   held20 0, turn she first had <=20: 28, length 98
+     921618548 death      0:7   held20 0, turn she first had <=20: 98, length 169
+     921610756 lostrace   3:7   held20 0, turn she first had <=20: 128, length 250
+     921609764 death      0:7   held20 0, turn she first had <=20: 35, length 194
+     921618900 death      0:7   held20 63, turn she first had <=20: 59, length 224
+     921617801 death      0:7   held20 0, turn she first had <=20: 38, length 141
+     921605833 death      0:8   held20 0, turn she first had <=20: 33, length 217
+     921611695 death      0:8   held20 0, turn she first had <=20: 73, length 151
+     921621146 lostrace   8:9   held20 122, turn she first had <=20: 25, length 250
+     921617390 death      0:9   held20 0, turn she first had <=20: 97, length 147
+     921605926 death      0:10  held20 0, turn she first had <=20: 240, length 248
+     921615339 lostrace   2:10  held20 46, turn she first had <=20: 36, length 250
+  K2. the enemy queen's cover on all turns from 30: 0 towers 3.4%, 1 tower 14.9%, 2 29.9%, 3 29.7%, 4+ 22.0%
+      she stands under <= 1 tower now -> under <= 1 ten turns later 50%, fifteen turns later 42% (unconditional 18%)
+      our releases from t50, game fixed effects: damage per tower of her cover at release -1.06 (se 0.15); per 100 of distance -0.46 (se 0.05); n=1279 in 263 games
+      her cover at our releases from t50: <=1 tower in 20% of them (damage 6.81), 2+ in 80% (damage 2.52)
+====================================================================================================
+v16
+  lostrace n= 57 | enemy queen's HP at the end: <=5: 0, <=10: 0, <=20: 4, mean 50.4 | games with sync-held turns while she had <=20 HP: 3 (mean held turns there 32.7); <=10 HP: 0
+  death    n= 52 | enemy queen's HP at the end: <=5: 7, <=10: 11, <=20: 24, mean 27.5 | games with sync-held turns while she had <=20 HP: 5 (mean held turns there 42.4); <=10 HP: 3
+  wonrace  n=109 | enemy queen's HP at the end: <=5: 9, <=10: 18, <=20: 38, mean 33.9 | games with sync-held turns while she had <=20 HP: 28 (mean held turns there 48.5); <=10 HP: 11
+  kill     n= 48 | enemy queen's HP at the end: <=5: 48, <=10: 48, <=20: 48, mean 0.0 | games with sync-held turns while she had <=20 HP: 22 (mean held turns there 29.0); <=10 HP: 14
+  lost games with the enemy queen at <= 10 HP at the end: 11 of 109; the list (res, our HP, her HP, sync-held turns while she had <= 20):
+     921355698 death      0:1   held20 5, turn she first had <=20: 138, length 164
+     921365094 death      0:2   held20 103, turn she first had <=20: 33, length 201
+     921475105 death      0:2   held20 52, turn she first had <=20: 121, length 227
+     921363612 death      0:3   held20 0, turn she first had <=20: 112, length 149
+     921476403 death      0:3   held20 0, turn she first had <=20: 93, length 149
+     921469896 death      0:4   held20 0, turn she first had <=20: 64, length 244
+     921469142 death      0:5   held20 0, turn she first had <=20: 29, length 48
+     921464570 death      0:8   held20 0, turn she first had <=20: 92, length 127
+     921470654 death      0:9   held20 0, turn she first had <=20: 112, length 162
+     921459723 death      0:9   held20 0, turn she first had <=20: 45, length 197
+     921470168 death      0:10  held20 26, turn she first had <=20: 27, length 147
+  K2. the enemy queen's cover on all turns from 30: 0 towers 3.9%, 1 tower 14.7%, 2 31.3%, 3 29.8%, 4+ 20.4%
+      she stands under <= 1 tower now -> under <= 1 ten turns later 49%, fifteen turns later 41% (unconditional 19%)
+      our releases from t50, game fixed effects: damage per tower of her cover at release -0.92 (se 0.15); per 100 of distance -0.54 (se 0.05); n=1185 in 251 games
+      her cover at our releases from t50: <=1 tower in 18% of them (damage 7.00), 2+ in 82% (damage 2.45)

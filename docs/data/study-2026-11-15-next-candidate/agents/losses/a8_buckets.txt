@@ -1,0 +1,78 @@
+## The price of an HP before turn 50 (logit at equal opponent rating; rating points = logit x scale 3.136)
+   v17 (270)      ours lost to knights <50: -0.0989 +- 0.0197 logit/HP = -0.310 +- 0.062 rating points per HP
+   v17 (270)      jointly: ours -0.1112 +- 0.0206 (-0.349 points/HP), theirs +0.0318 +- 0.0126 (+0.100 points/HP)
+   v17 (270)      with the later HP too: ours<50 -1.2477 +- 0.3115, theirs<50 +1.2394 +- 0.3349, ours 50+ -1.1602 +- 0.2923, theirs 50+ +1.0578 +- 0.2732
+   v16 (270)      ours lost to knights <50: -0.0875 +- 0.0171 logit/HP = -0.274 +- 0.054 rating points per HP
+   v16 (270)      jointly: ours -0.0951 +- 0.0180 (-0.298 points/HP), theirs +0.0199 +- 0.0103 (+0.062 points/HP)
+   v16 (270)      with the later HP too: ours<50 -0.3468 +- 0.0676, theirs<50 +0.3161 +- 0.0641, ours 50+ -0.4177 +- 0.0829, theirs 50+ +0.3499 +- 0.0790
+   v16+v17 (540)  ours lost to knights <50: -0.0930 +- 0.0129 logit/HP = -0.292 +- 0.041 rating points per HP
+   v16+v17 (540)  jointly: ours -0.1022 +- 0.0136 (-0.321 points/HP), theirs +0.0241 +- 0.0079 (+0.076 points/HP)
+   v16+v17 (540)  with the later HP too: ours<50 -0.4827 +- 0.0710, theirs<50 +0.4514 +- 0.0637, ours 50+ -0.5123 +- 0.0719, theirs 50+ +0.4785 +- 0.0754
+==============================================================================================================
+v17: buckets by the episode's first turn (HP a game | share | episodes a game | HP an episode) and E1 flips if halved (95 % bootstrap over games) | E2 for the pre-50 buckets
+   first contact before t50 with T <= 1              4.41 HP/game (3.50..5.36; 22.6 %),  0.39 ep/game, 11.33 HP/ep | E1: 10 races flip (4..16) = 0.59 points (0.50 at 0.05) | E2: 2.14 HP<50 saved a game -> +0.66 points (v17's price -0.310) / +0.62 (pooled -0.292)
+        games with such an episode 105: won 56 (53.3 %), expected 68.1 (-12.1, -2.66 SD); deaths 15, lost races 34
+     ... of them, met on a walk to a free site       3.24 HP/game (2.39..4.15; 16.6 %),  0.28 ep/game, 11.50 HP/ep | E1:  8 races flip (3..14) = 0.47 points (0.40 at 0.05) | E2: 1.56 HP<50 saved a game -> +0.48 points (v17's price -0.310) / +0.45 (pooled -0.292)
+   before t50 with T == 2                            3.03 HP/game (2.34..3.79; 15.6 %),  1.36 ep/game,  2.23 HP/ep | E1:  8 races flip (3..14) = 0.47 points (0.40 at 0.05) | E2: 1.39 HP<50 saved a game -> +0.43 points (v17's price -0.310) / +0.40 (pooled -0.292)
+   before t50 with T >= 3                            0.08 HP/game (0.02..0.15;  0.4 %),  0.24 ep/game,  0.33 HP/ep | E1:  0 races flip (0..0) = 0.00 points (0.00 at 0.05)
+   all episodes begun before t50                     7.52 HP/game (6.50..8.60; 38.6 %),  1.99 ep/game,  3.79 HP/ep | E1: 18 races flip (10..27) = 1.06 points (0.90 at 0.05) | E2: 3.55 HP<50 saved a game -> +1.10 points (v17's price -0.310) / +1.03 (pooled -0.292)
+   turns 50-99                                       1.68 HP/game (1.26..2.15;  8.6 %),  2.84 ep/game,  0.59 HP/ep | E1:  6 races flip (2..11) = 0.35 points (0.30 at 0.05)
+   turns 100-249, no enemy giant yet                 3.40 HP/game (2.44..4.57; 17.5 %),  4.30 ep/game,  0.79 HP/ep | E1:  4 races flip (1..9) = 0.24 points (0.20 at 0.05)
+   turns 100-249, after an enemy giant came          6.87 HP/game (4.73..9.11; 35.3 %),  1.27 ep/game,  5.39 HP/ep | E1:  4 races flip (1..8) = 0.24 points (0.20 at 0.05)
+        games with such an episode 55: won 22 (40.0 %), expected 32.1 (-10.1, -2.95 SD); deaths 23, lost races 10
+   turns 50-249 with T <= 2 at the first turn        5.97 HP/game (4.11..7.95; 30.7 %),  1.13 ep/game,  5.29 HP/ep | E1:  6 races flip (2..11) = 0.35 points (0.30 at 0.05)
+   turns 50-249 with cover <= 1 at the first turn    3.84 HP/game (2.34..5.37; 19.8 %),  0.33 ep/game, 11.66 HP/ep | E1:  4 races flip (1..8) = 0.24 points (0.20 at 0.05)
+   episodes that cost 10 HP or more                 13.03 HP/game (10.59..15.84; 66.9 %),  0.56 ep/game, 23.14 HP/ep | E1: 13 races flip (6..20) = 0.77 points (0.65 at 0.05) | E2: 2.43 HP<50 saved a game -> +0.75 points (v17's price -0.310) / +0.71 (pooled -0.292)
+   episodes with 5+ knights within 250 at some turn 10.22 HP/game (7.89..12.83; 52.5 %),  0.47 ep/game, 21.90 HP/ep | E1: 14 races flip (7..21) = 0.82 points (0.70 at 0.05) | E2: 1.61 HP<50 saved a game -> +0.50 points (v17's price -0.310) / +0.47 (pooled -0.292)
+v17: the first contact with T <= 1 (the first episode of the game)
+   games 105 (38.9 %); first contact turn mean 23.0; episode HP 11.33 +- 1.76, turns 10.6; walking to a free site on the turn before: 76
+   at the first contact turn: the own tower's HP 722 (T = 1 games), her distance to it 145, inside its range 98 %; knights within 250 at most 3.9; turns already walking 2.4
+   the second tower stands within the episode in 105 of 105, after 2.8 contact turns; HP lost before it stands 2.90, after 8.44
+   commands inside these episodes (turns a game with one / HP a game with one / HP a turn): MOVE 6.0 / 6.30 / 1.04; walk to a free site 1.8 / 1.79 / 0.98; pump the touched tower 1.3 / 1.39 / 1.07; build on the touched free site 1.1 / 1.28 / 1.20; walk to an own tower 0.4 / 0.58 / 1.39
+   results: won 56 of 105 (53 %), expected 68.1; lost races 34, deaths 15
+v17: contact turns from turn 100 on a walk to a free TOWER site (the defence rule's walk)
+   272 turns in 44 games (1.01 a game): 2.05 HP a turn, 2.07 HP a game over all games; T on those turns 1.59, cover 0.92, k250 4.1, target distance 230; after an enemy giant came 88 %; by class of the game: {'lost death': '203 turns, 12.2 HP/game of the class', 'lost race': '33 turns, 1.4 HP/game of the class', 'won race': '14 turns, 0.1 HP/game of the class', 'won kill': '22 turns, 0.8 HP/game of the class'}
+   for scale, MOVE contact turns from turn 100 with cover <= 1: 593 turns, 1.03 HP a turn, k250 3.4
+      k250 1-2: defence walk 0.69 HP/turn (n 71); MOVE with cover <= 1 0.39 HP/turn (n 236)
+      k250 3-4: defence walk 2.10 HP/turn (n 109); MOVE with cover <= 1 1.16 HP/turn (n 234)
+      k250 5-99: defence walk 3.04 HP/turn (n 92); MOVE with cover <= 1 2.02 HP/turn (n 123)
+v17: seat
+   <17    seat 0: n  17 won  16 expected  15.7 (+0.27 SD), deaths  0, lost races  1 | seat 1: n  17 won  15 expected  15.7 (-0.64 SD), deaths  1, lost races  1
+   17-20  seat 0: n  33 won  24 expected  26.5 (-1.12 SD), deaths  2, lost races  7 | seat 1: n  27 won  20 expected  21.6 (-0.77 SD), deaths  0, lost races  7
+   20-22  seat 0: n  48 won  32 expected  30.9 (+0.34 SD), deaths  7, lost races  9 | seat 1: n  38 won  22 expected  24.2 (-0.76 SD), deaths  4, lost races 12
+   22+    seat 0: n  50 won  32 expected  24.3 (+2.21 SD), deaths  7, lost races 11 | seat 1: n  40 won  17 expected  19.0 (-0.65 SD), deaths 15, lost races  8
+   all    seat 0: n 148 won 104 expected  97.4 (+1.21 SD), deaths 16, lost races 28 | seat 1: n 122 won  74 expected  80.6 (-1.35 SD), deaths 20, lost races 28
+==============================================================================================================
+v16: buckets by the episode's first turn (HP a game | share | episodes a game | HP an episode) and E1 flips if halved (95 % bootstrap over games) | E2 for the pre-50 buckets
+   first contact before t50 with T <= 1              4.83 HP/game (3.79..5.96; 19.8 %),  0.40 ep/game, 12.19 HP/ep | E1: 10 races flip (4..17) = 0.53 points (0.50 at 0.05) | E2: 2.39 HP<50 saved a game -> +0.74 points (v17's price -0.310) / +0.70 (pooled -0.292)
+        games with such an episode 105: won 51 (48.6 %), expected 61.4 (-10.4, -2.15 SD); deaths 17, lost races 37
+     ... of them, met on a walk to a free site       3.18 HP/game (2.29..4.22; 13.1 %),  0.27 ep/game, 11.59 HP/ep | E1:  4 races flip (1..8) = 0.21 points (0.20 at 0.05) | E2: 1.57 HP<50 saved a game -> +0.49 points (v17's price -0.310) / +0.46 (pooled -0.292)
+   before t50 with T == 2                            3.74 HP/game (2.89..4.71; 15.4 %),  1.28 ep/game,  2.92 HP/ep | E1:  5 races flip (1..9) = 0.26 points (0.25 at 0.05) | E2: 1.62 HP<50 saved a game -> +0.50 points (v17's price -0.310) / +0.47 (pooled -0.292)
+   before t50 with T >= 3                            0.36 HP/game (0.02..0.91;  1.5 %),  0.17 ep/game,  2.04 HP/ep | E1:  0 races flip (0..0) = 0.00 points (0.00 at 0.05)
+   all episodes begun before t50                     8.92 HP/game (7.61..10.23; 36.6 %),  1.85 ep/game,  4.82 HP/ep | E1: 17 races flip (9..26) = 0.90 points (0.85 at 0.05) | E2: 4.04 HP<50 saved a game -> +1.25 points (v17's price -0.310) / +1.18 (pooled -0.292)
+   turns 50-99                                       2.70 HP/game (1.84..3.66; 11.1 %),  2.59 ep/game,  1.04 HP/ep | E1:  2 races flip (0..5) = 0.11 points (0.10 at 0.05)
+   turns 100-249, no enemy giant yet                 6.71 HP/game (5.00..8.69; 27.6 %),  4.20 ep/game,  1.60 HP/ep | E1:  6 races flip (2..11) = 0.32 points (0.30 at 0.05)
+   turns 100-249, after an enemy giant came          6.01 HP/game (4.00..8.21; 24.7 %),  0.70 ep/game,  8.55 HP/ep | E1:  4 races flip (1..8) = 0.21 points (0.20 at 0.05)
+        games with such an episode 46: won 16 (34.8 %), expected 25.6 (-9.6, -2.98 SD); deaths 23, lost races 7
+   turns 50-249 with T <= 2 at the first turn        4.90 HP/game (3.10..6.76; 20.1 %),  1.36 ep/game,  3.59 HP/ep | E1:  1 races flip (0..3) = 0.05 points (0.05 at 0.05)
+   turns 50-249 with cover <= 1 at the first turn    3.54 HP/game (2.19..5.03; 14.5 %),  0.26 ep/game, 13.84 HP/ep | E1:  1 races flip (0..4) = 0.05 points (0.05 at 0.05)
+   episodes that cost 10 HP or more                 18.27 HP/game (15.52..21.03; 75.0 %),  0.73 ep/game, 24.91 HP/ep | E1: 17 races flip (10..26) = 0.90 points (0.85 at 0.05) | E2: 3.00 HP<50 saved a game -> +0.93 points (v17's price -0.310) / +0.88 (pooled -0.292)
+   episodes with 5+ knights within 250 at some turn 14.97 HP/game (12.30..17.87; 61.5 %),  0.63 ep/game, 23.64 HP/ep | E1: 12 races flip (6..19) = 0.63 points (0.60 at 0.05) | E2: 1.68 HP<50 saved a game -> +0.52 points (v17's price -0.310) / +0.49 (pooled -0.292)
+v16: the first contact with T <= 1 (the first episode of the game)
+   games 105 (38.9 %); first contact turn mean 23.0; episode HP 12.34 +- 2.04, turns 10.6; walking to a free site on the turn before: 72
+   at the first contact turn: the own tower's HP 701 (T = 1 games), her distance to it 151, inside its range 99 %; knights within 250 at most 3.6; turns already walking 2.2
+   the second tower stands within the episode in 102 of 105, after 2.8 contact turns; HP lost before it stands 2.79, after 9.55
+   commands inside these episodes (turns a game with one / HP a game with one / HP a turn): MOVE 6.9 / 7.44 / 1.07; walk to a free site 1.9 / 1.86 / 0.96; build on the touched free site 1.0 / 1.23 / 1.18; walk to an own tower 0.4 / 0.93 / 2.65; pump the touched tower 0.3 / 0.89 / 2.74
+   results: won 51 of 105 (49 %), expected 61.4; lost races 37, deaths 17
+v16: contact turns from turn 100 on a walk to a free TOWER site (the defence rule's walk)
+   269 turns in 50 games (1.00 a game): 1.93 HP a turn, 1.93 HP a game over all games; T on those turns 2.28, cover 0.88, k250 4.5, target distance 217; after an enemy giant came 75 %; by class of the game: {'lost death': '202 turns, 7.9 HP/game of the class', 'lost race': '40 turns, 1.3 HP/game of the class', 'won race': '17 turns, 0.2 HP/game of the class', 'won kill': '10 turns, 0.3 HP/game of the class'}
+   for scale, MOVE contact turns from turn 100 with cover <= 1: 495 turns, 0.83 HP a turn, k250 3.1
+      k250 1-2: defence walk 0.65 HP/turn (n 57); MOVE with cover <= 1 0.29 HP/turn (n 214)
+      k250 3-4: defence walk 1.64 HP/turn (n 111); MOVE with cover <= 1 0.99 HP/turn (n 197)
+      k250 5-99: defence walk 2.98 HP/turn (n 101); MOVE with cover <= 1 1.82 HP/turn (n 84)
+v16: seat
+   <17    seat 0: n  13 won  10 expected  11.6 (-1.38 SD), deaths  2, lost races  1 | seat 1: n  14 won  11 expected  12.4 (-1.17 SD), deaths  2, lost races  1
+   17-20  seat 0: n  24 won  19 expected  17.9 (+0.54 SD), deaths  2, lost races  3 | seat 1: n  24 won  21 expected  18.1 (+1.41 SD), deaths  1, lost races  2
+   20-22  seat 0: n  74 won  46 expected  41.3 (+1.10 SD), deaths 12, lost races 16 | seat 1: n  62 won  33 expected  34.1 (-0.28 SD), deaths 13, lost races 16
+   22+    seat 0: n  32 won  12 expected  13.9 (-0.67 SD), deaths 11, lost races  9 | seat 1: n  27 won   9 expected  11.8 (-1.10 SD), deaths  9, lost races  9
+   all    seat 0: n 143 won  87 expected  84.6 (+0.42 SD), deaths 27, lost races 29 | seat 1: n 127 won  74 expected  76.4 (-0.45 SD), deaths 25, lost races 28

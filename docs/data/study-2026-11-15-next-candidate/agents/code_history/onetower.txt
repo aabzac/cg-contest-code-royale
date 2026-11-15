@@ -1,0 +1,36 @@
+== v17
+T=1 at the first contact: 103 games
+  HP to knights on turns 0-49: 11.37 +- 0.83; contact turns before turn 50: 13.56 +- 0.49
+  first contact turn: 23.09 +- 0.26; the first (nearest) tower HP then: 722.49 +- 10.75; knights within 250 / 500 then: 1.74 +- 0.08 / 3.86 +- 0.04
+  turns from the first contact to two towers standing: 2.74 +- 0.15 (in 103 games; never before turn 50 in 0)
+  HP lost from the first contact until two towers stand: 2.75 +- 0.34; after: 8.62 +- 0.74
+  command on the first contact turn: walk to a free site for a tower 77, new tower on the touched free site 26
+  HP per game on contact turns before 50, by command: MOVE 6.39, walk to a free site for a tower 1.77, top-up of the touched own tower 1.39, new tower on the touched free site 1.22, walk to an own tower 0.60
+  contact turns per game, by command and towers: MOVE/T>=2 8.35, top-up of the touched own tower/T>=2 1.77, walk to a free site for a tower/T<2 1.74, new tower on the touched free site/T<2 1.00, walk to an own tower/T>=2 0.53, walk to a free site for a tower/T>=2 0.13, new tower on the touched free site/T>=2 0.05
+  the site walked to on the first contact turn: 205.84 +- 7.96 away (77 games)
+T=2 at the first contact: 144 games
+  HP to knights on turns 0-49: 4.90 +- 0.54; contact turns before turn 50: 12.51 +- 0.41
+  first contact turn: 27.67 +- 0.26; the first (nearest) tower HP then: 468.22 +- 16.03; knights within 250 / 500 then: 1.59 +- 0.06 / 3.53 +- 0.07
+  turns from the first contact to two towers standing: 0.00 +- 0.00 (in 144 games; never before turn 50 in 0)
+  HP lost from the first contact until two towers stand: 0.00 +- 0.00; after: 4.90 +- 0.54
+  command on the first contact turn: MOVE 138, top-up of the touched own tower 6
+  HP per game on contact turns before 50, by command: MOVE 3.56, top-up of the touched own tower 0.71, walk to an own tower 0.38, walk to a free site for a tower 0.15, new tower on the touched free site 0.12
+  contact turns per game, by command and towers: MOVE/T>=2 9.78, top-up of the touched own tower/T>=2 1.90, walk to an own tower/T>=2 0.51, walk to a free site for a tower/T>=2 0.24, new tower on the touched free site/T>=2 0.08
+== v16
+T=1 at the first contact: 104 games
+  HP to knights on turns 0-49: 13.06 +- 1.02; contact turns before turn 50: 13.65 +- 0.52
+  first contact turn: 23.06 +- 0.28; the first (nearest) tower HP then: 701.31 +- 11.38; knights within 250 / 500 then: 1.44 +- 0.07 / 3.67 +- 0.06
+  turns from the first contact to two towers standing: 2.83 +- 0.16 (in 104 games; never before turn 50 in 0)
+  HP lost from the first contact until two towers stand: 2.74 +- 0.33; after: 10.32 +- 0.93
+  command on the first contact turn: walk to a free site for a tower 82, new tower on the touched free site 22
+  HP per game on contact turns before 50, by command: MOVE 8.14, walk to a free site for a tower 1.82, new tower on the touched free site 1.23, walk to an own tower 1.02, top-up of the touched own tower 0.85
+  contact turns per game, by command and towers: MOVE/T>=2 9.74, walk to a free site for a tower/T<2 1.81, new tower on the touched free site/T<2 0.99, top-up of the touched own tower/T>=2 0.45, walk to an own tower/T>=2 0.44, walk to a free site for a tower/T>=2 0.15, new tower on the touched free site/T>=2 0.07
+  the site walked to on the first contact turn: 213.68 +- 7.04 away (82 games)
+T=2 at the first contact: 149 games
+  HP to knights on turns 0-49: 5.40 +- 0.61; contact turns before turn 50: 12.97 +- 0.41
+  first contact turn: 28.20 +- 0.28; the first (nearest) tower HP then: 479.01 +- 16.49; knights within 250 / 500 then: 1.40 +- 0.05 / 3.57 +- 0.06
+  turns from the first contact to two towers standing: 0.00 +- 0.00 (in 149 games; never before turn 50 in 0)
+  HP lost from the first contact until two towers stand: 0.00 +- 0.00; after: 5.40 +- 0.61
+  command on the first contact turn: MOVE 149
+  HP per game on contact turns before 50, by command: MOVE 3.75, top-up of the touched own tower 0.81, walk to an own tower 0.52, walk to a free site for a tower 0.19, new tower on the touched free site 0.12
+  contact turns per game, by command and towers: MOVE/T>=2 10.79, top-up of the touched own tower/T>=2 1.42, walk to a free site for a tower/T>=2 0.36, walk to an own tower/T>=2 0.32, new tower on the touched free site/T>=2 0.10

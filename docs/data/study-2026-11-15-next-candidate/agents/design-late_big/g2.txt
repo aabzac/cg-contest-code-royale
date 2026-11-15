@@ -1,0 +1,35 @@
+giant games pooled 121 won 53 deaths 48
+v17 logit(win) ~ rating + towers lost to giants: per tower -0.465 (SE 0.138)
+   with giants released, first giant turn/30, income lead at g1: per tower -0.581 (SE 0.182); per giant 0.523 (0.344); g1 turn/30 0.100 (0.232); income lead -0.279 (0.120)
+   logit(death): per tower 0.416 (SE 0.140); per giant -0.448 (0.371)
+   towers lost per giant released: 1.90; games where towers lost <= giants released: 23 of 65 (won 18)
+   towers lost per giant in [0.0, 1.0]: n 23, won 18 (78 %), expected at the version's rating 13.2, deaths 3, giants 2.26, g1 turn median 100, opp income lead at g1 2.7
+   towers lost per giant in [1.0, 2.0]: n 22, won 12 (55 %), expected at the version's rating 12.9, deaths 6, giants 2.41, g1 turn median 90, opp income lead at g1 3.0
+   towers lost per giant in [2.0, 99.0]: n 20, won 2 (10 %), expected at the version's rating 11.9, deaths 14, giants 1.75, g1 turn median 79, opp income lead at g1 4.4
+   OLS HP lost to knights after the first giant ~ enemy knights released after it + towers lost: per knight 0.689 (0.140), per tower lost 3.86 (1.11)
+v16+v17 logit(win) ~ rating + towers lost to giants: per tower -0.403 (SE 0.094)
+   with giants released, first giant turn/30, income lead at g1: per tower -0.529 (SE 0.129); per giant 0.694 (0.289); g1 turn/30 -0.058 (0.160); income lead -0.240 (0.082)
+   logit(death): per tower 0.358 (SE 0.100); per giant -0.648 (0.327)
+   towers lost per giant released: 2.10; games where towers lost <= giants released: 46 of 121 (won 33)
+   towers lost per giant in [0.0, 1.0]: n 46, won 33 (72 %), expected at the version's rating 25.9, deaths 6, giants 2.15, g1 turn median 109, opp income lead at g1 2.4
+   towers lost per giant in [1.0, 2.0]: n 32, won 15 (47 %), expected at the version's rating 19.2, deaths 10, giants 2.25, g1 turn median 95, opp income lead at g1 3.2
+   towers lost per giant in [2.0, 99.0]: n 43, won 5 (12 %), expected at the version's rating 24.0, deaths 32, giants 1.86, g1 turn median 76, opp income lead at g1 4.9
+   OLS HP lost to knights after the first giant ~ enemy knights released after it + towers lost: per knight 0.642 (0.106), per tower lost 3.82 (0.66)
+   v17 giant games, turns 100+: T<=2: turns a game 35.1, contact share 62 %, HP a turn 0.688, HP a contact turn 1.11, knights within 250 a contact turn 3.40
+   v17 giant games, turns 100+: T=3: turns a game 18.6, contact share 40 %, HP a turn 0.119, HP a contact turn 0.30, knights within 250 a contact turn 2.08
+   v17 giant games, turns 100+: T>=4: turns a game 57.2, contact share 18 %, HP a turn 0.057, HP a contact turn 0.32, knights within 250 a contact turn 2.09
+   v17 other games, turns 100+: T<=2: turns a game 2.4, contact share 42 %, HP a turn 0.343, HP a contact turn 0.82, knights within 250 a contact turn 3.11
+   v17 other games, turns 100+: T=3: turns a game 10.4, contact share 29 %, HP a turn 0.061, HP a contact turn 0.21, knights within 250 a contact turn 1.83
+   v17 other games, turns 100+: T>=4: turns a game 112.2, contact share 14 %, HP a turn 0.028, HP a contact turn 0.20, knights within 250 a contact turn 1.84
+v17: towers lost to giants 266; in the 12 turns before the loss no knight within 500 of the queen on 30 % of turns; on 8+ of the 12 turns in 48 (18 %); for the first one of a game 20 of 61 (33 %); queen within 400 of the tower when it fell 217 (82 %)
+v16: towers lost to giants 261; in the 12 turns before the loss no knight within 500 of the queen on 23 % of turns; on 8+ of the 12 turns in 35 (13 %); for the first one of a game 16 of 49 (33 %); queen within 400 of the tower when it fell 217 (83 %)
+v17 deaths with a tower lost to a giant: 23
+   mean: first tower lost at turn 107, our HP then 59.2, theirs 34.4; death turn 188; their HP at our death 22.1; enemy knights released after it 38.3, HP lost after it 58.3 (1.52 per knight); before it from turn 50: 13.0 knights, 2.1 HP (0.16 per knight)
+   counterfactual, 0.60 HP per enemy knight after the first tower lost (the recorded release rate kept to turn 250): alive at 250 in 19 of 23, and above the enemy's HP at our recorded death in 9
+   counterfactual, 0.80 HP per enemy knight after the first tower lost (the recorded release rate kept to turn 250): alive at 250 in 12 of 23, and above the enemy's HP at our recorded death in 4
+   counterfactual, 1.11 HP per enemy knight after the first tower lost (the recorded release rate kept to turn 250): alive at 250 in 5 of 23, and above the enemy's HP at our recorded death in 1
+v16 deaths with a tower lost to a giant: 25
+   mean: first tower lost at turn 110, our HP then 60.0, theirs 35.1; death turn 176; their HP at our death 25.0; enemy knights released after it 33.6, HP lost after it 59.6 (1.77 per knight); before it from turn 50: 16.3 knights, 2.8 HP (0.17 per knight)
+   counterfactual, 0.60 HP per enemy knight after the first tower lost (the recorded release rate kept to turn 250): alive at 250 in 19 of 25, and above the enemy's HP at our recorded death in 7
+   counterfactual, 0.80 HP per enemy knight after the first tower lost (the recorded release rate kept to turn 250): alive at 250 in 13 of 25, and above the enemy's HP at our recorded death in 4
+   counterfactual, 1.11 HP per enemy knight after the first tower lost (the recorded release rate kept to turn 250): alive at 250 in 9 of 25, and above the enemy's HP at our recorded death in 0

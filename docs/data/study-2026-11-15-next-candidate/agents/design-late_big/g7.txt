@@ -1,0 +1,16 @@
+===== v17 performance rating at scale 3.136: 22.89
+ enemy giant barracks gb<50   : games  13, won   6, expected 7.1 (-1.1, -0.60 SD), deaths 6, lost races 1, opp rating 22.3
+ enemy giant barracks gb50-69 : games  25, won   7, expected 12.5 (-5.5, -2.23 SD), deaths 14, lost races 4, opp rating 22.9
+ enemy giant barracks gb70+   : games  31, won  22, expected 21.2 (+0.8, +0.34 SD), deaths 3, lost races 6, opp rating 19.8
+ enemy giant barracks none    : games 201, won 143, expected 137.3 (+5.7, +0.92 SD), deaths 13, lost races 45, opp rating 20.0
+ before turn 70 together: games 38, won 13, expected 19.5 (-6.5, -2.17 SD), deaths 20
+ the window (giant barracks, not before turn 30, to the first tower lost to a giant or +46) in the early class: 46.3 turns, of them no knight within 500 on 33.0, contact on 7.1
+   on the turns with no knight within 500: tower site 6.5, top-up below 700 10.5, top-up at 700+ 0.4, mine 3.9, barracks 4.0, MOVE 7.0; mine+barracks+MOVE 14.9 (95 % 12.8..17.3); tower HP sum change over the window +224
+===== v16 performance rating at scale 3.136: 21.89
+ enemy giant barracks gb<50   : games   7, won   3, expected 3.4 (-0.4, -0.27 SD), deaths 4, lost races 0, opp rating 22.1
+ enemy giant barracks gb50-69 : games  19, won   5, expected 9.9 (-4.9, -2.32 SD), deaths 13, lost races 1, opp rating 21.6
+ enemy giant barracks gb70+   : games  36, won  18, expected 20.9 (-2.9, -1.03 SD), deaths 8, lost races 10, opp rating 20.7
+ enemy giant barracks none    : games 208, won 135, expected 126.9 (+8.1, +1.21 SD), deaths 27, lost races 46, opp rating 20.1
+ before turn 70 together: games 26, won 8, expected 13.2 (-5.2, -2.11 SD), deaths 17
+ the window (giant barracks, not before turn 30, to the first tower lost to a giant or +46) in the early class: 38.6 turns, of them no knight within 500 on 28.3, contact on 6.0
+   on the turns with no knight within 500: tower site 5.6, top-up below 700 9.9, top-up at 700+ 0.2, mine 2.7, barracks 4.2, MOVE 5.2; mine+barracks+MOVE 12.1 (95 % 9.5..14.5); tower HP sum change over the window +218

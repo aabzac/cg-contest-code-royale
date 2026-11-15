@@ -23,8 +23,18 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: the next candidate, screened against v17 by P2 with G6 (PV7, adopted 2026-11-15; G6 reads v17's 269 Gold
-  games). The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
+- Next step: **the user's upload of v18**, frozen 2026-11-15 (the local champion, below; `docs/data/exp-2026-11-15-wave-lead/`,
+  chosen by `docs/data/study-2026-11-15-next-candidate/`): the second tower before the first wave — while one own tower
+  stands, its top-ups end from 400 HP when the visible knight wave's ETA to the next tower site is below the walk and the
+  build plus 2 turns, and the ladder's third mine waits for turn 30 and two towers. An upload is an exception (S 0.5627
+  below 0.60, as v12-v17 were): `python -B -I tools/arena.py follow v18 --selected v17` from the main checkout before the
+  paste, two placements under P1 (the first below 18.13 is an early rollback), then the proxy's forward check on v18's own
+  games (G6 read −2.34 HP, −2.97..−1.71, on turns 0-49; its interval must meet that). The class: the first contact with
+  one own tower, 105 of v17's 270 Gold games, 11.5 HP by turn 50 and 53 % won against 4.4 and 73 % with two; the
+  arena-side measures are that share (38.9 %) and the HP by phase. Expected (inferred): +0.6..+1.5 points, below M. Not
+  shown locally: the price of the thinner first tower and of the postponed mine against the strong field after turn ~75.
+  v17 stays on the arena and selected until then. G6 is PV7's (adopted 2026-11-15) and reads the selected version's Gold
+  games. The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
   (`docs/data/pv7-2026-11-15/`). **The proxy's first forward check** (2026-11-15,
   `docs/data/study-2026-11-14-v17-kiting/`): on local games whose true step is known
   every estimate the proxy makes reproduces it to 0.02 HP on turns 0-49 (third-party scripts near and far, both half-real
@@ -47,7 +57,18 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   the hold at her tower against the first wave (`docs/data/exp-2026-11-14-first-wave-hold/`, on the development seeds;
   the one variant not run is `WAVE_TOWER_HP` triggered by the knights' distance). The off flags left `current` and the
   artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v17's artifact has 87,385 of 100,000 characters.
-- Local champion and `current` defaults: **v17** = v16 with the kiting step chosen by a 3-turn rollout
+- Local champion and `current` defaults: **v18** = v17 with the second tower before the first wave (while one own
+  tower stands, its top-ups end from 400 HP when the visible knight wave's straight-line ETA to the next tower site is
+  below the walk and the build plus 2 turns; the ladder's third mine waits for turn 30 and two own towers)
+  (WAVE_LEAD=2, WAVE_TOWER_HP=400, MINE_WAIT=30), frozen 2026-11-15 by the user's decision (`cr.bot.v18.GreedyBot`,
+  `versions/v18.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV18`). P2: S 0.5627 (CI 0.5487-0.5768) against v17
+  on screen-pv3 block 11, boss 0.0000, field +0.0004, rival1 +0.0276, G0 by repeats at 2 threads, G6 -2.34 HP to
+  knights on turns 0-49 on v17's 269 Gold scripts (docs/data/exp-2026-11-15-wave-lead). Artifact `fed75a5a…` (89680
+  chars of 100000, build `5d5644b7`, config `51d6d491`; the kept copy `artifacts/fed75a5a/Player.java`); procCheck
+  against v01 on 30 maps: 60/60 identical to current, 60 wins, 0 timeouts, max first turn 135.7 ms, later 9.4 ms;
+  playsAs v18: 6 of 6 games the same, told from 18 other versions. Frozen by `tools/freeze.py`; BOTS' version row and
+  the architecture page follow the selection by P1. The next P2 candidates are screened against v18.
+- Previous local champion: v17 (2026-11-14 to 2026-11-15) = v16 with the kiting step chosen by a 3-turn rollout
   through Rules (the 8 headings best by v08's static score and standing still played out with the knights moving and
   the towers firing; v08's binding kept) (KITE_SIM=3), frozen 2026-11-14 by the user's decision
   (`cr.bot.v17.GreedyBot`, `versions/v17.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV17`). P2: S 0.5551 (CI
@@ -580,7 +601,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - Waiting on the user:
   - nothing P1 requires: v17 is the selected version (three placements, mean 23.06 against v16's 21.66: not clearly
     worse, +1.39 below M);
-  - the choice of the next candidate, judged by P2 with G6 (PV7, 2026-11-15). Done since 2026-11-13: the rival with the
+  - the upload of v18 (frozen 2026-11-15 by the user's "Да, v18"; Next step above), an exception (S 0.5627 below 0.60),
+    with the proxy's forward check after the placements; `TRAIN_END` (a single release when the synchronous 160 gold
+    cannot arrive before the end; about +0.15 points) was not built and is not in v18's artifact. Done since 2026-11-13: the rival with the
     forward barracks (R1, gate G5), the economy with the dead turns (v16), the kiting rollout (v17) and the replay proxy as
     gate G6 (PV7). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of

@@ -1,0 +1,129 @@
+v16 games 266
+2a. Releases per game by type and side (a release = the barracks of one type that start training on one turn)
+  us  : K 7.71 (barracks-trainings 9.20 = 36.8 knights), A 0.00, G 0.00; K by phase 0-49 3.26, 50-99 1.88, 100-149 1.14, 150-199 0.81, 200-249 0.62; dist median 1123 mean 1064, fwd 0.271
+        games with giants 0, archers 0
+  them: K 11.09 (barracks-trainings 11.98 = 47.9 knights), A 0.00, G 0.41; K by phase 0-49 2.88, 50-99 2.41, 100-149 2.41, 150-199 1.88, 200-249 1.50; dist median 949 mean 943, fwd 0.353
+        games with giants 55, archers 1
+
+2b. Per result: knight releases/game, knights/game, damage per K release (35-turn window), share of releases with zero damage / zero contact
+  won race   n=109 us  : rel 9.0 kn 43.6 dmg/rel 5.68 dmg/kn 1.17 zero-dmg 42% zero-contact 12% eTow 3.06 hp/tow 485 dist 1061 goldLeft 12
+  won race   n=109 them: rel 12.3 kn 53.0 dmg/rel 1.73 dmg/kn 0.40 zero-dmg 69% zero-contact 7% eTow 3.46 hp/tow 594 dist 997 goldLeft 21
+  won kill   n= 48 us  : rel 5.8 kn 26.8 dmg/rel 13.54 dmg/kn 2.91 zero-dmg 17% zero-contact 5% eTow 2.36 hp/tow 443 dist 1009 goldLeft 15
+  won kill   n= 48 them: rel 6.2 kn 26.0 dmg/rel 4.07 dmg/kn 0.97 zero-dmg 57% zero-contact 8% eTow 2.98 hp/tow 589 dist 936 goldLeft 34
+  lost race  n= 57 us  : rel 8.5 kn 42.9 dmg/rel 3.16 dmg/kn 0.63 zero-dmg 59% zero-contact 17% eTow 3.17 hp/tow 524 dist 1084 goldLeft 11
+  lost race  n= 57 them: rel 11.1 kn 50.0 dmg/rel 6.42 dmg/kn 1.43 zero-dmg 51% zero-contact 6% eTow 3.54 hp/tow 567 dist 891 goldLeft 20
+  lost death n= 52 us  : rel 6.0 kn 24.9 dmg/rel 11.53 dmg/kn 2.77 zero-dmg 21% zero-contact 6% eTow 2.18 hp/tow 459 dist 1090 goldLeft 15
+  lost death n= 52 them: rel 12.9 kn 55.2 dmg/rel 18.55 dmg/kn 4.34 zero-dmg 15% zero-contact 1% eTow 2.54 hp/tow 554 dist 887 goldLeft 35
+
+2c. Damage per K release by phase and barracks released together (us; then them)
+  us   t0-29: 1 barracks: n=566 dmg 15.85 (14.71..17.07) zero-dmg 14% no-contact 2% | 2+ barracks: n=0 | dist 1148 eTow 0.55 hp/tow 433 tcov0 0.47 contact 12.9
+  us   t30-49: 1 barracks: n=300 dmg 5.21 (4.42..6.03) zero-dmg 34% no-contact 6% | 2+ barracks: n=0 | dist 1239 eTow 2.61 hp/tow 456 tcov0 1.97 contact 7.6
+  us   t50-99: 1 barracks: n=487 dmg 2.91 (2.42..3.44) zero-dmg 55% no-contact 16% | 2+ barracks: n=14 dmg 8.86 (3.93..14.50) zero-dmg 21% no-contact 0% | dist 1171 eTow 3.31 hp/tow 516 tcov0 2.38 contact 5.5
+  us   t100-149: 1 barracks: n=191 dmg 2.69 (2.02..3.43) zero-dmg 55% no-contact 17% | 2+ barracks: n=112 dmg 5.40 (4.14..6.79) zero-dmg 35% no-contact 9% | dist 921 eTow 4.11 hp/tow 497 tcov0 2.46 contact 5.8
+  us   t150-199: 1 barracks: n=68 dmg 1.87 (1.18..2.65) zero-dmg 62% no-contact 25% | 2+ barracks: n=147 dmg 4.36 (3.30..5.56) zero-dmg 49% no-contact 12% | dist 784 eTow 4.73 hp/tow 499 tcov0 2.74 contact 5.5
+  us   t200-249: 1 barracks: n=44 dmg 1.39 (0.66..2.23) zero-dmg 70% no-contact 34% | 2+ barracks: n=122 dmg 3.35 (2.37..4.45) zero-dmg 56% no-contact 25% | dist 759 eTow 5.13 hp/tow 487 tcov0 2.84 contact 4.5
+  them t0-29: 1 barracks: n=491 dmg 9.15 (8.26..10.15) zero-dmg 23% no-contact 0% | 2+ barracks: n=1 dmg 8.00 (8.00..8.00) zero-dmg 0% no-contact 0% | dist 996 eTow 0.92 hp/tow 584 tcov0 0.84 contact 14.7
+  them t30-49: 1 barracks: n=271 dmg 5.54 (4.33..6.89) zero-dmg 47% no-contact 3% | 2+ barracks: n=2 dmg 4.50 (2.00..7.00) zero-dmg 0% no-contact 0% | dist 1013 eTow 2.22 hp/tow 607 tcov0 1.96 contact 12.2
+  them t50-99: 1 barracks: n=610 dmg 3.08 (2.39..3.82) zero-dmg 63% no-contact 3% | 2+ barracks: n=31 dmg 8.10 (4.81..12.32) zero-dmg 19% no-contact 3% | dist 929 eTow 3.31 hp/tow 629 tcov0 2.68 contact 10.4
+  them t100-149: 1 barracks: n=562 dmg 10.91 (9.30..12.45) zero-dmg 55% no-contact 4% | 2+ barracks: n=80 dmg 8.57 (6.00..11.40) zero-dmg 32% no-contact 1% | dist 924 eTow 3.80 hp/tow 578 tcov0 2.80 contact 12.5
+  them t150-199: 1 barracks: n=433 dmg 7.80 (6.36..9.41) zero-dmg 58% no-contact 7% | 2+ barracks: n=68 dmg 6.41 (4.28..8.85) zero-dmg 38% no-contact 0% | dist 902 eTow 4.17 hp/tow 542 tcov0 2.96 contact 11.5
+  them t200-249: 1 barracks: n=344 dmg 3.27 (2.41..4.24) zero-dmg 76% no-contact 23% | 2+ barracks: n=56 dmg 3.05 (1.75..4.73) zero-dmg 48% no-contact 18% | dist 933 eTow 4.45 hp/tow 518 tcov0 3.06 contact 6.3
+
+2d. Damage per K release (from turn 30) by the target queen's cover at release (own towers covering her)
+  our releases:
+     cover 0 (4%) : n=64 dmg 8.92 (6.56..11.41) zero-dmg 25% no-contact 8%
+     cover 1 (16%) : n=233 dmg 6.87 (5.71..8.08) zero-dmg 32% no-contact 9%
+     cover 2 (36%) : n=533 dmg 3.38 (2.94..3.84) zero-dmg 46% no-contact 13%
+     cover 3 (29%) : n=430 dmg 2.82 (2.41..3.26) zero-dmg 52% no-contact 16%
+     cover 4+ (15%) : n=225 dmg 1.23 (0.83..1.65) zero-dmg 75% no-contact 26%
+  their releases:
+     cover 0 (1%) : n=24 dmg 23.46 (15.66..32.17) zero-dmg 8% no-contact 4%
+     cover 1 (9%) : n=228 dmg 17.52 (14.86..20.50) zero-dmg 24% no-contact 4%
+     cover 2 (36%) : n=873 dmg 8.57 (7.57..9.59) zero-dmg 45% no-contact 3%
+     cover 3 (30%) : n=732 dmg 4.07 (3.30..4.90) zero-dmg 65% no-contact 7%
+     cover 4+ (24%) : n=600 dmg 0.91 (0.65..1.22) zero-dmg 82% no-contact 13%
+
+2e. ... by the enemy's towers standing at release; by tower HP per tower; by distance barracks -> target queen
+  our releases:
+     towers 0-1 (2%) : n=37 dmg 10.73 (7.62..14.05) zero-dmg 11% no-contact 0%
+     towers 2-2 (15%) : n=228 dmg 4.19 (3.36..5.11) zero-dmg 46% no-contact 7%
+     towers 3-3 (35%) : n=522 dmg 3.74 (3.22..4.31) zero-dmg 46% no-contact 13%
+     towers 4-4 (22%) : n=329 dmg 3.21 (2.60..3.84) zero-dmg 51% no-contact 17%
+     towers 5-5 (13%) : n=197 dmg 3.18 (2.42..4.02) zero-dmg 57% no-contact 22%
+     towers 6-+ (12%) : n=172 dmg 2.78 (2.06..3.56) zero-dmg 59% no-contact 22%
+     hp/tower 0-299 (12%) : n=176 dmg 6.14 (4.98..7.36) zero-dmg 28% no-contact 9%
+     hp/tower 300-449 (24%) : n=360 dmg 4.16 (3.53..4.83) zero-dmg 42% no-contact 15%
+     hp/tower 450-599 (37%) : n=546 dmg 3.38 (2.87..3.91) zero-dmg 54% no-contact 16%
+     hp/tower 600-800 (27%) : n=399 dmg 2.47 (1.95..2.97) zero-dmg 59% no-contact 17%
+     dist 0-500 (8%) : n=124 dmg 8.11 (6.66..9.62) zero-dmg 25% no-contact 3%
+     dist 500-700 (11%) : n=166 dmg 5.04 (3.93..6.17) zero-dmg 43% no-contact 11%
+     dist 700-900 (12%) : n=185 dmg 4.24 (3.24..5.31) zero-dmg 49% no-contact 20%
+     dist 900-1100 (19%) : n=275 dmg 4.10 (3.37..4.93) zero-dmg 43% no-contact 12%
+     dist 1100-1300 (27%) : n=401 dmg 2.89 (2.39..3.44) zero-dmg 53% no-contact 15%
+     dist 1300- (22%) : n=334 dmg 1.64 (1.32..1.98) zero-dmg 61% no-contact 21%
+  their releases:
+     towers 0-1 (2%) : n=44 dmg 31.55 (24.66..39.14) zero-dmg 9% no-contact 5%
+     towers 2-2 (23%) : n=563 dmg 9.64 (8.28..11.06) zero-dmg 39% no-contact 2%
+     towers 3-3 (23%) : n=566 dmg 8.57 (7.26..9.97) zero-dmg 49% no-contact 2%
+     towers 4-4 (25%) : n=606 dmg 3.78 (3.01..4.64) zero-dmg 65% no-contact 4%
+     towers 5-5 (13%) : n=319 dmg 3.80 (2.81..4.82) zero-dmg 71% no-contact 15%
+     towers 6-+ (15%) : n=359 dmg 1.10 (0.72..1.55) zero-dmg 83% no-contact 19%
+     hp/tower 0-299 (2%) : n=54 dmg 27.31 (21.13..34.15) zero-dmg 9% no-contact 7%
+     hp/tower 300-449 (8%) : n=206 dmg 11.28 (9.00..13.82) zero-dmg 42% no-contact 10%
+     hp/tower 450-599 (44%) : n=1083 dmg 5.33 (4.61..6.10) zero-dmg 61% no-contact 8%
+     hp/tower 600-800 (45%) : n=1109 dmg 5.28 (4.53..6.07) zero-dmg 61% no-contact 5%
+     dist 0-500 (5%) : n=135 dmg 12.29 (9.76..14.92) zero-dmg 21% no-contact 3%
+     dist 500-700 (14%) : n=356 dmg 9.38 (7.82..11.10) zero-dmg 36% no-contact 5%
+     dist 700-900 (24%) : n=588 dmg 5.95 (4.91..7.02) zero-dmg 57% no-contact 5%
+     dist 900-1100 (29%) : n=703 dmg 5.02 (4.13..6.03) zero-dmg 62% no-contact 6%
+     dist 1100-1300 (19%) : n=475 dmg 4.00 (3.00..5.01) zero-dmg 71% no-contact 9%
+     dist 1300- (8%) : n=200 dmg 8.19 (5.61..11.01) zero-dmg 76% no-contact 18%
+
+2f. OLS of damage per K release (from turn 30): damage ~ target cover at release + enemy towers + hp/tower/100 + dist/100 + barracks + targetHp/10
+  our n=1481 R2 0.214: const 22.73 (se 1.35), tcov0 -0.89 (se 0.16), eTowers -0.73 (se 0.13), hp/tow/100 -0.59 (se 0.11), dist/100 -0.89 (se 0.06), barracks -1.96 (se 0.48), tHp/10 0.11 (se 0.06)
+  their n=2452 R2 0.190: const 39.05 (se 2.27), tcov0 -1.84 (se 0.34), eTowers -2.36 (se 0.28), hp/tow/100 -2.86 (se 0.25), dist/100 -0.93 (se 0.10), barracks 0.93 (se 0.90), tHp/10 0.99 (se 0.11)
+
+2g. Our releases: when they do damage and when none (from turn 30)
+  zero damage: n=729 (49%): dist 1095 eTow 3.96 hp/tow 526 tcov0 2.74 contact turns 2.7 (no contact at all 30%), 2-barracks 25%
+  some damage: n=756 (51%): dist 972 eTow 3.53 hp/tow 463 tcov0 2.10 contact turns 8.9, 2-barracks 28%; damage mean 7.23 median 5
+  damage >= 10: n=200 (13%), their share of all damage 62%: dist 814 eTow 3.36 hp/tow 438 tcov0 1.74 tcovMin(contact) 1.28
+  their releases: zero damage 58%, no contact 7%, damage >= 10 17% (carrying 86% of their damage)
+  our releases by the target's MIN cover on the window's contact turns:
+     min cover 0 (4%) : n=55 dmg 13.71 (10.64..16.69) zero-dmg 2% no-contact 0%
+     min cover 1 (20%) : n=296 dmg 7.68 (6.75..8.70) zero-dmg 22% no-contact 0%
+     min cover 2 (29%) : n=438 dmg 3.89 (3.41..4.38) zero-dmg 35% no-contact 0%
+     min cover 3+ (32%) : n=475 dmg 1.54 (1.30..1.81) zero-dmg 61% no-contact 0%
+  their releases by OUR queen's MIN cover on contact turns:
+     min cover 0 (5%) : n=121 dmg 35.55 (31.56..39.65) zero-dmg 0% no-contact 0%
+     min cover 1 (15%) : n=362 dmg 13.95 (12.25..15.67) zero-dmg 16% no-contact 0%
+     min cover 2 (36%) : n=875 dmg 6.34 (5.48..7.22) zero-dmg 49% no-contact 0%
+     min cover 3+ (38%) : n=932 dmg 0.71 (0.57..0.87) zero-dmg 82% no-contact 0%
+
+2h. Knights' lives: knight-turns alive per knight released (a knight lives 25 turns if no tower hits it), both sides
+  us: knights released 9784 (36.8/game), knight-turns alive 116335 -> 11.9 turns per knight; mean knights alive per turn 2.07
+  them: knights released 12748 (47.9/game), knight-turns alive 130835 -> 10.3 turns per knight; mean knights alive per turn 2.32
+    t0-49: our knight-turns per knight 13.1, theirs 11.5; their towers 0.00 (thp/tower -), our towers 1.30
+    t50-99: our knight-turns per knight 12.8, theirs 9.8; their towers 0.00 (thp/tower -), our towers 3.38
+    t100-149: our knight-turns per knight 10.7, theirs 10.4; their towers 0.00 (thp/tower -), our towers 4.12
+    t150-199: our knight-turns per knight 10.8, theirs 10.3; their towers 0.00 (thp/tower -), our towers 4.70
+    t200-249: our knight-turns per knight 10.6, theirs 9.8; their towers 0.01 (thp/tower -), our towers 4.90
+
+2i. Contact with each queen (enemy knights within 250), from turn 50: turns per game, HP per contact turn by her cover
+  our queen: contact turns 36.4/game, kd 16.5/game | 0: 0.4 turns/game (1%) 2.02 HP/turn; 1: 4.3 turns/game (12%) 1.17 HP/turn; 2: 13.4 turns/game (37%) 0.51 HP/turn; 3: 10.4 turns/game (29%) 0.26 HP/turn; 4+: 7.9 turns/game (22%) 0.14 HP/turn
+  their queen: contact turns 22.0/game, kd 14.0/game | 0: 0.6 turns/game (3%) 1.17 HP/turn; 1: 3.7 turns/game (17%) 0.83 HP/turn; 2: 7.4 turns/game (34%) 0.66 HP/turn; 3: 6.6 turns/game (30%) 0.59 HP/turn; 4+: 3.8 turns/game (17%) 0.39 HP/turn
+
+2j. Knight damage taken per game by phase and result (kd = HP lost to knights; td = to towers)
+  won race   n=109: us   kd 5.0/1.5/1.7/1.3/0.6 = 10.1, td 0.1 | them kd 14.0/4.1/3.1/4.0/3.9 = 29.2, td 1.1
+  lost race  n= 57: us   kd 12.5/3.5/4.3/4.8/4.8 = 29.9, td 0.2 | them kd 8.5/1.9/1.7/1.6/1.9 = 15.6, td 0.6
+  won kill   n= 48: us   kd 6.3/1.8/1.9/0.9/0.2 = 11.2, td 0.1 | them kd 23.1/8.1/5.2/4.5/1.8 = 42.8, td 1.9
+  lost death n= 52: us   kd 11.7/5.0/17.8/20.2/7.1 = 61.8, td 1.8 | them kd 21.4/7.5/4.7/0.7/0.7 = 34.9, td 1.1
+  all games: our queen loses to knights 24.7/game (0-49: 8.1), to towers 0.44; theirs loses to our knights 29.9/game (0-49: 15.9), to our towers 1.15
+
+2k. Spend accounting
+  us  : earned 697 + 100 start; spent on creeps 736 (knights 736); bank end 65; unexplained -4
+  them: earned 976 + 100 start; spent on creeps 1017 (knights 958); bank end 71; unexplained -12
+
+2l. Giants (opponents)
+  oppGiants=1: n=55 win 36.4% rating 21.22 died 45.5% lost race 18.2%
+  oppGiants=0: n=211 win 64.9% rating 20.38 died 12.8% lost race 22.3%
+  first giant release turn median 91; giants per game with giants 2.00

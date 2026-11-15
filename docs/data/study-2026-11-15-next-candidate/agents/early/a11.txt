@@ -1,0 +1,28 @@
+wave 2 arriving before turn 50: 694 games (v15-v17 pooled)
+  arrival 28-31: n 195 | T<=2: 193 g  6.7 (0.5) | T>=3:   2 g  0.0 (0.0) | T=2 thp<1100: 125 g  8.4 (0.6) | T=2 thp>=1100:  67 g  3.4 (0.6) | merged: 170 g  7.6 (0.5) | not merged:  25 g  0.2 (0.1)
+  arrival 32-34: n 230 | T<=2: 219 g  4.3 (0.4) | T>=3:  11 g  2.1 (1.0) | T=2 thp<1100:  99 g  6.0 (0.6) | T=2 thp>=1100: 118 g  2.9 (0.4) | merged: 172 g  5.5 (0.4) | not merged:  58 g  0.5 (0.1)
+  arrival 35-37: n 136 | T<=2: 117 g  1.9 (0.3) | T>=3:  19 g  0.7 (0.4) | T=2 thp<1100:  22 g  3.7 (1.1) | T=2 thp>=1100:  95 g  1.5 (0.3) | merged:  63 g  3.3 (0.5) | not merged:  73 g  0.4 (0.1)
+  arrival 38-43: n  88 | T<=2:  59 g  1.8 (0.4) | T>=3:  29 g  0.4 (0.3) | T=2 thp<1100:   6 g  3.5 (1.1) | T=2 thp>=1100:  53 g  1.6 (0.4) | merged:  33 g  2.1 (0.6) | not merged:  55 g  0.9 (0.3)
+  arrival 44-49: n  45 | T<=2:  11 g  0.5 (0.2) | T>=3:  34 g  0.1 (0.1) | T=2 thp<1100:   2 g  1.5 (0.5) | T=2 thp>=1100:   9 g  0.3 (0.2) | merged:  17 g  0.2 (0.1) | not merged:  28 g  0.2 (0.1)
+ wave-2 HP ~ ... (R2 0.406)
+    const                        +25.5810  SE 2.6801  z +9.54
+    arrival turn                  -0.3399  SE 0.0667  z -5.09
+    arrival gap to wave 1         +0.0653  SE 0.0422  z +1.55
+    release distance /100         -0.8363  SE 0.0784  z -10.66
+    oppRating                     +0.0686  SE 0.0598  z +1.15
+    3+ towers at arrival          +1.7192  SE 0.4684  z +3.67
+    tower HP sum /100             -0.4185  SE 0.0968  z -4.32
+    merged (wave 1 still on her)  +2.0424  SE 0.2964  z +6.89
+    isV17                         -0.6488  SE 0.3243  z -2.00
+ v17: third tower built before wave 2 arrives: 33 of 236; merged 153 (65%)
+
+ v17, the queen's commands on turns 26-40 (3530 queen-turns, 13.1 a game):
+   kite (knight within 250)                              44.9%  (5.89 turns a game)
+   top-up of a tower at <700                             29.8%  (3.91 turns a game)
+   walk to build TOWER                                   12.1%  (1.59 turns a game)
+   move, no knight within 250 (k500 no)                   4.4%  (0.58 turns a game)
+   top-up of a tower at >=700                             3.6%  (0.47 turns a game)
+   build on the touched site (TOWER)                      3.1%  (0.41 turns a game)
+   walk to build MINE                                     1.0%  (0.13 turns a game)
+   move, no knight within 250 (k500 yes)                  0.7%  (0.09 turns a game)
+   build on the touched site (MINE)                       0.4%  (0.05 turns a game)

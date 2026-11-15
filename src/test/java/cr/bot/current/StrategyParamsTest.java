@@ -60,7 +60,7 @@ class StrategyParamsTest {
 
     @Test
     void minesFirstOpensWithAMineThenTheBarracks() {
-        assertTrue(builds(position(), "MINES_FIRST=0", 20).startsWith("0:B 2:M"), "v04: the barracks at the nearest site, then a mine");
+        assertTrue(builds(position(), "MINES_FIRST=0,MINE_WAIT=0", 20).startsWith("0:B 2:M"), "v04: the barracks at the nearest site, then a mine (no MINE_WAIT, v18's)");
         assertTrue(builds(position(), "MINES_FIRST=1", 20).startsWith("0:M 1:B"), "a mine at A, then the barracks at the next site");
         assertTrue(builds(position(), "MINES_FIRST=2", 30).startsWith("0:M 2:M 1:B"), "two mines, then the barracks");
     }
@@ -447,8 +447,11 @@ class StrategyParamsTest {
         return s;
     }
 
-    /** The ladder's tower target nearest its point, as v12-v14 (SITE_NEAR=50 by default since v15 also counts the towers that stand). */
-    private static final String ANCHOR_PLAIN = "MINES_FIRST=1,ROUTE=0,SITE_NEAR=0,WAVE_ANCHOR=0", ANCHOR_ON = ANCHOR_PLAIN + ",WAVE_UNTIL=50,WAVE_ANCHOR=";
+    /**
+     * The ladder's tower target nearest its point, as v12-v14 (SITE_NEAR=50 by default since v15 also counts the towers that
+     * stand), with v17's ladder and pump (MINE_WAIT, WAVE_TOWER_HP and WAVE_LEAD are v18's).
+     */
+    private static final String ANCHOR_PLAIN = "MINES_FIRST=1,ROUTE=0,SITE_NEAR=0,WAVE_ANCHOR=0,MINE_WAIT=0,WAVE_TOWER_HP=0,WAVE_LEAD=0", ANCHOR_ON = ANCHOR_PLAIN + ",WAVE_UNTIL=50,WAVE_ANCHOR=";
 
     /**
      * WAVE_ANCHOR (2026-11-07, docs/data/exp-2026-11-07-meet-back) on {@link #anchorPosition()}, on both sides of the board.
@@ -606,7 +609,7 @@ class StrategyParamsTest {
      */
     @Test
     void siteNearChoosesTheTowersSites() {
-        String p = "MINES_FIRST=1,BARRACKS=1,ROUTE=0,SITE_NEAR=0";   // v14's ladder (SITE_NEAR=50 by default since v15)
+        String p = "MINES_FIRST=1,BARRACKS=1,ROUTE=0,SITE_NEAR=0,MINE_WAIT=0";   // v14's ladder (SITE_NEAR=50 by default since v15, MINE_WAIT=30 since v18)
         GameState s = towerSites();
         assertEquals(-1, Protocol.touchedSite(s, 0));
         assertEquals(0, MainBot.cover(s, 300, 300));
@@ -765,5 +768,97 @@ class StrategyParamsTest {
         assertTrue(flight.startsWith("MOVE") || flight.equals("BUILD 0 TOWER"), "under a threat: the kiting step or the flight, the errand dropped: " + flight);
         run.cx[0] = 900;
         assertEquals("BUILD 0 TOWER", fled.play(run, -1, Long.MAX_VALUE).queenLine(), "the errand is over: the hold's walk to A, no new errand off a walk");
+    }
+
+    /**
+     * The wave rule's position (experiment 2026-11-15, docs/data/exp-2026-11-15-wave-lead): {@link #anchorPosition()} with the
+     * queen touching her only tower (site 5 at 100,100) at 484 HP, turn 18; the ladder's next site is B (680,160) for a
+     * tower, a straight walk of 7 turns (482 less the 105 of the touch, by 60), so the second tower needs 8 turns.
+     */
+    private static GameState wavePosition() {
+        GameState s = anchorPosition();
+        s.turn = 18;
+        s.towerHp[5] = 484; s.towerRange[5] = 400;
+        s.qx[0] = 100 + 70 + Const.QUEEN_RADIUS + 2; s.qy[0] = 100;
+        return s;
+    }
+
+    private static void knight(GameState s, int x, int y) {
+        s.nCreeps = 1; s.cOwner[0] = 1; s.cType[0] = Const.KNIGHT; s.cHp[0] = 25; s.cx[0] = x; s.cy[0] = y;
+    }
+
+    /**
+     * WAVE_TOWER_HP with WAVE_LEAD=0, v16's retired cap: while one own tower stands and a knight wave is coming (the enemy
+     * knight barracks trains, or a knight is out), the touched tower is topped up only below the cap; then the ladder walks.
+     */
+    @Test
+    void waveTowerHpEndsTheFirstTowersTopUpsWhileAWaveComes() {
+        String p = ANCHOR_PLAIN;
+        for (GameState s : new GameState[]{wavePosition(), mirror(wavePosition())}) {
+            assertEquals(5, Protocol.touchedSite(s, 0));
+            assertEquals("BUILD 5 TOWER", queen(s, p + ",WAVE_TOWER_HP=400"), "the enemy barracks idle, no knight out: no wave, the top-up");
+            s.barrTraining[4] = true; s.barrProgress[4] = 1;
+            assertEquals("BUILD 5 TOWER", queen(s, p), "v17: the top-up to 700");
+            assertEquals("BUILD 1 TOWER", queen(s, p + ",WAVE_TOWER_HP=400"), "the barracks trains and the tower has 484: the ladder's walk to B");
+            assertEquals("BUILD 5 TOWER", queen(s, p + ",WAVE_TOWER_HP=500"), "484 is below a cap of 500");
+            s.barrTraining[4] = false; s.barrProgress[4] = 0;
+            knight(s, s.qx[0] < 960 ? 1700 : 220, s.qx[0] < 960 ? 900 : 100);
+            assertEquals("BUILD 1 TOWER", queen(s, p + ",WAVE_TOWER_HP=400"), "a knight is out, however far");
+            s.stType[1] = Const.TOWER; s.stOwner[1] = 0; s.towerHp[1] = 300; s.towerRange[1] = 300;
+            assertEquals("BUILD 5 TOWER", queen(s, p + ",WAVE_TOWER_HP=400"), "two towers stand: v17's top-up");
+        }
+    }
+
+    /**
+     * WAVE_LEAD: the top-ups end only when the wave's straight ETA to the next tower site B is below the turns the tower
+     * needs (8) plus the lead. A knight 1000 from B is 7.5 turns away, one 1427 away 11.8; the enemy barracks, 1121 from B,
+     * is 8.7 turns of walk plus the turns left of its training.
+     */
+    @Test
+    void waveLeadLeavesTheFirstTowerOnlyWhenTheWaveWouldBeatTheSecond() {
+        String p = ANCHOR_PLAIN + ",WAVE_TOWER_HP=400,WAVE_LEAD=";
+        for (int side = 0; side < 2; side++) {
+            GameState s = wavePosition();
+            assertEquals("BUILD 5 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "no wave in sight: the full pump");
+            knight(s, 1680, 160);
+            assertEquals("BUILD 1 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "7.5 turns away against 8 + 2: she leaves for B");
+            assertEquals("BUILD 1 TOWER", queen(side == 0 ? s : mirror(s), p + 1), "7.5 against 8 + 1");
+            knight(s, 1900, 900);
+            assertEquals("BUILD 5 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "11.8 turns away: the top-up");
+            assertEquals("BUILD 1 TOWER", queen(side == 0 ? s : mirror(s), p + 4), "11.8 against 8 + 4");
+            assertEquals("BUILD 1 TOWER", queen(side == 0 ? s : mirror(s), ANCHOR_PLAIN + ",WAVE_TOWER_HP=400"), "the static cap leaves for any knight");
+            s.nCreeps = 0;
+            s.barrTraining[4] = true; s.barrProgress[4] = 4;
+            assertEquals("BUILD 1 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "the barracks releases in 1 turn: 9.7 against 10");
+            assertEquals("BUILD 5 TOWER", queen(side == 0 ? s : mirror(s), p + 1), "9.7 against 9");
+            s.barrProgress[4] = 1;
+            assertEquals("BUILD 5 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "4 turns left of the training: 12.7");
+            s.barrProgress[4] = 4;
+            s.towerHp[5] = 388;
+            assertEquals("BUILD 5 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "388 is below the 400 she may leave at");
+            s.towerHp[5] = 484;
+            s.mineRate[0] = 2;
+            assertEquals("BUILD 5 TOWER", queen(side == 0 ? s : mirror(s), p + 2), "the ladder's next is a mine (income 2), not a tower: the top-up");
+            assertEquals("BUILD 2 MINE", queen(side == 0 ? s : mirror(s), ANCHOR_PLAIN + ",WAVE_TOWER_HP=400"), "the static cap leaves for whatever the ladder wants");
+        }
+    }
+
+    /**
+     * MINE_WAIT: two first mines of rate 1 give income 2, below the target 3. v17 takes a third mine before the first tower;
+     * with MINE_WAIT=30 the ladder sees the target as met until turn 30 and two own towers, so two towers come first.
+     */
+    @Test
+    void mineWaitPutsTheThirdMineAfterTheSecondTower() {
+        GameState s = position();
+        s.sMaxMine[0] = 1; s.sMaxMine[2] = 1;
+        site(s, 3, 700, 600, 300, 3);
+        site(s, 4, 150, 150, 0, 0);
+        site(s, 5, 150, 500, 0, 0);
+        site(s, 6, 550, 120, 0, 0);
+        String v17 = builds(s.copy(), "ROUTE=0,MINE_WAIT=0", 60).replaceAll("\\d+:", "").replace(" ", "");
+        assertTrue(v17.startsWith("MMBM"), "v17: the third mine before the towers: " + v17);
+        String wait = builds(s.copy(), "ROUTE=0,MINE_WAIT=30", 60).replaceAll("\\d+:", "").replace(" ", "");
+        assertTrue(wait.startsWith("MMBTT"), "two towers first: " + wait);
+        assertEquals(3, wait.chars().filter(c -> c == 'M').count(), "the third mine follows: " + wait);
     }
 }

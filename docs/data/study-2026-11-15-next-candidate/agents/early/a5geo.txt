@@ -1,0 +1,186 @@
+games with geometry: 803 (Counter({'v17': 269, 'v15': 268, 'v16': 266}))
+regressed (contact before 50, enemy barracks, two enemy releases): 765
+
+== descriptive (pooled) ==
+  back2: tower 2 farther from the enemy barracks than tower 1 by                           mean    -8.5 sd  180.4 q10   -246 q25   -191 median      8 q75    140 q90    226
+  xback2: tower 2 nearer our back (short) edge than tower 1 by                             mean    15.1 sd  184.7 q10   -240 q25   -154 median     17 q75    169 q90    243
+  distance tower 1 - tower 2                                                               mean   285.8 sd   71.3 q10    236 q25    246 median    260 q75    284 q90    396
+  room2: best free alternative's back less the chosen (walk <= +1 turn, within 450 of tower 1) mean     9.2 sd  109.4 q10      0 q25      0 median      0 q75      0 q90    107
+  room2 at no extra walk                                                                   mean    -7.7 sd   77.8 q10      0 q25      0 median      0 q75      0 q90      0
+  room1: farthest-from-barracks alternative for tower 1 less the chosen (walk <= +1 turn)  mean    43.7 sd  103.5 q10      0 q25      0 median      0 q75      0 q90    180
+  room1 at no extra walk                                                                   mean    21.1 sd   75.8 q10      0 q25      0 median      0 q75      0 q90     26
+  alternatives for tower 2                                                                 mean     2.2 sd    1.1 q10      1 q25      1 median      2 q75      3 q90      4
+  alternatives for tower 1                                                                 mean     2.1 sd    1.2 q10      1 q25      1 median      2 q75      3 q90      4
+  tower-1 decision turn                                                                    mean    10.6 sd    2.1 q10      8 q25      9 median     10 q75     12 q90     13
+  tower-2 decision turn                                                                    mean    20.6 sd    2.3 q10     18 q25     19 median     20 q75     22 q90     24
+  walk to tower 1 (turns)                                                                  mean     2.7 sd    1.3 q10      1 q25      2 median      3 q75      4 q90      5
+  walk to tower 2 (turns)                                                                  mean     3.2 sd    1.3 q10      1 q25      2 median      3 q75      4 q90      5
+  back2 < 0 (tower 2 nearer the enemy barracks): 48%; < -100: 36%; > +100: 34%
+  room2 >= 100: 10%; >= 200: 6%; room2_same >= 100: 2%; room1 >= 100: 16%; room1_same >= 100: 7%
+  enemy barracks already built at the tower-1 decision: 36%; at the tower-2 decision: 92%
+  tower-2 decision: the first other-site BUILD after tower 1 targets the tower-2 site in 92%; what: [('TOWER', 764), ('MINE', 1)]; knights within 800 at the decision: 63%, within 500: 37%, within 250: 13%
+  corr(back2, xback2) 0.95; corr(back2, yback2) -0.43; corr(back2, lead2) 0.23; corr(back2, eLat) 0.10; corr(back2, d(home,eB)) -0.07; corr(back2, rating) 0.02; corr(back2, eRel1) 0.12
+
+== kd0_49 by back2 band (pooled; games, HP, SE, won, contact turn, lead2, release dist) ==
+  back2  -999..-150: 240 games  kd0_49  10.4 (SE 0.6)  kd25  8.7  won  63%  contact 24.5  lead2 +0.8  eRel1Dist 1057  d(home,eB) 1488  rating 20.22  knights' HP at contact 59  T at contact 1.43
+  back2  -150.. -50:  76 games  kd0_49  10.0 (SE 1.1)  kd25  8.9  won  58%  contact 25.8  lead2 +1.8  eRel1Dist 1017  d(home,eB) 1459  rating 19.98  knights' HP at contact 57  T at contact 1.57
+  back2   -50..  50: 130 games  kd0_49   9.0 (SE 0.9)  kd25  8.3  won  54%  contact 26.6  lead2 +1.9  eRel1Dist 1013  d(home,eB) 1460  rating 20.64  knights' HP at contact 54  T at contact 1.62
+  back2    50.. 150: 139 games  kd0_49   7.4 (SE 0.7)  kd25  6.7  won  61%  contact 26.2  lead2 +2.4  eRel1Dist 1005  d(home,eB) 1471  rating 20.46  knights' HP at contact 53  T at contact 1.68
+  back2   150.. 999: 180 games  kd0_49   4.3 (SE 0.4)  kd25  4.2  won  71%  contact 27.5  lead2 +3.4  eRel1Dist 981  d(home,eB) 1450  rating 20.40  knights' HP at contact 44  T at contact 1.84
+
+== regressions, pooled v15-v17 ==
+   U: map/opponent (independent of our choices): R2 0.136, n 765
+    const                        +28.5232  SE 5.7092  z +5.00
+    isV16                         -0.3755  SE 0.7830  z -0.48
+    isV17                         -1.2411  SE 0.7299  z -1.70
+    oppRating                     +0.1022  SE 0.1162  z +0.88
+    startHp/10                    +0.1416  SE 0.1323  z +1.07
+    seat                          +0.9802  SE 0.6130  z +1.60
+    eRel1 (turn)                  -0.3248  SE 0.0883  z -3.68
+    d(home,eB)/100                -1.8124  SE 0.2216  z -8.18
+    eLat/100                      -0.4809  SE 0.3088  z -1.56
+    eRel2-eRel1 (cap 20)          +0.1278  SE 0.0756  z +1.69
+    eKn35/4                       +2.9935  SE 0.6557  z +4.57
+    eKn50-35 /4                   +0.4642  SE 0.5581  z +0.83
+   U + timing of towers: R2 0.247, n 765
+    const                        +13.6883  SE 7.0183  z +1.95
+    isV16                         -0.6495  SE 0.7174  z -0.91
+    isV17                         -1.2265  SE 0.6813  z -1.80
+    oppRating                     +0.0973  SE 0.1072  z +0.91
+    startHp/10                    +0.0528  SE 0.1247  z +0.42
+    seat                          +1.0868  SE 0.5706  z +1.90
+    eRel1 (turn)                  -0.4450  SE 0.0960  z -4.63
+    d(home,eB)/100                -1.7191  SE 0.2220  z -7.75
+    eLat/100                      -0.5812  SE 0.2828  z -2.05
+    eRel2-eRel1 (cap 20)          -0.0642  SE 0.0754  z -0.85
+    eKn35/4                       +1.9893  SE 0.6135  z +3.24
+    eKn50-35 /4                   +0.7025  SE 0.5384  z +1.30
+    tw1 (turn)                    +1.3680  SE 0.1677  z +8.16
+    gap tw1->tw2                  +0.1358  SE 0.2636  z +0.52
+   U + timing + geometry of the tower sites: R2 0.551, n 765
+    const                         -4.4249  SE 5.6165  z -0.79
+    isV16                         -0.5544  SE 0.5702  z -0.97
+    isV17                         -1.3914  SE 0.5190  z -2.68
+    oppRating                     +0.1521  SE 0.0856  z +1.78
+    startHp/10                    +0.0326  SE 0.0953  z +0.34
+    seat                          +0.7747  SE 0.4431  z +1.75
+    eRel1 (turn)                  -0.5933  SE 0.0962  z -6.17
+    d(home,eB)/100                -2.1467  SE 0.2099  z -10.23
+    eLat/100                      +0.0174  SE 0.2476  z +0.07
+    eRel2-eRel1 (cap 20)          -0.1452  SE 0.0603  z -2.41
+    eKn35/4                       +2.1883  SE 0.5154  z +4.25
+    eKn50-35 /4                   +0.9534  SE 0.4458  z +2.14
+    tw1 (turn)                    +1.2101  SE 0.1339  z +9.04
+    gap tw1->tw2                  +0.9175  SE 0.2192  z +4.19
+    adv1 = d(home,eB)-d(tw1,eB) /100  +3.4997  SE 0.2031  z +17.23
+    back2 = d(tw2,eB)-d(tw1,eB) /100  -2.5391  SE 0.1539  z -16.50
+    d12/100                       +0.2930  SE 0.4470  z +0.66
+   -> R2: U 0.136; + timing 0.247; + geometry 0.551
+   the same + contact turn: R2 0.554, n 765
+    const                         -4.5629  SE 5.5180  z -0.83
+    isV16                         -0.5264  SE 0.5693  z -0.92
+    isV17                         -1.3606  SE 0.5164  z -2.63
+    oppRating                     +0.1602  SE 0.0852  z +1.88
+    startHp/10                    +0.0274  SE 0.0952  z +0.29
+    seat                          +0.7368  SE 0.4413  z +1.67
+    eRel1 (turn)                  -0.2057  SE 0.1984  z -1.04
+    d(home,eB)/100                -1.6681  SE 0.3030  z -5.51
+    eLat/100                      +0.0796  SE 0.2524  z +0.32
+    eRel2-eRel1 (cap 20)          -0.1356  SE 0.0602  z -2.25
+    eKn35/4                       +2.2472  SE 0.5100  z +4.41
+    eKn50-35 /4                   +1.0460  SE 0.4439  z +2.36
+    tw1 (turn)                    +1.2159  SE 0.1339  z +9.08
+    gap tw1->tw2                  +0.9105  SE 0.2166  z +4.20
+    adv1 = d(home,eB)-d(tw1,eB) /100  +3.1128  SE 0.2560  z +12.16
+    back2 = d(tw2,eB)-d(tw1,eB) /100  -2.2721  SE 0.1937  z -11.73
+    d12/100                       +0.3819  SE 0.4427  z +0.86
+    contact turn                  -0.4148  SE 0.1820  z -2.28
+   the same + what the map offered for tower 2: R2 0.558, n 765
+    const                         -5.2259  SE 5.4959  z -0.95
+    isV16                         -0.5596  SE 0.5674  z -0.99
+    isV17                         -1.3906  SE 0.5157  z -2.70
+    oppRating                     +0.1501  SE 0.0852  z +1.76
+    startHp/10                    +0.0381  SE 0.0944  z +0.40
+    seat                          +0.7492  SE 0.4431  z +1.69
+    eRel1 (turn)                  -0.5837  SE 0.0923  z -6.32
+    d(home,eB)/100                -2.1294  SE 0.2024  z -10.52
+    eLat/100                      +0.0005  SE 0.2479  z +0.00
+    eRel2-eRel1 (cap 20)          -0.1651  SE 0.0602  z -2.74
+    eKn35/4                       +2.1915  SE 0.5146  z +4.26
+    eKn50-35 /4                   +0.7685  SE 0.4434  z +1.73
+    tw1 (turn)                    +1.1986  SE 0.1323  z +9.06
+    gap tw1->tw2                  +0.8838  SE 0.2290  z +3.86
+    adv1 = d(home,eB)-d(tw1,eB) /100  +3.4299  SE 0.2018  z +17.00
+    back2 = d(tw2,eB)-d(tw1,eB) /100  -3.2162  SE 0.2535  z -12.69
+    d12/100                       +0.8530  SE 0.4232  z +2.02
+    best available back2 /100 (map)  +0.8060  SE 0.2380  z +3.39
+    worst available back2 /100    +0.0089  SE 0.2050  z +0.04
+   chosen against the best available: R2 0.555, n 765
+    const                         -4.3327  SE 5.5269  z -0.78
+    isV16                         -0.5260  SE 0.5674  z -0.93
+    isV17                         -1.4050  SE 0.5170  z -2.72
+    oppRating                     +0.1496  SE 0.0848  z +1.77
+    startHp/10                    +0.0323  SE 0.0943  z +0.34
+    seat                          +0.7741  SE 0.4408  z +1.76
+    eRel1 (turn)                  -0.5919  SE 0.0932  z -6.35
+    d(home,eB)/100                -2.1373  SE 0.2035  z -10.50
+    eLat/100                      +0.0069  SE 0.2464  z +0.03
+    eRel2-eRel1 (cap 20)          -0.1572  SE 0.0597  z -2.63
+    eKn35/4                       +2.1880  SE 0.5134  z +4.26
+    eKn50-35 /4                   +0.7983  SE 0.4411  z +1.81
+    tw1 (turn)                    +1.2068  SE 0.1317  z +9.16
+    gap tw1->tw2                  +0.9875  SE 0.1890  z +5.22
+    adv1 /100                     +3.5271  SE 0.1823  z +19.35
+    regret2 = best available - chosen back2 /100  +2.9748  SE 0.2630  z +11.31
+    best available back2 /100     -2.3864  SE 0.1575  z -15.16
+   + xback2: R2 0.552, n 765
+    const                         -5.3085  SE 5.7522  z -0.92
+    isV16                         -0.5687  SE 0.5709  z -1.00
+    isV17                         -1.3868  SE 0.5196  z -2.67
+    oppRating                     +0.1537  SE 0.0857  z +1.79
+    startHp/10                    +0.0332  SE 0.0955  z +0.35
+    seat                          +0.7751  SE 0.4432  z +1.75
+    eRel1 (turn)                  -0.5937  SE 0.0951  z -6.25
+    d(home,eB)/100                -2.1309  SE 0.2069  z -10.30
+    eLat/100                      -0.0221  SE 0.2536  z -0.09
+    eRel2-eRel1 (cap 20)          -0.1493  SE 0.0602  z -2.48
+    eKn35/4                       +2.2172  SE 0.5218  z +4.25
+    eKn50-35 /4                   +0.9166  SE 0.4482  z +2.04
+    tw1 (turn)                    +1.1990  SE 0.1333  z +8.99
+    gap tw1->tw2                  +0.9255  SE 0.2193  z +4.22
+    adv1 = d(home,eB)-d(tw1,eB) /100  +3.6011  SE 0.2625  z +13.72
+    back2 = d(tw2,eB)-d(tw1,eB) /100  -2.1417  SE 0.5712  z -3.75
+    d12/100                       +0.4084  SE 0.4245  z +0.96
+    xback2/100 (v12's anchor direction)  -0.4638  SE 0.6364  z -0.73
+   v15 (n 256, R2 0.584): tw1 +1.11 (z +4.9); gap +0.43 (z +1.6); adv1 +3.40 (z +10.5); back2 -2.65 (z -10.6); d12/100 +0.23 (z +0.4)
+   v16 (n 255, R2 0.542): tw1 +1.38 (z +6.2); gap +1.37 (z +3.3); adv1 +3.65 (z +9.0); back2 -2.86 (z -8.9); d12/100 +0.31 (z +0.4)
+   v17 (n 254, R2 0.591): tw1 +1.04 (z +5.3); gap +1.04 (z +3.0); adv1 +3.58 (z +11.5); back2 -2.12 (z -9.1); d12/100 +0.15 (z +0.2)
+
+== the back2 slope by the second tower's lead (pooled; U + timing + geometry) ==
+  lead2 >= 3 (tower 2 stood before the contact)  n 316: back2/100 -1.78 (SE 0.28, z -6.3); adv1/100 +2.93 (SE 0.30, z +9.7); mean kd0_49 5.3, mean back2 49
+  lead2 0..2                                     n 210: back2/100 -2.34 (SE 0.40, z -5.8); adv1/100 +3.16 (SE 0.44, z +7.3); mean kd0_49 6.9, mean back2 -8
+  lead2 < 0 (built under the contact)            n 239: back2/100 -2.96 (SE 0.25, z -11.7); adv1/100 +3.83 (SE 0.35, z +11.0); mean kd0_49 13.2, mean back2 -85
+
+== by the enemy barracks' distance from our home (pooled) ==
+  d(home,eB) < 1100      n  19: back2/100 +0.58 (SE 2.12, z +0.3); adv1/100 +8.57 (SE 3.27, z +2.6); mean kd0_49 10.8
+  1100-1400              n 278: back2/100 -3.24 (SE 0.26, z -12.3); adv1/100 +4.52 (SE 0.33, z +13.6); mean kd0_49 10.9
+  >= 1400                n 468: back2/100 -2.18 (SE 0.19, z -11.3); adv1/100 +2.83 (SE 0.26, z +10.8); mean kd0_49 6.4
+
+== logit(win) pooled, n 765 ==
+    const                         +4.0166  SE 0.9611  z +4.18
+    isV16                         -0.1334  SE 0.1979  z -0.67
+    isV17                         +0.1214  SE 0.2014  z +0.60
+    oppRating                     -0.2357  SE 0.0364  z -6.47
+    eRel1                         +0.0606  SE 0.0252  z +2.41
+    d(home,eB)/100                +0.1871  SE 0.0647  z +2.89
+    eLat/100                      +0.1812  SE 0.0947  z +1.91
+    eKn35/4                       +0.0741  SE 0.1387  z +0.53
+    tw1 (turn)                    -0.0920  SE 0.0380  z -2.42
+    gap tw1->tw2                  -0.1475  SE 0.0496  z -2.98
+    adv1 = d(home,eB)-d(tw1,eB) /100  -0.2719  SE 0.0658  z -4.13
+    back2 = d(tw2,eB)-d(tw1,eB) /100  +0.1633  SE 0.0550  z +2.97
+    d12/100                       -0.0441  SE 0.1314  z -0.34
+  room for tower 2 (walk <= +1 turn): mean 9 units (v17 12); games with >= 50: 12%, >= 100: 10%; at the pooled slope -2.54 HP/100 (SE 0.15): -0.23 HP a game over the regressed games (v17 -0.31)
+  room for tower 2 (walk <= +1 turn, barracks known at the decision): mean 6 units (v17 6); games with >= 50: 11%, >= 100: 9%; at the pooled slope -2.54 HP/100 (SE 0.15): -0.16 HP a game over the regressed games (v17 -0.15)
+  room for tower 2 (no extra walk): mean -8 units (v17 -8); games with >= 50: 3%, >= 100: 2%; at the pooled slope -2.54 HP/100 (SE 0.15): 0.20 HP a game over the regressed games (v17 0.20)
+  room for tower 2 (no extra walk, barracks known at the decision): mean -9 units (v17 -11); games with >= 50: 2%, >= 100: 2%; at the pooled slope -2.54 HP/100 (SE 0.15): 0.22 HP a game over the regressed games (v17 0.27)

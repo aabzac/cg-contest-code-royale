@@ -1,0 +1,50 @@
+
+== Gold arena (v17): 270 games ==
+  kd0_49 7.09 (SE 0.49); kd0_24 0.85; kd25_49 6.24; kd50_74 0.87; games with 0: 28%, >=10: 30%, >=20: 9%; won 66%
+  enemy's first release t 15.3 (median 13), dist 1018; second release t median 22; gap median 5; knights before 35: 8.5, before 50: 11.4; first contact median 26; towers at contact 1.60
+    lead2 >= 3  107 games (40%): kd0_49   4.7 (SE 0.6); won  76%; contact t 29.1
+    lead2 0..2   69 games (26%): kd0_49   7.1 (SE 0.9); won  61%; contact t 24.8
+    lead2 < 0    79 games (29%): kd0_49  11.7 (SE 0.9); won  53%; contact t 22.7
+    class at the first contact: kite 144 (4.9 HP), walk-tower 78 (11.7 HP), stand-build 27 (10.7 HP), stand-topup 6 (0.0 HP)
+    our towers: first t 13.3, second t 23.9, third t (median) 46; T@25 1.65, T@30 2.01, T@40 2.28
+    first contact episode: 11.4 contact turns, 7.79 HP; knights within 500 (max) 4.9
+
+== local vs rival1: 400 games ==
+  kd0_49 6.68 (SE 0.38); kd0_24 0.41; kd25_49 6.26; kd50_74 0.56; games with 0: 23%, >=10: 29%, >=20: 8%; won 71%
+  enemy's first release t 13.5 (median 13), dist 949; second release t median 20; gap median 5; knights before 35: 9.2, before 50: 12.7; first contact median 25; towers at contact 1.64
+    lead2 >= 3  135 games (34%): kd0_49   3.3 (SE 0.4); won  70%; contact t 26.7
+    lead2 0..2  169 games (42%): kd0_49   5.8 (SE 0.4); won  75%; contact t 25.0
+    lead2 < 0    92 games (23%): kd0_49  13.5 (SE 1.0); won  65%; contact t 23.2
+    class at the first contact: kite 253 (4.2 HP), walk-tower 90 (13.3 HP), stand-build 49 (8.3 HP), stand-topup 4 (1.0 HP)
+    our towers: first t 13.2, second t 23.9, third t (median) 48; T@25 1.61, T@30 2.01, T@40 2.16
+    first contact episode: 11.2 contact turns, 6.46 HP; knights within 500 (max) 4.8
+
+== local vs v16: 400 games ==
+  kd0_49 3.67 (SE 0.28); kd0_24 0.73; kd25_49 2.93; kd50_74 0.24; games with 0: 46%, >=10: 12%, >=20: 2%; won 49%
+  enemy's first release t 9.1 (median 9), dist 1291; second release t median 18; gap median 9; knights before 35: 9.3, before 50: 13.2; first contact median 25; towers at contact 1.55
+    lead2 >= 3  109 games (27%): kd0_49   0.1 (SE 0.0); won  37%; contact t 28.4
+    lead2 0..2  162 games (40%): kd0_49   1.6 (SE 0.2); won  48%; contact t 24.5
+    lead2 < 0   129 games (32%): kd0_49   9.3 (SE 0.6); won  62%; contact t 22.6
+    class at the first contact: kite 209 (0.6 HP), walk-tower 129 (9.3 HP), stand-build 52 (2.8 HP), stand-topup 10 (0.3 HP)
+    our towers: first t 13.2, second t 23.7, third t (median) 45; T@25 1.66, T@30 2.02, T@40 2.20
+    first contact episode: 7.0 contact turns, 3.49 HP; knights within 500 (max) 3.9
+
+== local vs rival: 400 games ==
+  kd0_49 3.02 (SE 0.25); kd0_24 0.42; kd25_49 2.60; kd50_74 0.24; games with 0: 53%, >=10: 12%, >=20: 1%; won 94%
+  enemy's first release t 9.9 (median 10), dist 1281; second release t median 18; gap median 8; knights before 35: 9.4, before 50: 12.8; first contact median 26; towers at contact 1.66
+    lead2 >= 3  161 games (40%): kd0_49   0.2 (SE 0.0); won  98%; contact t 28.7
+    lead2 0..2  134 games (34%): kd0_49   1.8 (SE 0.2); won  93%; contact t 24.7
+    lead2 < 0   105 games (26%): kd0_49   9.0 (SE 0.6); won  90%; contact t 23.0
+    class at the first contact: kite 246 (0.5 HP), walk-tower 105 (9.0 HP), stand-build 34 (4.2 HP), stand-topup 15 (0.1 HP)
+    our towers: first t 13.2, second t 23.9, third t (median) 44; T@25 1.63, T@30 2.01, T@40 2.25
+    first contact episode: 7.0 contact turns, 2.92 HP; knights within 500 (max) 3.9
+
+== local vs field: 400 games ==
+  kd0_49 5.52 (SE 0.23); kd0_24 3.54; kd25_49 1.98; kd50_74 0.09; games with 0: 24%, >=10: 20%, >=20: 0%; won 98%
+  enemy's first release t 4.8 (median 5), dist 1430; second release t median 25; gap median 20; knights before 35: 7.9, before 50: 11.3; first contact median 21; towers at contact 1.10
+    lead2 >= 3   14 games ( 4%): kd0_49   0.0 (SE 0.0); won 100%; contact t 30.4
+    lead2 0..2   78 games (20%): kd0_49   0.5 (SE 0.1); won 100%; contact t 23.2
+    lead2 < 0   307 games (77%): kd0_49   7.1 (SE 0.2); won  98%; contact t 20.7
+    class at the first contact: walk-tower 301 (6.9 HP), stand-build 47 (2.7 HP), kite 38 (0.0 HP), stand-topup 13 (0.0 HP)
+    our towers: first t 13.2, second t 23.0, third t (median) 35; T@25 1.81, T@30 2.10, T@40 2.77
+    first contact episode: 5.9 contact turns, 5.49 HP; knights within 500 (max) 3.6

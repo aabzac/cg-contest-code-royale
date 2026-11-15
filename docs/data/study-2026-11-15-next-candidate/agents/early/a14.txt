@@ -1,0 +1,38 @@
+== v17: 147 games with the first contact on turns 22-27 ==
+  one tower or none   66 games: kd0_49  11.7 (SE 1.0); won  55%; rating 20.54; contact t 23.9; enemy release t 11.7, d(home,eB) 1471, knights before 35 8.5; our tower 1 t 14.4, tower 2 t 25.2, d12 274, gap 10.8; startHp 60
+  two or more         81 games: kd0_49   5.0 (SE 0.7); won  73%; rating 20.38; contact t 25.5; enemy release t 12.9, d(home,eB) 1465, knights before 35 8.8; our tower 1 t 12.0, tower 2 t 22.6, d12 284, gap 10.6; startHp 56
+  logit(win):
+    const                         +0.8012  SE 0.3368  z +2.38
+    oppRating                     -0.2150  SE 0.0769  z -2.80
+    contact turn                  +0.3484  SE 0.1805  z +1.93
+    enemy release turn            -0.1984  SE 0.1429  z -1.39
+    d(home,eB)/100                -0.2329  SE 0.2257  z -1.03
+    knights before 35 /4          +0.3097  SE 0.3783  z +0.82
+    startHp/10                    -0.0314  SE 0.0888  z -0.35
+    one tower or none at contact  -0.4627  SE 0.4165  z -1.11
+   -> one tower against two at the same contact turn and wave: -0.46 logit (SE 0.42) = -1.45 rating points in those games
+  kd0_49 (R2 0.527): one tower +6.24 HP (SE 1.16)
+  with our tower-2 turn instead: logit(win) -0.163 per turn later (SE 0.093, z -1.8) = -0.51 rating points a turn in those games
+                                 kd0_49 +1.20 HP per turn later (SE 0.29)
+  with our tower-1 turn instead: logit(win) -0.139 per turn later (SE 0.100, z -1.4)
+                                 kd0_49 +1.05 HP per turn later (SE 0.30)
+== v15+v16+v17: 431 games with the first contact on turns 22-27 ==
+  one tower or none  189 games: kd0_49  13.2 (SE 0.7); won  49%; rating 20.66; contact t 23.9; enemy release t 11.6, d(home,eB) 1463, knights before 35 8.4; our tower 1 t 14.8, tower 2 t 25.4, d12 275, gap 10.6; startHp 61
+  two or more        242 games: kd0_49   5.1 (SE 0.5); won  69%; rating 20.42; contact t 25.4; enemy release t 12.6, d(home,eB) 1467, knights before 35 9.0; our tower 1 t 12.1, tower 2 t 22.7, d12 286, gap 10.6; startHp 61
+  logit(win):
+    const                         +0.7758  SE 0.2358  z +3.29
+    oppRating                     -0.2525  SE 0.0482  z -5.24
+    contact turn                  +0.0638  SE 0.0948  z +0.67
+    enemy release turn            -0.0431  SE 0.0779  z -0.55
+    d(home,eB)/100                +0.0478  SE 0.1249  z +0.38
+    knights before 35 /4          -0.1865  SE 0.2167  z -0.86
+    startHp/10                    -0.0636  SE 0.0476  z -1.34
+    one tower or none at contact  -0.8144  SE 0.2422  z -3.36
+    isV16                         -0.1213  SE 0.2630  z -0.46
+    isV17                         +0.2392  SE 0.2684  z +0.89
+   -> one tower against two at the same contact turn and wave: -0.81 logit (SE 0.24) = -2.56 rating points in those games
+  kd0_49 (R2 0.514): one tower +8.28 HP (SE 0.82)
+  with our tower-2 turn instead: logit(win) -0.178 per turn later (SE 0.050, z -3.5) = -0.56 rating points a turn in those games
+                                 kd0_49 +1.67 HP per turn later (SE 0.19)
+  with our tower-1 turn instead: logit(win) -0.062 per turn later (SE 0.045, z -1.4)
+                                 kd0_49 +1.38 HP per turn later (SE 0.17)

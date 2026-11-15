@@ -1,0 +1,14 @@
+== v17: 270 games
+our mines torn down by enemy knights per game: 0.84 (0.69..0.99) ; games with at least one: 118
+  of them with our queen within 300 of the mine: 0.57 (0.46..0.69)
+  gold they would still have given per game (min(site gold, rate x turns left)): 129.01 (102.98..155.52)
+  turn of the loss: median 165, quartiles 121..193; by phase {'100-249': 199, '50-99': 21, '0-49': 6}
+  our queen distance: median 193, quartiles 136..337; mean rate 2.63; under own tower cover: {'1': 209, '0': 17}
+our mines exhausted per game: 2.39 (2.25..2.53)
+== v16: 270 games
+our mines torn down by enemy knights per game: 0.79 (0.66..0.91) ; games with at least one: 126
+  of them with our queen within 300 of the mine: 0.60 (0.49..0.71)
+  gold they would still have given per game (min(site gold, rate x turns left)): 127.04 (104.20..151.29)
+  turn of the loss: median 152, quartiles 116..193; by phase {'100-249': 180, '50-99': 26, '0-49': 6}
+  our queen distance: median 171, quartiles 132..279; mean rate 2.62; under own tower cover: {'1': 204, '0': 8}
+our mines exhausted per game: 2.25 (2.10..2.39)

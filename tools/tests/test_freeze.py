@@ -250,7 +250,7 @@ class TransformTest(unittest.TestCase):
         prev = "INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=700,SEED=1"
         for text in self.both(FACTORY_TEST):
             out = freeze.factory_test(text, "v17", "v16", [("DEAD_HP", "790")], {"DEAD_HP": "700"}, prev)
-            self.assertIn('assertEquals(restricted(BotFactory.params("v16"), new cr.bot.current.Params().toString(), java.util.Map.of()).replace("DEAD_HP=700", "DEAD_HP=790"), BotFactory.params("v17"));', out)
+            self.assertIn('assertEquals(restricted(BotFactory.params("v16"), BotFactory.params("v17"), java.util.Map.of()).replace("DEAD_HP=700", "DEAD_HP=790"), BotFactory.params("v17"));', out)
             self.assertIn('assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v17"), "the live defaults are v17\'s until the next champion");', out)
             self.assertNotIn("the live defaults are v16's", out)
             self.assertIn('OWN_PARAMS = new String[]{"v17"}', out)
@@ -266,7 +266,7 @@ class TransformTest(unittest.TestCase):
         for text in self.both(FACTORY_TEST_OWN):
             out = freeze.factory_test(text, "v18", "v17", [("DEAD_HP", "795")], {"DEAD_HP": "790"}, "INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=790,SEED=1")
             self.assertIn('OWN_PARAMS = new String[]{"v17", "v18"}', out)
-            self.assertIn('restricted(BotFactory.params("v17"), new cr.bot.current.Params().toString(), java.util.Map.of()).replace("DEAD_HP=790", "DEAD_HP=795"), BotFactory.params("v18")', out)
+            self.assertIn('restricted(BotFactory.params("v17"), BotFactory.params("v18"), java.util.Map.of()).replace("DEAD_HP=790", "DEAD_HP=795"), BotFactory.params("v18")', out)
 
     def test_status_update(self):
         for text in self.both(STATUS):

@@ -1,0 +1,84 @@
+
+====================================================================================================
+v17 270 games
+contact turns from t50: 34.8 a game, kd 12.37 a game
+kd a contact turn by own towers covering her (rows) and knights within 250 (1-2 / 3-5 / 6+):
+  cover 0: 0.59 (n 17) | 2.38 (n 42) | 3.33 (n 18)
+  cover 1: 0.49 (n 527) | 1.37 (n 526) | 2.71 (n 168)
+  cover 2: 0.19 (n 2060) | 0.71 (n 785) | 1.93 (n 112)
+  cover 3: 0.07 (n 2097) | 0.43 (n 478) | 1.83 (n 6)
+  cover 4+: 0.04 (n 2181) | 0.24 (n 365) | 1.29 (n 14)
+  cover 2                                                                   11.0 turns a game (31.5 %), kd 4.32 a game (34.9 %), 0.39 a turn, games 192
+  cover 3+                                                                  19.0 turns a game (54.7 %), kd 2.11 a game (17.1 %), 0.11 a turn, games 243
+  cover <=1: 3+ stand, 2+ within 510 of her, too weak to reach her           1.1 turns a game ( 3.1 %), kd 0.83 a game ( 6.7 %), 0.78 a turn, games 54
+  cover <=1: 3+ towers stand, she is beyond the full range of all but one    0.3 turns a game ( 0.9 %), kd 0.40 a game ( 3.2 %), 1.24 a turn, games 28
+  cover <=1: two towers or fewer stand                                       3.4 turns a game ( 9.8 %), kd 4.71 a game (38.1 %), 1.38 a turn, games 54
+contact turns where an own tower within 510 of her does not reach her (its HP too low): 10.4 a game (30 % of the contact turns); own towers within 510 mean 3.17, covering her 2.74
+  if every own tower had its full range on those turns (the kd rate of the fuller cover, same knights): 2.31 HP a game saved (95 % 1.89..2.79; rates held fixed) of 12.37 from t50
+  counterfactual, that saved: lost races flipped 13, deaths survived 32 (ahead then 4)
+  counterfactual, half of it saved: lost races flipped 6, deaths survived 29 (ahead then 2)
+  with no giant out only: 1.48 HP a game; saved: lost races flipped 11, deaths survived 17 (ahead then 1)
+  on contact turns from t50: the nearest own tower's HP 633; towers under 700 HP 2.53 of 3.59; the weakest 360
+
+====================================================================================================
+v16 270 games
+contact turns from t50: 35.9 a game, kd 16.26 a game
+kd a contact turn by own towers covering her (rows) and knights within 250 (1-2 / 3-5 / 6+):
+  cover 0: 0.53 (n 15) | 1.66 (n 61) | 3.29 (n 35)
+  cover 1: 0.37 (n 483) | 1.36 (n 479) | 2.93 (n 169)
+  cover 2: 0.15 (n 2349) | 0.85 (n 989) | 2.76 (n 227)
+  cover 3: 0.10 (n 2066) | 0.60 (n 647) | 2.03 (n 61)
+  cover 4+: 0.06 (n 1655) | 0.39 (n 411) | 1.24 (n 33)
+  cover 2                                                                   13.2 turns a game (36.8 %), kd 6.78 a game (41.7 %), 0.51 a turn, games 205
+  cover 3+                                                                  18.0 turns a game (50.3 %), kd 3.74 a game (23.0 %), 0.21 a turn, games 231
+  cover <=1: 3+ stand, 2+ within 510 of her, too weak to reach her           1.4 turns a game ( 3.9 %), kd 1.23 a game ( 7.6 %), 0.89 a turn, games 61
+  cover <=1: 3+ towers stand, she is beyond the full range of all but one    0.6 turns a game ( 1.7 %), kd 1.16 a game ( 7.1 %), 1.91 a turn, games 37
+  cover <=1: two towers or fewer stand                                       2.6 turns a game ( 7.3 %), kd 3.35 a game (20.6 %), 1.28 a turn, games 52
+contact turns where an own tower within 510 of her does not reach her (its HP too low): 10.4 a game (29 % of the contact turns); own towers within 510 mean 3.06, covering her 2.63
+  if every own tower had its full range on those turns (the kd rate of the fuller cover, same knights): 2.00 HP a game saved (95 % 1.64..2.43; rates held fixed) of 16.26 from t50
+  counterfactual, that saved: lost races flipped 5, deaths survived 38 (ahead then 5)
+  counterfactual, half of it saved: lost races flipped 3, deaths survived 31 (ahead then 1)
+  with no giant out only: 1.46 HP a game; saved: lost races flipped 4, deaths survived 22 (ahead then 2)
+  on contact turns from t50: the nearest own tower's HP 637; towers under 700 HP 2.47 of 3.52; the weakest 383
+
+====================================================================================================
+local-v17-vs-rival1 400 games
+contact turns from t50: 42.6 a game, kd 11.07 a game
+kd a contact turn by own towers covering her (rows) and knights within 250 (1-2 / 3-5 / 6+):
+  cover 0: 0.50 (n 52) | 1.85 (n 197) | 2.86 (n 29)
+  cover 1: 0.43 (n 1511) | 1.26 (n 980) | 2.56 (n 54)
+  cover 2: 0.13 (n 4385) | 0.62 (n 1115) | 2.19 (n 21)
+  cover 3: 0.06 (n 4533) | 0.27 (n 723) | 0.00 (n 0)
+  cover 4+: 0.03 (n 3039) | 0.13 (n 408) | 0.00 (n 0)
+  cover 2                                                                   13.8 turns a game (32.4 %), kd 3.31 a game (29.9 %), 0.24 a turn, games 336
+  cover 3+                                                                  21.8 turns a game (51.1 %), kd 1.52 a game (13.7 %), 0.07 a turn, games 379
+  cover <=1: 3+ stand, 2+ within 510 of her, too weak to reach her           2.1 turns a game ( 4.9 %), kd 1.27 a game (11.5 %), 0.60 a turn, games 152
+  cover <=1: 3+ towers stand, she is beyond the full range of all but one    0.7 turns a game ( 1.7 %), kd 1.28 a game (11.6 %), 1.72 a turn, games 60
+  cover <=1: two towers or fewer stand                                       4.2 turns a game ( 9.9 %), kd 3.69 a game (33.3 %), 0.88 a turn, games 125
+contact turns where an own tower within 510 of her does not reach her (its HP too low): 12.9 a game (30 % of the contact turns); own towers within 510 mean 2.95, covering her 2.56
+  if every own tower had its full range on those turns (the kd rate of the fuller cover, same knights): 2.72 HP a game saved (95 % 2.35..3.10; rates held fixed) of 11.07 from t50
+  counterfactual, that saved: lost races flipped 10, deaths survived 28 (ahead then 0)
+  counterfactual, half of it saved: lost races flipped 3, deaths survived 28 (ahead then 0)
+  with no giant out only: 1.22 HP a game; saved: lost races flipped 5, deaths survived 14 (ahead then 0)
+  on contact turns from t50: the nearest own tower's HP 620; towers under 700 HP 2.27 of 3.31; the weakest 368
+
+====================================================================================================
+local-v17-vs-v16 400 games
+contact turns from t50: 25.8 a game, kd 3.00 a game
+kd a contact turn by own towers covering her (rows) and knights within 250 (1-2 / 3-5 / 6+):
+  cover 0: 0.00 (n 2) | 1.50 (n 4) | 0.00 (n 0)
+  cover 1: 0.35 (n 184) | 1.12 (n 91) | 2.47 (n 19)
+  cover 2: 0.11 (n 1627) | 0.69 (n 375) | 2.45 (n 20)
+  cover 3: 0.06 (n 3174) | 0.33 (n 412) | 1.00 (n 1)
+  cover 4+: 0.03 (n 4097) | 0.20 (n 328) | 0.00 (n 0)
+  cover 2                                                                    5.1 turns a game (19.6 %), kd 1.20 a game (40.2 %), 0.24 a turn, games 256
+  cover 3+                                                                  20.0 turns a game (77.5 %), kd 1.24 a game (41.5 %), 0.06 a turn, games 396
+  cover <=1: 3+ stand, 2+ within 510 of her, too weak to reach her           0.3 turns a game ( 1.2 %), kd 0.17 a game ( 5.6 %), 0.55 a turn, games 45
+  cover <=1: 3+ towers stand, she is beyond the full range of all but one    0.2 turns a game ( 0.7 %), kd 0.28 a game ( 9.4 %), 1.51 a turn, games 23
+  cover <=1: two towers or fewer stand                                       0.3 turns a game ( 1.0 %), kd 0.10 a game ( 3.3 %), 0.38 a turn, games 17
+contact turns where an own tower within 510 of her does not reach her (its HP too low): 6.2 a game (24 % of the contact turns); own towers within 510 mean 3.83, covering her 3.33
+  if every own tower had its full range on those turns (the kd rate of the fuller cover, same knights): 0.58 HP a game saved (95 % 0.49..0.68; rates held fixed) of 3.00 from t50
+  counterfactual, that saved: lost races flipped 51, deaths survived 2 (ahead then 0)
+  counterfactual, half of it saved: lost races flipped 48, deaths survived 2 (ahead then 0)
+  with no giant out only: 0.58 HP a game; saved: lost races flipped 51, deaths survived 2 (ahead then 0)
+  on contact turns from t50: the nearest own tower's HP 662; towers under 700 HP 3.01 of 4.35; the weakest 370

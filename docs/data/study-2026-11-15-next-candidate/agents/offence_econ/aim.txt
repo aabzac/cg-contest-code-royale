@@ -1,0 +1,25 @@
+our K releases from turn 50, v16+v17: 2461
+A1. Damage by her cover at the release, among releases against 3+ / 4+ enemy towers (so a low cover means she stands off them)
+  enemy towers >= 3 (n=2168): cover 0: n=65 (3%) dmg 9.97 (7.51..12.55) | cover 1: n=286 (13%) dmg 6.33 (5.28..7.34) | cover 2: n=577 (27%) dmg 3.55 (3.09..4.02) | cover 3: n=758 (35%) dmg 2.51 (2.22..2.83) | cover 4+: n=482 (22%) dmg 1.23 (0.98..1.51) |
+  enemy towers >= 4 (n=1391): cover 0: n=40 (3%) dmg 10.00 (6.95..13.38) | cover 1: n=151 (11%) dmg 6.96 (5.58..8.48) | cover 2: n=319 (23%) dmg 3.80 (3.16..4.49) | cover 3: n=399 (29%) dmg 2.66 (2.21..3.16) | cover 4+: n=482 (35%) dmg 1.23 (0.98..1.51) |
+A2. Game fixed effects (within a game): damage per release on ...
+  cover, distance                                n=2461 games 513: tcov0 -0.984 (se 0.106); d100 -0.500 (se 0.033)
+  cover, distance, her towers, HP/tower, turn/50 n=2461 games 513: tcov0 -0.757 (se 0.124); d100 -0.612 (se 0.041); enemyTowers -0.204 (se 0.126); hp100 -0.259 (se 0.124); t50 -0.370 (se 0.128)
+  ... + barracks released                        n=2461 games 513: tcov0 -0.803 (se 0.124); d100 -0.471 (se 0.052); enemyTowers -0.187 (se 0.125); hp100 -0.238 (se 0.123); t50 -0.576 (se 0.136); barracks +1.768 (se 0.401)
+  the same from turn 100                         n=1459 games 459: tcov0 -0.626 (se 0.160); d100 -0.693 (se 0.056); enemyTowers +0.124 (se 0.182); hp100 -0.261 (se 0.210); t50 -0.529 (se 0.179)
+A3. While TRAIN_SYNC holds 80..159 gold with every barracks idle (two barracks): how often she stands under <= 1 tower
+  v17 lostrace n= 56: held turns/game 52.1, of them she is under <=1 of her 2+ towers 3.6 (7%); pending-release spells/game 2.21, with an exposed turn 0.43 (19%; first one after 11.9 turns); games with >=1 exposed spell 36%
+  v17 wonrace  n=132: held turns/game 53.7, of them she is under <=1 of her 2+ towers 7.5 (14%); pending-release spells/game 2.42, with an exposed turn 0.91 (38%; first one after 9.4 turns); games with >=1 exposed spell 53%
+  v17 death    n= 36: held turns/game 21.8, of them she is under <=1 of her 2+ towers 5.2 (24%); pending-release spells/game 0.83, with an exposed turn 0.50 (60%; first one after 6.4 turns); games with >=1 exposed spell 42%
+  v17 kill     n= 45: held turns/game 15.7, of them she is under <=1 of her 2+ towers 4.6 (30%); pending-release spells/game 0.98, with an exposed turn 0.62 (64%; first one after 7.0 turns); games with >=1 exposed spell 47%
+  v17 all      n=269: held turns/game 42.8, of them she is under <=1 of her 2+ towers 5.9 (14%); pending-release spells/game 1.93, with an exposed turn 0.71 (37%; first one after 9.0 turns); games with >=1 exposed spell 47%
+  v16 lostrace n= 57: held turns/game 56.3, of them she is under <=1 of her 2+ towers 3.8 (7%); pending-release spells/game 2.49, with an exposed turn 0.53 (21%; first one after 9.3 turns); games with >=1 exposed spell 40%
+  v16 wonrace  n=109: held turns/game 48.2, of them she is under <=1 of her 2+ towers 6.6 (14%); pending-release spells/game 2.25, with an exposed turn 0.79 (35%; first one after 7.6 turns); games with >=1 exposed spell 54%
+  v16 death    n= 52: held turns/game 15.4, of them she is under <=1 of her 2+ towers 5.8 (38%); pending-release spells/game 0.48, with an exposed turn 0.33 (68%; first one after 11.5 turns); games with >=1 exposed spell 27%
+  v16 kill     n= 48: held turns/game 22.2, of them she is under <=1 of her 2+ towers 7.0 (32%); pending-release spells/game 1.17, with an exposed turn 0.67 (57%; first one after 6.1 turns); games with >=1 exposed spell 40%
+  v16 all      n=266: held turns/game 38.8, of them she is under <=1 of her 2+ towers 5.9 (15%); pending-release spells/game 1.76, with an exposed turn 0.62 (35%; first one after 8.2 turns); games with >=1 exposed spell 43%
+A4. Our releases from turn 50 in lost races by her cover at the release (v16+v17)
+  lostrace cover <= 1 n= 69: dmg 1.78 (1.07..2.67); P(>=1) 0.39 P(>=3) 0.26 P(>=5) 0.14; her towers 3.38; dist 1065
+  lostrace cover 2+   n=519: dmg 1.15 (0.92..1.41); P(>=1) 0.26 P(>=3) 0.15 P(>=5) 0.08; her towers 4.39; dist 984
+  wonrace  cover <= 1 n=220: dmg 5.78 (4.80..6.86); P(>=1) 0.66 P(>=3) 0.49 P(>=5) 0.40; her towers 3.43; dist 916
+  wonrace  cover 2+   n=1137: dmg 2.37 (2.12..2.62); P(>=1) 0.43 P(>=3) 0.28 P(>=5) 0.19; her towers 4.27; dist 981

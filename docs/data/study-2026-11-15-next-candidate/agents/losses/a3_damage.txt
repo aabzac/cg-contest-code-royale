@@ -1,0 +1,189 @@
+HP to knights a game: v16 24.34, v17 19.46
+
+## A. By phase (HP to knights a game; v17 less v16 with a 95 % bootstrap interval)
+   turns 0-24                                                 v16 0.87  v17 0.85  | -0.01 (-0.41..+0.39)
+   turns 25-49                                                v16 7.22  v17 6.24  | -0.98 (-2.41..+0.47)
+   turns 50-99                                                v16 2.64  v17 1.78  | -0.86 (-1.70..-0.08)
+   turns 100-149                                              v16 5.36  v17 3.76  | -1.60 (-3.70..+0.39)
+   turns 150-199                                              v16 5.63  v17 4.29  | -1.34 (-3.40..+0.69)
+   turns 200-249                                              v16 2.64  v17 2.54  | -0.09 (-1.55..+1.36)
+   turns 0-49                                                 v16 8.09  v17 7.09  | -0.99 (-2.44..+0.47)
+   turns 50-249                                               v16 16.26  v17 12.37  | -3.89 (-7.56..-0.32)
+   turns 100-249                                              v16 13.62  v17 10.59  | -3.03 (-6.76..+0.50)
+   share of v17's HP to knights by phase: 0-24 4.4 %, 25-49 32.1 %, 50-99 9.2 %, 100-149 19.3 %, 150-199 22.0 %, 200-249 13.1 %
+   the same by result class, v17 (HP a game of the class; share of all HP to knights lost by the class's games):
+      won race   n 132: 0-24 0.7 25-49 4.5 50-99 1.2 100-149 1.1 150-199 1.4 200-249 1.2 | total 10.1 a game; the class holds 25.5 % of all HP to knights
+      won kill   n  45: 0-24 0.5 25-49 4.8 50-99 1.4 100-149 1.0 150-199 2.4 200-249 0.3 | total 10.4 a game; the class holds 8.9 % of all HP to knights
+      lost race  n  56: 0-24 1.4 25-49 9.6 50-99 2.7 100-149 2.2 150-199 4.7 200-249 2.5 | total 23.0 a game; the class holds 24.5 % of all HP to knights
+      lost death n  36: 0-24 1.0 25-49 9.5 50-99 3.1 100-149 19.2 150-199 16.8 200-249 10.2 | total 60.0 a game; the class holds 41.1 % of all HP to knights
+
+## B. By own towers standing (T) on the contact turn
+   T = 0                                        v16:  0.26 HP/game,  0.11 turns, 2.333 HP/turn | v17:  0.42 HP/game ( 2.2 %),  0.16 turns, 2.714 HP/turn | HP/game +0.16 (-0.27..+0.63)
+   T = 1                                        v16:  2.65 HP/game,  2.00 turns, 1.323 HP/turn | v17:  3.34 HP/game (17.2 %),  2.23 turns, 1.501 HP/turn | HP/game +0.69 (-0.69..+1.99)
+   T = 2                                        v16: 10.82 HP/game, 18.59 turns, 0.582 HP/turn | v17: 10.18 HP/game (52.3 %), 17.32 turns, 0.588 HP/turn | HP/game -0.64 (-3.05..+1.81)
+   T = 3                                        v16:  4.93 HP/game, 10.77 turns, 0.458 HP/turn | v17:  1.80 HP/game ( 9.2 %),  8.31 turns, 0.217 HP/turn | HP/game -3.13 (-4.75..-1.56)
+   T = 4                                        v16:  2.47 HP/game,  8.81 turns, 0.280 HP/turn | v17:  2.11 HP/game (10.8 %), 11.12 turns, 0.189 HP/turn | HP/game -0.36 (-1.53..+0.79)
+   T = 5                                        v16:  2.15 HP/game,  4.31 turns, 0.500 HP/turn | v17:  0.87 HP/game ( 4.5 %),  3.67 turns, 0.237 HP/turn | HP/game -1.28 (-2.28..-0.42)
+   T >= 6                                       v16:  1.07 HP/game,  3.78 turns, 0.283 HP/turn | v17:  0.74 HP/game ( 3.8 %),  4.09 turns, 0.182 HP/turn | HP/game -0.33 (-0.98..+0.31)
+   T <= 2                                       v16: 13.73 HP/game, 20.71 turns, 0.663 HP/turn | v17: 13.94 HP/game (71.6 %), 19.70 turns, 0.708 HP/turn | HP/game +0.21 (-3.18..+3.48)
+   by phase and T (v17): HP a game
+      turns   0- 49: T=0 0.03, T=1 1.10, T=2 5.62, T=3 0.34, T=4 0.00, T>=5 0.00
+      turns  50- 99: T=0 0.00, T=1 0.00, T=2 0.75, T=3 0.44, T=4 0.42, T>=5 0.16
+      turns 100-249: T=0 0.39, T=1 2.24, T=2 3.80, T=3 1.02, T=4 1.68, T>=5 1.45
+
+## C. By cover (towersCov: own towers whose range holds the queen)
+   towersCov = 0 (qCov 0)                       v16:  0.83 HP/game,  0.42 turns, 1.991 HP/turn | v17:  0.66 HP/game ( 3.4 %),  0.30 turns, 2.171 HP/turn | HP/game -0.17 (-0.82..+0.43)
+   towersCov = 1                                v16:  7.49 HP/game,  7.30 turns, 1.025 HP/turn | v17:  7.57 HP/game (38.9 %),  7.16 turns, 1.058 HP/turn | HP/game +0.09 (-2.16..+2.43)
+   towersCov = 2                                v16: 12.26 HP/game, 22.41 turns, 0.547 HP/turn | v17:  9.06 HP/game (46.5 %), 19.98 turns, 0.453 HP/turn | HP/game -3.20 (-5.44..-0.76)
+   towersCov = 3                                v16:  2.67 HP/game, 10.47 turns, 0.255 HP/turn | v17:  1.43 HP/game ( 7.3 %),  9.94 turns, 0.144 HP/turn | HP/game -1.24 (-2.33..-0.33)
+   towersCov >= 4                               v16:  1.10 HP/game,  7.77 turns, 0.141 HP/turn | v17:  0.74 HP/game ( 3.8 %),  9.51 turns, 0.078 HP/turn | HP/game -0.36 (-0.80..+0.05)
+   v17 by phase x cover: HP a game (contact turns a game, HP a contact turn)
+      turns   0- 24: cov0 0.03 (0.02, 1.60); cov1 0.65 (0.69, 0.94); cov2 0.17 (0.35, 0.50); cov3+ 0.00 (0.00, nan)
+      turns  25- 49: cov0 0.00 (0.00, nan); cov1 1.62 (1.94, 0.83); cov2 4.56 (8.68, 0.53); cov3+ 0.06 (0.41, 0.14)
+      turns  50- 99: cov0 0.00 (0.00, nan); cov1 0.36 (0.72, 0.49); cov2 0.94 (3.61, 0.26); cov3+ 0.49 (6.17, 0.08)
+      turns 100-149: cov0 0.24 (0.10, 2.41); cov1 1.83 (1.41, 1.30); cov2 1.25 (2.95, 0.42); cov3+ 0.43 (5.23, 0.08)
+      turns 150-199: cov0 0.07 (0.04, 1.67); cov1 2.18 (1.49, 1.46); cov2 1.25 (2.64, 0.47); cov3+ 0.79 (4.53, 0.17)
+      turns 200-249: cov0 0.31 (0.14, 2.24); cov1 0.94 (0.90, 1.04); cov2 0.89 (1.74, 0.51); cov3+ 0.40 (3.11, 0.13)
+   v17: knights within 250 on the contact turn (k250) and HP a contact turn:
+      k250 1     2.04 HP/game (10.5 %), 19.14 turns/game, 0.107 HP/turn
+      k250 2     3.56 HP/game (18.3 %), 13.76 turns/game, 0.259 HP/turn
+      k250 3-4   8.67 HP/game (44.5 %), 11.24 turns/game, 0.771 HP/turn
+      k250 5-8   4.29 HP/game (22.0 %),  2.47 turns/game, 1.735 HP/turn
+      k250 9+    0.91 HP/game ( 4.7 %),  0.28 turns/game, 3.237 HP/turn
+
+## D. By the command on the contact turn
+   v16 (HP to knights a game 24.34):
+      MOVE (kiting step / overlap move)                    14.73 HP/game (60.5 %), 40.90 turns/game, 0.360 HP/turn
+      walk to a free site: TOWER (defence rule or ladder)   2.86 HP/game (11.7 %),  2.06 turns/game, 1.391 HP/turn
+      BUILD on the touched own tower (pump, HP<700)         2.20 HP/game ( 9.1 %),  1.61 turns/game, 1.371 HP/turn
+      BUILD TOWER on the touched free site                  1.80 HP/game ( 7.4 %),  1.10 turns/game, 1.639 HP/turn
+      walk to an own tower (flight)                         1.76 HP/game ( 7.2 %),  1.11 turns/game, 1.580 HP/turn
+      BUILD on the touched own tower (pump, HP>=700)        1.00 HP/game ( 4.1 %),  1.61 turns/game, 0.620 HP/turn
+   v17 (HP to knights a game 19.46):
+      MOVE (kiting step / overlap move)                    11.94 HP/game (61.4 %), 36.16 turns/game, 0.330 HP/turn
+      walk to a free site: TOWER (defence rule or ladder)   2.97 HP/game (15.2 %),  1.99 turns/game, 1.494 HP/turn
+      BUILD on the touched own tower (pump, HP<700)         1.72 HP/game ( 8.8 %),  3.11 turns/game, 0.552 HP/turn
+      BUILD TOWER on the touched free site                  1.36 HP/game ( 7.0 %),  0.90 turns/game, 1.521 HP/turn
+      walk to an own tower (flight)                         1.01 HP/game ( 5.2 %),  1.42 turns/game, 0.714 HP/turn
+      BUILD on the touched own tower (pump, HP>=700)        0.46 HP/game ( 2.3 %),  3.32 turns/game, 0.137 HP/turn
+   v17, the same by phase (HP a game / contact turns a game / HP a turn):
+      turns 0-49:
+         MOVE (kiting step / overlap move)                     4.37 /  8.56 / 0.511
+         walk to a free site: TOWER (defence rule or ladder)   0.80 /  0.86 / 0.927
+         BUILD on the touched own tower (pump, HP<700)         0.71 /  1.02 / 0.699
+         BUILD TOWER on the touched free site                  0.56 /  0.46 / 1.208
+         walk to an own tower (flight)                         0.43 /  0.49 / 0.879
+         BUILD on the touched own tower (pump, HP>=700)        0.21 /  0.70 / 0.307
+      turns 50-99:
+         MOVE (kiting step / overlap move)                     1.26 /  8.44 / 0.149
+         BUILD on the touched own tower (pump, HP<700)         0.14 /  0.51 / 0.281
+         walk to an own tower (flight)                         0.13 /  0.27 / 0.472
+         BUILD on the touched own tower (pump, HP>=700)        0.12 /  1.15 / 0.103
+         walk to a free site: TOWER (defence rule or ladder)   0.10 /  0.11 / 0.871
+         BUILD TOWER on the touched free site                  0.03 /  0.03 / 1.286
+      turns 100-249:
+         MOVE (kiting step / overlap move)                     6.31 / 19.16 / 0.329
+         walk to a free site: TOWER (defence rule or ladder)   2.07 /  1.01 / 2.051
+         BUILD on the touched own tower (pump, HP<700)         0.86 /  1.58 / 0.545
+         BUILD TOWER on the touched free site                  0.77 /  0.41 / 1.891
+         walk to an own tower (flight)                         0.46 /  0.67 / 0.689
+         BUILD on the touched own tower (pump, HP>=700)        0.12 /  1.47 / 0.083
+
+## E. Contact episodes by what the queen was doing on the turn before the first contact turn
+   v16: 2524 episodes (9.35 a game), 2.60 HP an episode, 5.17 turns an episode; HP in episodes a game 24.34; episodes with any HP lost 26.5 %
+   v17: 2807 episodes (10.40 a game), 1.87 HP an episode, 4.51 turns an episode; HP in episodes a game 19.46; episodes with any HP lost 25.2 %
+   --- v17, grouped: episodes a game | HP an episode | turns an episode | HP a game (share) | share of episodes with HP lost
+      1 ladder walk (to a free site)                                  0.66 |  7.56 |  8.07 |  5.01 HP/game (3.87..6.26; 25.7 %) | 66.5 %
+      2 build / pump (<700) on the touched site                       2.91 |  2.31 |  5.28 |  6.71 HP/game (5.30..8.32; 34.5 %) | 29.9 %
+      3 mine upgrade or errand                                        0.30 |  1.14 |  3.80 |  0.34 HP/game (0.17..0.56;  1.8 %) | 30.9 %
+      4 hold (knight within 500; at / to an own tower)                6.52 |  1.10 |  3.83 |  7.18 HP/game (5.54..9.09; 36.9 %) | 18.6 %
+      5 idle (full tower pump / walk to it, no knight within 500)     0.01 | 30.00 | 16.00 |  0.22 HP/game (0.00..0.67;  1.1 %) | 50.0 %
+   --- v17, detailed activities (>= 0.05 episodes a game):
+      pump the touched low tower (<700)                               2.73 |  2.03 |  5.02 |  5.53 HP/game (28.4 %)
+      walk to a free site: TOWER                                      0.32 | 11.18 | 11.00 |  3.60 HP/game (18.5 %)
+      hold: walk to an own tower (knight within 500)                  1.86 |  1.69 |  4.35 |  3.14 HP/game (16.1 %)
+      hold: pump the touched full tower (knight within 500)           3.70 |  0.71 |  3.46 |  2.64 HP/game (13.6 %)
+      hold: move to the overlap spot (knight within 500)              0.95 |  1.46 |  4.21 |  1.39 HP/game ( 7.2 %)
+      build on the touched free site: TOWER                           0.12 |  3.85 |  7.67 |  0.47 HP/game ( 2.4 %)
+      walk to a free site: MINE (ladder: M<2 or income<3)             0.06 |  6.82 |  4.76 |  0.43 HP/game ( 2.2 %)
+      upgrade the touched mine                                        0.17 |  2.02 |  5.80 |  0.34 HP/game ( 1.7 %)
+      walk to a free site: TOWER [waypoint]                           0.09 |  3.00 |  4.33 |  0.27 HP/game ( 1.4 %)
+      walk to a free site: MINE (ladder: M<2 or income<3) [waypoint]  0.12 |  1.36 |  4.73 |  0.17 HP/game ( 0.9 %)
+      walk to a free site: MINE (errand / late)                       0.13 |  0.03 |  1.31 |  0.00 HP/game ( 0.0 %)
+   --- v16, grouped: episodes a game | HP an episode | turns an episode | HP a game (share) | share of episodes with HP lost
+      1 ladder walk (to a free site)                                  0.64 |  7.84 |  8.51 |  5.02 HP/game (3.76..6.37; 20.6 %) | 64.2 %
+      2 build / pump (<700) on the touched site                       2.64 |  3.50 |  6.08 |  9.22 HP/game (7.37..11.30; 37.9 %) | 33.4 %
+      3 mine upgrade or errand                                        0.24 |  3.05 |  5.52 |  0.74 HP/game (0.29..1.47;  3.1 %) | 33.3 %
+      4 hold (knight within 500; at / to an own tower)                5.82 |  1.60 |  4.38 |  9.34 HP/game (7.18..11.50; 38.4 %) | 18.8 %
+      5 idle (full tower pump / walk to it, no knight within 500)     0.00 |  3.00 |  6.00 |  0.01 HP/game (0.00..0.03;  0.0 %) | 100.0 %
+   --- v16, detailed activities (>= 0.05 episodes a game):
+      pump the touched low tower (<700)                               2.48 |  3.21 |  5.87 |  7.96 HP/game (32.7 %)
+      hold: pump the touched full tower (knight within 500)           3.79 |  1.27 |  4.08 |  4.83 HP/game (19.8 %)
+      walk to a free site: TOWER                                      0.31 | 11.01 | 10.45 |  3.47 HP/game (14.2 %)
+      hold: walk to an own tower (knight within 500)                  1.26 |  2.17 |  5.20 |  2.72 HP/game (11.2 %)
+      hold: move to the overlap spot (knight within 500)              0.77 |  2.22 |  4.50 |  1.71 HP/game ( 7.0 %)
+      upgrade the touched mine                                        0.15 |  4.73 |  7.68 |  0.72 HP/game ( 3.0 %)
+      build on the touched free site: TOWER                           0.11 |  5.63 |  9.33 |  0.63 HP/game ( 2.6 %)
+      walk to a free site: MINE (ladder: M<2 or income<3)             0.07 |  3.45 |  4.20 |  0.26 HP/game ( 1.0 %)
+      walk to a free site: BARRACKS [waypoint]                        0.07 |  1.67 |  4.78 |  0.11 HP/game ( 0.5 %)
+      walk to a free site: MINE (ladder: M<2 or income<3) [waypoint]  0.10 |  0.96 |  4.96 |  0.09 HP/game ( 0.4 %)
+      walk to a free site: MINE (errand / late)                       0.08 |  0.18 |  1.55 |  0.01 HP/game ( 0.1 %)
+
+## F. v17: the groups by phase of the episode's first turn (episodes a game | HP an episode | HP a game)
+   turns 0-24: 103 episodes, 3.15 HP a game
+      1 ladder walk (to a free site)                                  0.21 |  9.91 |  2.13
+      2 build / pump (<700) on the touched site                       0.17 |  6.13 |  1.02
+   turns 25-49: 433 episodes, 4.37 HP a game
+      1 ladder walk (to a free site)                                  0.13 | 12.00 |  1.56
+      2 build / pump (<700) on the touched site                       0.74 |  2.40 |  1.78
+      3 mine upgrade or errand                                        0.07 |  0.05 |  0.00
+      4 hold (knight within 500; at / to an own tower)                0.66 |  1.55 |  1.03
+   turns 50-99: 767 episodes, 1.68 HP a game
+      1 ladder walk (to a free site)                                  0.07 |  1.72 |  0.11
+      2 build / pump (<700) on the touched site                       0.84 |  0.63 |  0.53
+      3 mine upgrade or errand                                        0.08 |  0.71 |  0.06
+      4 hold (knight within 500; at / to an own tower)                1.86 |  0.53 |  0.98
+   turns 100-149: 610 episodes, 4.71 HP a game
+      1 ladder walk (to a free site)                                  0.13 |  5.64 |  0.75
+      2 build / pump (<700) on the touched site                       0.53 |  2.83 |  1.51
+      3 mine upgrade or errand                                        0.08 |  2.14 |  0.17
+      4 hold (knight within 500; at / to an own tower)                1.51 |  1.36 |  2.06
+      5 idle (full tower pump / walk to it, no knight within 500)     0.00 | 60.00 |  0.22
+   turns 150-199: 487 episodes, 4.27 HP a game
+      1 ladder walk (to a free site)                                  0.07 |  3.22 |  0.21
+      2 build / pump (<700) on the touched site                       0.40 |  4.17 |  1.65
+      3 mine upgrade or errand                                        0.04 |  2.00 |  0.07
+      4 hold (knight within 500; at / to an own tower)                1.30 |  1.79 |  2.33
+      5 idle (full tower pump / walk to it, no knight within 500)     0.00 |  0.00 |  0.00
+   turns 200-249: 407 episodes, 1.28 HP a game
+      1 ladder walk (to a free site)                                  0.05 |  4.71 |  0.24
+      2 build / pump (<700) on the touched site                       0.23 |  0.94 |  0.21
+      3 mine upgrade or errand                                        0.04 |  1.10 |  0.04
+      4 hold (knight within 500; at / to an own tower)                1.19 |  0.66 |  0.78
+
+## G. v17: episodes by the towers standing and the cover at the first contact turn (episodes a game | HP an episode | HP a game)
+      T=0       0.01 | 27.00 |  0.30
+      T=1       0.44 | 12.89 |  5.68
+      T=2       2.43 |  3.06 |  7.43
+      T=3       2.14 |  0.94 |  2.01
+      T>=4      5.37 |  0.75 |  4.04
+      cov=0     0.03 | 19.14 |  0.50
+      cov=1     0.76 | 10.35 |  7.86
+      cov=2     3.36 |  2.49 |  8.37
+      cov>=3    6.25 |  0.44 |  2.74
+   first episode of the game (the first wave's contact): by T and cover at t0
+      games with a contact 265; first contact turn median 26; HP in the first episode mean 6.69; T at first contact: {0: 2, 1: 103, 2: 144, 3: 6, 4: 6, 5: 3, 6: 1}; cover: {0: 2, 1: 103, 2: 145, 3: 9, 4: 6}
+      first episode with T=0   n   2: HP 17.00 +- 9.80, turns 9.5; activity: {'1 ladder walk ': 2}
+      first episode with T=1   n 103: HP 11.22 +- 1.78, turns 10.7; activity: {'1 ladder walk ': 81, '2 build / pump': 22}
+      first episode with T=2   n 144: HP 4.00 +- 1.15, turns 7.9; activity: {'2 build / pump': 126, '4 hold (knight': 15, '1 ladder walk ': 3}
+      first episode with T>=3  n  16: HP 0.38 +- 0.35, turns 3.4; activity: {'4 hold (knight': 7, '2 build / pump': 7, '3 mine upgrade': 1, '1 ladder walk ': 1}
+
+## H. v17: the costly episodes (HP >= 10): how many, share of all HP, what they are
+   152 episodes (0.56 a game, in 112 games) hold 66.9 % of all HP to knights; mean 23.1 HP, 18.0 turns
+   by phase of t0: {'0-24': 38, '100-149': 30, '150-199': 32, '200-249': 8, '25-49': 39, '50-99': 5}
+   by group: {'2 build / pump (<700) on the touched sit': 57, '1 ladder walk (to a free site)': 51, '4 hold (knight within 500; at / to an ow': 42, '3 mine upgrade or errand': 1, '5 idle (full tower pump / walk to it, no': 1}
+   by class: {'lost death': 55, 'lost race': 44, 'won race': 41, 'won kill': 12}
+   by T at t0: {0: 3, 1: 56, 2: 56, 3: 12, 4: 15, 5: 2, 6: 8} ; by cover at t0: {0: 6, 1: 72, 2: 58, 3: 12, 4: 4}
+   episodes with HP >=  5: v17 1.10 a game, 85.3 % of the HP; v16 1.26 a game, 89.3 %
+   episodes with HP >= 10: v17 0.56 a game, 66.9 % of the HP; v16 0.73 a game, 75.0 %
+   episodes with HP >= 20: v17 0.22 a game, 43.8 % of the HP; v16 0.32 a game, 52.1 %

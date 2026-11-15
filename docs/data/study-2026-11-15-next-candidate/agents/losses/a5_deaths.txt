@@ -1,0 +1,192 @@
+==============================================================================================================
+v17: 36 deaths
+A. State at turns 50 / 100 / 150 by class: ours | theirs: towers T, income, mines M, barracks B, knights alive, HP gap
+   won race   t 50 n 132: T 2.78|2.92 thpSum 1731|1380 income 4.41|4.29 M 2.15|2.17 B 1.00|1.05 knights 2.26|2.02 giants(enemy's on field) 0.00|0.00 gold  37| 53 gap +8.9
+   won race   t100 n 132: T 4.15|3.80 thpSum 2562|1977 income 3.47|4.02 M 1.96|2.25 B 1.43|1.32 knights 1.00|1.43 giants(enemy's on field) 0.03|0.00 gold  66| 66 gap +11.0
+   won race   t150 n 132: T 4.93|4.50 thpSum 2788|2314 income 3.53|4.30 M 1.79|2.33 B 1.73|1.51 knights 2.11|1.55 giants(enemy's on field) 0.05|0.00 gold  70| 74 gap +13.5
+   won race   t200 n 132: T 5.16|4.96 thpSum 2665|2566 income 3.04|4.07 M 1.69|2.32 B 1.78|1.66 knights 1.86|1.84 giants(enemy's on field) 0.10|0.00 gold  71| 70 gap +16.4
+   won kill   t 50 n  40: T 2.80|2.73 thpSum 1751|1116 income 4.75|4.85 M 2.12|2.33 B 1.00|0.90 knights 2.55|1.38 giants(enemy's on field) 0.03|0.00 gold  37| 83 gap +15.5
+   won kill   t100 n  28: T 3.93|3.18 thpSum 2420|1227 income 3.89|5.18 M 1.96|2.61 B 1.39|1.25 knights 1.89|2.14 giants(enemy's on field) 0.07|0.00 gold  54| 74 gap +23.1
+   won kill   t150 n  13: T 4.38|3.69 thpSum 2346|1552 income 3.85|5.15 M 1.85|2.46 B 1.77|1.69 knights 2.38|2.31 giants(enemy's on field) 0.23|0.00 gold  71| 73 gap +28.6
+   won kill   t200 n   7: T 4.00|4.86 thpSum 1942|1955 income 3.71|9.00 M 1.86|3.86 B 1.71|1.86 knights 1.71|3.00 giants(enemy's on field) 0.43|0.00 gold  57|112 gap +26.7
+   lost race  t 50 n  56: T 2.82|2.88 thpSum 1624|1468 income 4.30|4.41 M 2.11|2.23 B 1.00|1.04 knights 2.43|2.02 giants(enemy's on field) 0.00|0.00 gold  34| 41 gap -2.8
+   lost race  t100 n  56: T 3.93|3.84 thpSum 2388|2183 income 2.93|4.20 M 1.77|2.43 B 1.36|1.27 knights 1.14|1.07 giants(enemy's on field) 0.09|0.00 gold  61| 64 gap -3.8
+   lost race  t150 n  56: T 4.55|4.68 thpSum 2562|2602 income 3.36|4.70 M 1.84|2.59 B 1.66|1.41 knights 1.66|1.89 giants(enemy's on field) 0.14|0.00 gold  74| 66 gap -4.4
+   lost race  t200 n  56: T 4.93|5.14 thpSum 2476|2791 income 2.84|4.70 M 1.71|2.57 B 1.73|1.54 knights 1.57|1.91 giants(enemy's on field) 0.09|0.00 gold  75| 63 gap -8.2
+   lost death t 50 n  36: T 2.67|2.75 thpSum 1599|1320 income 4.03|5.72 M 2.06|3.03 B 1.00|1.08 knights 2.39|1.97 giants(enemy's on field) 0.08|0.00 gold  37| 52 gap +8.8
+   lost death t100 n  33: T 3.39|3.15 thpSum 2030|1485 income 3.21|8.70 M 1.79|4.52 B 1.36|1.82 knights 1.06|3.79 giants(enemy's on field) 0.64|0.00 gold  62| 68 gap +19.9
+   lost death t150 n  28: T 2.71|3.93 thpSum 1309|1848 income 1.82|9.79 M 1.11|4.79 B 1.32|2.07 knights 1.21|6.86 giants(enemy's on field) 0.57|0.00 gold  52| 87 gap +7.2
+   lost death t200 n  13: T 2.62|4.00 thpSum 1199|1972 income 1.62|10.15 M 1.00|4.77 B 1.38|2.31 knights 0.00|7.62 giants(enemy's on field) 0.77|0.00 gold  76| 76 gap -1.2
+B. Deaths: death turn quartiles [150, 185, 216]; ahead on HP at turn 99: 27 of 33 alive then; ahead at death-40: 23 of 36
+   enemy giants on the field at some turn: deaths 23 of 36 (64 %); lost races 10 of 56; won races 21 of 132; won kills 11 of 45
+   games with enemy giants 65: won 32 (49.2 %), expected 38.0 (-1.6 SD); died 23 (35.4 %) | without 205: won 71.2 %, expected 140.0 (+1.0 SD), died 13 (6.3 %)
+   first enemy giant turn (games with giants): median 95
+C. The 40 turns before the death (means over the deaths): by 10-turn slices counted back from the death turn
+   D-40..D-30: T 2.74 (sum HP 1393, below 700: 2.13) cover 1.99 | k250 2.12 k500 3.83 enemy knights alive 6.38 giants 0.62 | kd/turn 0.58 | MOVE 50 % | our knights 1.78 income 2.42 | their income 10.47 T 3.51 B 1.96
+   D-30..D-20: T 2.53 (sum HP 1202, below 700: 2.01) cover 1.78 | k250 2.36 k500 4.10 enemy knights alive 6.65 giants 0.62 | kd/turn 0.72 | MOVE 54 % | our knights 1.03 income 2.21 | their income 11.07 T 3.75 B 2.00
+   D-20..D-10: T 2.39 (sum HP 1048, below 700: 1.94) cover 1.62 | k250 2.99 k500 4.57 enemy knights alive 7.57 giants 0.69 | kd/turn 0.96 | MOVE 55 % | our knights 1.32 income 2.08 | their income 10.99 T 3.87 B 2.04
+   D-10..D- 0: T 2.24 (sum HP  950, below 700: 1.77) cover 1.43 | k250 4.46 k500 6.52 enemy knights alive 9.71 giants 0.69 | kd/turn 1.65 | MOVE 54 % | our knights 0.91 income 1.91 | their income 10.59 T 4.02 B 2.13
+D. Own towers lost (events) per game by cause, turns 100+: won race {'melt': 0.55, 'giant': 0.45}; lost race {'giant': 0.73, 'melt': 0.55}; lost death {'giant': 3.36, 'melt': 0.44}
+   own towers standing: max over the game and at the death turn (deaths): max 4.00, at death 2.22; T at death distribution {0: 1, 1: 12, 2: 13, 3: 3, 4: 4, 5: 1, 6: 2}
+   deaths: cover on the death turn {0: 2, 1: 22, 2: 8, 3: 2, 4: 2}; k250 on the death turn: mean 5.5, distribution {1: 2, 2: 1, 3: 10, 4: 4, 5: 5, 6: 1, 7: 5, 8: 2, 9: 1, 10: 1, 11: 2, 12: 2}
+   deaths: HP to knights in the last 40 turns by cover: cov0 4.3, cov1 22.5, cov2 10.7, cov3+ 1.6
+   deaths: HP to knights in the last 40 turns by command: MOVE 20.3, walk to a free site (defence walk) 10.1, build on the touched free site 3.7, pump 3.6, walk to an own tower 1.3
+E. The death hazard by the opponent's state at turn 100 (games running at turn 100): n, died %, won %, expected won
+   their income >= 8            n  44: died 17 (38.6 %), lost races  9, won  18 (40.9 %), expected  26.0 (-2.6 SD); opp rating mean 21.48
+   their income 5-7             n  69: died 12 (17.4 %), lost races 12, won  45 (65.2 %), expected  43.8 (+0.3 SD); opp rating mean 20.91
+   their income <= 4            n 136: died  4 ( 2.9 %), lost races 35, won  97 (71.3 %), expected  93.4 (+0.7 SD); opp rating mean 19.81
+   their barracks >= 2          n  84: died 26 (31.0 %), lost races 14, won  44 (52.4 %), expected  51.8 (-1.9 SD); opp rating mean 21.10
+   their barracks <= 1          n 165: died  7 ( 4.2 %), lost races 42, won 116 (70.3 %), expected 111.4 (+0.8 SD); opp rating mean 20.06
+   their income - ours >= 4     n  64: died 24 (37.5 %), lost races 15, won  25 (39.1 %), expected  37.7 (-3.5 SD); opp rating mean 21.52
+   their income - ours 1..3     n  80: died  8 (10.0 %), lost races 16, won  56 (70.0 %), expected  53.5 (+0.6 SD); opp rating mean 20.30
+   their income - ours <= 0     n 105: died  1 ( 1.0 %), lost races 25, won  79 (75.2 %), expected  72.0 (+1.6 SD); opp rating mean 19.82
+   our T at 100 <= 2            n  21: died  7 (33.3 %), lost races  6, won   8 (38.1 %), expected  13.2 (-2.5 SD); opp rating mean 20.75
+   our T at 100 == 3            n  52: died 12 (23.1 %), lost races 10, won  30 (57.7 %), expected  33.8 (-1.2 SD); opp rating mean 20.49
+   our T at 100 == 4            n 112: died 10 ( 8.9 %), lost races 25, won  77 (68.8 %), expected  74.6 (+0.5 SD); opp rating mean 20.31
+   our T at 100 >= 5            n  64: died  4 ( 6.2 %), lost races 15, won  45 (70.3 %), expected  41.5 (+1.0 SD); opp rating mean 20.42
+   enemy giants ever            n  61: died 23 (37.7 %), lost races 10, won  28 (45.9 %), expected  35.9 (-2.2 SD); opp rating mean 21.42
+   no enemy giants              n 188: died 10 ( 5.3 %), lost races 46, won 132 (70.2 %), expected 127.3 (+0.8 SD); opp rating mean 20.08
+   our income at 100 <= 1       n  22: died  4 (18.2 %), lost races  8, won  10 (45.5 %), expected  14.4 (-2.1 SD); opp rating mean 20.68
+   our income at 100 2-4        n 177: died 24 (13.6 %), lost races 43, won 110 (62.1 %), expected 115.4 (-0.9 SD); opp rating mean 20.40
+   our income at 100 >= 5       n  50: died  5 (10.0 %), lost races  5, won  40 (80.0 %), expected  33.4 (+2.1 SD); opp rating mean 20.35
+F. Every death: gid, opponent (rating), seat, start HP, death turn, gap at t99, T at t100 / D-40 / D, cover at D, giants ever (first turn), incomes at t100 ours|theirs, kd by phase
+   921626264 ChuOkupai        25.36 s0 hp 65 D201 gap99 +28 T 4/2/2 cov 1 k250  3 giants y(98) inc 4|9 kd 0 4 0 2 54 5 | their kd 0 30 2 0 0 0
+   921624799 sayelr           25.22 s1 hp 75 D198 gap99 -6 T 4/4/4 cov 4 k250  6 giants n inc 3|12 kd 3 16 0 2 54 0 | their kd 0 0 13 9 0 0
+   921618786 ChuOkupai        25.19 s1 hp 50 D128 gap99 -21 T 2/2/2 cov 1 k250  3 giants n inc 5|10 kd 7 20 7 16 0 0 | their kd 2 7 4 2 0 0
+   921623043 sayelr           25.17 s1 hp 25 D 97 gap99 - T -/3/3 cov 1 k250  4 giants n inc -|- kd 0 15 10 0 0 0 | their kd 2 7 10 0 0 0
+   921624499 sayelr           25.14 s1 hp 35 D109 gap99 -12 T 2/3/2 cov 2 k250  2 giants n inc 4|13 kd 0 18 11 6 0 0 | their kd 0 4 13 0 0 0
+   921618947 YALOKGAR         23.77 s1 hp 30 D193 gap99 -2 T 4/4/2 cov 1 k250  3 giants y(117) inc 2|7 kd 1 10 0 0 19 0 | their kd 0 6 3 0 0 0
+   921624866 PACO_SponQy      23.75 s0 hp 55 D239 gap99 +28 T 4/3/2 cov 1 k250  3 giants y(89) inc 7|9 kd 0 1 0 2 7 45 | their kd 2 19 8 7 14 0
+   921624222 PACO_SponQy      23.65 s1 hp 55 D185 gap99 +15 T 3/2/3 cov 0 k250  7 giants y(97) inc 5|7 kd 0 22 1 8 24 0 | their kd 0 23 15 2 0 0
+   921618900 PACO_SponQy      23.56 s0 hp 45 D223 gap99 +26 T 6/2/1 cov 1 k250  5 giants y(90) inc 4|10 kd 0 1 0 0 14 30 | their kd 1 19 7 11 0 0
+   921617910 yoyo_305         23.47 s1 hp 70 D201 gap99 +21 T 3/4/2 cov 1 k250 11 giants y(63) inc 2|6 kd 0 3 1 4 53 9 | their kd 2 23 0 0 14 0
+   921617801 PACO_SponQy      23.46 s1 hp 45 D140 gap99 +12 T 4/4/2 cov 2 k250  7 giants y(86) inc 4|13 kd 0 21 2 22 0 0 | their kd 0 29 6 3 0 0
+   921617243 PACO_SponQy      23.37 s1 hp 75 D193 gap99 +41 T 3/2/1 cov 1 k250  5 giants y(84) inc 3|7 kd 0 7 0 43 25 0 | their kd 0 34 14 0 0 0
+   921612454 40R15T3          23.14 s0 hp 50 D246 gap99 +19 T 3/3/2 cov 1 k250  3 giants n inc 3|7 kd 0 9 0 4 0 37 | their kd 17 11 0 0 0 6
+   921621833 Temba            22.38 s0 hp 85 D164 gap99 +13 T 3/2/1 cov 1 k250 12 giants y(55) inc 1|18 kd 2 2 1 17 43 0 | their kd 0 5 13 17 0 0
+   921623615 Temba            22.33 s0 hp 70 D211 gap99 +56 T 3/2/0 cov 0 k250  7 giants y(58) inc 2|7 kd 0 0 1 13 22 33 | their kd 0 17 40 0 0 0
+   921615778 Temba            22.33 s1 hp 85 D150 gap99 +27 T 3/2/1 cov 1 k250 13 giants y(44) inc 3|13 kd 0 0 1 79 5 0 | their kd 0 9 18 21 0 0
+   921618548 Temba            22.29 s1 hp 60 D168 gap99 +42 T 2/1/2 cov 1 k250  3 giants y(49) inc 3|15 kd 0 0 0 31 29 0 | their kd 3 4 35 4 7 0
+   921617502 IFleeXyZz        22.24 s1 hp 60 D144 gap99 +20 T 4/3/1 cov 1 k250  7 giants y(86) inc 5|9 kd 0 7 1 52 0 0 | their kd 3 17 8 9 0 0
+   921612555 Temba            22.22 s1 hp 75 D152 gap99 +34 T 3/2/1 cov 1 k250  5 giants y(48) inc 4|13 kd 0 0 0 67 8 0 | their kd 0 1 28 38 0 0
+   921617390 Temba            22.18 s1 hp 65 D146 gap99 +40 T 2/1/1 cov 1 k250  8 giants y(53) inc 1|12 kd 8 3 2 52 0 0 | their kd 0 11 42 3 0 0
+   921617293 IFleeXyZz        22.13 s0 hp100 D229 gap99 +31 T 3/2/1 cov 1 k250  3 giants y(89) inc 4|7 kd 0 7 1 23 20 49 | their kd 3 24 12 10 1 3
+   921616750 IFleeXyZz        22.02 s1 hp 95 D185 gap99 +32 T 4/2/2 cov 2 k250  3 giants y(85) inc 3|8 kd 0 1 1 46 47 0 | their kd 9 11 14 8 1 0
+   921611695 IFleeXyZz        21.80 s0 hp 95 D150 gap99 +58 T 3/3/3 cov 2 k250 10 giants y(89) inc 4|10 kd 0 19 10 63 3 0 | their kd 10 57 18 0 0 0
+   921609764 IFleeXyZz        21.70 s1 hp 50 D193 gap99 +34 T 3/1/2 cov 1 k250  3 giants y(90) inc 5|6 kd 0 8 1 3 38 0 | their kd 3 32 8 0 0 0
+   921622172 Taohbi           21.69 s0 hp 85 D200 gap99 +12 T 5/4/4 cov 2 k250  1 giants y(110) inc 1|9 kd 0 5 4 24 51 1 | their kd 1 17 3 9 0 0
+   921611393 Taohbi           21.59 s0 hp 30 D177 gap99 +1 T 4/6/6 cov 3 k250  5 giants n inc 4|5 kd 0 5 5 6 14 0 | their kd 0 0 11 5 0 0
+   921609247 Goujon           21.44 s0 hp 65 D239 gap99 -8 T 4/4/5 cov 1 k250  8 giants n inc 0|4 kd 0 31 0 7 14 13 | their kd 0 23 0 0 0 2
+   921622411 PACO_Adel-Le-bog 21.40 s1 hp 70 D229 gap99 +15 T 5/3/1 cov 1 k250  9 giants y(114) inc 3|4 kd 0 27 0 0 2 41 | their kd 4 29 9 7 0 1
+   921622314 PACO_Adel-Le-bog 21.29 s0 hp 75 D150 gap99 +37 T 2/1/1 cov 1 k250  7 giants y(84) inc 3|10 kd 0 1 5 65 4 0 | their kd 7 30 6 9 0 0
+   921615234 invi2k           21.05 s0 hp 25 D179 gap99 +1 T 6/6/6 cov 4 k250  1 giants n inc 3|3 kd 3 8 7 5 2 0 | their kd 7 0 12 3 0 0
+   921609088 MooMooN          21.01 s0 hp100 D230 gap99 +28 T 3/2/2 cov 2 k250 11 giants n inc 2|7 kd 0 9 0 0 42 49 | their kd 3 33 1 6 1 0
+   921609829 Wildum           20.84 s1 hp 25 D 83 gap99 - T -/4/4 cov 2 k250  4 giants n inc -|- kd 13 9 3 0 0 0 | their kd 3 2 0 0 0 0
+   921610109 MrKIP            20.69 s1 hp 40 D151 gap99 -5 T 2/2/1 cov 1 k250  4 giants n inc 4|7 kd 0 17 9 9 5 0 | their kd 3 15 3 5 0 0
+   921607225 Guan-Ying        18.29 s0 hp 50 D 68 gap99 - T -/1/2 cov 2 k250  3 giants n inc -|- kd 0 21 29 0 0 0 | their kd 0 21 3 0 0 0
+   921605833 Franklin-Griffin 18.02 s0 hp 40 D216 gap99 +16 T 2/4/4 cov 3 k250  5 giants n inc 2|6 kd 0 15 0 16 7 2 | their kd 0 30 1 0 0 1
+   921605926 realize          13.33 s1 hp 60 D247 gap99 +23 T 4/3/1 cov 1 k250  4 giants y(163) inc 3|4 kd 0 0 0 6 0 54 | their kd 0 7 16 8 8 11
+==============================================================================================================
+v16: 52 deaths
+A. State at turns 50 / 100 / 150 by class: ours | theirs: towers T, income, mines M, barracks B, knights alive, HP gap
+   won race   t 50 n 109: T 2.67|2.84 thpSum 1644|1381 income 4.41|4.55 M 2.15|2.26 B 1.00|1.01 knights 2.06|2.12 giants(enemy's on field) 0.00|0.00 gold  35| 49 gap +8.9
+   won race   t100 n 109: T 3.85|3.72 thpSum 2381|1861 income 3.26|4.46 M 1.82|2.42 B 1.35|1.25 knights 1.30|2.14 giants(enemy's on field) 0.01|0.00 gold  55| 57 gap +11.6
+   won race   t150 n 109: T 4.52|4.50 thpSum 2595|2199 income 3.47|4.14 M 1.70|2.30 B 1.61|1.50 knights 1.81|1.92 giants(enemy's on field) 0.03|0.00 gold  58| 65 gap +13.5
+   won race   t200 n 109: T 5.07|4.96 thpSum 2689|2406 income 3.10|4.03 M 1.61|2.31 B 1.81|1.59 knights 1.56|1.50 giants(enemy's on field) 0.06|0.00 gold  78| 69 gap +16.5
+   won kill   t 50 n  39: T 2.87|2.97 thpSum 1704|1280 income 4.44|4.26 M 2.21|2.15 B 1.00|1.08 knights 2.41|1.62 giants(enemy's on field) 0.00|0.00 gold  40| 66 gap +12.8
+   won kill   t100 n  28: T 4.29|4.04 thpSum 2543|1874 income 3.32|4.89 M 1.96|2.57 B 1.46|1.46 knights 0.79|1.39 giants(enemy's on field) 0.07|0.00 gold  78| 82 gap +17.5
+   won kill   t150 n  19: T 4.95|4.53 thpSum 2736|1855 income 3.84|4.84 M 1.89|2.58 B 1.74|1.95 knights 1.68|2.16 giants(enemy's on field) 0.21|0.00 gold  79| 59 gap +19.1
+   won kill   t200 n   9: T 5.00|4.89 thpSum 2492|1588 income 3.44|2.67 M 1.89|1.89 B 2.00|2.56 knights 3.56|0.89 giants(enemy's on field) 0.22|0.00 gold  76| 92 gap +25.1
+   lost race  t 50 n  57: T 2.72|3.00 thpSum 1616|1586 income 4.32|3.46 M 2.19|1.89 B 1.00|0.96 knights 2.54|1.58 giants(enemy's on field) 0.00|0.00 gold  36| 36 gap -4.2
+   lost race  t100 n  57: T 4.07|3.75 thpSum 2536|2126 income 3.47|3.98 M 2.07|2.28 B 1.47|1.26 knights 1.30|1.30 giants(enemy's on field) 0.04|0.00 gold  64| 56 gap -5.5
+   lost race  t150 n  57: T 4.96|4.32 thpSum 2807|2393 income 3.32|4.91 M 1.81|2.56 B 1.72|1.49 knights 2.16|2.28 giants(enemy's on field) 0.00|0.00 gold  69| 63 gap -8.1
+   lost race  t200 n  57: T 5.25|4.93 thpSum 2567|2689 income 2.98|4.40 M 1.74|2.44 B 1.82|1.58 knights 1.40|2.30 giants(enemy's on field) 0.11|0.00 gold  78| 71 gap -11.2
+   lost death t 50 n  49: T 2.63|2.94 thpSum 1559|1339 income 4.35|5.82 M 2.08|2.82 B 1.00|1.08 knights 2.47|2.08 giants(enemy's on field) 0.04|0.00 gold  44| 77 gap +11.1
+   lost death t100 n  45: T 3.29|3.51 thpSum 1971|1633 income 2.67|8.02 M 1.56|3.93 B 1.20|1.67 knights 1.13|3.53 giants(enemy's on field) 0.47|0.00 gold  54| 79 gap +18.0
+   lost death t150 n  35: T 2.74|3.74 thpSum 1407|1675 income 1.74|9.51 M 0.97|4.14 B 1.29|1.91 knights 0.86|5.49 giants(enemy's on field) 0.49|0.00 gold  65| 58 gap +8.7
+   lost death t200 n  14: T 3.07|4.14 thpSum 1519|2017 income 0.86|9.86 M 0.64|4.50 B 1.21|2.07 knights 0.00|5.14 giants(enemy's on field) 0.36|0.00 gold  70| 63 gap -7.2
+B. Deaths: death turn quartiles [143, 167, 220]; ahead on HP at turn 99: 34 of 45 alive then; ahead at death-40: 37 of 52
+   enemy giants on the field at some turn: deaths 25 of 52 (48 %); lost races 10 of 57; won races 8 of 109; won kills 12 of 48
+   games with enemy giants 56: won 21 (37.5 %), expected 30.7 (-2.7 SD); died 25 (44.6 %) | without 214: won 65.4 %, expected 130.3 (+1.4 SD), died 27 (12.6 %)
+   first enemy giant turn (games with giants): median 104
+C. The 40 turns before the death (means over the deaths): by 10-turn slices counted back from the death turn
+   D-40..D-30: T 2.81 (sum HP 1546, below 700: 1.95) cover 2.02 | k250 1.31 k500 2.55 enemy knights alive 4.37 giants 0.46 | kd/turn 0.34 | MOVE 49 % | our knights 0.96 income 2.15 | their income 9.27 T 3.64 B 1.74
+   D-30..D-20: T 2.73 (sum HP 1470, below 700: 1.92) cover 1.89 | k250 1.81 k500 3.18 enemy knights alive 5.21 giants 0.54 | kd/turn 0.54 | MOVE 48 % | our knights 1.10 income 2.14 | their income 10.19 T 3.74 B 1.86
+   D-20..D-10: T 2.70 (sum HP 1394, below 700: 1.98) cover 1.74 | k250 3.10 k500 4.88 enemy knights alive 7.03 giants 0.56 | kd/turn 1.22 | MOVE 48 % | our knights 1.58 income 2.20 | their income 10.39 T 3.96 B 1.93
+   D-10..D- 0: T 2.72 (sum HP 1297, below 700: 2.14) cover 1.72 | k250 5.09 k500 7.06 enemy knights alive 8.87 giants 0.54 | kd/turn 1.99 | MOVE 54 % | our knights 1.33 income 1.87 | their income 10.10 T 4.17 B 1.94
+D. Own towers lost (events) per game by cause, turns 100+: won race {'melt': 0.39, 'giant': 0.22}; lost race {'giant': 0.58, 'melt': 0.53}; lost death {'giant': 3.13, 'melt': 0.23}
+   own towers standing: max over the game and at the death turn (deaths): max 3.90, at death 2.63; T at death distribution {0: 4, 1: 7, 2: 15, 3: 12, 4: 7, 5: 6, 6: 1}
+   deaths: cover on the death turn {0: 6, 1: 16, 2: 18, 3: 10, 4: 2}; k250 on the death turn: mean 5.8, distribution {0: 1, 2: 7, 3: 4, 4: 12, 5: 3, 6: 7, 7: 4, 8: 8, 10: 1, 11: 1, 12: 4}
+   deaths: HP to knights in the last 40 turns by cover: cov0 2.9, cov1 15.6, cov2 17.9, cov3+ 4.6
+   deaths: HP to knights in the last 40 turns by command: MOVE 17.5, walk to a free site (defence walk) 6.8, build on the touched free site 4.6, pump 8.2, walk to an own tower 3.8
+E. The death hazard by the opponent's state at turn 100 (games running at turn 100): n, died %, won %, expected won
+   their income >= 8            n  54: died 24 (44.4 %), lost races  7, won  23 (42.6 %), expected  31.0 (-2.3 SD); opp rating mean 20.83
+   their income 5-7             n  69: died 13 (18.8 %), lost races 13, won  43 (62.3 %), expected  42.3 (+0.2 SD); opp rating mean 20.17
+   their income <= 4            n 117: died  8 ( 6.8 %), lost races 37, won  72 (61.5 %), expected  68.6 (+0.7 SD); opp rating mean 20.63
+   their barracks >= 2          n  81: died 29 (35.8 %), lost races 15, won  37 (45.7 %), expected  45.9 (-2.1 SD); opp rating mean 20.93
+   their barracks <= 1          n 159: died 16 (10.1 %), lost races 42, won 101 (63.5 %), expected  96.0 (+0.8 SD); opp rating mean 20.34
+   their income - ours >= 4     n  71: died 31 (43.7 %), lost races 11, won  29 (40.8 %), expected  42.3 (-3.4 SD); opp rating mean 20.46
+   their income - ours 1..3     n  69: died  9 (13.0 %), lost races 14, won  46 (66.7 %), expected  40.5 (+1.4 SD); opp rating mean 20.64
+   their income - ours <= 0     n 100: died  5 ( 5.0 %), lost races 32, won  63 (63.0 %), expected  59.2 (+0.8 SD); opp rating mean 20.53
+   our T at 100 <= 2            n  28: died 11 (39.3 %), lost races  3, won  14 (50.0 %), expected  16.4 (-0.9 SD); opp rating mean 20.62
+   our T at 100 == 3            n  48: died 15 (31.2 %), lost races  8, won  25 (52.1 %), expected  29.0 (-1.2 SD); opp rating mean 20.32
+   our T at 100 == 4            n 112: died 14 (12.5 %), lost races 33, won  65 (58.0 %), expected  65.2 (-0.0 SD); opp rating mean 20.71
+   our T at 100 >= 5            n  52: died  5 ( 9.6 %), lost races 13, won  34 (65.4 %), expected  31.4 (+0.8 SD); opp rating mean 20.35
+   enemy giants ever            n  55: died 25 (45.5 %), lost races 10, won  20 (36.4 %), expected  30.2 (-2.9 SD); opp rating mean 21.12
+   no enemy giants              n 185: died 20 (10.8 %), lost races 47, won 118 (63.8 %), expected 111.7 (+1.0 SD); opp rating mean 20.37
+   our income at 100 <= 1       n  30: died 11 (36.7 %), lost races  5, won  14 (46.7 %), expected  18.2 (-1.7 SD); opp rating mean 20.20
+   our income at 100 2-4        n 164: died 29 (17.7 %), lost races 38, won  97 (59.1 %), expected  96.1 (+0.2 SD); opp rating mean 20.66
+   our income at 100 >= 5       n  46: died  5 (10.9 %), lost races 14, won  27 (58.7 %), expected  27.6 (-0.2 SD); opp rating mean 20.35
+F. Every death: gid, opponent (rating), seat, start HP, death turn, gap at t99, T at t100 / D-40 / D, cover at D, giants ever (first turn), incomes at t100 ours|theirs, kd by phase
+   921468093 YALOKGAR         23.70 s0 hp 35 D167 gap99 +0 T 3/3/2 cov 2 k250  4 giants y(123) inc 1|8 kd 0 6 0 6 23 0 | their kd 0 6 0 1 0 0
+   921467821 yoyo_305         23.38 s0 hp 85 D198 gap99 +56 T 4/2/0 cov 0 k250  4 giants y(80) inc 2|9 kd 0 8 1 21 51 0 | their kd 16 47 2 0 4 0
+   921468496 yoyo_305         23.38 s0 hp 95 D234 gap99 +48 T 5/2/1 cov 1 k250  4 giants y(76) inc 6|5 kd 0 0 0 13 57 25 | their kd 0 46 2 1 0 6
+   921469896 PACO_SponQy      23.27 s0 hp 85 D243 gap99 +42 T 4/2/0 cov 0 k250  4 giants y(88) inc 2|7 kd 0 21 2 1 23 38 | their kd 3 61 1 16 0 0
+   921467479 yoyo_305         23.20 s0 hp 85 D237 gap99 +34 T 3/2/2 cov 2 k250  6 giants y(61) inc 2|14 kd 0 6 0 8 4 67 | their kd 3 37 0 10 0 3
+   921470168 TetraktysPhi     23.03 s1 hp 30 D146 gap99 +3 T 4/4/5 cov 3 k250  4 giants n inc 1|4 kd 0 17 0 13 0 0 | their kd 6 14 0 0 0 0
+   921466685 TetraktysPhi     22.95 s0 hp 90 D226 gap99 -4 T 3/3/3 cov 3 k250  7 giants n inc 1|6 kd 0 9 4 10 53 14 | their kd 0 7 2 0 0 0
+   921364507 yoyo_305         22.84 s1 hp 80 D174 gap99 +31 T 3/2/1 cov 1 k250  2 giants y(65) inc 4|10 kd 0 1 0 30 46 0 | their kd 6 26 0 22 0 0
+   921468738 Cadmiom          22.84 s1 hp 85 D227 gap99 -6 T 2/2/2 cov 2 k250  6 giants n inc 2|4 kd 0 14 2 11 34 24 | their kd 0 8 2 1 4 0
+   921469142 Cadmiom          22.84 s0 hp 45 D 47 gap99 - T -/0/2 cov 2 k250  2 giants n inc -|- kd 0 45 0 0 0 0 | their kd 14 26 0 0 0 0
+   921470654 Cadmiom          22.84 s1 hp 40 D161 gap99 +13 T 2/2/4 cov 2 k250  8 giants n inc 4|9 kd 0 4 2 12 22 0 | their kd 5 10 4 12 0 0
+   921456721 Cadmiom          22.76 s0 hp 40 D 72 gap99 - T -/2/2 cov 2 k250  3 giants n inc -|- kd 0 36 4 0 0 0 | their kd 0 16 1 0 0 0
+   921362375 yoyo_305         22.75 s0 hp 90 D127 gap99 +3 T 2/3/2 cov 2 k250  8 giants y(66) inc 3|11 kd 0 12 1 77 0 0 | their kd 6 10 0 14 0 0
+   921364110 Cadmiom          22.71 s1 hp 35 D 47 gap99 - T -/0/2 cov 2 k250  2 giants n inc -|- kd 0 35 0 0 0 0 | their kd 3 13 0 0 0 0
+   921476403 Temba            22.31 s0 hp 55 D148 gap99 +31 T 2/2/2 cov 1 k250  6 giants y(52) inc 3|19 kd 3 2 1 49 0 0 | their kd 4 4 29 15 0 0
+   921474751 Temba            22.21 s1 hp 60 D117 gap99 +37 T 3/4/2 cov 1 k250 10 giants y(45) inc 2|6 kd 0 0 2 55 0 0 | their kd 0 13 26 3 0 0
+   921366406 Temba            22.17 s0 hp 85 D139 gap99 +54 T 3/3/0 cov 0 k250 15 giants y(61) inc 3|12 kd 0 0 0 85 0 0 | their kd 0 8 29 15 0 0
+   921363612 Temba            22.08 s1 hp 45 D148 gap99 +3 T 3/3/2 cov 2 k250 12 giants y(53) inc 3|19 kd 0 2 0 43 0 0 | their kd 0 0 5 36 0 0
+   921362539 Temba            22.07 s1 hp 60 D165 gap99 +41 T 4/3/1 cov 1 k250  8 giants y(49) inc 4|10 kd 6 0 0 1 53 0 | their kd 0 17 29 0 0 0
+   921470726 Petras           22.04 s1 hp 35 D154 gap99 -12 T 4/4/5 cov 1 k250  4 giants n inc 3|4 kd 0 19 6 0 10 0 | their kd 2 11 0 0 0 0
+   921463431 _proton          21.99 s1 hp 25 D 82 gap99 - T -/2/3 cov 3 k250  6 giants n inc -|- kd 11 2 12 0 0 0 | their kd 0 0 0 0 0 0
+   921361531 Temba            21.97 s0 hp100 D143 gap99 +50 T 3/2/1 cov 1 k250 13 giants y(64) inc 1|12 kd 0 0 12 88 0 0 | their kd 0 1 61 0 0 0
+   921363354 Taohbi           21.88 s1 hp 50 D160 gap99 -13 T 5/5/5 cov 3 k250  2 giants n inc 3|9 kd 0 19 7 2 22 0 | their kd 2 11 0 4 0 0
+   921480027 Konstanta        21.80 s0 hp 55 D226 gap99 +2 T 5/5/5 cov 1 k250  6 giants n inc 4|4 kd 0 13 0 0 18 24 | their kd 0 9 6 0 11 5
+   921365094 Taohbi           21.80 s0 hp 55 D200 gap99 +51 T 4/5/5 cov 3 k250  2 giants n inc 4|6 kd 0 2 0 40 2 1 | their kd 14 34 5 0 0 0
+   921480385 accorp           21.76 s1 hp 55 D225 gap99 +23 T 3/3/4 cov 1 k250  5 giants n inc 1|8 kd 0 3 0 0 4 48 | their kd 4 10 12 0 0 11
+   921477248 Taohbi           21.64 s1 hp 35 D118 gap99 -1 T 4/3/4 cov 4 k250  4 giants n inc 4|7 kd 0 13 11 11 0 0 | their kd 1 15 7 0 0 0
+   921360769 Konstanta        21.62 s0 hp 80 D220 gap99 -47 T 2/3/3 cov 2 k250  5 giants n inc 5|3 kd 0 40 9 0 6 25 | their kd 0 0 2 0 0 0
+   921481676 IFleeXyZz        21.61 s0 hp 60 D152 gap99 +22 T 4/5/4 cov 2 k250  8 giants y(124) inc 4|4 kd 0 8 6 32 14 0 | their kd 3 31 2 13 0 0
+   921366855 Goujon           21.58 s1 hp 30 D 37 gap99 - T -/0/2 cov 1 k250  2 giants n inc -|- kd 3 27 0 0 0 0 | their kd 0 19 0 0 0 0
+   921468641 accorp           21.54 s0 hp100 D174 gap99 +19 T 4/3/3 cov 3 k250  6 giants n inc 2|9 kd 0 7 7 32 54 0 | their kd 13 9 11 5 0 0
+   921480768 IFleeXyZz        21.50 s0 hp100 D227 gap99 +30 T 4/3/3 cov 1 k250  5 giants y(83) inc 2|10 kd 0 3 0 12 77 8 | their kd 2 23 8 3 0 0
+   921367348 accorp           21.42 s1 hp 85 D161 gap99 +30 T 2/3/3 cov 3 k250  8 giants n inc 0|5 kd 0 13 4 40 28 0 | their kd 0 30 17 0 0 0
+   921475105 IFleeXyZz        21.36 s1 hp 40 D226 gap99 -3 T 5/4/2 cov 2 k250  8 giants y(121) inc 3|4 kd 2 12 0 0 1 25 | their kd 0 11 0 17 0 10
+   921464570 IFleeXyZz        21.31 s1 hp 55 D126 gap99 +14 T 2/3/1 cov 0 k250  4 giants y(86) inc 3|9 kd 1 20 6 28 0 0 | their kd 7 11 23 6 0 0
+   921366241 IFleeXyZz        21.25 s1 hp 90 D170 gap99 +7 T 4/2/3 cov 1 k250  3 giants y(91) inc 3|10 kd 0 4 7 31 48 0 | their kd 5 6 7 1 0 0
+   921479273 PACO_Adel-Le-bog 21.18 s1 hp 45 D174 gap99 +13 T 4/2/1 cov 0 k250  2 giants y(82) inc 5|8 kd 0 1 2 19 23 0 | their kd 0 10 6 8 6 0
+   921361132 IFleeXyZz        21.15 s0 hp 80 D173 gap99 +34 T 4/2/0 cov 0 k250  7 giants y(94) inc 5|9 kd 0 2 0 16 62 0 | their kd 6 15 15 0 0 0
+   921460585 PACO_Adel-Le-bog 21.07 s0 hp 75 D165 gap99 +34 T 5/4/2 cov 2 k250  4 giants y(84) inc 3|11 kd 0 12 1 17 45 0 | their kd 11 30 6 0 0 0
+   921476781 Dje54            21.06 s1 hp 25 D 80 gap99 - T -/3/6 cov 2 k250  7 giants n inc -|- kd 0 0 25 0 0 0 | their kd 0 3 0 0 0 0
+   921477622 CrystalRushLearn 20.89 s1 hp 55 D139 gap99 +19 T 3/3/5 cov 4 k250 11 giants n inc 3|14 kd 0 0 7 48 0 0 | their kd 4 20 2 2 0 0
+   921476626 Wildum           20.69 s1 hp 95 D191 gap99 +4 T 2/2/2 cov 2 k250  8 giants n inc 4|6 kd 0 6 3 3 83 0 | their kd 0 9 4 3 0 0
+   921473903 yoannk           20.57 s0 hp 65 D169 gap99 +42 T 3/4/3 cov 1 k250  7 giants y(124) inc 3|6 kd 0 6 3 11 45 0 | their kd 0 41 10 0 0 0
+   921353522 Johny10          20.33 s0 hp 70 D160 gap99 +10 T 3/3/1 cov 1 k250  6 giants y(127) inc 1|9 kd 0 15 12 17 26 0 | their kd 4 30 3 0 1 0
+   921459723 ArmandP          20.09 s0 hp 35 D196 gap99 -6 T 2/2/2 cov 2 k250  4 giants y(178) inc 0|6 kd 0 24 2 3 6 0 | their kd 0 15 5 0 0 0
+   921458323 I_love_CoC       19.09 s0 hp 70 D242 gap99 +19 T 4/3/3 cov 3 k250  4 giants n inc 3|8 kd 1 15 6 3 9 36 | their kd 0 33 8 6 1 0
+   921357395 Piopio           18.12 s1 hp 95 D186 gap99 +22 T 3/3/4 cov 1 k250 15 giants y(156) inc 2|9 kd 0 23 0 4 68 0 | their kd 1 41 3 0 0 0
+   921357159 FabienDaniel     18.07 s0 hp 65 D 75 gap99 - T -/2/3 cov 2 k250  4 giants n inc -|- kd 0 3 62 0 0 0 | their kd 0 11 4 0 0 0
+   921355350 Teunisv          16.82 s1 hp 65 D238 gap99 +23 T 2/2/3 cov 1 k250  8 giants n inc 0|5 kd 0 12 10 12 9 22 | their kd 0 33 12 0 0 0
+   921355698 nmahoude         16.48 s0 hp 45 D163 gap99 -16 T 3/3/4 cov 3 k250  3 giants n inc 6|3 kd 6 26 0 3 10 0 | their kd 0 10 6 24 4 0
+   921354715 tan.vd           16.48 s0 hp 90 D246 gap99 +55 T 2/3/3 cov 3 k250  0 giants n inc 0|5 kd 0 0 1 0 7 11 | their kd 0 48 8 0 0 0
+   921472344 Cartosses        16.14 s1 hp 55 D182 gap99 +0 T 3/4/4 cov 2 k250  3 giants n inc 0|5 kd 0 7 19 20 9 0 | their kd 0 19 7 4 4 0

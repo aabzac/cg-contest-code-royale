@@ -1,0 +1,35 @@
+C1. Our queen's turns from 50 on (per game, 269 games): by the knights near her
+{'clear': 91.9, 'gate(<500)': 28.0, 'near(<800)': 15.4, 'threat(<250)': 34.9} | all 170.2
+    her action by state (share of the state's turns):
+act           MOVE  mine (build/upgrade/walk)  new barracks (walk/build)  new mine (walk/build)  new tower (walk/build)  pump tower <700  pump tower >=700  walk to own tower
+state                                                                                                                                                                        
+clear         16.0                        3.0                        6.0                   13.0                    12.0             22.0              20.0                8.0
+gate(<500)    17.0                        2.0                        0.0                    3.0                     1.0             21.0              32.0               23.0
+near(<800)    19.0                        2.0                        5.0                   15.0                    14.0             23.0              17.0                6.0
+threat(<250)  79.0                        0.0                        0.0                    0.0                     4.0              6.0               8.0                3.0
+
+C2. Turns from 50 with our income <= 1: 39.3 a game (23% of the turns from 50); games with any 81%
+    by state (turns a game): {'clear': 17.7, 'gate(<500)': 7.5, 'near(<800)': 3.6, 'threat(<250)': 10.5}
+    with a free gold site under our cover: 31.2 a game; of those with no knight within 500: 16.1 a game; no knight within 800: 13.4
+    what she does on those (income <= 1, covered free gold site, no knight within 500): turns a game by action:
+      {'new mine (walk/build)': 6.24, 'MOVE': 4.35, 'pump tower <700': 2.71, 'pump tower >=700': 2.13, 'walk to own tower': 0.43, 'mine (build/upgrade/walk)': 0.25, 'new tower (walk/build)': 0.03, 'new barracks (walk/build)': 0.0}
+      nearest covered free site at 288 on average; own towers 4.41, towers below 700 HP 2.97; her HP lead over the enemy unknown here
+
+C2. Turns from 50 with our income <= 2: 58.6 a game (34% of the turns from 50); games with any 93%
+    by state (turns a game): {'clear': 27.4, 'gate(<500)': 10.7, 'near(<800)': 5.4, 'threat(<250)': 15.1}
+    with a free gold site under our cover: 47.1 a game; of those with no knight within 500: 25.2 a game; no knight within 800: 21.0
+    what she does on those (income <= 2, covered free gold site, no knight within 500): turns a game by action:
+      {'new mine (walk/build)': 10.33, 'MOVE': 6.54, 'pump tower <700': 4.21, 'pump tower >=700': 2.51, 'mine (build/upgrade/walk)': 0.78, 'walk to own tower': 0.67, 'new barracks (walk/build)': 0.15, 'new tower (walk/build)': 0.03}
+      nearest covered free site at 283 on average; own towers 4.39, towers below 700 HP 2.95; her HP lead over the enemy unknown here
+
+C3. Our mines by when they were built: how they ended (share), turns lived, gold at the build and left at the loss
+  built t0-50: 2.14 a game | exhausted 82% creep 5% alive at the end 13% | life: exhausted 123 turns, creep 114 | gold at build 224; left when a creep took it 91 | fwd 0.162 homeDist 388 covered at build 3% maxMine 2.08
+  built t50-100: 0.56 a game | exhausted 51% creep 26% alive at the end 23% | life: exhausted 96 turns, creep 30 | gold at build 251; left when a creep took it 196 | fwd 0.337 homeDist 830 covered at build 95% maxMine 2.57
+  built t100-150: 0.77 a game | exhausted 37% creep 38% alive at the end 25% | life: exhausted 86 turns, creep 18 | gold at build 254; left when a creep took it 217 | fwd 0.362 homeDist 871 covered at build 88% maxMine 2.68
+  built t150-250: 0.87 a game | exhausted 8% creep 35% alive at the end 57% | life: exhausted 49 turns, creep 17 | gold at build 237; left when a creep took it 198 | fwd 0.377 homeDist 894 covered at build 95% maxMine 2.77
+  mines built from turn 50: 2.20 a game; taken by creeps 34% after 20 turns on average (median 11), leaving 205 gold of 256; by distance from home: 
+     homeDist 0-600: n=12, taken by creeps 25%, fwd 0.184
+     homeDist 600-800: n=188, taken by creeps 41%, fwd 0.310
+     homeDist 800-1000: n=283, taken by creeps 33%, fwd 0.365
+     homeDist 1000-3000: n=110, taken by creeps 25%, fwd 0.462
+  opponents: mines built 7.15 a game; lost to our creeps 1.51 a game (21% of built)

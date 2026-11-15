@@ -68,7 +68,9 @@ public final class MainBot implements Bot {
             if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) bar++;
             if (s.stType[i] == Const.TOWER) tow++;
         }
-        final int income = inc, barracks = bar, towers = tow, mines = min;
+        final int barracks = bar, towers = tow, mines = min;
+        // MINE_WAIT: with the first mines up, the ladder sees the income target as met until the turn and two own towers.
+        final int income = p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
         double qx = s.qx[0], qy = s.qy[0];
         // Home corner: the side we started on (queen 0 starts top-left or bottom-right).
         boolean left = homeLeft(s);
@@ -101,9 +103,10 @@ public final class MainBot implements Bot {
             int t = touched;
             if (s.stType[t] == Const.MINE && s.stOwner[t] == 0 && s.mineRate[t] < s.sMaxMine[t] && threat == 0)
                 cmd = Command.build(t, "MINE");
-            else if (s.stType[t] == Const.TOWER && s.stOwner[t] == 0 && s.towerHp[t] < p.TOWER_HP)
-                cmd = Command.build(t, "TOWER");
-            else if (free(s, t)) {
+            else if (s.stType[t] == Const.TOWER && s.stOwner[t] == 0) {
+                // WAVE_TOWER_HP: the first tower's top-ups end early when the wave would beat the second tower (the ladder follows).
+                if (s.towerHp[t] < p.TOWER_HP && !waveLeave(s, t, hold, qx, qy, hx, hy, mines, barracks, income, towers)) cmd = Command.build(t, "TOWER");
+            } else if (free(s, t)) {
                 if (mines < p.MINES_FIRST && s.sGold[t] > 0 && threat == 0) cmd = Command.build(t, "MINE");
                 else if (wantsBarracks(p, barracks, towers)) cmd = Command.build(t, "BARRACKS-KNIGHT");
                 else if (income < p.INCOME_TARGET && s.sGold[t] > 0 && threat == 0) cmd = Command.build(t, "MINE");
@@ -172,6 +175,49 @@ public final class MainBot implements Bot {
         }
 
         return cmd.train(train(s));
+    }
+
+    /**
+     * WAVE_TOWER_HP: whether the top-ups of the own tower t she touches end now. Fewer than two own towers stand, the tower
+     * has WAVE_TOWER_HP or more, and the wave condition holds: with WAVE_LEAD = 0 a knight wave is coming; with WAVE_LEAD
+     * &gt; 0 the ladder's next target is a free site that would get a tower and the wave's ETA to it is below the turns the
+     * tower needs (the straight walk, floor((d - (r + 35)) / 60) + 1, and the build) plus WAVE_LEAD.
+     */
+    private boolean waveLeave(GameState s, int t, boolean hold, double qx, double qy, double hx, double hy, int mines, int barracks, int income, int towers) {
+        if (p.WAVE_TOWER_HP <= 0 || towers >= 2 || s.towerHp[t] < p.WAVE_TOWER_HP) return false;
+        if (p.WAVE_LEAD <= 0) return knightWaveComing(s);
+        int x = hold ? -1 : nextSite(s, qx, qy, hx, hy, p, mines, barracks, income, towers, -1, -1);
+        if (x < 0 || !free(s, x) || mines < p.MINES_FIRST && s.sGold[x] > 0 || wantsBarracks(p, barracks, towers) || income < p.INCOME_TARGET) return false;
+        double d = Math.sqrt(Physics.distSq(qx, qy, s.sx[x], s.sy[x])) - (s.sr[x] + Const.QUEEN_RADIUS + Const.TOUCHING_DELTA);
+        int need = (d <= 0 ? 0 : (int) (d / Const.QUEEN_SPEED) + 1) + 1 + p.WAVE_LEAD;
+        return waveEta(s, s.sx[x], s.sy[x]) < need;
+    }
+
+    /** An enemy knight wave is coming: an enemy knight barracks trains, or enemy knights are on the board. */
+    static boolean knightWaveComing(GameState s) {
+        for (int i = 0; i < s.nSites; i++)
+            if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT && s.barrTraining[i]) return true;
+        for (int i = 0; i < s.nCreeps; i++)
+            if (s.cOwner[i] == 1 && s.cType[i] == Const.KNIGHT) return true;
+        return false;
+    }
+
+    /**
+     * WAVE_LEAD: the fewest turns until an enemy knight can be within THREAT_RANGE of (x, y) in a straight line: a knight on
+     * the board walks its speed a turn; a training enemy knight barracks releases after the turns left of its training.
+     * Double.MAX_VALUE when there is neither.
+     */
+    double waveEta(GameState s, double x, double y) {
+        double eta = Double.MAX_VALUE;
+        int v = Const.CREEP_SPEED[Const.KNIGHT];
+        for (int i = 0; i < s.nCreeps; i++)
+            if (s.cOwner[i] == 1 && s.cType[i] == Const.KNIGHT)
+                eta = Math.min(eta, Math.max(0, Math.sqrt(Physics.distSq(s.cx[i], s.cy[i], x, y)) - p.THREAT_RANGE) / v);
+        for (int i = 0; i < s.nSites; i++)
+            if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT && s.barrTraining[i])
+                eta = Math.min(eta, Const.CREEP_BUILD_TIME[Const.KNIGHT] - s.barrProgress[i]
+                    + Math.max(0, Math.sqrt(Physics.distSq(s.sx[i], s.sy[i], x, y)) - p.THREAT_RANGE) / v);
+        return eta;
     }
 
     /**

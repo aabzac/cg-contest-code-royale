@@ -1,0 +1,76 @@
+=== current?WAVE_LEAD=2;WAVE_TOWER_HP=400 less v17: 1368 scripts
+  all: kd 0-49 -1.46 +- 0.20 ; kd 0-99 -1.36 +- 0.24
+  scripts where the arm loses less on 0-49: 447 (33 %), more: 125 (9 %), the same: 796
+  mean saving where less: -5.23 ; mean cost where more: 2.71
+  undiverged before t50 in both (1173): kd 0-49 -1.32 +- 0.21
+  scripts of v11 (175): kd 0-49 -1.65 +- 0.55 ; 0-99 -1.31 +- 0.71
+  scripts of v12 (268): kd 0-49 -1.10 +- 0.41 ; 0-99 -0.97 +- 0.46
+  scripts of v13 (179): kd 0-49 -1.65 +- 0.59 ; 0-99 -1.59 +- 0.63
+  scripts of v14 (178): kd 0-49 -1.13 +- 0.54 ; 0-99 -1.11 +- 0.66
+  scripts of v15 (302): kd 0-49 -1.71 +- 0.44 ; 0-99 -1.76 +- 0.53
+  scripts of v16 (266): kd 0-49 -1.53 +- 0.47 ; 0-99 -1.31 +- 0.61
+  control met the wave with <=1 tower    ( 536, control 10.01): -3.36 +- 0.43
+  control met the wave with >=2 towers   ( 832, control 4.04): -0.24 +- 0.13
+  control lost >=10 HP on 0-49           ( 354, control 17.24): -3.84 +- 0.62
+  control lost <=2 HP on 0-49            ( 588, control 0.42): +0.07 +- 0.08
+  first contact before turn 22           ( 187, control 9.28): -2.59 +- 0.52
+  first contact turns 22-27              ( 721, control 6.98): -1.99 +- 0.33
+  first contact after turn 27            ( 440, control 4.45): -0.18 +- 0.14
+  towers at first contact: control 1.67, arm 1.86 ; first contact turn: control 27.2, arm 27.2 ; HP at turn 50: control 55.72, arm 57.18 ; dealt 0-49: control 14.85, arm 14.96
+=== current?WAVE_LEAD=3;WAVE_TOWER_HP=400 less v17: 1368 scripts
+  all: kd 0-49 -1.44 +- 0.21 ; kd 0-99 -1.37 +- 0.26
+  scripts where the arm loses less on 0-49: 476 (35 %), more: 168 (12 %), the same: 724
+  mean saving where less: -5.21 ; mean cost where more: 3.00
+  undiverged before t50 in both (1155): kd 0-49 -1.34 +- 0.23
+  scripts of v11 (175): kd 0-49 -1.67 +- 0.57 ; 0-99 -1.48 +- 0.74
+  scripts of v12 (268): kd 0-49 -1.02 +- 0.47 ; 0-99 -1.04 +- 0.54
+  scripts of v13 (179): kd 0-49 -1.72 +- 0.56 ; 0-99 -1.43 +- 0.71
+  scripts of v14 (178): kd 0-49 -1.18 +- 0.68 ; 0-99 -1.18 +- 0.80
+  scripts of v15 (302): kd 0-49 -1.61 +- 0.47 ; 0-99 -1.75 +- 0.57
+  scripts of v16 (266): kd 0-49 -1.52 +- 0.47 ; 0-99 -1.28 +- 0.60
+  control met the wave with <=1 tower    ( 536, control 10.01): -3.45 +- 0.42
+  control met the wave with >=2 towers   ( 832, control 4.04): -0.15 +- 0.18
+  control lost >=10 HP on 0-49           ( 354, control 17.24): -3.90 +- 0.65
+  control lost <=2 HP on 0-49            ( 588, control 0.42): +0.16 +- 0.09
+  first contact before turn 22           ( 187, control 9.28): -2.57 +- 0.51
+  first contact turns 22-27              ( 721, control 6.98): -2.02 +- 0.35
+  first contact after turn 27            ( 440, control 4.45): -0.09 +- 0.21
+  towers at first contact: control 1.67, arm 1.86 ; first contact turn: control 27.2, arm 27.2 ; HP at turn 50: control 55.72, arm 57.16 ; dealt 0-49: control 14.85, arm 14.98
+=== current?WAVE_TOWER_HP=400 less v17: 1368 scripts
+  all: kd 0-49 -1.48 +- 0.24 ; kd 0-99 -1.41 +- 0.28
+  scripts where the arm loses less on 0-49: 542 (40 %), more: 235 (17 %), the same: 591
+  mean saving where less: -5.13 ; mean cost where more: 3.23
+  undiverged before t50 in both (1109): kd 0-49 -1.39 +- 0.25
+  scripts of v11 (175): kd 0-49 -1.94 +- 0.63 ; 0-99 -1.68 +- 0.81
+  scripts of v12 (268): kd 0-49 -1.22 +- 0.51 ; 0-99 -1.13 +- 0.60
+  scripts of v13 (179): kd 0-49 -1.63 +- 0.58 ; 0-99 -1.69 +- 0.66
+  scripts of v14 (178): kd 0-49 -1.04 +- 0.69 ; 0-99 -0.90 +- 0.82
+  scripts of v15 (302): kd 0-49 -1.53 +- 0.52 ; 0-99 -1.68 +- 0.62
+  scripts of v16 (266): kd 0-49 -1.56 +- 0.57 ; 0-99 -1.36 +- 0.70
+  control met the wave with <=1 tower    ( 536, control 10.01): -3.54 +- 0.43
+  control met the wave with >=2 towers   ( 832, control 4.04): -0.15 +- 0.23
+  control lost >=10 HP on 0-49           ( 354, control 17.24): -4.40 +- 0.69
+  control lost <=2 HP on 0-49            ( 588, control 0.42): +0.32 +- 0.12
+  first contact before turn 22           ( 187, control 9.28): -2.57 +- 0.51
+  first contact turns 22-27              ( 721, control 6.98): -2.04 +- 0.37
+  first contact after turn 27            ( 440, control 4.45): -0.15 +- 0.33
+  towers at first contact: control 1.67, arm 1.87 ; first contact turn: control 27.2, arm 27.1 ; HP at turn 50: control 55.72, arm 57.19 ; dealt 0-49: control 14.85, arm 15.01
+=== current?MINE_WAIT=30 less v17: 1368 scripts
+  all: kd 0-49 -0.88 +- 0.19 ; kd 0-99 -0.88 +- 0.22
+  scripts where the arm loses less on 0-49: 125 (9 %), more: 16 (1 %), the same: 1227
+  mean saving where less: -10.10 ; mean cost where more: 3.69
+  undiverged before t50 in both (1208): kd 0-49 -0.62 +- 0.18
+  scripts of v11 (175): kd 0-49 -0.35 +- 0.28 ; 0-99 -0.24 +- 0.36
+  scripts of v12 (268): kd 0-49 -0.97 +- 0.44 ; 0-99 -1.06 +- 0.50
+  scripts of v13 (179): kd 0-49 -1.18 +- 0.68 ; 0-99 -1.46 +- 0.79
+  scripts of v14 (178): kd 0-49 -0.89 +- 0.55 ; 0-99 -0.76 +- 0.52
+  scripts of v15 (302): kd 0-49 -1.07 +- 0.48 ; 0-99 -0.94 +- 0.56
+  scripts of v16 (266): kd 0-49 -0.71 +- 0.36 ; 0-99 -0.74 +- 0.39
+  control met the wave with <=1 tower    ( 536, control 10.01): -2.20 +- 0.46
+  control met the wave with >=2 towers   ( 832, control 4.04): -0.03 +- 0.07
+  control lost >=10 HP on 0-49           ( 354, control 17.24): -2.81 +- 0.68
+  control lost <=2 HP on 0-49            ( 588, control 0.42): +0.04 +- 0.05
+  first contact before turn 22           ( 187, control 9.28): -2.63 +- 0.88
+  first contact turns 22-27              ( 721, control 6.98): -0.93 +- 0.27
+  first contact after turn 27            ( 440, control 4.45): -0.08 +- 0.13
+  towers at first contact: control 1.67, arm 1.75 ; first contact turn: control 27.2, arm 27.4 ; HP at turn 50: control 55.72, arm 56.60 ; dealt 0-49: control 14.85, arm 14.70

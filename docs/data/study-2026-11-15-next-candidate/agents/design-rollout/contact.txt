@@ -1,0 +1,40 @@
+games 270 HP to knights a game 19.46
+
+phase 0-49: contact turns a game 12.09, HP a game 7.09
+   enemy knights within 500 <=  2:  24.2 % of contact turns
+   enemy knights within 500 <=  4:  79.1 % of contact turns
+   enemy knights within 500 <=  6:  95.7 % of contact turns
+   enemy knights within 500 <=  8:  99.6 % of contact turns
+   enemy knights within 500 <= 11: 100.0 % of contact turns
+   WORK=96: mean headings allowed 22.5, all 24 on 79 % of contact turns; worst-case plan-units 96 (v17's worst: 8 x max knights 11)
+   WORK=144: mean headings allowed 23.8, all 24 on 96 % of contact turns; worst-case plan-units 144 (v17's worst: 8 x max knights 11)
+   WORK=192: mean headings allowed 24.0, all 24 on 100 % of contact turns; worst-case plan-units 192 (v17's worst: 8 x max knights 11)
+
+phase 50-99: contact turns a game 10.51, HP a game 1.78
+   enemy knights within 500 <=  2:  42.4 % of contact turns
+   enemy knights within 500 <=  4:  95.0 % of contact turns
+   enemy knights within 500 <=  6:  98.4 % of contact turns
+   enemy knights within 500 <=  8:  99.8 % of contact turns
+   enemy knights within 500 <= 10: 100.0 % of contact turns
+   WORK=96: mean headings allowed 23.6, all 24 on 95 % of contact turns; worst-case plan-units 96 (v17's worst: 8 x max knights 10)
+   WORK=144: mean headings allowed 23.9, all 24 on 98 % of contact turns; worst-case plan-units 144 (v17's worst: 8 x max knights 10)
+   WORK=192: mean headings allowed 24.0, all 24 on 100 % of contact turns; worst-case plan-units 192 (v17's worst: 8 x max knights 10)
+
+phase 100-249: contact turns a game 24.29, HP a game 10.59
+   enemy knights within 500 <=  2:  31.2 % of contact turns
+   enemy knights within 500 <=  4:  76.9 % of contact turns
+   enemy knights within 500 <=  6:  89.7 % of contact turns
+   enemy knights within 500 <=  8:  96.8 % of contact turns
+   enemy knights within 500 <= 12:  99.4 % of contact turns
+   enemy knights within 500 <= 16:  99.8 % of contact turns
+   enemy knights within 500 <= 21: 100.0 % of contact turns
+   WORK=96: mean headings allowed 21.9, all 24 on 77 % of contact turns; worst-case plan-units 168 (v17's worst: 8 x max knights 21)
+   WORK=144: mean headings allowed 23.3, all 24 on 90 % of contact turns; worst-case plan-units 168 (v17's worst: 8 x max knights 21)
+   WORK=192: mean headings allowed 23.8, all 24 on 97 % of contact turns; worst-case plan-units 192 (v17's worst: 8 x max knights 21)
+
+commands on contact turns (turns a game, HP a game, HP a turn):
+   MOVE                                  36.16  11.94  0.33
+   walk to free site for a tower          1.99   2.97  1.49
+   top-up of touched own tower            6.43   2.17  0.34
+   build tower on touched free site       0.90   1.36  1.52
+   walk to own tower                      1.42   1.01  0.71

@@ -1,0 +1,73 @@
+== v16: 270 games
+phase    episode start                                            ep/g turns/ep         kd/g (95 % boot)    kd/ep
+0-49     T 1                                                      0.39    10.49     4.76 ( 3.72.. 5.89)    12.13
+0-49     T 2                                                      1.28     6.68     3.74 ( 2.89.. 4.67)     2.92
+0-49     T 3+                                                     0.17     3.89     0.36 ( 0.02.. 0.91)     2.04
+0-49     all                                                      1.85     7.24     8.92 ( 7.67..10.23)     4.82
+0-49     before: topping up the touched own tower                 1.32     6.66     4.83 ( 3.86.. 5.85)     3.66
+0-49     before: walking to a free site for a tower               0.30    10.44     3.41 ( 2.37.. 4.55)    11.36
+0-49     before: building a tower on a touched free site          0.09     9.04     0.33 ( 0.10.. 0.60)     3.83
+0-49     before: MOVE                                             0.05     6.00     0.18 ( 0.05.. 0.34)     3.43
+0-49     before: walking to an own tower                          0.06     5.73     0.13 ( 0.01.. 0.33)     2.40
+0-49     before: walking to a mine site                           0.04     2.00     0.05 ( 0.00.. 0.16)     1.27
+0-49     cov 1                                                    0.47     9.77     5.03 ( 3.97.. 6.17)    10.62
+0-49     cov 2                                                    1.27     6.56     3.56 ( 2.72.. 4.48)     2.79
+0-49     cov 3+                                                   0.10     3.74     0.27 ( 0.00.. 0.77)     2.67
+0-49     warned (a knight within 500 the turn before)             1.81     7.14     8.26 ( 7.11.. 9.48)     4.55
+100-249  T 3+                                                     4.17     4.58     8.31 ( 6.39..10.30)     1.99
+100-249  T 2                                                      0.69     6.58     3.54 ( 2.10.. 5.29)     5.17
+100-249  T 1                                                      0.05    11.00     0.87 ( 0.15.. 1.82)    18.15
+100-249  all                                                      4.91     4.92    12.73 (10.21..15.47)     2.59
+100-249  before: topping up the touched own tower                 2.96     4.52     6.63 ( 4.67.. 8.84)     2.24
+100-249  before: MOVE                                             0.79     4.87     2.10 ( 1.20.. 3.14)     2.66
+100-249  before: walking to an own tower                          0.85     5.21     1.77 ( 1.07.. 2.56)     2.08
+100-249  before: building/upgrading a mine on the touched site     0.16     8.72     1.25 ( 0.46.. 2.36)     7.84
+100-249  before: walking to a mine site                           0.08     3.95     0.22 ( 0.01.. 0.59)     2.68
+100-249  cov 2                                                    1.31     6.65     6.35 ( 4.47.. 8.38)     4.83
+100-249  cov 3+                                                   3.40     3.88     3.27 ( 2.04.. 4.67)     0.96
+100-249  cov 1                                                    0.18    11.88     3.02 ( 1.74.. 4.44)    16.63
+100-249  not warned                                               0.08    11.86     0.88 ( 0.36.. 1.46)    10.77
+100-249  warned (a knight within 500 the turn before)             4.57     4.23     5.96 ( 4.45.. 7.74)     1.30
+50-99    T 3+                                                     1.96     4.09     2.22 ( 1.40.. 3.20)     1.13
+50-99    T 2                                                      0.63     4.47     0.48 ( 0.25.. 0.75)     0.76
+50-99    all                                                      2.59     4.18     2.70 ( 1.86.. 3.70)     1.04
+50-99    before: topping up the touched own tower                 1.99     3.95     1.34 ( 0.75.. 2.17)     0.67
+50-99    before: walking to an own tower                          0.35     5.10     0.81 ( 0.37.. 1.38)     2.34
+50-99    before: MOVE                                             0.16     4.32     0.18 ( 0.08.. 0.31)     1.11
+50-99    cov 3+                                                   1.68     3.77     1.30 ( 0.67.. 2.13)     0.77
+50-99    cov 2                                                    0.85     4.64     0.97 ( 0.49.. 1.61)     1.14
+50-99    cov 1                                                    0.06     8.94     0.43 ( 0.20.. 0.71)     6.82
+50-99    warned (a knight within 500 the turn before)             2.55     4.00     1.80 ( 1.33.. 2.37)     0.71
+all      T 3+                                                     6.31     4.41    10.88 ( 8.60..13.17)     1.73
+all      T 2                                                      2.60     6.12     7.76 ( 5.90.. 9.82)     2.99
+all      T 1                                                      0.44    10.55     5.64 ( 4.36.. 7.03)    12.79
+all      all                                                      9.35     5.17    24.34 (21.29..27.45)     2.60
+all      before: topping up the touched own tower                 6.27     4.79    12.80 (10.43..15.36)     2.04
+all      before: walking to a free site for a tower               0.31    10.45     3.47 ( 2.43.. 4.60)    11.01
+all      before: walking to an own tower                          1.26     5.20     2.72 ( 1.81.. 3.70)     2.17
+all      before: MOVE                                             1.00     4.84     2.46 ( 1.56.. 3.51)     2.45
+all      before: building/upgrading a mine on the touched site     0.19     8.20     1.34 ( 0.54.. 2.47)     7.08
+all      before: building a tower on a touched free site          0.11     9.33     0.63 ( 0.29.. 1.04)     5.63
+all      before: walking to a mine site                           0.16     2.81     0.27 ( 0.02.. 0.66)     1.74
+all      cov 2                                                    3.44     6.12    10.88 ( 8.60..13.33)     3.16
+all      cov 1                                                    0.72    10.23     8.48 ( 6.86..10.29)    11.80
+all      cov 3+                                                   5.18     3.84     4.83 ( 3.34.. 6.58)     0.93
+all      not warned                                               0.10    12.85     1.13 ( 0.52.. 1.81)    11.77
+all      warned (a knight within 500 the turn before)             8.94     4.76    16.02 (13.95..18.26)     1.79
+
+first contact: towers standing then, HP to knights on turns 0-49
+  T=0 at first contact                                           games    1  kd0-49  18.00 +-  0.00 (SE)
+  T=1 at first contact                                           games  104  kd0-49  13.06 +-  1.02 (SE)
+  T=2 at first contact                                           games  149  kd0-49   5.40 +-  0.61 (SE)
+  T=3+ at first contact                                          games   12  kd0-49   0.25 +-  0.25 (SE)
+  first contact turn 20-24                                       games   77  kd0-49  11.04 +-  1.13 (SE)
+  first contact turn 25-29                                       games  112  kd0-49   8.04 +-  0.96 (SE)
+  first contact turn 30+                                         games   62  kd0-49   4.69 +-  0.89 (SE)
+  first contact turn <20                                         games   15  kd0-49   9.40 +-  1.19 (SE)
+  first contact while: MOVE                                      games    3  kd0-49   4.67 +-  2.91 (SE)
+  first contact while: building a tower on a touched free site   games   22  kd0-49   4.45 +-  1.28 (SE)
+  first contact while: topping up the touched own tower          games  162  kd0-49   7.23 +-  0.68 (SE)
+  first contact while: walking to a free site for a tower        games   75  kd0-49  11.81 +-  1.29 (SE)
+  first contact while: walking to a mine site                    games    1  kd0-49  14.00 +-  0.00 (SE)
+  first contact while: walking to an own tower                   games    3  kd0-49   0.00 +-  0.00 (SE)
+  no contact                                                     games    4  kd0-49   0.00 +-  0.00 (SE)

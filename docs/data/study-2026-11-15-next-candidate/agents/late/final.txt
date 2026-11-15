@@ -1,0 +1,32 @@
+
+===== v17
+single-barracks releases on turns 200-229 (v16+v17): n 69, damage mean 2.96; P(>=1) 0.38, P(>=2) 0.32, P(>=3) 0.29, P(>=4) 0.26, P(>=6) 0.19; all releases per barracks: mean 2.26 (n 231)
+lost races with 80+ gold unspent at the end, in hand by turn 229, a barracks standing: 15 of 56; expected flips from one more batch at that turn: 3.3
+   (margin, turn the 80 gold was in hand, P): (0,221,0.38) (1,184,0.35) (1,217,0.35) (2,125,0.30) (2,229,0.30) (3,210,0.28) (3,212,0.28) (3,219,0.28) (4,224,0.25) (5,185,0.21) (8,228,0.12) (10,212,0.07) (11,179,0.06) (11,185,0.06) (19,227,0.04)
+lost races whose last release came at turn 230 or later (0.5 HP a batch there): 18
+giant-caused turns with two towers or fewer from t50, 50 % of the kd saved: lost races flipped 2, deaths survived 21 (ahead then 13)
+giant-caused turns with two towers or fewer from t50, 100 % of the kd saved: lost races flipped 3, deaths survived 21 (ahead then 19)
+half the kd on turns with a giant out saved: lost races flipped 2, deaths survived 23 (ahead then 16)
+deaths 36: turns left to 250 at the death: median 64; the opponent's HP then: <=5 3, <=10 12, <=20 20; in giant games: 23 deaths, opp HP <=10 in 9
+episodes from t50 that start with our HP at 15 or less: off home 31 (fatal 5), at home 51 (fatal 5)
+lost races by margin: 0: 1, 1: 5, 2: 5, 3: 10, 4-5: 7, 6-10: 9, 11+: 19
+   1 HP saved in every game: lost races flipped 1, deaths survived 36 (ahead then 0)
+   2 HP saved in every game: lost races flipped 6, deaths survived 36 (ahead then 0)
+   3 HP saved in every game: lost races flipped 11, deaths survived 36 (ahead then 0)
+   5 HP saved in every game: lost races flipped 26, deaths survived 36 (ahead then 2)
+
+===== v16
+single-barracks releases on turns 200-229 (v16+v17): n 69, damage mean 2.96; P(>=1) 0.38, P(>=2) 0.32, P(>=3) 0.29, P(>=4) 0.26, P(>=6) 0.19; all releases per barracks: mean 2.26 (n 231)
+lost races with 80+ gold unspent at the end, in hand by turn 229, a barracks standing: 12 of 57; expected flips from one more batch at that turn: 1.1
+   (margin, turn the 80 gold was in hand, P): (1,225,0.35) (2,228,0.30) (6,205,0.17) (11,223,0.06) (13,196,0.04) (15,224,0.04) (16,189,0.04) (22,217,0.04) (23,184,0.04) (27,217,0.02) (29,115,0.01) (31,209,0.01)
+lost races whose last release came at turn 230 or later (0.5 HP a batch there): 16
+giant-caused turns with two towers or fewer from t50, 50 % of the kd saved: lost races flipped 1, deaths survived 20 (ahead then 13)
+giant-caused turns with two towers or fewer from t50, 100 % of the kd saved: lost races flipped 2, deaths survived 20 (ahead then 15)
+half the kd on turns with a giant out saved: lost races flipped 2, deaths survived 25 (ahead then 17)
+deaths 52: turns left to 250 at the death: median 84; the opponent's HP then: <=5 7, <=10 11, <=20 24; in giant games: 25 deaths, opp HP <=10 in 6
+episodes from t50 that start with our HP at 15 or less: off home 29 (fatal 9), at home 52 (fatal 4)
+lost races by margin: 0: 0, 1: 4, 2: 5, 3: 4, 4-5: 5, 6-10: 10, 11+: 29
+   1 HP saved in every game: lost races flipped 0, deaths survived 52 (ahead then 0)
+   2 HP saved in every game: lost races flipped 4, deaths survived 52 (ahead then 1)
+   3 HP saved in every game: lost races flipped 9, deaths survived 52 (ahead then 3)
+   5 HP saved in every game: lost races flipped 13, deaths survived 52 (ahead then 6)

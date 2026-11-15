@@ -1,0 +1,61 @@
+scripts 1368 arms ['v16', 'v16?CLEAR_TOUCH=1', 'v16?INCOME_TARGET=2', 'v16?INCOME_TARGET=2;WAVE_TOWER_HP=500', 'v16?MINES_FIRST=1', 'v16?TOPUP_FROM=2', 'v16?TOWER_HP=500', 'v16?TOWER_HP=600', 'v16?WAVE_TOWERS=2', 'v16?WAVE_TOWERS=2;TOPUP_FROM=2', 'v16?WAVE_TOWER_HP=300', 'v16?WAVE_TOWER_HP=400', 'v16?WAVE_TOWER_HP=500', 'v16?WAVE_TOWER_HP=600']
+control v16: kd0-49 7.50 +- 0.50 ; one tower at the first contact 516 (37.7 %) kd 12.27 ; two+ 790 (57.7 %) kd 4.98 ; no contact<50 62
+
+static cap 600: kd0-49 -0.59 +- 0.22 (boot -0.81..-0.37) ; kd50-99 -0.08 +- 0.17 ; undiverged<50 in both (1182): -0.57 +- 0.23 ; div50 12.7 %
+   converted            n   94 ( 6.9 %) kd0-49 -2.23 +- 0.98 | kd50-99 -0.68 +- 0.87 | kd100-249 -1.06 +- 2.19 | hp100 +2.89 +- 1.34 | first contact turn +0.37
+   not converted        n  422 (30.8 %) kd0-49 -1.55 +- 0.48 | kd50-99 -0.18 +- 0.30 | kd100-249 -0.81 +- 1.04 | hp100 +1.74 +- 0.54 | first contact turn -0.05
+   two+ kept            n  786 (57.5 %) kd0-49 +0.01 +- 0.23 | kd50-99 +0.03 +- 0.23 | kd100-249 -1.26 +- 0.84 | hp100 -0.11 +- 0.33 | first contact turn -0.01
+   two+ -> one (lost)   n    4 ( 0.3 %) kd0-49 +11.75 +- 11.27 | kd50-99 +0.00 +- 0.00 | kd100-249 -3.50 +- 4.04 | hp100 -11.75 +- 11.27 | first contact turn +0.00
+   no contact<50        n   62 ( 4.5 %) kd0-49 +0.00 +- 0.00 | kd50-99 +0.00 +- 0.00 | kd100-249 +0.03 +- 0.06 | hp100 +0.00 +- 0.00 | first contact turn +0.00
+   gated by the control's one-tower state (cap 600 there, control elsewhere): kd0-49 -0.63 +- 0.17
+   all two+ scripts (what the gate spares): kd0-49 +0.07 +- 0.24 ; kd0-99 +0.09 +- 0.33 ; hp100 -0.17 +- 0.34
+
+static cap 500: kd0-49 -1.20 +- 0.26 (boot -1.47..-0.94) ; kd50-99 -0.14 +- 0.19 ; undiverged<50 in both (1147): -1.18 +- 0.27 ; div50 14.8 %
+   converted            n  187 (13.7 %) kd0-49 -4.96 +- 1.07 | kd50-99 -0.76 +- 0.87 | kd100-249 -2.48 +- 1.94 | hp100 +5.72 +- 1.32 | first contact turn +0.34
+   not converted        n  329 (24.0 %) kd0-49 -2.27 +- 0.56 | kd50-99 +0.13 +- 0.32 | kd100-249 -0.71 +- 0.76 | hp100 +2.16 +- 0.61 | first contact turn -0.20
+   two+ kept            n  788 (57.6 %) kd0-49 +0.00 +- 0.23 | kd50-99 -0.12 +- 0.22 | kd100-249 -1.65 +- 0.89 | hp100 +0.08 +- 0.33 | first contact turn -0.14
+   two+ -> one (lost)   n    2 ( 0.1 %) kd0-49 +16.00 +- 11.76 | kd50-99 +1.50 +- 2.94 | kd100-249 -3.00 +- 5.88 | hp100 -17.50 +- 14.70 | first contact turn -1.00
+   no contact<50        n   62 ( 4.5 %) kd0-49 +0.00 +- 0.00 | kd50-99 +0.00 +- 0.00 | kd100-249 +0.11 +- 0.22 | hp100 +0.00 +- 0.00 | first contact turn +0.00
+   gated by the control's one-tower state (cap 500 there, control elsewhere): kd0-49 -1.23 +- 0.22
+   all two+ scripts (what the gate spares): kd0-49 +0.04 +- 0.23 ; kd0-99 -0.08 +- 0.32 ; hp100 +0.04 +- 0.33
+
+static cap 400: kd0-49 -1.46 +- 0.29 (boot -1.76..-1.17) ; kd50-99 -0.18 +- 0.18 ; undiverged<50 in both (1133): -1.40 +- 0.31 ; div50 16.0 %
+   converted            n  260 (19.0 %) kd0-49 -5.52 +- 0.87 | kd50-99 -0.58 +- 0.60 | kd100-249 -1.68 +- 1.76 | hp100 +6.13 +- 1.07 | first contact turn +0.23
+   not converted        n  256 (18.7 %) kd0-49 -2.78 +- 0.77 | kd50-99 +0.21 +- 0.37 | kd100-249 -0.77 +- 1.32 | hp100 +2.53 +- 0.81 | first contact turn -0.11
+   two+ kept            n  788 (57.6 %) kd0-49 +0.15 +- 0.25 | kd50-99 -0.18 +- 0.22 | kd100-249 -1.38 +- 0.92 | hp100 +0.02 +- 0.35 | first contact turn -0.24
+   two+ -> one (lost)   n    2 ( 0.1 %) kd0-49 +17.00 +- 13.72 | kd50-99 +0.00 +- 0.00 | kd100-249 +0.50 +- 0.98 | hp100 -17.00 +- 13.72 | first contact turn -0.50
+   no contact<50        n   62 ( 4.5 %) kd0-49 +0.00 +- 0.00 | kd50-99 +0.00 +- 0.00 | kd100-249 -0.18 +- 0.61 | hp100 +0.00 +- 0.00 | first contact turn -0.24
+   gated by the control's one-tower state (cap 400 there, control elsewhere): kd0-49 -1.57 +- 0.25
+   all two+ scripts (what the gate spares): kd0-49 +0.19 +- 0.25 ; kd0-99 +0.01 +- 0.35 ; hp100 -0.02 +- 0.36
+
+static cap 300: kd0-49 -1.44 +- 0.32 (boot -1.76..-1.13) ; kd50-99 +0.04 +- 0.22 ; undiverged<50 in both (1112): -1.46 +- 0.34 ; div50 18.0 %
+   converted            n  331 (24.2 %) kd0-49 -5.92 +- 0.79 | kd50-99 -0.11 +- 0.59 | kd100-249 -1.82 +- 1.47 | hp100 +6.06 +- 0.96 | first contact turn +0.11
+   not converted        n  185 (13.5 %) kd0-49 -2.58 +- 0.99 | kd50-99 +0.50 +- 0.55 | kd100-249 -1.64 +- 1.62 | hp100 +2.09 +- 1.05 | first contact turn -0.23
+   two+ kept            n  785 (57.4 %) kd0-49 +0.51 +- 0.26 | kd50-99 -0.01 +- 0.27 | kd100-249 -1.61 +- 0.92 | hp100 -0.54 +- 0.41 | first contact turn -0.25
+   two+ -> one (lost)   n    5 ( 0.4 %) kd0-49 +12.80 +- 6.89 | kd50-99 +1.60 +- 2.29 | kd100-249 +0.00 +- 0.00 | hp100 -14.40 +- 9.12 | first contact turn -3.80
+   no contact<50        n   62 ( 4.5 %) kd0-49 +0.00 +- 0.00 | kd50-99 +0.00 +- 0.00 | kd100-249 -0.18 +- 0.61 | hp100 +0.00 +- 0.00 | first contact turn -0.24
+   gated by the control's one-tower state (cap 300 there, control elsewhere): kd0-49 -1.78 +- 0.27
+   all two+ scripts (what the gate spares): kd0-49 +0.58 +- 0.27 ; kd0-99 +0.59 +- 0.41 ; hp100 -0.62 +- 0.42
+
+== the oracle (highest cap >= floor that converts; floor's arm when none), my recomputation
+  floor 300 late 1: -1.70 +- 0.27  converted 335 of 516 one-tower scripts (24.5 % of all)  {'floor': 181, 500: 94, 400: 73, 300: 74, 600: 94}
+  floor 300 late 0: -1.34 +- 0.23  converted 335 of 516 one-tower scripts (24.5 % of all)  {500: 94, 400: 73, 300: 74, 600: 94}
+  floor 400 late 1: -1.44 +- 0.25  converted 261 of 516 one-tower scripts (19.1 % of all)  {'floor': 255, 500: 94, 400: 73, 600: 94}
+  floor 400 late 0: -0.92 +- 0.20  converted 261 of 516 one-tower scripts (19.1 % of all)  {500: 94, 400: 73, 600: 94}
+  floor 500 late 1: -1.11 +- 0.21  converted 188 of 516 one-tower scripts (13.7 % of all)  {'floor': 328, 500: 94, 600: 94}
+  floor 500 late 0: -0.56 +- 0.16  converted 188 of 516 one-tower scripts (13.7 % of all)  {500: 94, 600: 94}
+
+== by the era of the script (static cap 400 and 500, kd0-49)
+  v11 n 175: cap 400 -1.45 +- 0.80 ; cap 500 -1.29 +- 0.68 ; one-tower share 37 %
+  v12 n 268: cap 400 -1.21 +- 0.62 ; cap 500 -1.01 +- 0.57 ; one-tower share 38 %
+  v13 n 179: cap 400 -1.56 +- 0.85 ; cap 500 -1.42 +- 0.69 ; one-tower share 37 %
+  v14 n 178: cap 400 -1.22 +- 0.80 ; cap 500 -0.94 +- 0.77 ; one-tower share 35 %
+  v15 n 302: cap 400 -1.62 +- 0.61 ; cap 500 -1.28 +- 0.53 ; one-tower share 38 %
+  v16 n 266: cap 400 -1.64 +- 0.69 ; cap 500 -1.26 +- 0.62 ; one-tower share 39 %
+
+== monotonicity inside a script: does a lower cap ever do worse than a higher one? share of one-tower scripts converted by cap
+  cap 600 converts 94 of 516 (18.2 %)
+  cap 500 converts 187 of 516 (36.2 %)
+  cap 400 converts 260 of 516 (50.4 %)
+  cap 300 converts 331 of 516 (64.1 %)
+  converted at 500 but not at 400: 1

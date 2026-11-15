@@ -1,0 +1,10 @@
+games 765
+  tower 1's turn and the gap (R2 0.551): tw1 +1.21 (z +9.1); gap12 +0.96 (z +5.0)
+     logit(win): tw1 -0.114 (SE 0.040, z -2.9); gap12 -0.159 (SE 0.047, z -3.4)
+  the opening's legs (R2 0.553): mine2 +0.92 (z +4.0); bk1 - mine2 +1.12 (z +6.1); tw1 - bk1 +1.28 (z +8.8); gap12 +0.99 (z +5.2)
+     logit(win): mine2 -0.030 (SE 0.080, z -0.4); bk1 - mine2 -0.168 (SE 0.071, z -2.4); tw1 - bk1 -0.118 (SE 0.042, z -2.8); gap12 -0.163 (SE 0.048, z -3.4)
+  with the opponent's second-mine turn (R2 0.552): tw1 +1.20 (z +8.9); gap12 +0.94 (z +4.8); their mine2 (turn; the map's walk) +0.11 (z +1.8)
+     logit(win): tw1 -0.117 (SE 0.040, z -2.9); gap12 -0.165 (SE 0.048, z -3.5); their mine2 (turn; the map's walk) +0.031 (SE 0.025, z +1.2)
+  with the walks (R2 0.553): tw1 +1.20 (z +8.1); gap12 +0.85 (z +3.7); walk to tower 2 (turns) +0.38 (z +1.6); walk to tower 1 (turns) -0.03 (z -0.1)
+     logit(win): tw1 -0.078 (SE 0.044, z -1.8); gap12 -0.117 (SE 0.052, z -2.2); walk to tower 2 (turns) -0.129 (SE 0.082, z -1.6); walk to tower 1 (turns) -0.139 (SE 0.080, z -1.7)
+  means: mine2 3.8 (sd 1.1), bk1-mine2 4.5 (sd 1.3), tw1-bk1 5.1 (sd 2.6), gap12 10.6 (sd 2.1)

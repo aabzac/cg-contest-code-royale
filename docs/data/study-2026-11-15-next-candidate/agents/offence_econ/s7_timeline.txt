@@ -1,0 +1,126 @@
+==================== v17
+A. the lead (our HP - theirs) at turn T, mean
+   lost close (needed<=10)  n= 37 0:+0.0 25:-0.3 50:-2.1 75:-1.5 100:-2.6 125:-2.5 150:-1.9 175:-2.7 200:-4.9 225:-3.8 249:-3.8 final -3.8
+   lost far                 n= 19 0:+0.0 25:-0.1 50:-4.2 75:-6.1 100:-6.2 125:-8.9 150:-9.5 175:-13.5 200:-14.5 225:-17.9 249:-19.9 final -19.9
+   won close (margin<=10)   n= 50 0:+0.0 25:-0.4 50:+2.3 75:+2.5 100:+3.1 125:+3.4 150:+3.4 175:+3.6 200:+4.0 225:+4.1 249:+5.0 final +5.0
+   won far                  n= 82 0:+0.0 25:+2.1 50:+13.0 75:+14.8 100:+15.8 125:+17.7 150:+19.6 175:+22.2 200:+23.8 225:+26.7 249:+28.5 final +28.6
+B. HP lost to knights per game by 25-turn bin: us / them; our contact turns (k250>0); our MOVE turns; our towers; income us/them; releases us/them
+   lost close (needed<=10) n=37
+      t  0- 24: kd 1.43 / 1.14 | our contact turns 2.0 (cover on them 1.40), theirs 1.8 (cover 1.37) | our MOVE 3.7 theirs 9.0 | towers 0.46 / 0.53 | income 3.49 / 2.96 | mines 1.82 / 1.61 | releases 2.00 (8.0 kn) / 1.65 (6.6 kn)
+      t 25- 49: kd 7.76 / 6.00 | our contact turns 10.3 (cover on them 1.84), theirs 8.5 (cover 1.71) | our MOVE 10.4 theirs 10.9 | towers 2.22 / 2.36 | income 4.20 / 3.71 | mines 2.12 / 1.92 | releases 1.30 (5.2 kn) / 1.19 (4.9 kn)
+      t 50- 74: kd 0.76 / 1.30 | our contact turns 5.9 (cover on them 2.64), theirs 4.1 (cover 2.48) | our MOVE 9.5 theirs 11.4 | towers 3.31 / 3.18 | income 4.25 / 4.62 | mines 2.14 / 2.41 | releases 0.89 (3.6 kn) / 1.03 (4.3 kn)
+      t 75- 99: kd 1.27 / 0.41 | our contact turns 5.0 (cover on them 2.86), theirs 2.4 (cover 2.49) | our MOVE 8.0 theirs 11.5 | towers 3.89 / 3.74 | income 2.76 / 3.86 | mines 1.68 / 2.24 | releases 0.73 (3.1 kn) / 1.05 (4.3 kn)
+      t100-124: kd 0.49 / 0.76 | our contact turns 3.4 (cover on them 2.94), theirs 1.9 (cover 3.26) | our MOVE 6.6 theirs 11.4 | towers 4.34 / 4.29 | income 3.25 / 4.54 | mines 1.89 / 2.54 | releases 0.68 (4.1 kn) / 1.27 (5.4 kn)
+      t125-149: kd 0.84 / 1.46 | our contact turns 4.4 (cover on them 3.14), theirs 2.5 (cover 2.70) | our MOVE 6.0 theirs 12.2 | towers 4.76 / 4.78 | income 3.08 / 4.76 | mines 1.80 / 2.56 | releases 0.59 (3.5 kn) / 1.19 (5.5 kn)
+      t150-174: kd 1.22 / 0.41 | our contact turns 3.8 (cover on them 3.19), theirs 1.9 (cover 3.67) | our MOVE 6.5 theirs 10.9 | towers 4.86 / 5.24 | income 3.04 / 4.44 | mines 1.83 / 2.52 | releases 0.68 (4.3 kn) / 1.24 (5.8 kn)
+      t175-199: kd 2.41 / 0.22 | our contact turns 4.6 (cover on them 3.08), theirs 1.8 (cover 3.44) | our MOVE 6.5 theirs 11.7 | towers 5.06 / 5.45 | income 2.82 / 4.60 | mines 1.76 / 2.58 | releases 0.46 (3.1 kn) / 1.14 (4.9 kn)
+      t200-224: kd 0.62 / 1.54 | our contact turns 3.4 (cover on them 3.29), theirs 2.5 (cover 3.12) | our MOVE 5.5 theirs 11.1 | towers 5.04 / 5.76 | income 2.62 / 4.52 | mines 1.61 / 2.40 | releases 0.46 (3.2 kn) / 1.38 (5.9 kn)
+      t225-249: kd 0.38 / 0.41 | our contact turns 2.8 (cover on them 3.09), theirs 1.5 (cover 3.44) | our MOVE 5.3 theirs 10.2 | towers 4.99 / 5.94 | income 2.17 / 3.64 | mines 1.19 / 1.91 | releases 0.38 (2.7 kn) / 1.14 (4.9 kn)
+   lost far n=19
+      t  0- 24: kd 1.26 / 1.16 | our contact turns 1.4 (cover on them 1.22), theirs 1.9 (cover 1.43) | our MOVE 3.6 theirs 10.0 | towers 0.43 / 0.35 | income 3.60 / 3.50 | mines 1.74 / 1.77 | releases 2.00 (8.0 kn) / 1.68 (6.7 kn)
+      t 25- 49: kd 13.05 / 9.00 | our contact turns 15.1 (cover on them 1.74), theirs 10.9 (cover 1.52) | our MOVE 13.9 theirs 11.9 | towers 2.16 / 2.35 | income 4.26 / 4.15 | mines 2.00 / 2.04 | releases 1.32 (5.3 kn) / 1.53 (6.1 kn)
+      t 50- 74: kd 2.79 / 0.84 | our contact turns 9.1 (cover on them 2.31), theirs 4.1 (cover 2.36) | our MOVE 10.8 theirs 12.2 | towers 3.06 / 3.04 | income 4.24 / 4.89 | mines 2.01 / 2.44 | releases 1.05 (4.2 kn) / 1.37 (5.5 kn)
+      t 75- 99: kd 1.11 / 1.00 | our contact turns 5.3 (cover on them 2.71), theirs 3.4 (cover 1.89) | our MOVE 9.1 theirs 12.1 | towers 3.49 / 3.24 | income 2.81 / 4.27 | mines 1.59 / 2.43 | releases 1.16 (4.6 kn) / 1.05 (4.6 kn)
+      t100-124: kd 2.95 / 0.26 | our contact turns 6.1 (cover on them 2.72), theirs 1.1 (cover 2.62) | our MOVE 10.3 theirs 11.4 | towers 3.93 / 3.66 | income 2.80 / 4.08 | mines 1.55 / 2.39 | releases 0.53 (2.1 kn) / 1.16 (5.1 kn)
+      t125-149: kd 0.95 / 0.37 | our contact turns 4.5 (cover on them 2.85), theirs 1.8 (cover 2.32) | our MOVE 9.3 theirs 10.9 | towers 4.18 / 4.07 | income 2.71 / 4.07 | mines 1.45 / 2.35 | releases 0.79 (3.8 kn) / 1.00 (4.4 kn)
+      t150-174: kd 4.74 / 0.68 | our contact turns 7.4 (cover on them 2.36), theirs 2.5 (cover 3.31) | our MOVE 7.8 theirs 11.7 | towers 4.39 / 4.04 | income 3.52 / 5.35 | mines 1.80 / 2.84 | releases 0.68 (4.0 kn) / 1.42 (6.3 kn)
+      t175-199: kd 2.16 / 1.11 | our contact turns 6.7 (cover on them 2.60), theirs 2.6 (cover 2.90) | our MOVE 7.4 theirs 12.3 | towers 4.56 / 4.26 | income 3.25 / 4.86 | mines 1.72 / 2.62 | releases 0.74 (4.0 kn) / 1.42 (5.9 kn)
+      t200-224: kd 3.47 / 0.05 | our contact turns 5.7 (cover on them 2.42), theirs 1.2 (cover 3.23) | our MOVE 7.6 theirs 11.9 | towers 4.65 / 4.43 | income 2.73 / 4.58 | mines 1.54 / 2.44 | releases 0.37 (2.5 kn) / 1.00 (4.2 kn)
+      t225-249: kd 2.00 / 0.00 | our contact turns 5.7 (cover on them 2.50), theirs 1.8 (cover 2.86) | our MOVE 7.2 theirs 11.8 | towers 4.62 / 4.43 | income 2.96 / 4.28 | mines 1.54 / 2.19 | releases 0.53 (3.8 kn) / 1.16 (4.8 kn)
+   won close (margin<=10) n=50
+      t  0- 24: kd 1.32 / 0.94 | our contact turns 1.4 (cover on them 1.26), theirs 1.9 (cover 1.34) | our MOVE 4.3 theirs 9.9 | towers 0.47 / 0.47 | income 3.67 / 3.27 | mines 1.83 / 1.63 | releases 2.00 (8.0 kn) / 1.62 (6.6 kn)
+      t 25- 49: kd 5.28 / 7.96 | our contact turns 9.9 (cover on them 1.89), theirs 10.2 (cover 1.65) | our MOVE 9.6 theirs 12.2 | towers 2.27 / 2.37 | income 4.38 / 3.96 | mines 2.11 / 1.92 | releases 1.38 (5.5 kn) / 1.32 (5.3 kn)
+      t 50- 74: kd 0.66 / 0.86 | our contact turns 4.9 (cover on them 2.99), theirs 4.6 (cover 2.21) | our MOVE 7.6 theirs 11.9 | towers 3.34 / 3.11 | income 4.57 / 4.63 | mines 2.22 / 2.23 | releases 1.18 (4.7 kn) / 1.28 (5.4 kn)
+      t 75- 99: kd 0.60 / 1.16 | our contact turns 4.6 (cover on them 3.22), theirs 3.0 (cover 2.33) | our MOVE 8.4 theirs 11.5 | towers 3.90 / 3.52 | income 3.20 / 3.91 | mines 1.84 / 2.06 | releases 0.86 (3.6 kn) / 1.14 (4.6 kn)
+      t100-124: kd 0.46 / 0.82 | our contact turns 4.0 (cover on them 3.13), theirs 2.7 (cover 2.73) | our MOVE 7.2 theirs 11.9 | towers 4.38 / 3.98 | income 3.25 / 4.19 | mines 1.85 / 2.14 | releases 0.68 (3.8 kn) / 1.22 (5.1 kn)
+      t125-149: kd 0.76 / 0.70 | our contact turns 3.8 (cover on them 3.18), theirs 2.6 (cover 3.11) | our MOVE 6.3 theirs 11.8 | towers 4.75 / 4.37 | income 3.32 / 4.20 | mines 1.78 / 2.14 | releases 0.68 (4.0 kn) / 1.28 (5.2 kn)
+      t150-174: kd 0.86 / 1.08 | our contact turns 4.5 (cover on them 3.35), theirs 3.0 (cover 2.84) | our MOVE 6.7 theirs 11.2 | towers 5.00 / 4.69 | income 3.53 / 4.11 | mines 1.88 / 2.16 | releases 0.64 (4.2 kn) / 1.16 (5.0 kn)
+      t175-199: kd 0.42 / 0.86 | our contact turns 3.6 (cover on them 3.07), theirs 2.9 (cover 3.41) | our MOVE 5.8 theirs 11.8 | towers 5.08 / 5.02 | income 3.19 / 3.94 | mines 1.79 / 2.11 | releases 0.64 (4.2 kn) / 1.10 (4.8 kn)
+      t200-224: kd 0.70 / 0.76 | our contact turns 3.2 (cover on them 3.34), theirs 2.0 (cover 3.19) | our MOVE 5.5 theirs 12.2 | towers 5.11 / 5.22 | income 2.68 / 3.83 | mines 1.50 / 1.99 | releases 0.54 (3.5 kn) / 1.04 (4.6 kn)
+      t225-249: kd 0.36 / 1.32 | our contact turns 2.7 (cover on them 3.18), theirs 2.4 (cover 2.99) | our MOVE 4.4 theirs 11.8 | towers 4.96 / 5.44 | income 2.24 / 4.10 | mines 1.12 / 1.98 | releases 0.52 (3.3 kn) / 1.22 (5.2 kn)
+   won far n=82
+      t  0- 24: kd 0.32 / 2.38 | our contact turns 0.7 (cover on them 1.40), theirs 2.6 (cover 1.11) | our MOVE 3.6 theirs 9.8 | towers 0.49 / 0.39 | income 3.56 / 3.52 | mines 1.81 / 1.86 | releases 1.99 (8.0 kn) / 1.65 (6.6 kn)
+      t 25- 49: kd 4.00 / 14.91 | our contact turns 11.0 (cover on them 1.93), theirs 11.7 (cover 1.64) | our MOVE 10.8 theirs 11.4 | towers 2.21 / 2.39 | income 4.26 / 4.10 | mines 2.10 / 2.10 | releases 1.29 (5.2 kn) / 1.33 (5.3 kn)
+      t 50- 74: kd 0.55 / 2.33 | our contact turns 5.0 (cover on them 2.77), theirs 4.8 (cover 2.25) | our MOVE 8.5 theirs 12.4 | towers 3.23 / 3.29 | income 4.44 / 4.46 | mines 2.19 / 2.29 | releases 1.09 (4.3 kn) / 1.07 (4.4 kn)
+      t 75- 99: kd 0.61 / 1.61 | our contact turns 5.0 (cover on them 3.19), theirs 3.9 (cover 2.41) | our MOVE 7.7 theirs 11.8 | towers 3.95 / 3.64 | income 3.29 / 3.72 | mines 1.84 / 2.14 | releases 0.88 (3.8 kn) / 1.11 (4.7 kn)
+      t100-124: kd 0.65 / 2.28 | our contact turns 4.4 (cover on them 3.48), theirs 3.4 (cover 2.73) | our MOVE 7.4 theirs 11.8 | towers 4.43 / 4.02 | income 3.20 / 4.04 | mines 1.74 / 2.30 | releases 0.71 (3.7 kn) / 1.12 (4.9 kn)
+      t125-149: kd 0.45 / 1.89 | our contact turns 3.9 (cover on them 3.36), theirs 2.5 (cover 2.75) | our MOVE 6.7 theirs 11.2 | towers 4.78 / 4.26 | income 3.15 / 4.18 | mines 1.62 / 2.30 | releases 0.71 (4.4 kn) / 0.82 (3.8 kn)
+      t150-174: kd 0.49 / 3.09 | our contact turns 3.2 (cover on them 3.26), theirs 4.5 (cover 2.67) | our MOVE 5.3 theirs 11.9 | towers 5.06 / 4.55 | income 3.56 / 4.38 | mines 1.80 / 2.47 | releases 0.59 (3.7 kn) / 0.99 (4.9 kn)
+      t175-199: kd 0.94 / 2.46 | our contact turns 4.1 (cover on them 3.17), theirs 3.0 (cover 2.55) | our MOVE 6.1 theirs 11.5 | towers 5.17 / 4.79 | income 3.24 / 4.45 | mines 1.71 / 2.52 | releases 0.65 (4.6 kn) / 1.02 (4.9 kn)
+      t200-224: kd 0.74 / 3.40 | our contact turns 3.3 (cover on them 2.92), theirs 3.8 (cover 2.83) | our MOVE 4.5 theirs 11.7 | towers 5.09 / 4.95 | income 2.86 / 4.10 | mines 1.51 / 2.35 | releases 0.54 (3.5 kn) / 1.07 (4.8 kn)
+      t225-249: kd 0.62 / 2.26 | our contact turns 3.4 (cover on them 3.00), theirs 2.8 (cover 2.79) | our MOVE 5.6 theirs 10.5 | towers 4.86 / 5.10 | income 2.08 / 4.52 | mines 1.04 / 2.34 | releases 0.41 (2.8 kn) / 1.24 (5.7 kn)
+C. races n=188: lead at t50 +5.45, at t100 +6.59; from t100 we deal 9.37, take 5.46; swing +3.91; corr(lead100, margin) 0.66; corr(lead50, margin) 0.57
+   the sign of the lead at t100 is the result in 77% of the races; at t50 in 72%; at t150 n/a
+   OLS HP we deal from t100 ~ const +22.6489 (se 6.4054), rating -0.6886 (se 0.2818), kn +0.4865 (se 0.2215), otow150 -0.6063 (se 0.4835), earn -0.0146 (se 0.0105)
+   OLS HP we deal from t100 ~ const +19.2678 (se 5.9220), rating -0.6265 (se 0.2832), earn +0.0062 (se 0.0043)
+   OLS HP we take from t100 ~ const +20.9910 (se 6.7637), rating -0.3649 (se 0.2700), okn +0.1156 (se 0.1572), tow150 -2.5879 (se 0.7705), oearn -0.0005 (se 0.0073), og +9.1201 (se 3.0289)
+   OLS swing from t100      ~ const +8.5542 (se 8.7466), rating -0.4427 (se 0.3891), earn +0.0153 (se 0.0071), oearn -0.0029 (se 0.0033), lead100 -0.1008 (se 0.0740)
+   per 80 gold we earn from t100: 3.67 knights trained per 80 gold earned (mean earn 447, knights 20.5)
+   logit won ~ const +1.501 (se 1.605), rating -0.083 (se 0.075), lead100 +0.116 (se 0.021), inc100 +0.353 (se 0.142), oinc100 -0.089 (se 0.072)
+   logit won ~ const +1.217 (se 1.719), rating -0.066 (se 0.076), lead100 +0.130 (se 0.023), earn/100 +0.234 (se 0.134), oearn/100 -0.059 (se 0.063)
+   races with |lead at t100| <= 10 (n=106, won 67%): logit won ~ const +2.205 (se 2.404), rating -0.142 (se 0.103), lead100 +0.266 (se 0.058), earn/100 +0.424 (se 0.189), oearn/100 -0.034 (se 0.089)
+      in them: we deal from t100 8.35, take 2.27; earn 471 vs 598; knights 21.8 vs 25.7; winners: deal 11.24 take 1.45 earn 491 vs 572; losers: deal 2.49 take 3.94 earn 429 vs 651
+
+==================== v16
+A. the lead (our HP - theirs) at turn T, mean
+   lost close (needed<=10)  n= 28 0:+0.0 25:-1.4 50:-4.6 75:-4.3 100:-4.8 125:-5.0 150:-4.4 175:-3.9 200:-4.4 225:-3.8 249:-4.4 final -4.4
+   lost far                 n= 29 0:+0.0 25:+1.1 50:-3.4 75:-5.2 100:-6.1 125:-8.3 150:-11.2 175:-14.2 200:-17.4 225:-21.1 249:-22.8 final -22.8
+   won close (margin<=10)   n= 37 0:+0.0 25:-0.1 50:+1.4 75:+1.6 100:+1.9 125:+2.5 150:+3.1 175:+3.3 200:+4.1 225:+4.8 249:+4.9 final +5.0
+   won far                  n= 72 0:+0.0 25:+1.5 50:+12.9 75:+15.0 100:+16.6 125:+18.0 150:+18.7 175:+20.2 200:+22.7 225:+25.9 249:+27.7 final +27.8
+B. HP lost to knights per game by 25-turn bin: us / them; our contact turns (k250>0); our MOVE turns; our towers; income us/them; releases us/them
+   lost close (needed<=10) n=28
+      t  0- 24: kd 2.39 / 1.04 | our contact turns 2.0 (cover on them 1.22), theirs 1.4 (cover 1.42) | our MOVE 4.3 theirs 9.4 | towers 0.46 / 0.66 | income 3.57 / 2.52 | mines 1.84 / 1.38 | releases 2.00 (8.0 kn) / 1.61 (6.4 kn)
+      t 25- 49: kd 7.43 / 4.21 | our contact turns 9.6 (cover on them 1.82), theirs 7.3 (cover 1.66) | our MOVE 9.7 theirs 10.9 | towers 2.21 / 2.59 | income 4.41 / 2.88 | mines 2.15 / 1.53 | releases 1.39 (5.6 kn) / 0.93 (3.7 kn)
+      t 50- 74: kd 0.46 / 0.75 | our contact turns 3.8 (cover on them 2.48), theirs 3.3 (cover 2.44) | our MOVE 7.1 theirs 12.4 | towers 3.43 / 3.39 | income 4.67 / 3.49 | mines 2.27 / 1.81 | releases 1.11 (4.6 kn) / 0.68 (2.7 kn)
+      t 75- 99: kd 0.79 / 0.46 | our contact turns 3.9 (cover on them 3.28), theirs 2.7 (cover 2.97) | our MOVE 7.0 theirs 12.0 | towers 4.17 / 3.77 | income 3.47 / 3.25 | mines 1.95 / 1.81 | releases 0.79 (3.4 kn) / 0.93 (4.1 kn)
+      t100-124: kd 0.79 / 0.61 | our contact turns 2.9 (cover on them 3.21), theirs 1.7 (cover 3.26) | our MOVE 6.4 theirs 11.7 | towers 4.67 / 4.02 | income 3.24 / 3.93 | mines 1.83 / 2.13 | releases 0.64 (4.0 kn) / 1.00 (4.6 kn)
+      t125-149: kd 0.32 / 0.89 | our contact turns 3.8 (cover on them 3.05), theirs 2.5 (cover 2.77) | our MOVE 6.4 theirs 12.3 | towers 5.19 / 4.29 | income 3.20 / 3.93 | mines 1.76 / 2.14 | releases 0.57 (4.1 kn) / 0.93 (4.7 kn)
+      t150-174: kd 0.64 / 1.11 | our contact turns 2.9 (cover on them 3.26), theirs 3.3 (cover 3.28) | our MOVE 5.3 theirs 11.8 | towers 5.38 / 4.65 | income 3.80 / 4.04 | mines 2.02 / 2.18 | releases 0.61 (4.4 kn) / 1.04 (4.7 kn)
+      t175-199: kd 0.75 / 0.25 | our contact turns 3.0 (cover on them 3.06), theirs 1.4 (cover 3.50) | our MOVE 5.7 theirs 12.3 | towers 5.43 / 4.83 | income 3.35 / 4.17 | mines 1.88 / 2.32 | releases 0.54 (4.0 kn) / 1.14 (5.4 kn)
+      t200-224: kd 1.43 / 1.96 | our contact turns 4.5 (cover on them 2.68), theirs 3.0 (cover 3.24) | our MOVE 6.6 theirs 13.6 | towers 5.40 / 5.13 | income 2.78 / 3.65 | mines 1.58 / 2.06 | releases 0.61 (4.7 kn) / 1.14 (5.1 kn)
+      t225-249: kd 1.32 / 0.68 | our contact turns 3.1 (cover on them 2.97), theirs 1.7 (cover 3.77) | our MOVE 6.0 theirs 12.4 | towers 5.36 / 5.32 | income 2.26 / 3.37 | mines 1.27 / 1.85 | releases 0.32 (2.1 kn) / 0.75 (3.4 kn)
+   lost far n=29
+      t  0- 24: kd 1.28 / 2.38 | our contact turns 1.3 (cover on them 1.18), theirs 2.9 (cover 1.20) | our MOVE 3.1 theirs 9.9 | towers 0.42 / 0.38 | income 3.45 / 3.07 | mines 1.90 / 1.83 | releases 1.97 (7.9 kn) / 1.52 (6.1 kn)
+      t 25- 49: kd 13.83 / 9.31 | our contact turns 14.7 (cover on them 1.82), theirs 9.3 (cover 1.69) | our MOVE 13.7 theirs 10.9 | towers 2.09 / 2.44 | income 4.14 / 3.71 | mines 2.20 / 2.07 | releases 1.21 (4.8 kn) / 1.41 (5.8 kn)
+      t 50- 74: kd 3.31 / 1.52 | our contact turns 6.4 (cover on them 2.42), theirs 3.6 (cover 2.22) | our MOVE 10.3 theirs 11.9 | towers 2.98 / 3.19 | income 4.14 / 4.52 | mines 2.22 / 2.50 | releases 1.03 (4.1 kn) / 1.21 (5.0 kn)
+      t 75- 99: kd 2.31 / 1.03 | our contact turns 7.0 (cover on them 2.82), theirs 2.9 (cover 2.51) | our MOVE 10.0 theirs 11.6 | towers 3.44 / 3.38 | income 3.24 / 4.22 | mines 1.98 / 2.54 | releases 1.10 (4.6 kn) / 1.03 (4.4 kn)
+      t100-124: kd 3.38 / 0.86 | our contact turns 5.9 (cover on them 2.87), theirs 2.4 (cover 2.81) | our MOVE 8.7 theirs 10.9 | towers 4.04 / 3.80 | income 3.33 / 4.51 | mines 1.92 / 2.64 | releases 0.59 (2.9 kn) / 1.17 (5.2 kn)
+      t125-149: kd 3.97 / 1.07 | our contact turns 6.2 (cover on them 2.65), theirs 2.4 (cover 2.83) | our MOVE 9.0 theirs 11.1 | towers 4.54 / 4.12 | income 3.16 / 5.62 | mines 1.78 / 2.90 | releases 0.79 (4.7 kn) / 1.28 (6.2 kn)
+      t150-174: kd 4.03 / 0.93 | our contact turns 7.3 (cover on them 2.76), theirs 2.3 (cover 3.00) | our MOVE 8.8 theirs 10.4 | towers 4.78 / 4.51 | income 2.67 / 5.62 | mines 1.64 / 2.88 | releases 0.48 (3.3 kn) / 1.10 (5.4 kn)
+      t175-199: kd 4.10 / 0.83 | our contact turns 7.4 (cover on them 2.74), theirs 2.0 (cover 2.74) | our MOVE 8.6 theirs 10.5 | towers 5.02 / 4.75 | income 2.58 / 5.71 | mines 1.64 / 2.91 | releases 0.45 (2.9 kn) / 1.41 (7.0 kn)
+      t200-224: kd 4.34 / 0.66 | our contact turns 7.9 (cover on them 2.49), theirs 1.3 (cover 2.59) | our MOVE 9.2 theirs 11.6 | towers 4.95 / 4.98 | income 2.30 / 4.43 | mines 1.36 / 2.36 | releases 0.38 (2.6 kn) / 1.03 (5.4 kn)
+      t225-249: kd 2.41 / 0.62 | our contact turns 4.9 (cover on them 2.53), theirs 1.3 (cover 2.81) | our MOVE 7.8 theirs 10.5 | towers 5.06 / 5.10 | income 2.18 / 4.16 | mines 1.07 / 1.99 | releases 0.41 (3.0 kn) / 0.93 (4.4 kn)
+   won close (margin<=10) n=37
+      t  0- 24: kd 1.05 / 1.00 | our contact turns 1.5 (cover on them 1.36), theirs 1.9 (cover 1.29) | our MOVE 3.9 theirs 9.7 | towers 0.50 / 0.44 | income 3.33 / 3.02 | mines 1.83 / 1.63 | releases 1.97 (7.9 kn) / 1.73 (6.9 kn)
+      t 25- 49: kd 4.78 / 6.22 | our contact turns 9.8 (cover on them 1.74), theirs 7.9 (cover 1.73) | our MOVE 11.0 theirs 12.0 | towers 2.19 / 2.45 | income 3.93 / 3.54 | mines 2.10 / 1.86 | releases 1.19 (4.8 kn) / 1.08 (4.3 kn)
+      t 50- 74: kd 0.86 / 1.14 | our contact turns 5.9 (cover on them 2.57), theirs 3.6 (cover 2.46) | our MOVE 9.4 theirs 12.5 | towers 3.20 / 3.15 | income 4.12 / 4.73 | mines 2.21 / 2.48 | releases 0.92 (3.7 kn) / 1.41 (5.6 kn)
+      t 75- 99: kd 0.54 / 0.89 | our contact turns 5.1 (cover on them 2.94), theirs 3.1 (cover 2.48) | our MOVE 9.8 theirs 11.6 | towers 3.75 / 3.27 | income 3.37 / 4.35 | mines 1.98 / 2.42 | releases 1.03 (4.2 kn) / 1.27 (5.2 kn)
+      t100-124: kd 0.43 / 1.03 | our contact turns 4.6 (cover on them 3.33), theirs 2.8 (cover 2.28) | our MOVE 8.0 theirs 12.1 | towers 4.28 / 3.70 | income 3.17 / 4.36 | mines 1.83 / 2.46 | releases 0.73 (3.8 kn) / 1.22 (5.4 kn)
+      t125-149: kd 0.49 / 1.00 | our contact turns 3.5 (cover on them 3.68), theirs 2.8 (cover 3.20) | our MOVE 6.6 theirs 11.8 | towers 4.63 / 4.05 | income 2.94 / 3.64 | mines 1.64 / 2.24 | releases 0.73 (4.2 kn) / 1.03 (4.3 kn)
+      t150-174: kd 0.54 / 0.76 | our contact turns 3.9 (cover on them 3.51), theirs 3.3 (cover 3.26) | our MOVE 6.9 theirs 11.5 | towers 4.87 / 4.46 | income 3.50 / 3.35 | mines 1.79 / 2.12 | releases 0.62 (3.9 kn) / 1.03 (4.6 kn)
+      t175-199: kd 0.05 / 0.59 | our contact turns 3.4 (cover on them 3.42), theirs 2.4 (cover 2.91) | our MOVE 6.4 theirs 12.2 | towers 5.22 / 4.74 | income 3.38 / 3.73 | mines 1.77 / 2.23 | releases 0.49 (3.4 kn) / 1.03 (4.2 kn)
+      t200-224: kd 0.16 / 0.86 | our contact turns 2.7 (cover on them 3.29), theirs 2.7 (cover 2.99) | our MOVE 6.1 theirs 13.1 | towers 5.32 / 4.96 | income 2.99 / 3.82 | mines 1.52 / 2.20 | releases 0.59 (4.3 kn) / 1.14 (4.8 kn)
+      t225-249: kd 0.24 / 0.43 | our contact turns 3.1 (cover on them 3.23), theirs 2.1 (cover 2.82) | our MOVE 6.3 theirs 12.0 | towers 5.19 / 5.28 | income 1.91 / 4.31 | mines 0.94 / 2.25 | releases 0.41 (2.9 kn) / 1.27 (5.3 kn)
+   won far n=72
+      t  0- 24: kd 0.44 / 1.96 | our contact turns 0.7 (cover on them 1.38), theirs 2.2 (cover 1.04) | our MOVE 3.8 theirs 9.6 | towers 0.46 / 0.38 | income 3.73 / 3.79 | mines 1.79 / 1.87 | releases 1.99 (7.9 kn) / 1.61 (6.5 kn)
+      t 25- 49: kd 4.10 / 15.46 | our contact turns 11.4 (cover on them 1.84), theirs 11.8 (cover 1.68) | our MOVE 11.8 theirs 10.9 | towers 2.14 / 2.31 | income 4.48 / 4.49 | mines 2.08 / 2.16 | releases 1.43 (5.7 kn) / 1.60 (6.4 kn)
+      t 50- 74: kd 0.88 / 3.00 | our contact turns 6.4 (cover on them 2.62), theirs 5.5 (cover 2.20) | our MOVE 10.2 theirs 12.4 | towers 3.02 / 3.11 | income 4.55 / 4.96 | mines 2.14 / 2.39 | releases 1.11 (4.4 kn) / 1.33 (5.5 kn)
+      t 75- 99: kd 0.72 / 2.19 | our contact turns 5.7 (cover on them 2.85), theirs 4.5 (cover 2.48) | our MOVE 9.3 theirs 13.2 | towers 3.54 / 3.53 | income 3.09 / 4.33 | mines 1.68 / 2.33 | releases 1.04 (4.4 kn) / 1.31 (5.8 kn)
+      t100-124: kd 0.90 / 2.04 | our contact turns 5.1 (cover on them 3.15), theirs 3.0 (cover 2.27) | our MOVE 9.0 theirs 11.5 | towers 3.89 / 4.04 | income 3.18 / 4.74 | mines 1.64 / 2.49 | releases 0.72 (3.4 kn) / 1.26 (5.7 kn)
+      t125-149: kd 1.18 / 1.68 | our contact turns 4.7 (cover on them 2.86), theirs 3.4 (cover 2.65) | our MOVE 8.4 theirs 12.7 | towers 4.21 / 4.39 | income 3.16 / 4.39 | mines 1.50 / 2.31 | releases 0.78 (4.3 kn) / 1.01 (4.8 kn)
+      t150-174: kd 0.72 / 2.19 | our contact turns 3.9 (cover on them 3.06), theirs 3.5 (cover 2.36) | our MOVE 6.9 theirs 12.7 | towers 4.62 / 4.77 | income 3.47 / 4.53 | mines 1.65 / 2.36 | releases 0.54 (3.4 kn) / 1.12 (5.1 kn)
+      t175-199: kd 1.01 / 3.21 | our contact turns 4.6 (cover on them 2.96), theirs 3.7 (cover 2.64) | our MOVE 7.5 theirs 13.5 | towers 4.87 / 4.99 | income 3.12 / 4.31 | mines 1.56 / 2.36 | releases 0.57 (4.1 kn) / 1.07 (4.8 kn)
+      t200-224: kd 0.51 / 3.40 | our contact turns 2.9 (cover on them 2.85), theirs 3.8 (cover 2.64) | our MOVE 5.6 theirs 12.5 | towers 4.84 / 5.11 | income 2.84 / 4.14 | mines 1.43 / 2.31 | releases 0.47 (3.2 kn) / 1.01 (4.6 kn)
+      t225-249: kd 0.14 / 1.85 | our contact turns 2.9 (cover on them 3.06), theirs 2.7 (cover 2.85) | our MOVE 5.4 theirs 11.7 | towers 4.71 / 5.11 | income 2.23 / 4.22 | mines 1.05 / 2.24 | releases 0.47 (3.1 kn) / 1.08 (5.1 kn)
+C. races n=166: lead at t50 +4.52, at t100 +5.78; from t100 we deal 9.07, take 7.14; swing +1.93; corr(lead100, margin) 0.62; corr(lead50, margin) 0.53
+   the sign of the lead at t100 is the result in 77% of the races; at t50 in 68%; at t150 n/a
+   OLS HP we deal from t100 ~ const +31.5198 (se 9.8165), rating -1.1880 (se 0.4363), kn +0.2180 (se 0.2610), otow150 -1.0716 (se 0.5672), earn +0.0053 (se 0.0121)
+   OLS HP we deal from t100 ~ const +23.2030 (se 8.7177), rating -0.9632 (se 0.4216), earn +0.0128 (se 0.0047)
+   OLS HP we take from t100 ~ const -16.9359 (se 9.9082), rating +1.2891 (se 0.4705), okn +0.4304 (se 0.1948), tow150 -1.4544 (se 0.8202), oearn -0.0131 (se 0.0092), og +10.2225 (se 3.8052)
+   OLS swing from t100      ~ const +39.7646 (se 12.8990), rating -2.6400 (se 0.5993), earn +0.0320 (se 0.0086), oearn +0.0049 (se 0.0041), lead100 -0.1606 (se 0.0772)
+   per 80 gold we earn from t100: 3.61 knights trained per 80 gold earned (mean earn 444, knights 20.1)
+   logit won ~ const +8.430 (se 2.869), rating -0.386 (se 0.133), lead100 +0.110 (se 0.021), inc100 +0.058 (se 0.133), oinc100 -0.039 (se 0.071)
+   logit won ~ const +7.428 (se 2.947), rating -0.381 (se 0.138), lead100 +0.113 (se 0.021), earn/100 +0.207 (se 0.152), oearn/100 +0.001 (se 0.067)
+   races with |lead at t100| <= 10 (n=94, won 65%): logit won ~ const +6.824 (se 4.138), rating -0.387 (se 0.196), lead100 +0.288 (se 0.069), earn/100 +0.413 (se 0.226), oearn/100 +0.031 (se 0.089)
+      in them: we deal from t100 9.30, take 4.24; earn 455 vs 635; knights 21.1 vs 27.7; winners: deal 12.13 take 1.56 earn 477 vs 609; losers: deal 4.06 take 9.21 earn 413 vs 684
+

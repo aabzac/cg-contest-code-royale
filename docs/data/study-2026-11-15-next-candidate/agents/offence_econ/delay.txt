@@ -1,0 +1,23 @@
+single-barracks K releases: 8985 uncensored 7768
+side us=1: n=3176; contact reached 89%; damage reached 62%
+   dist    0- 500 n=  12 | first contact: median 6 q25 5 q75 8 min 1 | first damage: median 8 q25 6 q75 9 min 1 (n=9)
+   dist  500- 700 n=  61 | first contact: median 9 q25 7 q75 11 min 1 | first damage: median 10 q25 6 q75 12 min 1 (n=43)
+   dist  700- 900 n= 234 | first contact: median 9 q25 1 q75 11 min 1 | first damage: median 7 q25 1 q75 12 min 1 (n=170)
+   dist  900-1100 n= 774 | first contact: median 9 q25 1 q75 13 min 1 | first damage: median 10 q25 1 q75 14 min 1 (n=564)
+   dist 1100-1300 n=1267 | first contact: median 12 q25 2 q75 14 min 1 | first damage: median 14 q25 5 q75 17 min 1 (n=811)
+   dist 1300-1500 n= 675 | first contact: median 14 q25 3 q75 16 min 1 | first damage: median 16 q25 6 q75 18 min 1 (n=322)
+   dist 1500-9999 n= 153 | first contact: median 15 q25 2 q75 19 min 1 | first damage: median 16 q25 4 q75 20 min 1 (n=56)
+   OLS first contact = 1.92 + 0.65 * dist/100 (resid sd 6.8)
+   OLS first damage  = 1.06 + 0.89 * dist/100 (resid sd 7.7)
+side us=0: n=4592; contact reached 97%; damage reached 47%
+   dist    0- 500 n= 151 | first contact: median 6 q25 2 q75 7 min 1 | first damage: median 9 q25 6 q75 11 min 1 (n=110)
+   dist  500- 700 n= 553 | first contact: median 7 q25 1 q75 9 min 1 | first damage: median 11 q25 7 q75 14 min 1 (n=365)
+   dist  700- 900 n=1125 | first contact: median 7 q25 1 q75 10 min 1 | first damage: median 12 q25 6 q75 17 min 1 (n=587)
+   dist  900-1100 n=1392 | first contact: median 5 q25 1 q75 11 min 1 | first damage: median 13 q25 4 q75 18 min 1 (n=648)
+   dist 1100-1300 n= 977 | first contact: median 7 q25 2 q75 13 min 1 | first damage: median 15 q25 6 q75 19 min 1 (n=331)
+   dist 1300-1500 n= 329 | first contact: median 10 q25 2 q75 15 min 1 | first damage: median 15 q25 4 q75 18 min 1 (n=99)
+   dist 1500-9999 n=  65 | first contact: median 16 q25 15 q75 20 min 1 | first damage: median 18 q25 16 q75 19 min 2 (n=26)
+   OLS first contact = 2.07 + 0.54 * dist/100 (resid sd 5.8)
+   OLS first damage  = 8.90 + 0.42 * dist/100 (resid sd 8.7)
+
+Our K releases by the turns left in the game after the release (v16+v17, races only would be the same rows): damage and zero share

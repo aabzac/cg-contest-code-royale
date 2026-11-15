@@ -1,0 +1,144 @@
+
+== v17: 270 games (removed by referee 1)
+  turns 0-24             n 270 mean 0.85 (95% 0.59..1.16) SE 0.15 | q25 0 median 0 q75 0 q90 3 max 21 | 0: 79.3%  >=5: 8.1%  >=10: 1.1%  >=20: 0.4%
+  turns 25-49            n 270 mean 6.24 (95% 5.34..7.15) SE 0.47 | q25 0 median 3 q75 9 q90 17 max 49 | 0: 30.0%  >=5: 44.8%  >=10: 24.4%  >=20: 8.1%
+  turns 0-49             n 270 mean 7.09 (95% 6.16..8.02) SE 0.49 | q25 0 median 5 q75 11 q90 18 max 49 | 0: 27.8%  >=5: 51.5%  >=10: 30.0%  >=20: 9.3%
+  turns 50-74            n 270 mean 0.87 (95% 0.59..1.23) SE 0.16 | q25 0 median 0 q75 0 q90 3 max 29 | 0: 76.7%  >=5: 5.6%  >=10: 1.9%  >=20: 0.4%
+  turns 75-99            n 270 mean 0.91 (95% 0.69..1.16) SE 0.12 | q25 0 median 0 q75 1 q90 4 max 13 | 0: 71.5%  >=5: 8.1%  >=10: 0.7%  >=20: 0.0%
+  turns 0-99             n 270 mean 8.87 (95% 7.73..10.03) SE 0.60 | q25 1 median 6 q75 13 q90 23 max 64 | 0: 21.9%  >=5: 58.9%  >=10: 33.0%  >=20: 14.4%
+  share of the 0-49 HP: turns 0-24 12.0%, 25-49 88.0%
+  their queen 0-49       n 270 mean 14.83 (95% 13.27..16.46) SE 0.80 | q25 4 median 12 q75 23 q90 33 max 67 | 0: 13.0%  >=5: 73.0%  >=10: 57.0%  >=20: 32.2%
+  tower dmg to us 0-49   n 270 mean 0.00 (95% 0.00..0.00) SE 0.00 | q25 0 median 0 q75 0 q90 0 max 0 | 0: 100.0%  >=5: 0.0%  >=10: 0.0%  >=20: 0.0%
+  start HP mean 60.3; kd0_49 / startHp mean 0.136
+  result by HP lost on turns 0-49:
+      0-0     75 games (28%)  won 88%  deaths 5  lost races 4  opp rating 19.68  startHp 60
+      1-4     56 games (21%)  won 71%  deaths 7  lost races 9  opp rating 20.74  startHp 61
+      5-9     58 games (21%)  won 60%  deaths 8  lost races 15  opp rating 20.55  startHp 61
+     10-14    31 games (11%)  won 52%  deaths 3  lost races 12  opp rating 20.63  startHp 60
+     15-19    25 games (9%)  won 44%  deaths 6  lost races 8  opp rating 20.10  startHp 58
+     20-29    22 games (8%)  won 41%  deaths 6  lost races 7  opp rating 20.74  startHp 60
+     30-+      3 games (1%)  won 33%  deaths 1  lost races 1  opp rating 20.59  startHp 70
+  logit(win) on 269 games (referee removals dropped); rating centred at 20.33
+   A: rating + kd0_49  (loglik -148.5)
+    const                         +1.4540  SE 0.2106  z +6.90
+    oppRating                     -0.2275  SE 0.0569  z -4.00
+    ourKd0_49                     -0.0941  SE 0.0191  z -4.92
+    -> price -0.094 logit/HP = -0.295 rating points/HP at scale 3.14 (SE 0.060); with this fit's own scale 4.40: -0.414
+   B: + their kd0_49  (loglik -144.6)
+    const                         +1.0906  SE 0.2446  z +4.46
+    oppRating                     -0.2134  SE 0.0588  z -3.63
+    ourKd0_49                     -0.1059  SE 0.0199  z -5.31
+    theirKd0_49                   +0.0327  SE 0.0123  z +2.66
+    -> price -0.106 logit/HP = -0.333 rating points/HP at scale 3.14 (SE 0.063); with this fit's own scale 4.69: -0.496
+   C: phases  (loglik -144.3)
+    const                         +1.0521  SE 0.2501  z +4.21
+    oppRating                     -0.2148  SE 0.0589  z -3.65
+    ourKd0_24                     -0.0681  SE 0.0552  z -1.23
+    ourKd25_49                    -0.1111  SE 0.0214  z -5.20
+    theirKd0_49                   +0.0354  SE 0.0130  z +2.74
+   D: + startHp, seat  (loglik -143.2)
+    const                         +1.7309  SE 0.4758  z +3.64
+    oppRating                     -0.2186  SE 0.0596  z -3.67
+    ourKd0_49                     -0.1067  SE 0.0203  z -5.25
+    theirKd0_49                   +0.0362  SE 0.0128  z +2.82
+    startHp/10                    -0.0925  SE 0.0669  z -1.38
+    seat                          -0.2602  SE 0.2903  z -0.90
+    -> price -0.107 logit/HP = -0.335 rating points/HP at scale 3.14 (SE 0.064); with this fit's own scale 4.57: -0.488
+   E: 0-49 and 50-99  (loglik -141.2)
+    const                         +1.1490  SE 0.2563  z +4.48
+    oppRating                     -0.2198  SE 0.0606  z -3.63
+    ourKd0_49                     -0.0922  SE 0.0207  z -4.45
+    ourKd50_99                    -0.1198  SE 0.0518  z -2.31
+    theirKd0_49                   +0.0402  SE 0.0130  z +3.10
+    theirKd50_99                  -0.0083  SE 0.0162  z -0.52
+    -> price -0.092 logit/HP = -0.289 rating points/HP at scale 3.14 (SE 0.065); with this fit's own scale 4.55: -0.419
+   F: kd share of startHp  (loglik -144.7)
+    const                         +0.8104  SE 0.2319  z +3.49
+    oppRating                     -0.1984  SE 0.0592  z -3.35
+    ourKd0_49/startHp*10          -0.4812  SE 0.0968  z -4.97
+    theirKd0_49/startHp*10        +0.2524  SE 0.0735  z +3.44
+   G: offset -(r - mean)/3.14 fixed
+    const                         +1.2121  SE 0.2420  z +5.01
+    ourKd0_49                     -0.1104  SE 0.0205  z -5.37
+    theirKd0_49                   +0.0323  SE 0.0126  z +2.57
+    -> price -0.347 rating points/HP (SE 0.065); offence +0.102 (SE 0.040); ratio 3.4
+    bootstrap (500, games): price 95% -0.511..-0.235
+
+== v16: 270 games (removed by referee 4)
+  turns 0-24             n 270 mean 0.87 (95% 0.59..1.17) SE 0.15 | q25 0 median 0 q75 0 q90 4 max 17 | 0: 82.2%  >=5: 8.1%  >=10: 1.5%  >=20: 0.0%
+  turns 25-49            n 270 mean 7.22 (95% 6.11..8.34) SE 0.56 | q25 0 median 4 q75 12 q90 21 max 45 | 0: 29.3%  >=5: 45.9%  >=10: 30.4%  >=20: 10.7%
+  turns 0-49             n 270 mean 8.09 (95% 6.95..9.22) SE 0.57 | q25 0 median 5 q75 12 q90 21 max 45 | 0: 25.6%  >=5: 52.6%  >=10: 33.7%  >=20: 12.2%
+  turns 50-74            n 270 mean 1.41 (95% 0.88..2.09) SE 0.31 | q25 0 median 0 q75 1 q90 4 max 61 | 0: 74.1%  >=5: 8.9%  >=10: 3.0%  >=20: 0.7%
+  turns 75-99            n 270 mean 1.23 (95% 0.87..1.61) SE 0.20 | q25 0 median 0 q75 1 q90 4 max 26 | 0: 73.7%  >=5: 8.9%  >=10: 4.4%  >=20: 0.7%
+  turns 0-99             n 270 mean 10.72 (95% 9.37..12.09) SE 0.70 | q25 1 median 7 q75 16 q90 26 max 65 | 0: 18.1%  >=5: 63.0%  >=10: 42.2%  >=20: 20.0%
+  share of the 0-49 HP: turns 0-24 10.7%, 25-49 89.3%
+  their queen 0-49       n 270 mean 15.66 (95% 13.92..17.38) SE 0.88 | q25 4 median 13 q75 24 q90 33 max 80 | 0: 15.6%  >=5: 73.7%  >=10: 59.3%  >=20: 32.6%
+  tower dmg to us 0-49   n 270 mean 0.00 (95% 0.00..0.00) SE 0.00 | q25 0 median 0 q75 0 q90 0 max 0 | 0: 100.0%  >=5: 0.0%  >=10: 0.0%  >=20: 0.0%
+  start HP mean 61.0; kd0_49 / startHp mean 0.149
+  result by HP lost on turns 0-49:
+      0-0     69 games (26%)  won 78%  deaths 7  lost races 8  opp rating 19.60  startHp 56
+      1-4     59 games (22%)  won 71%  deaths 10  lost races 7  opp rating 20.35  startHp 61
+      5-9     51 games (19%)  won 61%  deaths 11  lost races 9  opp rating 20.59  startHp 71
+     10-14    39 games (14%)  won 41%  deaths 9  lost races 14  opp rating 20.90  startHp 59
+     15-19    19 games (7%)  won 42%  deaths 5  lost races 6  opp rating 20.38  startHp 57
+     20-29    21 games (8%)  won 38%  deaths 4  lost races 9  opp rating 20.47  startHp 65
+     30-+     12 games (4%)  won 17%  deaths 6  lost races 4  opp rating 21.11  startHp 59
+  logit(win) on 266 games (referee removals dropped); rating centred at 20.55
+   A: rating + kd0_49  (loglik -148.9)
+    const                         +1.1833  SE 0.2029  z +5.83
+    oppRating                     -0.3924  SE 0.0839  z -4.68
+    ourKd0_49                     -0.0905  SE 0.0177  z -5.10
+    -> price -0.090 logit/HP = -0.284 rating points/HP at scale 3.14 (SE 0.056); with this fit's own scale 2.55: -0.231
+   B: + their kd0_49  (loglik -146.8)
+    const                         +0.9228  SE 0.2373  z +3.89
+    oppRating                     -0.3871  SE 0.0843  z -4.59
+    ourKd0_49                     -0.0984  SE 0.0187  z -5.27
+    theirKd0_49                   +0.0207  SE 0.0105  z +1.97
+    -> price -0.098 logit/HP = -0.309 rating points/HP at scale 3.14 (SE 0.059); with this fit's own scale 2.58: -0.254
+   C: phases  (loglik -146.3)
+    const                         +1.0010  SE 0.2499  z +4.01
+    oppRating                     -0.4042  SE 0.0862  z -4.69
+    ourKd0_24                     -0.1610  SE 0.0616  z -2.61
+    ourKd25_49                    -0.0924  SE 0.0191  z -4.83
+    theirKd0_49                   +0.0169  SE 0.0110  z +1.54
+   D: + startHp, seat  (loglik -141.5)
+    const                         +2.2250  SE 0.4996  z +4.45
+    oppRating                     -0.4127  SE 0.0868  z -4.75
+    ourKd0_49                     -0.1028  SE 0.0194  z -5.30
+    theirKd0_49                   +0.0290  SE 0.0112  z +2.58
+    startHp/10                    -0.2134  SE 0.0675  z -3.16
+    seat                          -0.1552  SE 0.2935  z -0.53
+    -> price -0.103 logit/HP = -0.323 rating points/HP at scale 3.14 (SE 0.061); with this fit's own scale 2.42: -0.249
+   E: 0-49 and 50-99  (loglik -136.3)
+    const                         +1.2471  SE 0.2752  z +4.53
+    oppRating                     -0.4748  SE 0.0938  z -5.06
+    ourKd0_49                     -0.1005  SE 0.0196  z -5.14
+    ourKd50_99                    -0.1363  SE 0.0385  z -3.54
+    theirKd0_49                   +0.0259  SE 0.0113  z +2.30
+    theirKd50_99                  +0.0007  SE 0.0173  z +0.04
+    -> price -0.101 logit/HP = -0.316 rating points/HP at scale 3.14 (SE 0.061); with this fit's own scale 2.11: -0.212
+   F: kd share of startHp  (loglik -146.7)
+    const                         +0.4998  SE 0.2268  z +2.20
+    oppRating                     -0.3774  SE 0.0832  z -4.54
+    ourKd0_49/startHp*10          -0.4347  SE 0.0897  z -4.85
+    theirKd0_49/startHp*10        +0.2247  SE 0.0656  z +3.43
+   G: offset -(r - mean)/3.14 fixed
+    const                         +0.8803  SE 0.2274  z +3.87
+    ourKd0_49                     -0.0963  SE 0.0182  z -5.29
+    theirKd0_49                   +0.0207  SE 0.0103  z +2.00
+    -> price -0.302 rating points/HP (SE 0.057); offence +0.065 (SE 0.032); ratio 4.7
+    bootstrap (500, games): price 95% -0.444..-0.207
+
+== pooled v16+v17 (535 games)
+    const                         +0.8618  SE 0.1963  z +4.39
+    oppRating                     -0.2774  SE 0.0488  z -5.69
+    isV17                         +0.3013  SE 0.2018  z +1.49
+    ourKd0_49                     -0.1012  SE 0.0136  z -7.42
+    theirKd0_49                   +0.0256  SE 0.0079  z +3.23
+    -> price -0.318 rating points/HP (SE 0.043) at scale 3.14
+    const                         +0.8355  SE 0.2144  z +3.90
+    oppRating                     -0.2779  SE 0.0488  z -5.69
+    isV17                         +0.3616  SE 0.2850  z +1.27
+    ourKd0_49                     -0.0976  SE 0.0180  z -5.42
+    theirKd0_49                   +0.0256  SE 0.0079  z +3.23
+    ourKd0_49 x isV17             -0.0079  SE 0.0262  z -0.30

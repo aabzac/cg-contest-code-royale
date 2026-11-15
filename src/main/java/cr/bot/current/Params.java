@@ -109,6 +109,21 @@ public final class Params {
     public int KITE_SIM_W = 100;
     public int KITE_SIM_PLAN = 0;
     public int KITE_SIM_TOP = 8;
+    /**
+     * H &gt; 0 (experiment 2026-11-15, docs/data/exp-2026-11-15-wave-lead/): while fewer than two own towers stand and the
+     * wave condition holds, the own tower she touches is topped up only while its HP is below H instead of TOWER_HP, so she
+     * leaves for the second tower sooner. The wave condition: with WAVE_LEAD = 0 a knight wave is coming (an enemy knight
+     * barracks trains or an enemy knight is out; v16's retired cap); with WAVE_LEAD = L &gt; 0 the ladder's next target is a
+     * tower site and the wave's straight-line ETA to it (to within THREAT_RANGE; knights out, or the turns left of a
+     * training plus the walk) is below the turns the tower needs (the queen's straight walk and the build) plus L. 0: off.
+     */
+    public int WAVE_TOWER_HP = 400;
+    public int WAVE_LEAD = 2;
+    /**
+     * T &gt; 0 (same experiment): once MINES_FIRST mines stand, the ladder's income phase (a further mine while the income is
+     * below INCOME_TARGET) waits while the turn is below T or fewer than two own towers stand. 0: off.
+     */
+    public int MINE_WAIT = 30;
 
     public Params copy() {
         Params p = new Params();

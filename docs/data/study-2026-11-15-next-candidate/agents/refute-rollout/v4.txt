@@ -1,0 +1,52 @@
+
+=== against v16: control's class on 400 (map, seat) games of the probe; late share 45.2 %
+  arm WAVE_TOWER_HP-500
+    control late : n 181  arm score 0.669  control score 0.503  delta +0.166 +- 0.076
+    control early: n 219  arm score 0.527  control score 0.498  delta +0.030 +- 0.080
+      second tower 3+ before  n 109  delta +0.005 +- 0.109
+      second tower 1-2 before n 110  delta +0.055 +- 0.116
+      second tower 0-1 after  n 102  delta +0.186 +- 0.106
+      second tower 2+ after   n  79  delta +0.139 +- 0.109
+    all probe maps: n 400 delta +0.091 +- 0.056 (per game, not map-paired)
+  arm WAVE_TOWER_HP-400
+    control late : n 181  arm score 0.721  control score 0.503  delta +0.218 +- 0.087
+    control early: n 219  arm score 0.511  control score 0.498  delta +0.014 +- 0.082
+      second tower 3+ before  n 109  delta +0.005 +- 0.106
+      second tower 1-2 before n 110  delta +0.023 +- 0.126
+      second tower 0-1 after  n 102  delta +0.284 +- 0.112
+      second tower 2+ after   n  79  delta +0.133 +- 0.134
+    all probe maps: n 400 delta +0.106 +- 0.060 (per game, not map-paired)
+  arm INCOME_TARGET-2_WAVE_TOWER_HP-500
+    control late : n 181  arm score 0.699  control score 0.503  delta +0.196 +- 0.085
+    control early: n 219  arm score 0.530  control score 0.498  delta +0.032 +- 0.080
+      second tower 3+ before  n 109  delta -0.009 +- 0.110
+      second tower 1-2 before n 110  delta +0.073 +- 0.117
+      second tower 0-1 after  n 102  delta +0.196 +- 0.108
+      second tower 2+ after   n  79  delta +0.196 +- 0.136
+    all probe maps: n 400 delta +0.106 +- 0.059 (per game, not map-paired)
+
+=== against rival1: control's class on 400 (map, seat) games of the probe; late share 34.8 %
+  arm WAVE_TOWER_HP-500
+    control late : n 139  arm score 0.561  control score 0.561  delta +0.000 +- 0.083
+    control early: n 261  arm score 0.621  control score 0.669  delta -0.048 +- 0.065
+      second tower 3+ before  n 135  delta -0.022 +- 0.081
+      second tower 1-2 before n 122  delta -0.078 +- 0.106
+      second tower 0-1 after  n  77  delta +0.000 +- 0.134
+      second tower 2+ after   n  62  delta +0.000 +- 0.081
+    all probe maps: n 400 delta -0.031 +- 0.051 (per game, not map-paired)
+  arm WAVE_TOWER_HP-400
+    control late : n 139  arm score 0.658  control score 0.561  delta +0.097 +- 0.081
+    control early: n 261  arm score 0.646  control score 0.669  delta -0.023 +- 0.066
+      second tower 3+ before  n 135  delta -0.037 +- 0.087
+      second tower 1-2 before n 122  delta -0.008 +- 0.105
+      second tower 0-1 after  n  77  delta +0.071 +- 0.125
+      second tower 2+ after   n  62  delta +0.129 +- 0.095
+    all probe maps: n 400 delta +0.019 +- 0.052 (per game, not map-paired)
+  arm INCOME_TARGET-2_WAVE_TOWER_HP-500
+    control late : n 139  arm score 0.594  control score 0.561  delta +0.032 +- 0.097
+    control early: n 261  arm score 0.619  control score 0.669  delta -0.050 +- 0.066
+      second tower 3+ before  n 135  delta -0.037 +- 0.083
+      second tower 1-2 before n 122  delta -0.066 +- 0.107
+      second tower 0-1 after  n  77  delta -0.006 +- 0.140
+      second tower 2+ after   n  62  delta +0.081 +- 0.132
+    all probe maps: n 400 delta -0.021 +- 0.055 (per game, not map-paired)

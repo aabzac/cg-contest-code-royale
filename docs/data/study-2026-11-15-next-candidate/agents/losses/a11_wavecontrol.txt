@@ -1,0 +1,38 @@
+====================================================================================================
+v17: 255 games with a first contact before turn 50
+   by knights within 500 (max of the first 3 contact turns): T <= 1 | T == 2 (n, first-episode HP +- 1.96 SE, turns, HP to knights before turn 50, won %)
+        0-2    n   0 | n  10,  0.00 +- 0.00 HP,  2.1 turns, kd<50  0.00, won  90 % | T<=1 less T==2: +nan HP
+        3-4    n  89,  9.96 +- 1.63 HP,  9.7 turns, kd<50 10.33, won  54 % | n 124,  4.60 +- 1.31 HP,  8.5 turns, kd<50  5.54, won  69 % | T<=1 less T==2: +5.35 HP
+        5-8    n  16, 19.00 +- 6.03 HP, 15.8 turns, kd<50 17.88, won  50 % | n  10,  0.50 +- 0.60 HP,  6.2 turns, kd<50  1.90, won  80 % | T<=1 less T==2: +18.50 HP
+        9-99   n   0 | n   0 | T<=1 less T==2: +nan HP
+   by their HP sum within 500: T <= 1 | T == 2 (n, first-episode HP +- 1.96 SE, turns, HP to knights before turn 50, won %)
+        0-39   n  12,  3.75 +- 1.66 HP,  5.2 turns, kd<50  3.83, won  75 % | n  26,  1.15 +- 2.26 HP,  3.7 turns, kd<50  0.88, won  81 % | T<=1 less T==2: +2.60 HP
+       40-59   n  34,  8.03 +- 1.83 HP,  8.6 turns, kd<50  8.06, won  59 % | n  62,  2.00 +- 0.82 HP,  6.2 turns, kd<50  3.21, won  74 % | T<=1 less T==2: +6.03 HP
+       60-79   n  42, 12.29 +- 1.96 HP, 11.8 turns, kd<50 13.05, won  45 % | n  52,  8.04 +- 2.48 HP, 12.0 turns, kd<50  9.02, won  63 % | T<=1 less T==2: +4.25 HP
+       80-999  n  17, 20.94 +- 6.85 HP, 15.7 turns, kd<50 19.82, won  47 % | n   4,  1.00 +- 1.39 HP,  7.0 turns, kd<50  3.75, won  75 % | T<=1 less T==2: +19.94 HP
+   by first contact turn: T <= 1 | T == 2 (n, first-episode HP +- 1.96 SE, turns, HP to knights before turn 50, won %)
+        0-21   n  33,  9.12 +- 2.06 HP,  8.0 turns, kd<50  9.18, won  55 % | n   0 | T<=1 less T==2: +nan HP
+       22-25   n  55, 11.00 +- 1.99 HP, 11.0 turns, kd<50 11.65, won  53 % | n  33,  2.64 +- 1.69 HP,  6.8 turns, kd<50  3.70, won  70 % | T<=1 less T==2: +8.36 HP
+       26-30   n  16, 14.62 +- 6.62 HP, 13.2 turns, kd<50 15.00, won  56 % | n  88,  4.52 +- 1.48 HP,  8.7 turns, kd<50  5.26, won  72 % | T<=1 less T==2: +10.10 HP
+       31-49   n   1, 50.00 +- 0.00 HP, 35.0 turns, kd<50 21.00, won   0 % | n  23,  3.96 +- 3.76 HP,  6.3 turns, kd<50  5.26, won  74 % | T<=1 less T==2: +46.04 HP
+   raw difference T<=1 less T==2: +7.33 HP; at equal knight-HP stratum (weighted by the T<=1 games): +7.18 HP
+   the wave met with T <= 1 vs T == 2: knights within 500 4.15 vs 3.60; their HP sum 62.5 vs 53.4; contact turn 23.0 vs 27.7
+====================================================================================================
+v16 + v17: 512 games with a first contact before turn 50
+   by knights within 500 (max of the first 3 contact turns): T <= 1 | T == 2 (n, first-episode HP +- 1.96 SE, turns, HP to knights before turn 50, won %)
+        0-2    n   1, 13.00 +- 0.00 HP, 14.0 turns, kd<50 13.00, won   0 % | n  15,  0.20 +- 0.39 HP,  2.1 turns, kd<50  0.67, won  73 % | T<=1 less T==2: +12.80 HP
+        3-4    n 184, 10.73 +- 1.30 HP,  9.9 turns, kd<50 11.34, won  51 % | n 256,  4.23 +- 0.89 HP,  8.4 turns, kd<50  5.38, won  68 % | T<=1 less T==2: +6.50 HP
+        5-8    n  25, 19.96 +- 4.98 HP, 16.0 turns, kd<50 19.24, won  52 % | n  22,  6.23 +- 5.20 HP,  9.6 turns, kd<50  5.64, won  68 % | T<=1 less T==2: +13.73 HP
+        9-99   n   0 | n   0 | T<=1 less T==2: +nan HP
+   by their HP sum within 500: T <= 1 | T == 2 (n, first-episode HP +- 1.96 SE, turns, HP to knights before turn 50, won %)
+        0-39   n  27,  5.04 +- 1.43 HP,  6.0 turns, kd<50  5.07, won  52 % | n  50,  0.82 +- 1.20 HP,  3.1 turns, kd<50  0.90, won  78 % | T<=1 less T==2: +4.22 HP
+       40-59   n  77,  7.81 +- 1.34 HP,  8.4 turns, kd<50  8.21, won  60 % | n 136,  2.32 +- 0.71 HP,  7.5 turns, kd<50  3.54, won  70 % | T<=1 less T==2: +5.49 HP
+       60-79   n  77, 14.40 +- 2.03 HP, 12.7 turns, kd<50 15.36, won  44 % | n  97,  7.65 +- 1.87 HP, 11.3 turns, kd<50  9.16, won  64 % | T<=1 less T==2: +6.75 HP
+       80-999  n  29, 22.07 +- 4.97 HP, 15.5 turns, kd<50 21.69, won  45 % | n  10, 12.40 +- 10.34 HP, 12.6 turns, kd<50  9.40, won  50 % | T<=1 less T==2: +9.67 HP
+   by first contact turn: T <= 1 | T == 2 (n, first-episode HP +- 1.96 SE, turns, HP to knights before turn 50, won %)
+        0-21   n  64,  9.41 +- 1.70 HP,  8.0 turns, kd<50  9.89, won  53 % | n   1,  0.00 +- 0.00 HP,  6.0 turns, kd<50  0.00, won   0 % | T<=1 less T==2: +9.41 HP
+       22-25   n 108, 11.67 +- 1.60 HP, 10.9 turns, kd<50 12.41, won  48 % | n  67,  2.87 +- 1.20 HP,  7.6 turns, kd<50  3.79, won  73 % | T<=1 less T==2: +8.80 HP
+       26-30   n  36, 15.64 +- 4.79 HP, 13.5 turns, kd<50 16.00, won  56 % | n 169,  4.56 +- 1.11 HP,  8.7 turns, kd<50  5.76, won  67 % | T<=1 less T==2: +11.08 HP
+       31-49   n   2, 30.50 +- 38.22 HP, 24.5 turns, kd<50 16.00, won  50 % | n  56,  4.62 +- 2.79 HP,  7.3 turns, kd<50  5.04, won  70 % | T<=1 less T==2: +25.88 HP
+   raw difference T<=1 less T==2: +7.67 HP; at equal knight-HP stratum (weighted by the T<=1 games): +6.37 HP
+   the wave met with T <= 1 vs T == 2: knights within 500 4.07 vs 3.64; their HP sum 61.4 vs 53.7; contact turn 23.0 vs 27.9

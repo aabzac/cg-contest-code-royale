@@ -1,0 +1,34 @@
+==============================================================================================================
+v17
+  defence walk under contact from 50 -> kiting cost (x0.53)  HP saved a game 1.57 (95% 1.07..2.19); in lost races 1.06, in deaths 8.82; flips: lost races 2 of 56, deaths 0 of 36 (crude) -> 2 flips = 0.12 points
+    ... only with a giant on the board                       HP saved a game 1.22 (95% 0.75..1.81); in lost races 0.44, in deaths 7.70; flips: lost races 1 of 56, deaths 0 of 36 (crude) -> 1 flips = 0.06 points
+  defence walk under contact from 50 -> free (upper bound)   HP saved a game 2.97 (95% 2.01..4.13); in lost races 2.00, in deaths 16.64; flips: lost races 2 of 56, deaths 1 of 36 (crude) -> 3 flips = 0.18 points
+  errand / ladder-walk episodes -> the towers' episode cost  HP saved a game 2.49 (95% 1.58..3.51); in lost races 2.08, in deaths 9.62; flips: lost races 2 of 56, deaths 1 of 36 (crude) -> 3 flips = 0.18 points
+  half of the HP on <=2-tower turns from 50                  HP saved a game 3.60 (95% 2.59..4.72); in lost races 2.56, in deaths 19.46; flips: lost races 6 of 56, deaths 2 of 36 (crude) -> 8 flips = 0.47 points
+  half of the HP lost with a giant on the board              HP saved a game 2.81 (95% 1.91..3.82); in lost races 1.38, in deaths 15.89; flips: lost races 2 of 56, deaths 2 of 36 (crude) -> 4 flips = 0.24 points
+  a quarter of the HP lost from turn 150                     HP saved a game 1.71 (95% 1.28..2.19); in lost races 1.81, in deaths 6.76; flips: lost races 5 of 56, deaths 0 of 36 (crude) -> 5 flips = 0.29 points
+  a quarter of the HP lost on turns 50-149                   HP saved a game 1.38 (95% 1.06..1.75); in lost races 1.21, in deaths 5.60; flips: lost races 3 of 56, deaths 0 of 36 (crude) -> 3 flips = 0.18 points
+  a quarter of the HP lost before turn 50 (reference)        HP saved a game 1.77 (95% 1.54..2.00); in lost races 2.73, in deaths 2.63; flips: lost races 8 of 56, deaths 0 of 36 (crude) -> 8 flips = 0.47 points
+  lost races with >= 80 gold at the end: 29 of 56; their margins: {0: 1, 1: 2, 2: 3, 3: 6, 4: 2, 5: 1, 7: 1, 8: 2, 10: 1, 11: 3, 14: 1, 18: 2, 19: 1, 22: 1, 25: 1, 35: 1}
+  our knight releases on t200-227 (n=110): HP dealt mean 3.36; distribution (8 = 8+): {0: 61, 1: 11, 2: 7, 3: 3, 4: 2, 5: 4, 6: 3, 7: 2, 8: 17}
+  expected flips if each got one more release with that distribution: 5.7 of 29 (0.33 points)
+    of them, gold >= 80 already at turn 225: 15; at turn 215: 13
+==============================================================================================================
+v16
+  defence walk under contact from 50 -> kiting cost (x0.53)  HP saved a game 1.73 (95% 1.14..2.46); in lost races 1.07, in deaths 7.13; flips: lost races 0 of 57, deaths 0 of 52 (crude) -> 0 flips = 0.00 points
+    ... only with a giant on the board                       HP saved a game 1.33 (95% 0.78..2.00); in lost races 0.41, in deaths 6.25; flips: lost races 0 of 57, deaths 0 of 52 (crude) -> 0 flips = 0.00 points
+  defence walk under contact from 50 -> free (upper bound)   HP saved a game 3.27 (95% 2.15..4.64); in lost races 2.02, in deaths 13.46; flips: lost races 3 of 57, deaths 0 of 52 (crude) -> 3 flips = 0.18 points
+  errand / ladder-walk episodes -> the towers' episode cost  HP saved a game 3.55 (95% 2.37..4.99); in lost races 3.43, in deaths 11.56; flips: lost races 7 of 57, deaths 2 of 52 (crude) -> 9 flips = 0.53 points
+  half of the HP on <=2-tower turns from 50                  HP saved a game 3.12 (95% 2.15..4.24); in lost races 1.46, in deaths 13.24; flips: lost races 1 of 57, deaths 1 of 52 (crude) -> 2 flips = 0.12 points
+  half of the HP lost with a giant on the board              HP saved a game 2.90 (95% 1.90..4.02); in lost races 1.00, in deaths 13.38; flips: lost races 2 of 57, deaths 1 of 52 (crude) -> 3 flips = 0.18 points
+  a quarter of the HP lost from turn 150                     HP saved a game 2.07 (95% 1.57..2.60); in lost races 2.40, in deaths 6.83; flips: lost races 3 of 57, deaths 1 of 52 (crude) -> 4 flips = 0.24 points
+  a quarter of the HP lost on turns 50-149                   HP saved a game 2.00 (95% 1.58..2.47); in lost races 1.94, in deaths 5.70; flips: lost races 1 of 57, deaths 0 of 52 (crude) -> 1 flips = 0.06 points
+  a quarter of the HP lost before turn 50 (reference)        HP saved a game 2.02 (95% 1.74..2.31); in lost races 3.13, in deaths 2.92; flips: lost races 6 of 57, deaths 0 of 52 (crude) -> 6 flips = 0.35 points
+  lost races with >= 80 gold at the end: 23 of 57; their margins: {1: 4, 2: 2, 3: 2, 5: 1, 6: 1, 8: 1, 9: 1, 11: 1, 13: 1, 15: 1, 16: 1, 22: 1, 23: 1, 27: 1, 29: 1, 31: 1, 42: 1, 49: 1}
+  our knight releases on t200-227 (n=103): HP dealt mean 3.82; distribution (8 = 8+): {0: 50, 1: 9, 2: 6, 3: 3, 4: 3, 5: 7, 6: 4, 8: 21}
+  expected flips if each got one more release with that distribution: 4.8 of 23 (0.28 points)
+    of them, gold >= 80 already at turn 225: 12; at turn 215: 10
+==============================================================================================================
+pooled v16+v17 (n=535): logit win ~ rating -0.273 (0.056) + our HP to knights /10 on 0-49 -1.06 (0.15), 50-149 -0.80 (0.13), 150-249 -0.91 (0.14), giants +0.53 (0.34)
+  (the late HP is partly the outcome itself: a death is all the HP; races only below)
+races only (n=354): rating -0.256 (0.063), 0-49 -1.18 (0.19), 50-149 -0.54 (0.19), 150-249 -0.67 (0.17) per 10 HP

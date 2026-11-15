@@ -55,6 +55,7 @@ final class LocalGames {
         new Choice("v15", "v15", "Башни рядом с башнями: выбранная на арене версия", "v15"),
         new Choice("v16", "v16", "Шахта вместо подкачки полной башни при умирающих рыцарях: прежняя замороженная версия", "v16"),
         new Choice("v17", "v17", "v16 + кайтинг с просчётом ходов рыцарей (KITE_SIM=3)", "v17"),
+        new Choice("v18", "v18", "v17 + вторая башня к первой волне (WAVE_LEAD=2, WAVE_TOWER_HP=400, MINE_WAIT=30)", "v18"),
         new Choice("v11", "v11", "Обход вражеской базы лестницей: выбранная на арене версия", "v11"),
         new Choice("v10", "v10", "Второй барак рыцарей в центре поля: выбранная на арене версия", "v10"),
         new Choice("v09", "v09", "Удержание перевеса по HP после 200-го хода: прежняя замороженная версия", "v09"),
@@ -132,7 +133,7 @@ final class LocalGames {
         return Map.of("bots", CHOICES.stream().map(c -> Map.of("id", c.id, "label", c.label, "description", c.description,
                 "flags", c.id.equals("current") ? FLAGS.stream().map(f -> Map.of("id", f.id, "label", f.label,
                     "description", f.description, "default", f.defaultValue)).toList() : List.of())).toList(),
-            "defaults", Map.of("bot0", "current", "bot1", "v17"));
+            "defaults", Map.of("bot0", "current", "bot1", "v18"));
     }
 
     Map<String, Object> run(JsonObject request) throws IOException {
@@ -392,7 +393,7 @@ final class LocalGames {
                         result.put("classes/" + code.relativize(file).toString().replace('\\', '/'), sha256(Files.readAllBytes(file)));
                 }
             } else result.put("codeJar", sha256(Files.readAllBytes(code)));
-            for (String version : List.of("v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17")) {
+            for (String version : List.of("v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18")) {
                 String resource = "/cr/bot/versions/" + version + ".properties";
                 try (InputStream in = BotFactory.class.getResourceAsStream(resource)) {
                     if (in == null) throw new IOException("Missing parameter resource " + resource);

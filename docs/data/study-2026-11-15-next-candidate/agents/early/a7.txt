@@ -1,0 +1,60 @@
+== v17, 270 games ==
+ HP lost to knights by turn (mean a game), turns 15-79:
+   t15-19: 0.00 0.00 0.01 0.01 0.03   sum 0.04
+   t20-24: 0.06 0.10 0.17 0.22 0.26   sum 0.81
+   t25-29: 0.30 0.34 0.30 0.34 0.33   sum 1.61
+   t30-34: 0.29 0.33 0.33 0.29 0.30   sum 1.54
+   t35-39: 0.31 0.34 0.34 0.30 0.27   sum 1.56
+   t40-44: 0.21 0.20 0.18 0.14 0.16   sum 0.90
+   t45-49: 0.14 0.14 0.14 0.12 0.10   sum 0.64
+   t50-54: 0.07 0.07 0.07 0.05 0.03   sum 0.29
+   t55-59: 0.03 0.03 0.03 0.03 0.02   sum 0.15
+   t60-64: 0.03 0.04 0.03 0.03 0.03   sum 0.16
+   t65-69: 0.03 0.03 0.03 0.01 0.02   sum 0.11
+   t70-74: 0.04 0.03 0.03 0.03 0.04   sum 0.16
+   t75-79: 0.03 0.03 0.05 0.04 0.05   sum 0.19
+ share of games in contact by turn: 18:1% 21:12% 24:37% 27:56% 30:58% 33:55% 36:59% 39:46% 42:30% 45:29% 48:27% 51:19% 54:20% 57:19% 60:25% 63:23% 66:21% 69:26% 72:24% 75:24%
+
+ HP by the enemy knight release it belongs to (the newest release that has arrived; per game over all 270 games):
+   release 1: turns 0-24 0.85, 25-49 2.18, 50-74 0.00, 75-99 0.01 | arrives in 264 games before t100; arrival turn median 26.0 (q25 24.0, q75 28.0); own towers at arrival 1.75 (one or none in 35%), tower HP sum 1053, covering her 1.72; arrives while the previous is still on her in 40%; release distance 1020
+   release 2: turns 0-24 0.00, 25-49 2.92, 50-74 0.04, 75-99 0.00 | arrives in 260 games before t100; arrival turn median 34.0 (q25 32.0, q75 38.0); own towers at arrival 2.33 (one or none in 1%), tower HP sum 1395, covering her 2.10; arrives while the previous is still on her in 64%; release distance 966
+   release 3: turns 0-24 0.00, 25-49 1.11, 50-74 0.30, 75-99 0.14 | arrives in 242 games before t100; arrival turn median 52.5 (q25 45.0, q75 63.0); own towers at arrival 3.09 (one or none in 0%), tower HP sum 1906, covering her 2.76; arrives while the previous is still on her in 55%; release distance 961
+   release 4: turns 0-24 0.00, 25-49 0.03, 50-74 0.38, 75-99 0.22 | arrives in 208 games before t100; arrival turn median 68.0 (q25 60.0, q75 78.25); own towers at arrival 3.36 (one or none in 0%), tower HP sum 2090, covering her 2.84; arrives while the previous is still on her in 56%; release distance 942
+   release 5+: turns 0-24 0.00, 25-49 0.00, 50-74 0.14, 75-99 0.54 | arrives in 288 games before t100; arrival turn median 84.0 (q25 75.0, q75 93.0); own towers at arrival 3.18 (one or none in 0%), tower HP sum 1988, covering her 2.83; arrives while the previous is still on her in 43%; release distance 935
+
+ the second release (arrival before turn 50): HP on turns 25-49 attributed to it, by the state at its arrival
+   all                                          236 games (87%): wave-2 HP 3.34 (SE 0.32), wave-1 HP in the same games 3.07; kd0_49 7.7; won 66%; arrival t 34.4; gap to the first release 8.2
+   one tower or none at its arrival               2 games ( 1%): wave-2 HP 8.50 (SE 1.50), wave-1 HP in the same games 5.00; kd0_49 15.5; won 100%; arrival t 31.5; gap to the first release 3.7
+   two towers                                   201 games (74%): wave-2 HP 3.81 (SE 0.36), wave-1 HP in the same games 2.57; kd0_49 7.9; won 65%; arrival t 33.6; gap to the first release 7.3
+   three or more                                 33 games (12%): wave-2 HP 0.18 (SE 0.10), wave-1 HP in the same games 5.97; kd0_49 6.2; won 70%; arrival t 39.3; gap to the first release 14.4
+   arrives while wave 1 is on her (merged)      153 games (57%): wave-2 HP 4.96 (SE 0.44), wave-1 HP in the same games 2.79; kd0_49 9.5; won 65%; arrival t 33.1; gap to the first release 6.3
+   arrives after wave 1 has gone                 83 games (31%): wave-2 HP 0.36 (SE 0.11), wave-1 HP in the same games 3.58; kd0_49 4.4; won 67%; arrival t 36.7; gap to the first release 11.7
+   two towers, tower HP sum < 1100               75 games (28%): wave-2 HP 6.73 (SE 0.64), wave-1 HP in the same games 3.96; kd0_49 12.6; won 52%; arrival t 31.8; gap to the first release 6.0
+   two towers, tower HP sum >= 1100             126 games (47%): wave-2 HP 2.07 (SE 0.35), wave-1 HP in the same games 1.75; kd0_49 5.1; won 72%; arrival t 34.6; gap to the first release 8.0
+   arrival before turn 30                        12 games ( 4%): wave-2 HP 8.50 (SE 1.79), wave-1 HP in the same games 4.50; kd0_49 13.8; won 58%; arrival t 28.8; gap to the first release 4.5
+   arrival turns 30-39                          195 games (72%): wave-2 HP 3.37 (SE 0.35), wave-1 HP in the same games 2.51; kd0_49 7.3; won 65%; arrival t 33.4; gap to the first release 7.2
+   arrival turns 40-49                           29 games (11%): wave-2 HP 1.00 (SE 0.35), wave-1 HP in the same games 6.24; kd0_49 7.9; won 72%; arrival t 43.2; gap to the first release 16.5
+
+ the third release (arrival before turn 75): HP attributed to it on turns 25-74, by the state at its arrival
+   all                                          214 games (79%): wave-3 HP 1.79 (SE 0.30); arrival t 52.1; towers 2.89
+   two towers or fewer at its arrival            81 games (30%): wave-3 HP 4.02 (SE 0.70); arrival t 43.6; towers 2.00
+   three or more                                133 games (49%): wave-3 HP 0.42 (SE 0.12); arrival t 57.3; towers 3.44
+   arrival before turn 40                        12 games ( 4%): wave-3 HP 10.58 (SE 2.91); arrival t 38.4; towers 2.08
+   arrival 40-49                                 84 games (31%): wave-3 HP 2.56 (SE 0.47); arrival t 44.2; towers 2.27
+   arrival 50-74                                118 games (44%): wave-3 HP 0.34 (SE 0.10); arrival t 59.2; towers 3.42
+   merged with the previous                     129 games (48%): wave-3 HP 2.76 (SE 0.47); arrival t 52.0; towers 2.85
+   not merged                                    85 games (31%): wave-3 HP 0.31 (SE 0.11); arrival t 52.3; towers 2.95
+
+ the first two releases: by the gap between them
+   second release within 6 turns of the first (8 knights in a row)  143 games (53%): kd0_49 7.9 (6.4..9.4), kd0_24 0.0, kd25_49 7.8, kd50_74 1.4; won 67%; rating 20.23; first release t 19.2 dist 926; towers at first contact 2.01
+   7-14 turns                                                        63 games (23%): kd0_49 6.5 (4.8..8.3), kd0_24 1.0, kd25_49 5.5, kd50_74 0.2; won 65%; rating 20.62; first release t 10.4 dist 1116; towers at first contact 1.46
+   15+ turns or none                                                 60 games (22%): kd0_49 6.3 (4.9..7.7), kd0_24 2.7, kd25_49 3.6, kd50_74 0.4; won 62%; rating 20.69; first release t 10.9 dist 1135; towers at first contact 1.25
+
+ contact episodes that begin before turn 75 (a gap of more than 3 turns ends an episode):
+   episode 1: 260 games; starts t 26.6 (median 26); 11.3 contact turns; HP 7.66 a game with it (7.37 over all games); towers at its start 1.65, covering 1.65; knights within 500 (max) 4.8; she is [('kite', 148), ('walk-tower', 78), ('stand-build', 27), ('stand-topup', 7)]
+   episode 2: 233 games; starts t 48.7 (median 48); 4.4 contact turns; HP 0.46 a game with it (0.40 over all games); towers at its start 2.68, covering 2.43; knights within 500 (max) 3.2; she is [('kite', 211), ('stand-topup', 20), ('walk-tower', 2)]
+   episode 3: 165 games; starts t 62.6 (median 63); 4.7 contact turns; HP 0.52 a game with it (0.31 over all games); towers at its start 3.19, covering 2.97; knights within 500 (max) 3.4; she is [('kite', 153), ('stand-topup', 12)]
+   episode 4:  46 games; starts t 69.0 (median 70); 3.7 contact turns; HP 0.41 a game with it (0.07 over all games); towers at its start 3.22, covering 2.93; knights within 500 (max) 3.1; she is [('kite', 40), ('stand-topup', 5), ('walk-tower', 1)]
+
+ turns 50-74: HP 0.87 a game; games with any 23%; with 5+ 6%; by towers standing at turn 50: 2 towers: 1.58 HP (n 97); 3 towers: 0.49 HP (n 129); 4 towers: 0.47 HP (n 38)
+ turns 75-99: HP 0.91 a game; with any 29%

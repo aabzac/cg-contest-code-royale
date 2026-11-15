@@ -1,0 +1,116 @@
+
+====================================================================================================
+v17 270 games
+contact turns from t50 by stratum (own towers covering her 0 / 1 / 2+; knights within 250: 1-2 / 3-5 / 6+): defence BUILD on a free site vs the kiting MOVE; kd on the turn (and over 3 turns)
+  cover 0, knights 1-2: defence n     9, kd 0.56 (3 turns 2.89) | MOVE n     6, kd 0.50 (3 turns 2.50)
+  cover 0, knights 3-5: defence n    25, kd 2.44 (3 turns 7.28) | MOVE n    14, kd 2.50 (3 turns 7.71)
+  cover 0, knights 6+: defence n    15, kd 3.47 (3 turns 8.60) | MOVE n     3, kd 2.67 (3 turns 7.67)
+  cover 1, knights 1-2: defence n   116, kd 0.78 (3 turns 2.50) | MOVE n   323, kd 0.34 (3 turns 1.08)
+  cover 1, knights 3-5: defence n   181, kd 1.95 (3 turns 5.69) | MOVE n   298, kd 1.06 (3 turns 3.62)
+  cover 1, knights 6+: defence n    72, kd 3.31 (3 turns 8.17) | MOVE n    82, kd 2.24 (3 turns 7.28)
+  cover 2+, knights 1-2: defence n     1, kd 0.00 (3 turns 0.00) | MOVE n  5129, kd 0.09 (3 turns 0.24)
+  cover 2+, knights 3-5: defence n     1, kd 2.00 (3 turns 2.00) | MOVE n  1478, kd 0.49 (3 turns 1.68)
+  cover 2+, knights 6+: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n   119, kd 1.86 (3 turns 5.39)
+  defence turns in contact from t50: 1.56 a game; kd on them 2.97 a game; excess over MOVE in the same stratum: 1.11 HP a game on the turn (0.72 a defence turn), 2.25 a game over 3 turns (overlapping windows)
+  with an enemy giant out: 1.11 defence turns a game, kd 2.31 a game; without: 0.44 turns, kd 0.66
+    deaths     n  36: defence turns 7.8 a game, kd on them 16.64 (with a giant out 14.53)
+    lost races n  56: defence turns 1.0 a game, kd on them 2.00 (with a giant out 0.84)
+    won        n 178: defence turns 0.4 a game, kd on them 0.51 (with a giant out 0.30)
+  counterfactual, the stratum excess saved in each game: lost races flipped 2, deaths survived 22 (ahead then 3)
+  counterfactual, all the kd of the defence turns saved (upper bound): lost races flipped 2, deaths survived 26 (ahead then 17)
+  towers built under a knight within 250 from t50, no giant out: 26 (0.10 a game); fell later 11 (42 %): to a giant 7, melt 4; of the fallen, within 5 turns 0, within 10 0; median life 49
+  towers built under a knight within 250 from t50, a giant out: 90 (0.33 a game); fell later 66 (73 %): to a giant 64, melt 2; of the fallen, within 5 turns 47, within 10 59; median life 3
+  rebuild loop (a tower built on a site where an own tower fell to a giant within the 10 turns before): 79 builds in 35 games (0.29 a game over all games); kd on the build turn and the next two 3.52 a build
+    games with 1-2 loop rebuilds: 26, won 11, deaths 9, lost races 6
+    games with 3-99 loop rebuilds: 9, won 1, deaths 8, lost races 0
+
+====================================================================================================
+v16 270 games
+contact turns from t50 by stratum (own towers covering her 0 / 1 / 2+; knights within 250: 1-2 / 3-5 / 6+): defence BUILD on a free site vs the kiting MOVE; kd on the turn (and over 3 turns)
+  cover 0, knights 1-2: defence n    14, kd 0.57 (3 turns 1.79) | MOVE n     1, kd 0.00 (3 turns 2.00)
+  cover 0, knights 3-5: defence n    57, kd 1.68 (3 turns 4.84) | MOVE n     2, kd 1.00 (3 turns 4.00)
+  cover 0, knights 6+: defence n    34, kd 3.21 (3 turns 9.62) | MOVE n     1, kd 6.00 (3 turns 13.00)
+  cover 1, knights 1-2: defence n    86, kd 0.69 (3 turns 2.48) | MOVE n   352, kd 0.32 (3 turns 0.86)
+  cover 1, knights 3-5: defence n   176, kd 1.74 (3 turns 5.50) | MOVE n   263, kd 1.03 (3 turns 3.38)
+  cover 1, knights 6+: defence n    96, kd 3.18 (3 turns 9.39) | MOVE n    50, kd 1.92 (3 turns 6.16)
+  cover 2+, knights 1-2: defence n     1, kd 0.00 (3 turns 0.00) | MOVE n  5663, kd 0.11 (3 turns 0.25)
+  cover 2+, knights 3-5: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n  1858, kd 0.59 (3 turns 2.03)
+  cover 2+, knights 6+: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n   210, kd 1.69 (3 turns 5.50)
+  defence turns in contact from t50: 1.72 a game; kd on them 3.27 a game; excess over MOVE in the same stratum: 0.84 HP a game on the turn (0.49 a defence turn), 2.79 a game over 3 turns (overlapping windows)
+  with an enemy giant out: 1.21 defence turns a game, kd 2.52 a game; without: 0.51 turns, kd 0.75
+    deaths     n  52: defence turns 6.6 a game, kd on them 13.46 (with a giant out 11.79)
+    lost races n  57: defence turns 1.1 a game, kd on them 2.02 (with a giant out 0.77)
+    won        n 161: defence turns 0.4 a game, kd on them 0.42 (with a giant out 0.14)
+  counterfactual, the stratum excess saved in each game: lost races flipped 0, deaths survived 25 (ahead then 5)
+  counterfactual, all the kd of the defence turns saved (upper bound): lost races flipped 1, deaths survived 31 (ahead then 14)
+  towers built under a knight within 250 from t50, no giant out: 31 (0.11 a game); fell later 4 (13 %): to a giant 3, melt 1; of the fallen, within 5 turns 0, within 10 0; median life 49
+  towers built under a knight within 250 from t50, a giant out: 138 (0.51 a game); fell later 107 (78 %): to a giant 106, melt 1; of the fallen, within 5 turns 92, within 10 100; median life 2
+  rebuild loop (a tower built on a site where an own tower fell to a giant within the 10 turns before): 132 builds in 31 games (0.49 a game over all games); kd on the build turn and the next two 5.29 a build
+    games with 1-2 loop rebuilds: 15, won 7, deaths 4, lost races 4
+    games with 3-99 loop rebuilds: 16, won 0, deaths 15, lost races 1
+
+====================================================================================================
+local-v17-vs-rival1 400 games
+contact turns from t50 by stratum (own towers covering her 0 / 1 / 2+; knights within 250: 1-2 / 3-5 / 6+): defence BUILD on a free site vs the kiting MOVE; kd on the turn (and over 3 turns)
+  cover 0, knights 1-2: defence n    39, kd 0.64 (3 turns 1.82) | MOVE n    12, kd 0.08 (3 turns 1.00)
+  cover 0, knights 3-5: defence n   153, kd 1.95 (3 turns 5.92) | MOVE n    41, kd 1.49 (3 turns 4.85)
+  cover 0, knights 6+: defence n    24, kd 2.96 (3 turns 7.83) | MOVE n     5, kd 2.40 (3 turns 7.00)
+  cover 1, knights 1-2: defence n   283, kd 0.81 (3 turns 2.52) | MOVE n   980, kd 0.29 (3 turns 0.86)
+  cover 1, knights 3-5: defence n   370, kd 2.03 (3 turns 5.69) | MOVE n   532, kd 0.77 (3 turns 2.82)
+  cover 1, knights 6+: defence n    28, kd 3.14 (3 turns 7.64) | MOVE n    24, kd 1.92 (3 turns 5.83)
+  cover 2+, knights 1-2: defence n     1, kd 0.00 (3 turns 0.00) | MOVE n  9778, kd 0.06 (3 turns 0.20)
+  cover 2+, knights 3-5: defence n     4, kd 0.50 (3 turns 1.25) | MOVE n  2093, kd 0.39 (3 turns 1.35)
+  cover 2+, knights 6+: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n    20, kd 2.20 (3 turns 6.45)
+  defence turns in contact from t50: 2.25 a game; kd on them 3.66 a game; excess over MOVE in the same stratum: 1.88 HP a game on the turn (0.83 a defence turn), 4.48 a game over 3 turns (overlapping windows)
+  with an enemy giant out: 1.83 defence turns a game, kd 3.12 a game; without: 0.42 turns, kd 0.55
+    deaths     n  34: defence turns 11.1 a game, kd on them 21.79 (with a giant out 20.56)
+    lost races n  82: defence turns 5.0 a game, kd on them 7.34 (with a giant out 5.77)
+    won        n 284: defence turns 0.4 a game, kd on them 0.43 (with a giant out 0.26)
+  counterfactual, the stratum excess saved in each game: lost races flipped 1, deaths survived 25 (ahead then 2)
+  counterfactual, all the kd of the defence turns saved (upper bound): lost races flipped 7, deaths survived 30 (ahead then 4)
+  towers built under a knight within 250 from t50, no giant out: 48 (0.12 a game); fell later 12 (25 %): to a giant 7, melt 5; of the fallen, within 5 turns 0, within 10 0; median life 92
+  towers built under a knight within 250 from t50, a giant out: 265 (0.66 a game); fell later 212 (80 %): to a giant 206, melt 6; of the fallen, within 5 turns 173, within 10 193; median life 2
+  rebuild loop (a tower built on a site where an own tower fell to a giant within the 10 turns before): 353 builds in 142 games (0.88 a game over all games); kd on the build turn and the next two 2.74 a build
+    games with 1-2 loop rebuilds: 99, won 67, deaths 7, lost races 25
+    games with 3-99 loop rebuilds: 43, won 8, deaths 17, lost races 18
+
+====================================================================================================
+local-v17-vs-v16 400 games
+contact turns from t50 by stratum (own towers covering her 0 / 1 / 2+; knights within 250: 1-2 / 3-5 / 6+): defence BUILD on a free site vs the kiting MOVE; kd on the turn (and over 3 turns)
+  cover 0, knights 1-2: defence n     1, kd 0.00 (3 turns 3.00) | MOVE n     1, kd 0.00 (3 turns 1.00)
+  cover 0, knights 3-5: defence n     4, kd 1.50 (3 turns 4.25) | MOVE n     0, kd 0.00 (3 turns 0.00)
+  cover 1, knights 1-2: defence n    34, kd 0.65 (3 turns 2.03) | MOVE n   128, kd 0.25 (3 turns 0.70)
+  cover 1, knights 3-5: defence n    36, kd 1.53 (3 turns 4.72) | MOVE n    52, kd 0.83 (3 turns 2.81)
+  cover 1, knights 6+: defence n    10, kd 3.30 (3 turns 9.30) | MOVE n     9, kd 1.56 (3 turns 6.44)
+  cover 2+, knights 1-2: defence n     1, kd 1.00 (3 turns 1.00) | MOVE n  7142, kd 0.05 (3 turns 0.13)
+  cover 2+, knights 3-5: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n  1066, kd 0.38 (3 turns 1.31)
+  cover 2+, knights 6+: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n    12, kd 1.92 (3 turns 5.17)
+  defence turns in contact from t50: 0.21 a game; kd on them 0.29 a game; excess over MOVE in the same stratum: 0.14 HP a game on the turn (0.66 a defence turn), 0.36 a game over 3 turns (overlapping windows)
+  with an enemy giant out: 0.00 defence turns a game, kd 0.00 a game; without: 0.21 turns, kd 0.29
+    deaths     n   3: defence turns 3.7 a game, kd on them 5.33 (with a giant out 0.00)
+    lost races n 200: defence turns 0.3 a game, kd on them 0.47 (with a giant out 0.00)
+    won        n 197: defence turns 0.0 a game, kd on them 0.03 (with a giant out 0.00)
+  counterfactual, the stratum excess saved in each game: lost races flipped 1, deaths survived 1 (ahead then 0)
+  counterfactual, all the kd of the defence turns saved (upper bound): lost races flipped 1, deaths survived 1 (ahead then 0)
+  towers built under a knight within 250 from t50, no giant out: 21 (0.05 a game); fell later 3 (14 %): to a giant 0, melt 3; of the fallen, within 5 turns 0, within 10 0; median life 49
+  towers built under a knight within 250 from t50, a giant out: 0 (0.00 a game); fell later 0 (0 %): to a giant 0, melt 0; of the fallen, within 5 turns 0, within 10 0; median life -
+  rebuild loop (a tower built on a site where an own tower fell to a giant within the 10 turns before): 0 builds in 0 games (0.00 a game over all games); kd on the build turn and the next two 0.00 a build
+
+====================================================================================================
+local-v17-vs-field 400 games
+contact turns from t50 by stratum (own towers covering her 0 / 1 / 2+; knights within 250: 1-2 / 3-5 / 6+): defence BUILD on a free site vs the kiting MOVE; kd on the turn (and over 3 turns)
+  cover 0, knights 1-2: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n     1, kd 2.00 (3 turns 4.00)
+  cover 0, knights 3-5: defence n     3, kd 0.67 (3 turns 3.67) | MOVE n     0, kd 0.00 (3 turns 0.00)
+  cover 1, knights 1-2: defence n    30, kd 0.37 (3 turns 1.53) | MOVE n   110, kd 0.18 (3 turns 0.52)
+  cover 1, knights 3-5: defence n    24, kd 1.42 (3 turns 4.92) | MOVE n    22, kd 0.55 (3 turns 1.73)
+  cover 2+, knights 1-2: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n  7769, kd 0.02 (3 turns 0.06)
+  cover 2+, knights 3-5: defence n     0, kd 0.00 (3 turns 0.00) | MOVE n   321, kd 0.20 (3 turns 0.73)
+  defence turns in contact from t50: 0.14 a game; kd on them 0.12 a game; excess over MOVE in the same stratum: 0.07 HP a game on the turn (0.46 a defence turn), 0.27 a game over 3 turns (overlapping windows)
+  with an enemy giant out: 0.00 defence turns a game, kd 0.00 a game; without: 0.14 turns, kd 0.12
+    lost races n   7: defence turns 3.0 a game, kd on them 3.71 (with a giant out 0.00)
+    won        n 393: defence turns 0.1 a game, kd on them 0.05 (with a giant out 0.00)
+  counterfactual, the stratum excess saved in each game: lost races flipped 1, deaths survived 0 (ahead then 0)
+  counterfactual, all the kd of the defence turns saved (upper bound): lost races flipped 1, deaths survived 0 (ahead then 0)
+  towers built under a knight within 250 from t50, no giant out: 13 (0.03 a game); fell later 3 (23 %): to a giant 0, melt 3; of the fallen, within 5 turns 0, within 10 0; median life 49
+  towers built under a knight within 250 from t50, a giant out: 0 (0.00 a game); fell later 0 (0 %): to a giant 0, melt 0; of the fallen, within 5 turns 0, within 10 0; median life -
+  rebuild loop (a tower built on a site where an own tower fell to a giant within the 10 turns before): 0 builds in 0 games (0.00 a game over all games); kd on the build turn and the next two 0.00 a build

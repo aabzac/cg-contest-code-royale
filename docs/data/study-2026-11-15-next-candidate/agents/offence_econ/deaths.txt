@@ -1,0 +1,20 @@
+====================================================================================================
+v17 deaths: 36; her HP when our queen dies: <=5 3, <=10 12, <=15 16, <=20 20, <=30 25; mean 22.5, median 19
+  check: the replay's 'actual' policy gives the recorded trainings from turn 50 in 100% of the deaths
+  at the death: our gold 60 (>=80 in 8), barracks 1.25, income 1.72; hers 10.42, her towers 4.08; her giants in 23 games
+  the last 40 turns: we lose 39.1 HP to knights, deal 4.8; our barracks-trainings then 0.94
+  our releases from turn 100 in the death games: n=57, damage mean 4.35; P(>=3) 0.44 P(>=5) 0.39 P(>=10) 0.16 P(>=15) 0.05 P(>=20) 0.04
+  greedy replay from turn 50: trainings arriving 2+ turns before the death: actual 3.58, greedy 3.78; deaths with +1 or more: 7; of them her HP <=10: 2, <=20: 3
+  expected kills-before-death from one extra release (damage drawn from these games' releases from turn 100): 0.95 of 36 deaths
+  the same if EVERY death game had one more release (+80 gold in time): 4.33 of 36 deaths
+  list (her HP <= 20): 921615234 T180 her 3 gold 4 B 2 act 3 greedy 4; 921612555 T153 her 3 gold 12 B 0 act 4 greedy 4; 921624866 T240 her 5 gold 61 B 1 act 6 greedy 7; 921623043 T98 her 6 gold 64 B 1 act 1 greedy 1; 921617801 T141 her 7 gold 53 B 1 act 3 greedy 3; 921618900 T224 her 7 gold 55 B 2 act 6 greedy 6; 921618548 T169 her 7 gold 9 B 1 act 3 greedy 3; 921609764 T194 her 7 gold 64 B 1 act 3 greedy 3; 921611695 T151 her 8 gold 16 B 1 act 4 greedy 4; 921605833 T217 her 8 gold 17 B 1 act 3 greedy 3; 921617390 T147 her 9 gold 65 B 1 act 2 greedy 2; 921605926 T248 her 10 gold 56 B 2 act 8 greedy 8; 921623615 T212 her 13 gold 32 B 0 act 3 greedy 3; 921611393 T178 her 14 gold 155 B 2 act 5 greedy 6; 921610109 T152 her 14 gold 61 B 1 act 3 greedy 3; 921624222 T186 her 15 gold 53 B 1 act 3 greedy 3; 921612454 T247 her 16 gold 18 B 1 act 4 greedy 4; 921624499 T110 her 18 gold 27 B 1 act 2 greedy 2; 921622411 T230 her 20 gold 77 B 2 act 6 greedy 6; 921609829 T84 her 20 gold 91 B 2 act 1 greedy 1
+====================================================================================================
+v16 deaths: 49; her HP when our queen dies: <=5 6, <=10 10, <=15 16, <=20 21, <=30 33; mean 28.4, median 22
+  check: the replay's 'actual' policy gives the recorded trainings from turn 50 in 98% of the deaths
+  at the death: our gold 65 (>=80 in 10), barracks 1.10, income 1.51; hers 10.14, her towers 4.31; her giants in 25 games
+  the last 40 turns: we lose 41.2 HP to knights, deal 4.1; our barracks-trainings then 0.86
+  our releases from turn 100 in the death games: n=51, damage mean 5.65; P(>=3) 0.53 P(>=5) 0.41 P(>=10) 0.25 P(>=15) 0.12 P(>=20) 0.06
+  greedy replay from turn 50: trainings arriving 2+ turns before the death: actual 2.94, greedy 3.10; deaths with +1 or more: 8; of them her HP <=10: 3, <=20: 3
+  expected kills-before-death from one extra release (damage drawn from these games' releases from turn 100): 1.53 of 49 deaths
+  the same if EVERY death game had one more release (+80 gold in time): 6.33 of 49 deaths
+  list (her HP <= 20): 921355698 T164 her 1 gold 109 B 2 act 6 greedy 6; 921365094 T201 her 2 gold 150 B 2 act 2 greedy 3; 921475105 T227 her 2 gold 33 B 1 act 6 greedy 7; 921363612 T149 her 3 gold 79 B 0 act 2 greedy 2; 921476403 T149 her 3 gold 62 B 1 act 2 greedy 2; 921469896 T244 her 4 gold 11 B 1 act 4 greedy 4; 921464570 T127 her 8 gold 64 B 1 act 3 greedy 3; 921470654 T162 her 9 gold 20 B 1 act 3 greedy 3; 921459723 T197 her 9 gold 10 B 1 act 3 greedy 3; 921470168 T147 her 10 gold 120 B 2 act 2 greedy 3; 921481676 T153 her 11 gold 48 B 2 act 4 greedy 4; 921353522 T161 her 11 gold 55 B 1 act 3 greedy 3; 921477248 T119 her 12 gold 78 B 1 act 3 greedy 3; 921362539 T166 her 13 gold 131 B 0 act 4 greedy 4; 921473903 T170 her 14 gold 29 B 1 act 4 greedy 4; 921479273 T175 her 15 gold 32 B 2 act 6 greedy 6; 921366406 T140 her 16 gold 144 B 0 act 1 greedy 1; 921467821 T199 her 16 gold 29 B 1 act 5 greedy 5; 921480385 T226 her 18 gold 60 B 1 act 4 greedy 4; 921474751 T118 her 18 gold 5 B 0 act 2 greedy 2; 921355350 T239 her 20 gold 67 B 1 act 2 greedy 2

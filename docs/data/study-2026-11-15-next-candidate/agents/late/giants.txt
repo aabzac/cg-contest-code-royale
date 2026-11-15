@@ -1,0 +1,51 @@
+
+===== v17 =====
+games with enemy giants: 65 of 270 (24.1 % +- 2.6); by a G release in waves.csv: 65
+  giants    n  65  rating mean 21.49  won  32 (49.2 %)  expected at the version's rating 38.0  diff -6.0 (-1.6 SD)  deaths 23 (35.4 %)  lost races 10  kd game 36.9  kd from t50 30.9
+  no giants n 205  rating mean 19.96  won 146 (71.2 %)  expected at the version's rating 140.0  diff +6.0 (1.0 SD)  deaths 13 (6.3 %)  lost races 46  kd game 13.9  kd from t50 6.5
+  logit(win) = 0.78 + -0.60 (rating-21)/3.136 + giants * -0.70 (SE 0.31, z -2.29)
+  logit(death) giants coefficient +1.82 (SE 0.40, z 4.53)
+  first giant on the board: turn quartiles 80 / 95 / 141; giants released a game 2.15 (max on board mean 1.28); giant turns a game 79; opp archers released in 0 games
+  at the first giant: our towers 4.35 (thpSum 2586), HP ours 59.2 theirs 41.5 (we lead in 89 %), income ours 3.42 theirs 6.68, gold 57, barracks 1.49, free sites under our cover 3.09
+  25 turns later (n 58): towers 4.02 (from 4.29 at g1 in the same games), thpSum 2239 (from 2595)
+  50 turns later (n 52): towers 2.98 (from 4.25 at g1 in the same games), thpSum 1514 (from 2599)
+  75 turns later (n 45): towers 2.87 (from 4.24 at g1 in the same games), thpSum 1416 (from 2612)
+  towers lost to giants a giant game 4.09 (melt 0.71); games losing 1+ 61, 2+ 54, 4+ 34; the first one falls 21 turns after the first giant (median; quartiles 13, 27; n 61); lost within 25 turns 0.75, within 50 2.02
+  our queen on the 5109 turns with a giant out (79 a game): top-up of the touched tower 33.0 % (9.5 % of all at 700+ HP), walk to an own tower 7.7 %, new tower (BUILD on a free site) 12.9 %, mine 8.8 %, barracks 1.8 %, MOVE 35.7 %; contact turns 39.3 %; kd on them 23.3 a game
+  towers built on a free site after the first giant: 2.92 a giant game (190 in all); of them lost later 130 (68 %), median life of those 10 turns, lost within 5 turns 51, within 10 turns 66, within 20 79
+  available while giants are out: our gold mean 65 (max in the spell mean 127; games reaching 100 gold at some giant turn 41 of 65), income ours 2.90 theirs 7.91, free sites under our towers' cover 2.44, nearest free site 323 away; our knight batches after the first giant 3.22 a game = 257 gold (an archer pair costs 100)
+  after the first giant: HP lost ours 29.9, theirs 16.6; enemy knights released 32.3, ours 12.9
+  result by towers lost to giants:
+    lost 0-0: n 4, won 3 (expected 2.6), deaths 0, lost races 1, rating 20.7, our income at g1 2.0 theirs 6.2, g1 median 241
+    lost 1-1: n 7, won 5 (expected 3.9), deaths 1, lost races 1, rating 22.1, our income at g1 4.6 theirs 5.4, g1 median 110
+    lost 2-3: n 20, won 14 (expected 12.7), deaths 4, lost races 2, rating 20.6, our income at g1 3.1 theirs 7.4, g1 median 138
+    lost 4-99: n 34, won 10 (expected 18.7), deaths 18, lost races 6, rating 22.0, our income at g1 3.5 theirs 6.6, g1 median 89
+  income at t100, giants (n 61): ours 3.41 theirs 6.95; at t75: ours 4.11 theirs 6.00
+  income at t100, no giants (n 188): ours 3.35 theirs 4.12; at t75: ours 3.98 theirs 4.48
+
+===== v16 =====
+games with enemy giants: 56 of 270 (20.7 % +- 2.5); by a G release in waves.csv: 56
+  giants    n  56  rating mean 21.14  won  21 (37.5 %)  expected at the version's rating 30.7  diff -9.7 (-2.7 SD)  deaths 25 (44.6 %)  lost races 10  kd game 43.6  kd from t50 34.1
+  no giants n 214  rating mean 20.12  won 140 (65.4 %)  expected at the version's rating 130.3  diff +9.7 (1.4 SD)  deaths 27 (12.6 %)  lost races 47  kd game 19.3  kd from t50 11.6
+  logit(win) = 0.49 + -1.12 (rating-21)/3.136 + giants * -0.98 (SE 0.33, z -2.96)
+  logit(death) giants coefficient +1.59 (SE 0.35, z 4.58)
+  first giant on the board: turn quartiles 76 / 104 / 146; giants released a game 1.98 (max on board mean 1.29); giant turns a game 68; opp archers released in 1 games
+  at the first giant: our towers 4.34 (thpSum 2618), HP ours 55.5 theirs 41.2 (we lead in 80 %), income ours 3.75 theirs 7.27, gold 53, barracks 1.45, free sites under our cover 3.14
+  25 turns later (n 47): towers 4.00 (from 4.19 at g1 in the same games), thpSum 2159 (from 2555)
+  50 turns later (n 40): towers 3.27 (from 4.33 at g1 in the same games), thpSum 1686 (from 2636)
+  75 turns later (n 35): towers 3.03 (from 4.40 at g1 in the same games), thpSum 1487 (from 2664)
+  towers lost to giants a giant game 4.66 (melt 0.34); games losing 1+ 49, 2+ 43, 4+ 28; the first one falls 19 turns after the first giant (median; quartiles 14, 25; n 49); lost within 25 turns 0.79, within 50 2.09
+  our queen on the 3805 turns with a giant out (68 a game): top-up of the touched tower 30.9 % (10.7 % of all at 700+ HP), walk to an own tower 8.1 %, new tower (BUILD on a free site) 15.6 %, mine 6.5 %, barracks 2.8 %, MOVE 36.1 %; contact turns 42.3 %; kd on them 28.0 a game
+  towers built on a free site after the first giant: 3.82 a giant game (214 in all); of them lost later 148 (69 %), median life of those 3 turns, lost within 5 turns 95, within 10 turns 109, within 20 119
+  available while giants are out: our gold mean 65 (max in the spell mean 123; games reaching 100 gold at some giant turn 35 of 56), income ours 3.02 theirs 8.08, free sites under our towers' cover 2.50, nearest free site 307 away; our knight batches after the first giant 2.77 a game = 221 gold (an archer pair costs 100)
+  after the first giant: HP lost ours 32.4, theirs 16.4; enemy knights released 28.1, ours 11.1
+  result by towers lost to giants:
+    lost 0-0: n 7, won 5 (expected 4.0), deaths 0, lost races 2, rating 20.7, our income at g1 4.0 theirs 5.4, g1 median 148
+    lost 1-1: n 6, won 3 (expected 3.7), deaths 1, lost races 2, rating 20.1, our income at g1 4.7 theirs 5.7, g1 median 157
+    lost 2-3: n 15, won 6 (expected 7.8), deaths 7, lost races 2, rating 21.6, our income at g1 3.7 theirs 7.2, g1 median 97
+    lost 4-99: n 28, won 7 (expected 15.2), deaths 17, lost races 4, rating 21.2, our income at g1 3.5 theirs 8.1, g1 median 91
+  income at t100, giants (n 55): ours 3.20 theirs 7.47; at t75: ours 3.66 theirs 6.23
+  income at t100, no giants (n 185): ours 3.21 theirs 4.35; at t75: ours 3.94 theirs 4.47
+
+pooled v16+v17 (540): logit(win) giants coefficient -0.82 (SE 0.22, z -3.67); version v17 +0.34 (SE 0.19)
+with the interaction: giants -1.00 (SE 0.32), giants x v17 +0.36 (SE 0.45)

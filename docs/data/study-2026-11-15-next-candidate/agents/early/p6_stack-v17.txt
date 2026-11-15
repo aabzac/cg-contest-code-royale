@@ -1,0 +1,65 @@
+== v17: HP per contact turn, turns 20-49, by enemy knights within 500 x own towers covering the queen (turns a game; HP a turn)
+  knights<=500 1-2, cover 1: 0.54 turns a game, 0.63 HP a turn, 0.34 HP a game
+  knights<=500 1-2, cover 2: 2.27 turns a game, 0.39 HP a turn, 0.89 HP a game
+  knights<=500 1-2, cover 3: 0.12 turns a game, 0.12 HP a turn, 0.01 HP a game
+  knights<=500 3-4, cover 0: 0.00 turns a game, 0.00 HP a turn, 0.00 HP a game
+  knights<=500 3-4, cover 1: 1.64 turns a game, 0.86 HP a turn, 1.40 HP a game
+  knights<=500 3-4, cover 2: 4.67 turns a game, 0.36 HP a turn, 1.67 HP a game
+  knights<=500 3-4, cover 3: 0.27 turns a game, 0.07 HP a turn, 0.02 HP a game
+  knights<=500 5-6, cover 1: 0.34 turns a game, 1.05 HP a turn, 0.36 HP a game
+  knights<=500 5-6, cover 2: 1.65 turns a game, 0.91 HP a turn, 1.50 HP a game
+  knights<=500 5-6, cover 3: 0.02 turns a game, 1.17 HP a turn, 0.03 HP a game
+  knights<=500 7+, cover 1: 0.09 turns a game, 1.83 HP a turn, 0.16 HP a game
+  knights<=500 7+, cover 2: 0.44 turns a game, 1.53 HP a turn, 0.67 HP a game
+  by knights within 500 alone: 1-2: 2.93 turns, 0.42 HP/turn, 1.24 HP/game, 3-4: 6.58 turns, 0.47 HP/turn, 3.09 HP/game, 5-6: 2.01 turns, 0.94 HP/turn, 1.89 HP/game, 7+: 0.52 turns, 1.58 HP/turn, 0.83 HP/game
+  by knights within 250 alone: 1: 3.79 turns, 0.18 HP/turn, 0.69 HP/game, 2: 3.59 turns, 0.42 HP/turn, 1.51 HP/game, 3: 2.76 turns, 0.78 HP/turn, 2.17 HP/game, 4: 1.28 turns, 1.23 HP/turn, 1.57 HP/game, 5: 0.37 turns, 1.60 HP/turn, 0.59 HP/game, 6: 0.26 turns, 2.03 HP/turn, 0.53 HP/game
+  by enemy knights alive on the board: 1-4: 5.76 turns, 0.52 HP/turn, 2.99 HP/game, 5-8: 5.70 turns, 0.62 HP/turn, 3.56 HP/game, 9-12: 0.57 turns, 0.87 HP/turn, 0.50 HP/game, 13+: 0.01 turns, 0.67 HP/turn, 0.01 HP/game
+
+== games by the peak number of enemy knights alive at once before turn 50
+| peak alive | games | kd 0-49 | kd 25-49 | won | less rating-expected | rating | c1 | T at c1 | eRel1 | eRel1Dist | releases<50 | kd 50-74 |
+| 0 | 14 (5 %) | 0.00 +- 0.00 | 0.00 +- 0.00 | 86 % | +11.0 | 17.40 | 75.8 | 4.56 | 65.9 | 934 | 0.29 | 0.36 +- 0.36 |
+| 1-4 | 49 (18 %) | 7.37 +- 0.85 | 4.37 +- 0.63 | 63 % | -1.6 | 20.71 | 23.0 | 1.18 | 10.1 | 1081 | 1.92 | 0.51 +- 0.20 |
+| 5-6 | 13 (5 %) | 2.31 +- 0.92 | 1.69 +- 0.56 | 62 % | -2.5 | 20.84 | 23.6 | 1.77 | 8.8 | 1147 | 2.69 | 0.00 +- 0.00 |
+| 7-8 | 145 (54 %) | 7.01 +- 0.64 | 6.51 +- 0.62 | 65 % | -0.1 | 20.62 | 26.0 | 1.67 | 13.1 | 1024 | 3.05 | 0.52 +- 0.10 |
+| 9-12 | 47 (17 %) | 10.34 +- 1.50 | 10.28 +- 1.49 | 70 % | +2.1 | 19.81 | 30.0 | 1.85 | 18.0 | 922 | 3.98 | 2.11 +- 0.57 |
+| 13+ | 2 (1 %) | 11.00 +- 10.00 | 11.00 +- 10.00 | 0 % | -68.1 | 20.11 | 34.5 | 1.50 | 23.0 | 902 | 5.00 | 15.00 +- 14.00 |
+| peak within 500 | games | kd 0-49 | won | less expected | T at c1 |
+| 0 | 15 (6 %) | 0.00 +- 0.00 | 87 % | +13.6 | 4.50 |
+| 1-2 | 1 (0 %) | 0.00 +- nan | 100 % | +36.0 | 2.00 |
+| 3-4 | 130 (48 %) | 4.61 +- 0.47 | 68 % | +3.6 | 1.49 |
+| 5-6 | 82 (30 %) | 6.66 +- 0.73 | 66 % | -0.3 | 1.79 |
+| 7+ | 42 (16 %) | 18.33 +- 1.30 | 50 % | -16.1 | 1.57 |
+
+== 2x2: towers at the first contact x knights stacking (peak alive before t50)
+  1 tower(s), peak <=4: n 38 (14 %), kd0-49 8.26 +- 0.88, won 58 % (-5.9), c1 21.9, eRel1 9.1 dist 1070, sum HP share 16 %
+  1 tower(s), peak 5-8: n 54 (20 %), kd0-49 11.59 +- 1.12, won 50 % (-14.0), c1 23.2, eRel1 9.9 dist 1124, sum HP share 33 %
+  1 tower(s), peak 9+: n 11 (4 %), kd0-49 21.00 +- 3.27, won 55 % (-19.6), c1 26.9, eRel1 15.5 dist 986, sum HP share 12 %
+  2 tower(s), peak <=4: n 8 (3 %), kd0-49 1.62 +- 0.84, won 88 % (+18.1), c1 25.2, eRel1 11.9 dist 1000, sum HP share 1 %
+  2 tower(s), peak 5-8: n 101 (37 %), kd0-49 4.14 +- 0.58, won 71 % (+5.8), c1 26.9, eRel1 14.0 dist 988, sum HP share 22 %
+  2 tower(s), peak 9+: n 35 (13 %), kd0-49 7.86 +- 1.34, won 69 % (+2.2), c1 30.5, eRel1 18.6 dist 900, sum HP share 14 %
+
+== the state on the first turn with 5+ enemy knights within 800 of the queen (before t50)
+  games 174 (64 %); turn 27.46 +- 0.25; towers 1.80 +- 0.04; tower HP sum 1083.24 +- 20.52; weakest tower 488.62 +- 16.25; HP lost from then to t49 7.95 +- 0.64
+  activity then: [('kite', 67), ('topup', 57), ('walk>newTower', 38), ('buildTower', 10), ('move', 1), ('walk>newMine', 1)]
+  a free site under own cover: 100 %, nearest 237 away
+  | towers when the stack arrives | games | HP from then to t49 | won | less expected | weakest tower HP | tower3 turn |
+  | 1 | 41 | 13.12 +- 1.42 | 56 % | -12.2 | 752 | 61.4 |
+  | 2 | 127 | 6.62 +- 0.68 | 69 % | +3.4 | 411 | 55.1 |
+  | 3+ | 6 | 0.67 +- 0.42 | 100 % | +37.3 | 330 | 30.8 |
+  two towers when the stack arrives, by the weakest tower's HP:
+    weakest 0-299: n 52, HP after 7.69 +- 1.15, won 62 % (-2.2), turn 26.5
+    weakest 300-499: n 40, HP after 5.72 +- 1.17, won 78 % (+12.6), turn 27.2
+    weakest 500-699: n 20, HP after 6.30 +- 1.70, won 70 % (+3.5), turn 29.4
+    weakest 700-800: n 15, HP after 5.73 +- 1.70, won 67 % (-1.9), turn 32.6
+  two towers when the stack arrives, by when the third tower is built relative to the arrival:
+    tower3 3..6 turns after: n 6, HP after 10.33 +- 4.05, won 33 % (-26.6)
+    tower3 7..11 turns after: n 6, HP after 6.50 +- 2.14, won 83 % (+12.8)
+    tower3 12..19 turns after: n 44, HP after 4.73 +- 1.00, won 73 % (+9.0)
+    tower3 20..998 turns after: n 65, HP after 7.71 +- 1.03, won 68 % (+1.9)
+
+== from the second tower to the third (us): what the turns go to
+  turns from tower2 to tower3 (cut at 75): 23.0 a game: kite 9.1, topup 7.3, move 2.5, walk>newTower 2.4, walk>ownTower 1.2, walk>newMine 0.3, upgrade 0.1, buildMine 0.1
+  top-ups between tower2 and tower3: mean 7.3, median 6
+  top-ups on t25-49 by the touched tower's HP: [0, 300): 2.47 a game, [300, 500): 2.44 a game, [500, 600): 1.15 a game, [600, 700): 1.22 a game, [700, 801): 1.80 a game
+  top-ups on t25-49 by knights: threat(<=250) 1.67, 250-500 2.95, 500-800 0.88, none within 800 3.57 a game
+  T on turns 25-49: T=1: 0.9 turns, T=2: 18.2 turns, T=3: 5.1 turns, T=4: 0.6 turns

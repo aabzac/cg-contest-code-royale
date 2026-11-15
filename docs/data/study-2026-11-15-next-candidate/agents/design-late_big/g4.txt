@@ -1,0 +1,20 @@
+giant games 121
+logit(win) ~ rating, own towers at the first giant order (per tower) 0.385 (SE 0.241), enemy knight batches in the next 40 turns (per batch) -0.458 (0.147), order turn/30 -0.179 (0.174), v17 0.554 (0.412)
+logit(death) ~ rating, own towers at the first giant order (per tower) -1.018 (SE 0.314), enemy knight batches in the next 40 turns (per batch) 0.637 (0.179), order turn/30 -0.218 (0.247), v17 -0.573 (0.491)
+logit(win) ~ rating, own tower HP at the first giant order (per 700 HP) 0.314 (SE 0.255), enemy knight batches -0.477 (0.145), order turn/30 -0.100 (0.155)
+logit(death) ~ rating, own tower HP at the first giant order (per 700 HP) -0.903 (SE 0.334), enemy knight batches 0.681 (0.177), order turn/30 -0.310 (0.227)
+  towers at the order 0-3, enemy knights in the next 40 turns 0-8: n 14, won 6 (43 %), deaths 7, towers lost to giants 4.8, order turn 64
+  towers at the order 0-3, enemy knights in the next 40 turns 9-99: n 28, won 5 (18 %), deaths 22, towers lost to giants 5.6, order turn 76
+  towers at the order 4-4, enemy knights in the next 40 turns 0-8: n 16, won 11 (69 %), deaths 2, towers lost to giants 3.9, order turn 102
+  towers at the order 4-4, enemy knights in the next 40 turns 9-99: n 27, won 11 (41 %), deaths 13, towers lost to giants 5.7, order turn 83
+  towers at the order 5-9, enemy knights in the next 40 turns 0-8: n 30, won 20 (67 %), deaths 1, towers lost to giants 2.1, order turn 154
+  towers at the order 5-9, enemy knights in the next 40 turns 9-99: n 6, won 0 (0 %), deaths 3, towers lost to giants 3.5, order turn 108
+v17 all giant games (n 65): giant barracks at turn 84, first giant ordered 101, first tower lost (or +40) 132; window 48 turns
+    own towers: at the barracks 3.72 (HP 2246), at the order 4.06 (HP 2434), at the first loss 4.62 (HP 2232)
+    her turns in the window: contact 15 %, a knight within 500 29 %; top-up below 700 23 %, top-up at 700+ 10 %, walk/build a tower site 12 %, mine 11 %, barracks 7 %, MOVE 29 %; second barracks built in the window in 31, before it in 17
+v17 deaths (n 23): giant barracks at turn 65, first giant ordered 74, first tower lost (or +40) 107; window 42 turns
+    own towers: at the barracks 3.22 (HP 2076), at the order 3.30 (HP 2151), at the first loss 4.04 (HP 1958)
+    her turns in the window: contact 19 %, a knight within 500 34 %; top-up below 700 21 %, top-up at 700+ 7 %, walk/build a tower site 12 %, mine 11 %, barracks 9 %, MOVE 34 %; second barracks built in the window in 12, before it in 2
+v17 won (n 32): giant barracks at turn 93, first giant ordered 112, first tower lost (or +40) 142; window 49 turns
+    own towers: at the barracks 4.06 (HP 2370), at the order 4.38 (HP 2537), at the first loss 4.81 (HP 2324)
+    her turns in the window: contact 12 %, a knight within 500 24 %; top-up below 700 24 %, top-up at 700+ 12 %, walk/build a tower site 11 %, mine 11 %, barracks 6 %, MOVE 25 %; second barracks built in the window in 13, before it in 12

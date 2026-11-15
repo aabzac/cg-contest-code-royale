@@ -1,0 +1,18 @@
+games: 799
+  tower 1, farthest from the enemy barracks, no extra walk                                 mean   21.5 (16.6..27.4; v17 19.5)  share >= 50:  9.3%  >= 100:  7.4%  >= 200:  4.5%  <= -50:  0.0%
+  tower 1, <= +1 turn                                                                      mean   44.5 (37.5..51.8; v17 44.7)  share >= 50: 19.6%  >= 100: 16.5%  >= 200:  9.6%  <= -50:  0.0%
+  tower 1, <= +2 turns                                                                     mean   81.1 (73.0..90.1; v17 83.9)  share >= 50: 36.7%  >= 100: 31.9%  >= 200: 18.4%  <= -50:  0.0%
+  tower 1 chosen by the enemy CORNER, no extra walk: gain in barracks distance             mean   20.2 (15.4..26.1; v17 17.2)  share >= 50:  8.6%  >= 100:  7.0%  >= 200:  4.4%  <= -50:  0.1%
+  the same, <= +1 turn                                                                     mean   42.9 (36.0..50.3; v17 43.0)  share >= 50: 18.8%  >= 100: 16.1%  >= 200:  9.5%  <= -50:  0.3%
+  tower 2, farthest from the enemy barracks, no extra walk (within 450 of tower 1)         mean    7.2 (4.5..10.3; v17 5.5)  share >= 50:  3.4%  >= 100:  2.8%  >= 200:  1.9%  <= -50:  0.0%
+  tower 2, <= +1 turn                                                                      mean   27.5 (22.1..33.0; v17 28.4)  share >= 50: 12.6%  >= 100: 10.8%  >= 200:  6.8%  <= -50:  0.0%
+  tower 2, <= +2 turns                                                                     mean   59.4 (52.3..66.9; v17 63.5)  share >= 50: 28.0%  >= 100: 24.0%  >= 200: 15.3%  <= -50:  0.0%
+  tower 2 chosen by the enemy CORNER, no extra walk: gain in barracks distance             mean    6.1 (3.4..9.1; v17 4.2)  share >= 50:  2.8%  >= 100:  2.5%  >= 200:  1.6%  <= -50:  0.3%
+  the same, <= +1 turn                                                                     mean   25.7 (20.3..31.2; v17 26.4)  share >= 50: 11.6%  >= 100: 10.5%  >= 200:  6.5%  <= -50:  0.4%
+  extra walk when choosing tower 1 by the enemy corner (<= +1): mean 0.10 turns; tower 2: 0.10
+  a free site behind tower 1 (>= 50 farther from the enemy barracks, within 450 of tower 1) exists at the tower-2 decision: 47% of games; among games with back2 < -50: 21%
+  tower 2's rank among our opening sites by distance to the enemy barracks (0 = nearest the barracks): [(0, 291), (1, 181), (2, 192), (3, 94), (4, 38), (5, 3)]
+  tower 1's rank: [(0, 297), (1, 222), (2, 94), (3, 164), (4, 22)]
+  HP on turns 0-49 by tower 2's rank from the front: 0: 11.6 (n 291, won 58%); 1: 9.0 (n 181, won 61%); 2: 4.5 (n 192, won 68%); 3: 4.0 (n 94, won 62%); 4: 0.8 (n 38, won 84%)
+  tower 2 against the backmost opening site: mean 279 units nearer the enemy barracks; span of the opening sites 382
+  our barracks sits farther from the enemy barracks than tower 2 in 59% of games (mean 62 units); farther than tower 1 in 62% (mean 49)

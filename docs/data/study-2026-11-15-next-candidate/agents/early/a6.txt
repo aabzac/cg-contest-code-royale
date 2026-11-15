@@ -1,0 +1,64 @@
+== (6) the opponents' queens against OUR first wave, v17's 269 games ==
+  all            n 269 | THEM: kd0_49  14.9 (SE 0.8) kd0_24  1.8 kd25_49  13.1 | no contact  1% | contact turn 23.4 | towers at contact 1.22 | 1st tower t 16.4, 2nd 29.1, 3rd 50.9 | barracks t 13.9 | release t 15.3 | mines@25 2.04 inc@25 4.10 T@25 1.45 T@40 2.62 | lead2 -5.8 | topups before contact 3.3 || US: kd0_49  7.1 | contact 26.0 | towers at contact 1.60 | tw1 13.3 tw2 23.9 | mines@25 2.07 inc@25 4.29 | won 66%
+  below 18       n  55 | THEM: kd0_49  20.5 (SE 1.8) kd0_24  1.8 kd25_49  18.7 | no contact  0% | contact turn 23.4 | towers at contact 1.20 | 1st tower t 16.4, 2nd 29.7, 3rd 43.4 | barracks t 15.6 | release t 18.1 | mines@25 2.15 inc@25 4.40 T@25 1.49 T@40 2.75 | lead2 -6.3 | topups before contact 3.5 || US: kd0_49  5.4 | contact 26.1 | towers at contact 1.57 | tw1 13.4 tw2 24.2 | mines@25 2.04 inc@25 4.35 | won 87%
+  18-20          n  39 | THEM: kd0_49  12.6 (SE 1.8) kd0_24  1.2 kd25_49  11.4 | no contact  0% | contact turn 24.5 | towers at contact 1.33 | 1st tower t 17.5, 2nd 29.6, 3rd 42.4 | barracks t 13.2 | release t 14.5 | mines@25 2.05 inc@25 4.13 T@25 1.46 T@40 2.72 | lead2 -5.2 | topups before contact 3.4 || US: kd0_49  8.3 | contact 26.5 | towers at contact 1.58 | tw1 13.7 tw2 24.7 | mines@25 2.08 inc@25 4.41 | won 69%
+  20-22          n  86 | THEM: kd0_49  14.2 (SE 1.6) kd0_24  2.1 kd25_49  12.1 | no contact  3% | contact turn 23.1 | towers at contact 1.18 | 1st tower t 16.3, 2nd 27.6, 3rd 51.0 | barracks t 13.1 | release t 14.1 | mines@25 2.01 inc@25 4.14 T@25 1.50 T@40 2.65 | lead2 -4.7 | topups before contact 3.3 || US: kd0_49  8.3 | contact 26.2 | towers at contact 1.66 | tw1 13.2 tw2 23.6 | mines@25 2.10 inc@25 4.42 | won 63%
+  22 and up      n  89 | THEM: kd0_49  13.0 (SE 1.2) kd0_24  1.8 kd25_49  11.2 | no contact  1% | contact turn 23.3 | towers at contact 1.20 | 1st tower t 16.0, 2nd 29.9, 3rd 59.1 | barracks t 14.0 | release t 15.0 | mines@25 2.00 inc@25 3.85 T@25 1.36 T@40 2.48 | lead2 -6.7 | topups before contact 3.4 || US: kd0_49  6.6 | contact 25.4 | towers at contact 1.58 | tw1 13.1 tw2 23.7 | mines@25 2.07 inc@25 4.09 | won 54%
+
+  the opponents' class on their first contact turn, by band:
+    below 20   n  94: kite 38 (kd0_49 16.0); walk-tower 21 (kd0_49 23.2); stand-topup 19 (kd0_49 14.4); stand-build 14 (kd0_49 15.3); walk-mine 1 (kd0_49 17.0); move 1 (kd0_49 20.0)
+    20-22      n  83: kite 39 (kd0_49 11.4); stand-build 16 (kd0_49 10.8); walk-tower 14 (kd0_49 21.0); stand-topup 13 (kd0_49 18.9); walk-barracks 1 (kd0_49 67.0)
+    22 and up  n  88: kite 39 (kd0_49 11.1); stand-topup 27 (kd0_49 13.0); walk-tower 13 (kd0_49 17.9); stand-build 9 (kd0_49 15.9)
+
+  the opponents' HP by their towers at their first contact (all bands; and 22+):
+    0 towers:  38 games, their kd0_49 31.9 (SE 2.5), tower HP sum at contact 0 ; rated 22+:  13 games, 25.2
+    1 towers: 138 games, their kd0_49 14.9 (SE 0.9), tower HP sum at contact 492 ; rated 22+:  44 games, 12.8
+    2 towers:  84 games, their kd0_49 8.3 (SE 1.0), tower HP sum at contact 800 ; rated 22+:  31 games, 8.6
+    3+ towers:   5 games, their kd0_49 8.0 (SE 6.5), tower HP sum at contact 1144 ; rated 22+:   0 games, nan
+
+  where the opponents' HP goes on turns 0-49 (per game) against ours:
+    them, all  kite 5.50 HP on 6.36 turns (0.86/turn); stand-topup 4.41 HP on 3.41 turns (1.29/turn); walk-tower 2.87 HP on 2.08 turns (1.38/turn); stand-build 1.97 HP on 1.37 turns (1.44/turn); walk-mine 0.06 HP on 0.08 turns (0.73/turn); walk-barracks 0.04 HP on 0.04 turns (1.20/turn)
+    them, 22+  kite 4.18 HP on 5.97 turns (0.70/turn); stand-topup 4.12 HP on 3.70 turns (1.12/turn); walk-tower 2.56 HP on 2.19 turns (1.17/turn); stand-build 1.98 HP on 1.38 turns (1.43/turn); walk-mine 0.09 HP on 0.10 turns (0.89/turn); move 0.08 HP on 0.06 turns (1.40/turn)
+    us         kite 4.39 HP on 8.59 turns (0.51/turn); stand-topup 0.93 HP on 1.73 turns (0.54/turn); walk-tower 1.23 HP on 1.36 turns (0.91/turn); stand-build 0.56 HP on 0.46 turns (1.21/turn)
+
+  by the opponent's opening (first three builds), v17's games: their HP to our wave, our HP to theirs, our win rate
+    MMB  n 157 rating 20.61 | their 1st tower t 17.2, barracks t 12.1, release t 13.3, their 2nd tower 29.5 | THEIR kd0_49  14.3 (SE 1.0) | OUR kd0_49   7.4 (SE 0.6) | their towers at their contact 1.16 | we won 61%
+    MMM  n  44 rating 19.29 | their 1st tower t 20.2, barracks t 18.9, release t 20.1, their 2nd tower 28.9 | THEIR kd0_49  22.0 (SE 1.9) | OUR kd0_49   6.9 (SE 1.2) | their towers at their contact 0.80 | we won 75%
+    MMT  n  26 rating 20.26 | their 1st tower t 12.6, barracks t 30.2, release t 33.1, their 2nd tower 26.8 | THEIR kd0_49  19.5 (SE 2.5) | OUR kd0_49   6.5 (SE 2.2) | their towers at their contact 1.46 | we won 85%
+    MBT  n  19 rating 21.34 | their 1st tower t 11.5, barracks t  7.3, release t  8.3, their 2nd tower 23.0 | THEIR kd0_49   2.5 (SE 1.1) | OUR kd0_49   6.6 (SE 1.5) | their towers at their contact 1.68 | we won 42%
+    MBM  n   9 rating 21.87 | their 1st tower t 13.4, barracks t  4.7, release t  5.7, their 2nd tower 40.5 | THEIR kd0_49  11.0 (SE 4.2) | OUR kd0_49   7.4 (SE 1.7) | their towers at their contact 1.67 | we won 67%
+    BMM  n   4 rating 18.38 | their 1st tower t 17.5, barracks t  2.5, release t  3.5, their 2nd tower 48.8 | THEIR kd0_49  11.8 (SE 4.7) | OUR kd0_49   5.8 (SE 1.6) | their towers at their contact 1.25 | we won 100%
+    BTT  n   3 rating 19.84 | their 1st tower t  3.7, barracks t  1.7, release t  2.7, their 2nd tower 14.3 | THEIR kd0_49   1.3 (SE 1.3) | OUR kd0_49   6.0 (SE 3.5) | their towers at their contact 3.33 | we won 67%
+    their tower before their knight barracks   n  35 rating 19.77 | their tw1 12.5 bk 31.2 rel 33.7 | THEIR kd0_49  18.3 (SE 2.1) | OUR kd0_49   5.5 (SE 1.7) | we won 80%
+    their barracks before their tower          n 233 rating 20.42 | their tw1 17.0 bk 11.5 rel 12.6 | THEIR kd0_49  14.2 (SE 0.9) | OUR kd0_49   7.4 (SE 0.5) | we won 64%
+
+== the opponents' queens against our first wave, v15-v17 pooled: 778 games with their contact before 50 and two towers ==
+   their kd0_49 ~ ...: R2 0.469
+    const                        +45.0573  SE 7.9207  z +5.69
+    oppRating                     -0.2801  SE 0.1309  z -2.14
+    their startHp/10              +0.4635  SE 0.1477  z +3.14
+    our release (turn)            -0.3281  SE 0.2173  z -1.51
+    D = d(their home, our barracks)/100  -3.9344  SE 0.3814  z -10.31
+    our knights released before 35 /4  +4.7321  SE 0.8319  z +5.69
+    their tw1 (turn)              +1.0496  SE 0.1128  z +9.30
+    their gap tw1->tw2            -0.0406  SE 0.0667  z -0.61
+    their adv1 = D - d(tw1, our barracks) /100  +2.5538  SE 0.2434  z +10.49
+    their back2 = d(tw2)-d(tw1) /100  -1.4423  SE 0.1858  z -7.76
+   without their timing and geometry: R2 0.177
+
+   the HP our knights take off their queen on turns 0-49 ~ our first release's turn and distance (n 803, R2 0.331; our release turn mean 9.3 sd 1.8)
+    const                        +34.0463  SE 6.1342  z +5.55
+    oppRating                     -0.4609  SE 0.1577  z -2.92
+    isV16                         +1.6617  SE 0.9164  z +1.81
+    isV17                         +0.5994  SE 0.9068  z +0.66
+    our release (turn)            +0.0087  SE 0.2228  z +0.04
+    our release distance /100     -2.1849  SE 0.3084  z -7.08
+    their tw1 (turn)              +0.9772  SE 0.1085  z +9.01
+   the same for turns 0-99 (R2 0.292)
+    const                        +43.0242  SE 7.9088  z +5.44
+    oppRating                     -0.6321  SE 0.1590  z -3.98
+    isV16                         +2.1390  SE 1.1618  z +1.84
+    isV17                         +1.3726  SE 1.1632  z +1.18
+    our release (turn)            -0.1620  SE 0.2936  z -0.55
+    our release distance /100     -2.3757  SE 0.3737  z -6.36
+    their tw1 (turn)              +1.1592  SE 0.1078  z +10.75

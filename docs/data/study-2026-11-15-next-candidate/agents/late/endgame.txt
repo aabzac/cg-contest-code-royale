@@ -1,0 +1,336 @@
+
+====================================================================================================
+v17 270 games
+our knight releases on turns 150-199: 261 (0.97 a game), barracks a release 1.64, damage 3.54 a release (2.16 a barracks batch of 4), contact turns 5.5; with one barracks: n 95, damage 3.12
+our knight releases on turns 200-214: 64 (0.24 a game), barracks a release 1.66, damage 3.72 a release (2.25 a barracks batch of 4), contact turns 4.8; with one barracks: n 22, damage 3.23
+our knight releases on turns 215-229: 56 (0.21 a game), barracks a release 1.68, damage 3.68 a release (2.19 a barracks batch of 4), contact turns 5.6; with one barracks: n 18, damage 4.22
+our knight releases on turns 230-249: 69 (0.26 a game), barracks a release 1.67, damage 0.87 a release (0.52 a barracks batch of 4), contact turns 1.7; with one barracks: n 23, damage 0.13
+lost races (n 56): gold at turn 249 mean 83; 80+ with a barracks standing: 29; of them the 80th gold was in hand by turn 225: 12, by 232: 16, by 240: 22; two barracks standing in 29 of the 80+ games
+won races (n 132): gold at turn 249 mean 65; 80+ with a barracks standing: 45; of them the 80th gold was in hand by turn 225: 21, by 232: 25, by 240: 33; two barracks standing in 45 of the 80+ games
+lost races by margin (their HP less ours at the end) and an unspent batch (80+ gold at the end, in hand by turn 232 with a barracks):
+  margin 0-1: 6 lost races, with the unspent batch 3
+  margin 2-3: 15 lost races, with the unspent batch 5
+  margin 4-5: 7 lost races, with the unspent batch 2
+  margin 6-10: 9 lost races, with the unspent batch 2
+  margin 11-99: 19 lost races, with the unspent batch 4
+late-bleed lost races (the gap opens from t50), one by one: gid, rating, tOpen, end ours:theirs, start HP, kd by phase 50-99/100-149/150-199/200-249, giants (first turn), towers at 150/200/249, towers lost giants/melt, kd from t50 on turns covered by <=1 own tower, on defence builds, in episodes begun off home, our income at 150 vs theirs
+  921623688 23.4 tOpen None end 50:50 start 50 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 7
+  921607157 19.0 tOpen 235 end 92:93 start 95 | 0/0/0/3 | giants 191 | T 6/6/4 lost 2/0 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 2
+  921607276 17.8 tOpen 160 end 45:46 start 55 | 0/0/1/0 | giants - | T 3/3/2 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 10
+  921611866 21.9 tOpen 182 end 84:85 start 100 | 2/2/11/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 3
+  921621146 20.3 tOpen 174 end 8:9 start 25 | 0/0/16/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 2
+  921605832 20.1 tOpen 186 end 2:4 start 85 | 5/5/63/0 | giants 76 | T 2/1/1 lost 10/0 | cover<=1 50, defence 42, off-home episodes 10 | income 1 vs 11
+  921607088 19.2 tOpen 244 end 40:42 start 65 | 2/2/1/3 | giants 201 | T 4/4/3 lost 1/1 | cover<=1 0, defence 0, off-home episodes 1 | income 5 vs 7
+  921614311 18.8 tOpen 225 end 13:15 start 45 | 5/5/5/13 | giants - | T 5/5/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 0 vs 7
+  921612284 23.8 tOpen 220 end 17:20 start 35 | 1/3/0/6 | giants 100 | T 4/4/4 lost 5/0 | cover<=1 3, defence 0, off-home episodes 6 | income 5 vs 7
+  921614909 21.0 tOpen 97 end 29:32 start 45 | 2/2/0/0 | giants - | T 4/5/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 2 | income 6 vs 2
+  921622556 22.1 tOpen 144 end 44:47 start 50 | 0/5/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 5 | income 1 vs 1
+  921624976 27.0 tOpen 177 end 83:86 start 95 | 0/2/3/0 | giants - | T 3/4/3 lost 0/2 | cover<=1 0, defence 0, off-home episodes 5 | income 1 vs 8
+  921610756 21.1 tOpen 246 end 3:7 start 65 | 16/11/14/4 | giants - | T 3/4/3 lost 0/2 | cover<=1 27, defence 11, off-home episodes 21 | income 2 vs 7
+  921615339 21.9 tOpen 174 end 2:10 start 35 | 7/0/8/0 | giants - | T 4/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 15 | income 4 vs 2
+  921605835 17.2 tOpen 155 end 32:54 start 75 | 0/10/23/0 | giants 95 | T 2/4/3 lost 6/0 | cover<=1 21, defence 15, off-home episodes 23 | income 2 vs 6
+  921605838 13.5 tOpen 224 end 1:25 start 90 | 3/0/6/63 | giants 145 | T 4/2/2 lost 3/3 | cover<=1 38, defence 6, off-home episodes 3 | income 3 vs 11
+  921609354 20.9 tOpen 153 end 18:44 start 60 | 0/1/38/3 | giants - | T 4/6/6 lost 0/1 | cover<=1 36, defence 17, off-home episodes 37 | income 6 vs 4
+  921613911 21.9 tOpen 165 end 2:46 start 80 | 0/29/38/11 | giants 93 | T 3/2/2 lost 4/2 | cover<=1 36, defence 17, off-home episodes 16 | income 3 vs 9
+walk-outs within strata (peak knights x towers standing at the alarm), excess over a home start:
+  tower site             n  195, excess +0.39 an episode, +0.28 HP a game
+  mine, income <3        n  177, excess -0.02 an episode, -0.01 HP a game
+  mine, income 3+        n  102, excess +0.35 an episode, +0.13 HP a game
+  barracks               n   98, excess -0.11 an episode, -0.04 HP a game
+  off, from home         n   30, excess +0.53 an episode, +0.06 HP a game
+  off, unknown           n    1, excess -0.08 an episode, -0.00 HP a game
+  all off-home starts: excess +0.42 HP a game (95 % -0.49..+1.31; games resampled, the home baseline held fixed)
+  counterfactual, each game's net stratum excess saved (where positive): lost races flipped 4, deaths survived 16 (ahead then 3)
+
+====================================================================================================
+v16 270 games
+our knight releases on turns 150-199: 215 (0.80 a game), barracks a release 1.68, damage 3.57 a release (2.12 a barracks batch of 4), contact turns 5.5; with one barracks: n 68, damage 1.87
+our knight releases on turns 200-214: 63 (0.23 a game), barracks a release 1.78, damage 4.83 a release (2.71 a barracks batch of 4), contact turns 6.6; with one barracks: n 14, damage 2.36
+our knight releases on turns 215-229: 48 (0.18 a game), barracks a release 1.69, damage 1.96 a release (1.16 a barracks batch of 4), contact turns 4.0; with one barracks: n 15, damage 1.60
+our knight releases on turns 230-249: 55 (0.20 a game), barracks a release 1.73, damage 1.31 a release (0.76 a barracks batch of 4), contact turns 2.5; with one barracks: n 15, damage 0.27
+lost races (n 57): gold at turn 249 mean 71; 80+ with a barracks standing: 23; of them the 80th gold was in hand by turn 225: 11, by 232: 14, by 240: 19; two barracks standing in 23 of the 80+ games
+won races (n 109): gold at turn 249 mean 68; 80+ with a barracks standing: 40; of them the 80th gold was in hand by turn 225: 20, by 232: 26, by 240: 31; two barracks standing in 40 of the 80+ games
+lost races by margin (their HP less ours at the end) and an unspent batch (80+ gold at the end, in hand by turn 232 with a barracks):
+  margin 0-1: 4 lost races, with the unspent batch 1
+  margin 2-3: 9 lost races, with the unspent batch 3
+  margin 4-5: 5 lost races, with the unspent batch 0
+  margin 6-10: 10 lost races, with the unspent batch 1
+  margin 11-99: 29 lost races, with the unspent batch 9
+late-bleed lost races (the gap opens from t50), one by one: gid, rating, tOpen, end ours:theirs, start HP, kd by phase 50-99/100-149/150-199/200-249, giants (first turn), towers at 150/200/249, towers lost giants/melt, kd from t50 on turns covered by <=1 own tower, on defence builds, in episodes begun off home, our income at 150 vs theirs
+  921467931 23.0 tOpen 205 end 24:25 start 25 | 0/0/0/1 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 2 vs 5
+  921475988 21.9 tOpen 192 end 16:17 start 25 | 0/3/3/0 | giants - | T 3/3/4 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 6
+  921476533 21.3 tOpen 238 end 33:34 start 55 | 0/0/1/9 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 1 | income 3 vs 2
+  921365194 21.2 tOpen 149 end 79:81 start 85 | 0/5/1/0 | giants - | T 3/3/3 lost 0/0 | cover<=1 0, defence 0, off-home episodes 5 | income 2 vs 10
+  921469648 23.0 tOpen 83 end 11:13 start 35 | 9/3/5/2 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 10 | income 1 vs 4
+  921472844 19.2 tOpen 239 end 53:55 start 95 | 0/0/0/42 | giants 104 | T 5/5/4 lost 4/1 | cover<=1 20, defence 2, off-home episodes 0 | income 5 vs 7
+  921362206 21.8 tOpen 213 end 33:36 start 70 | 10/0/12/14 | giants 104 | T 4/3/4 lost 6/0 | cover<=1 3, defence 3, off-home episodes 14 | income 1 vs 7
+  921463057 21.1 tOpen 68 end 15:18 start 35 | 9/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 2, defence 0, off-home episodes 0 | income 3 vs 2
+  921363043 22.0 tOpen 114 end 31:36 start 65 | 1/16/0/1 | giants - | T 6/6/6 lost 0/1 | cover<=1 5, defence 4, off-home episodes 0 | income 4 vs 1
+  921463837 21.3 tOpen 230 end 31:36 start 65 | 0/0/0/7 | giants - | T 6/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 5 | income 2 vs 4
+  921475291 21.1 tOpen 81 end 62:67 start 70 | 3/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 3 | income 3 vs 3
+  921362877 21.9 tOpen 68 end 60:71 start 90 | 7/3/0/6 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 3 | income 5 vs 5
+  921479073 21.4 tOpen 237 end 43:54 start 80 | 4/0/5/13 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 3 vs 2
+  921459516 20.4 tOpen 204 end 40:52 start 55 | 0/0/0/15 | giants - | T 3/3/3 lost 0/0 | cover<=1 3, defence 0, off-home episodes 0 | income 0 vs 14
+  921470531 22.5 tOpen 193 end 30:43 start 60 | 3/0/22/4 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 4
+  921478044 21.0 tOpen 158 end 33:49 start 100 | 0/27/31/0 | giants - | T 5/5/6 lost 0/0 | cover<=1 7, defence 7, off-home episodes 11 | income 4 vs 9
+  921480160 21.6 tOpen 165 end 55:71 start 100 | 3/5/15/13 | giants 101 | T 3/5/5 lost 3/1 | cover<=1 23, defence 6, off-home episodes 28 | income 0 vs 7
+  921481195 23.0 tOpen 72 end 33:55 start 75 | 13/10/1/7 | giants - | T 6/6/6 lost 0/0 | cover<=1 5, defence 2, off-home episodes 23 | income 4 vs 7
+  921367245 21.9 tOpen 145 end 4:27 start 55 | 0/25/7/9 | giants - | T 6/6/5 lost 0/1 | cover<=1 6, defence 0, off-home episodes 41 | income 5 vs 6
+  921367101 21.9 tOpen 104 end 10:37 start 60 | 10/40/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 7, defence 0, off-home episodes 50 | income 6 vs 6
+  921477406 20.8 tOpen 89 end 4:31 start 60 | 26/24/0/6 | giants - | T 4/4/4 lost 0/0 | cover<=1 0, defence 0, off-home episodes 50 | income 3 vs 4
+  921365699 21.5 tOpen 149 end 27:58 start 90 | 1/17/28/5 | giants - | T 5/6/5 lost 0/1 | cover<=1 12, defence 12, off-home episodes 5 | income 4 vs 2
+  921476158 21.5 tOpen 141 end 17:50 start 90 | 0/50/22/1 | giants 91 | T 2/3/2 lost 11/0 | cover<=1 59, defence 49, off-home episodes 72 | income 3 vs 6
+  921353520 21.1 tOpen 194 end 12:61 start 90 | 0/0/41/31 | giants - | T 2/3/5 lost 0/0 | cover<=1 22, defence 20, off-home episodes 72 | income 1 vs 4
+walk-outs within strata (peak knights x towers standing at the alarm), excess over a home start:
+  mine, income <3        n  160, excess -1.18 an episode, -0.70 HP a game
+  tower site             n  147, excess +0.44 an episode, +0.24 HP a game
+  mine, income 3+        n   94, excess +0.99 an episode, +0.34 HP a game
+  barracks               n   90, excess -0.33 an episode, -0.11 HP a game
+  off, from home         n   31, excess -0.23 an episode, -0.03 HP a game
+  off, unknown           n    1, excess -0.98 an episode, -0.00 HP a game
+  all off-home starts: excess -0.25 HP a game (95 % -1.69..+1.10; games resampled, the home baseline held fixed)
+  counterfactual, each game's net stratum excess saved (where positive): lost races flipped 3, deaths survived 13 (ahead then 3)
+
+====================================================================================================
+local-v17-vs-rival1 400 games
+our knight releases on turns 150-199: 484 (1.21 a game), barracks a release 1.56, damage 5.34 a release (3.41 a barracks batch of 4), contact turns 10.1; with one barracks: n 211, damage 3.03
+our knight releases on turns 200-214: 106 (0.27 a game), barracks a release 1.67, damage 6.77 a release (4.06 a barracks batch of 4), contact turns 11.6; with one barracks: n 35, damage 3.09
+our knight releases on turns 215-229: 96 (0.24 a game), barracks a release 1.61, damage 6.29 a release (3.90 a barracks batch of 4), contact turns 9.9; with one barracks: n 37, damage 3.89
+our knight releases on turns 230-249: 88 (0.22 a game), barracks a release 1.62, damage 2.31 a release (1.42 a barracks batch of 4), contact turns 3.2; with one barracks: n 33, damage 1.24
+lost races (n 82): gold at turn 249 mean 75; 80+ with a barracks standing: 36; of them the 80th gold was in hand by turn 225: 20, by 232: 26, by 240: 30; two barracks standing in 36 of the 80+ games
+won races (n 210): gold at turn 249 mean 75; 80+ with a barracks standing: 93; of them the 80th gold was in hand by turn 225: 39, by 232: 52, by 240: 67; two barracks standing in 91 of the 80+ games
+lost races by margin (their HP less ours at the end) and an unspent batch (80+ gold at the end, in hand by turn 232 with a barracks):
+  margin 0-1: 7 lost races, with the unspent batch 2
+  margin 2-3: 7 lost races, with the unspent batch 3
+  margin 4-5: 9 lost races, with the unspent batch 6
+  margin 6-10: 14 lost races, with the unspent batch 4
+  margin 11-99: 45 lost races, with the unspent batch 11
+late-bleed lost races (the gap opens from t50), one by one: gid, rating, tOpen, end ours:theirs, start HP, kd by phase 50-99/100-149/150-199/200-249, giants (first turn), towers at 150/200/249, towers lost giants/melt, kd from t50 on turns covered by <=1 own tower, on defence builds, in episodes begun off home, our income at 150 vs theirs
+  218360 nan tOpen None end 52:52 start 65 | 0/1/10/0 | giants 154 | T 3/2/4 lost 3/1 | cover<=1 0, defence 0, off-home episodes 11 | income 4 vs 9
+  11 nan tOpen 179 end 59:60 start 80 | 0/1/20/0 | giants 199 | T 2/4/4 lost 1/0 | cover<=1 9, defence 4, off-home episodes 21 | income 2 vs 7
+  269971 nan tOpen 219 end 77:78 start 80 | 0/0/1/2 | giants 139 | T 5/3/2 lost 5/1 | cover<=1 2, defence 1, off-home episodes 0 | income 3 vs 9
+  369221 nan tOpen 239 end 33:34 start 35 | 0/0/0/2 | giants 161 | T 3/3/1 lost 3/0 | cover<=1 2, defence 1, off-home episodes 2 | income 4 vs 8
+  381131 nan tOpen 233 end 21:22 start 30 | 0/0/3/2 | giants 124 | T 4/4/4 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 8
+  547870 nan tOpen 127 end 54:55 start 65 | 0/10/0/0 | giants 153 | T 3/3/5 lost 1/1 | cover<=1 0, defence 0, off-home episodes 5 | income 6 vs 2
+  786070 nan tOpen 199 end 38:39 start 40 | 0/0/1/0 | giants 104 | T 3/3/3 lost 2/0 | cover<=1 0, defence 0, off-home episodes 0 | income 0 vs 7
+  23830 nan tOpen 222 end 87:89 start 95 | 0/0/3/4 | giants 109 | T 5/3/3 lost 3/0 | cover<=1 0, defence 0, off-home episodes 4 | income 4 vs 6
+  63530 nan tOpen 185 end 42:45 start 45 | 0/0/3/0 | giants 133 | T 6/4/4 lost 3/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 8
+  131021 nan tOpen 118 end 24:28 start 50 | 0/5/0/3 | giants 154 | T 5/5/3 lost 2/2 | cover<=1 0, defence 0, off-home episodes 5 | income 3 vs 7
+  289821 nan tOpen 212 end 78:82 start 95 | 0/0/12/5 | giants 119 | T 5/4/3 lost 4/1 | cover<=1 12, defence 5, off-home episodes 1 | income 4 vs 4
+  63531 nan tOpen 189 end 35:40 start 45 | 0/2/5/0 | giants 136 | T 6/4/5 lost 3/0 | cover<=1 0, defence 0, off-home episodes 2 | income 3 vs 8
+  95291 nan tOpen 182 end 83:88 start 95 | 0/0/5/4 | giants 116 | T 4/2/4 lost 4/0 | cover<=1 5, defence 3, off-home episodes 3 | income 1 vs 10
+  115140 nan tOpen 118 end 17:24 start 30 | 1/6/2/0 | giants 242 | T 2/4/4 lost 0/1 | cover<=1 1, defence 1, off-home episodes 7 | income 7 vs 4
+  198511 nan tOpen 101 end 35:42 start 55 | 8/6/2/2 | giants 132 | T 6/5/6 lost 3/1 | cover<=1 6, defence 0, off-home episodes 18 | income 3 vs 5
+  226300 nan tOpen 175 end 64:71 start 85 | 1/1/18/0 | giants 106 | T 3/4/5 lost 3/0 | cover<=1 8, defence 0, off-home episodes 0 | income 5 vs 8
+  420831 nan tOpen 115 end 90:97 start 100 | 0/9/1/0 | giants 185 | T 3/4/2 lost 2/0 | cover<=1 0, defence 0, off-home episodes 9 | income 0 vs 5
+  134990 nan tOpen 222 end 24:32 start 45 | 1/0/3/10 | giants 134 | T 4/3/3 lost 3/0 | cover<=1 5, defence 4, off-home episodes 0 | income 4 vs 9
+  305700 nan tOpen 225 end 69:77 start 85 | 1/3/0/8 | giants 159 | T 6/4/2 lost 5/0 | cover<=1 1, defence 1, off-home episodes 3 | income 7 vs 4
+  770191 nan tOpen 242 end 70:78 start 100 | 0/0/0/12 | giants 180 | T 4/6/2 lost 4/0 | cover<=1 1, defence 0, off-home episodes 0 | income 4 vs 6
+  595510 nan tOpen 242 end 43:52 start 85 | 1/0/0/39 | giants 154 | T 3/3/1 lost 10/1 | cover<=1 38, defence 17, off-home episodes 0 | income 3 vs 7
+  714610 nan tOpen 125 end 50:59 start 90 | 10/9/0/5 | giants 162 | T 3/3/2 lost 5/1 | cover<=1 6, defence 1, off-home episodes 7 | income 0 vs 5
+  512140 nan tOpen 186 end 39:49 start 65 | 3/0/3/8 | giants 147 | T 4/4/2 lost 3/0 | cover<=1 4, defence 0, off-home episodes 3 | income 4 vs 4
+  555811 nan tOpen 88 end 85:95 start 95 | 1/1/3/5 | giants 186 | T 2/4/3 lost 1/0 | cover<=1 1, defence 0, off-home episodes 6 | income 1 vs 8
+  357310 nan tOpen 243 end 53:67 start 100 | 0/0/2/45 | giants 159 | T 2/2/1 lost 7/1 | cover<=1 39, defence 13, off-home episodes 47 | income 2 vs 5
+  635210 nan tOpen 143 end 14:29 start 35 | 1/1/0/15 | giants 159 | T 2/3/3 lost 3/0 | cover<=1 11, defence 5, off-home episodes 0 | income 0 vs 8
+  238210 nan tOpen 236 end 22:40 start 80 | 0/0/0/55 | giants 169 | T 2/1/2 lost 8/0 | cover<=1 51, defence 22, off-home episodes 50 | income 0 vs 4
+  686820 nan tOpen 199 end 37:55 start 75 | 4/0/2/17 | giants 128 | T 4/1/2 lost 3/0 | cover<=1 12, defence 3, off-home episodes 2 | income 2 vs 7
+  579631 nan tOpen 212 end 23:42 start 65 | 1/3/2/35 | giants 159 | T 2/3/1 lost 6/0 | cover<=1 31, defence 27, off-home episodes 3 | income 7 vs 11
+  571690 nan tOpen 53 end 62:82 start 85 | 3/0/14/4 | giants 147 | T 4/3/3 lost 6/1 | cover<=1 4, defence 0, off-home episodes 0 | income 6 vs 9
+  603450 nan tOpen 60 end 47:68 start 85 | 22/0/0/0 | giants 176 | T 4/5/2 lost 4/2 | cover<=1 14, defence 7, off-home episodes 0 | income 4 vs 7
+  623300 nan tOpen 229 end 30:51 start 95 | 4/6/1/54 | giants 144 | T 5/5/2 lost 6/1 | cover<=1 41, defence 10, off-home episodes 8 | income 5 vs 8
+  127050 nan tOpen 193 end 24:48 start 55 | 1/3/5/20 | giants 159 | T 3/2/2 lost 9/0 | cover<=1 9, defence 9, off-home episodes 0 | income 5 vs 7
+  400980 nan tOpen 205 end 10:37 start 45 | 1/0/7/27 | giants 113 | T 4/3/4 lost 8/1 | cover<=1 32, defence 29, off-home episodes 7 | income 6 vs 6
+  11921 nan tOpen 102 end 10:38 start 75 | 2/22/1/26 | giants 162 | T 4/3/2 lost 5/2 | cover<=1 20, defence 16, off-home episodes 49 | income 7 vs 8
+  293791 nan tOpen 173 end 53:83 start 90 | 0/0/34/0 | giants 124 | T 4/4/4 lost 4/0 | cover<=1 24, defence 11, off-home episodes 18 | income 6 vs 5
+  301730 nan tOpen 226 end 43:74 start 90 | 0/2/0/33 | giants 160 | T 4/4/1 lost 7/0 | cover<=1 30, defence 21, off-home episodes 2 | income 5 vs 9
+  472440 nan tOpen 178 end 23:54 start 70 | 4/0/35/7 | giants 130 | T 5/2/2 lost 9/0 | cover<=1 29, defence 21, off-home episodes 9 | income 3 vs 8
+  774161 nan tOpen 234 end 31:62 start 95 | 1/1/3/52 | giants 134 | T 5/1/1 lost 11/0 | cover<=1 55, defence 34, off-home episodes 31 | income 3 vs 10
+  559781 nan tOpen 209 end 38:74 start 90 | 0/3/0/40 | giants 164 | T 4/5/2 lost 6/0 | cover<=1 16, defence 14, off-home episodes 43 | income 2 vs 8
+  575660 nan tOpen 114 end 21:60 start 70 | 0/10/0/39 | giants 163 | T 5/5/2 lost 8/2 | cover<=1 39, defence 22, off-home episodes 39 | income 4 vs 4
+  230270 nan tOpen 195 end 20:61 start 90 | 0/0/36/33 | giants 129 | T 5/6/3 lost 15/2 | cover<=1 58, defence 32, off-home episodes 0 | income 3 vs 1
+  559780 nan tOpen 220 end 36:77 start 90 | 0/0/1/43 | giants 149 | T 5/5/2 lost 6/1 | cover<=1 33, defence 18, off-home episodes 1 | income 4 vs 11
+  714611 nan tOpen 94 end 27:68 start 90 | 6/11/0/31 | giants 161 | T 4/2/1 lost 7/2 | cover<=1 18, defence 14, off-home episodes 37 | income 3 vs 5
+  595511 nan tOpen 115 end 31:74 start 85 | 2/46/3/1 | giants 200 | T 4/4/3 lost 2/2 | cover<=1 33, defence 24, off-home episodes 47 | income 2 vs 6
+  214390 nan tOpen 216 end 3:49 start 70 | 2/3/4/49 | giants 167 | T 3/3/1 lost 14/0 | cover<=1 44, defence 39, off-home episodes 53 | income 1 vs 7
+  341431 nan tOpen 210 end 1:56 start 80 | 9/0/2/56 | giants 131 | T 6/2/2 lost 6/1 | cover<=1 55, defence 37, off-home episodes 2 | income 5 vs 9
+  293790 nan tOpen 164 end 10:66 start 90 | 0/0/45/30 | giants 123 | T 4/3/2 lost 11/2 | cover<=1 63, defence 42, off-home episodes 34 | income 4 vs 9
+walk-outs within strata (peak knights x towers standing at the alarm), excess over a home start:
+  tower site             n  357, excess +0.25 an episode, +0.22 HP a game
+  mine, income <3        n  269, excess +0.36 an episode, +0.24 HP a game
+  mine, income 3+        n  219, excess +0.77 an episode, +0.42 HP a game
+  barracks               n  123, excess +0.08 an episode, +0.02 HP a game
+  off, from home         n   71, excess -0.13 an episode, -0.02 HP a game
+  off, unknown           n    3, excess +0.89 an episode, +0.01 HP a game
+  all off-home starts: excess +0.89 HP a game (95 % +0.26..+1.52; games resampled, the home baseline held fixed)
+  counterfactual, each game's net stratum excess saved (where positive): lost races flipped 7, deaths survived 15 (ahead then 3)
+
+====================================================================================================
+local-v17-vs-v16 400 games
+our knight releases on turns 150-199: 493 (1.23 a game), barracks a release 1.79, damage 1.28 a release (0.72 a barracks batch of 4), contact turns 5.6; with one barracks: n 103, damage 0.42
+our knight releases on turns 200-214: 131 (0.33 a game), barracks a release 1.88, damage 1.06 a release (0.57 a barracks batch of 4), contact turns 5.7; with one barracks: n 16, damage 0.00
+our knight releases on turns 215-229: 114 (0.28 a game), barracks a release 1.89, damage 1.77 a release (0.94 a barracks batch of 4), contact turns 5.3; with one barracks: n 12, damage 0.00
+our knight releases on turns 230-249: 133 (0.33 a game), barracks a release 1.94, damage 0.35 a release (0.18 a barracks batch of 4), contact turns 2.0; with one barracks: n 8, damage 0.00
+lost races (n 200): gold at turn 249 mean 79; 80+ with a barracks standing: 91; of them the 80th gold was in hand by turn 225: 23, by 232: 29, by 240: 56; two barracks standing in 91 of the 80+ games
+won races (n 192): gold at turn 249 mean 75; 80+ with a barracks standing: 85; of them the 80th gold was in hand by turn 225: 37, by 232: 47, by 240: 61; two barracks standing in 84 of the 80+ games
+lost races by margin (their HP less ours at the end) and an unspent batch (80+ gold at the end, in hand by turn 232 with a barracks):
+  margin 0-1: 96 lost races, with the unspent batch 13
+  margin 2-3: 34 lost races, with the unspent batch 8
+  margin 4-5: 30 lost races, with the unspent batch 3
+  margin 6-10: 17 lost races, with the unspent batch 2
+  margin 11-99: 23 lost races, with the unspent batch 3
+late-bleed lost races (the gap opens from t50), one by one: gid, rating, tOpen, end ours:theirs, start HP, kd by phase 50-99/100-149/150-199/200-249, giants (first turn), towers at 150/200/249, towers lost giants/melt, kd from t50 on turns covered by <=1 own tower, on defence builds, in episodes begun off home, our income at 150 vs theirs
+  23831 nan tOpen None end 95:95 start 95 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  39711 nan tOpen None end 77:77 start 85 | 0/0/1/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  47650 nan tOpen None end 30:30 start 30 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 3
+  63531 nan tOpen None end 45:45 start 45 | 0/0/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  95290 nan tOpen None end 95:95 start 95 | 0/0/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 1
+  95291 nan tOpen None end 95:95 start 95 | 0/0/0/0 | giants - | T 5/6/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 3
+  127051 nan tOpen None end 53:53 start 55 | 0/0/2/0 | giants - | T 4/5/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 2 | income 5 vs 1
+  134991 nan tOpen None end 44:44 start 45 | 0/0/0/1 | giants - | T 6/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 4
+  142930 nan tOpen None end 45:45 start 45 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 1
+  158811 nan tOpen None end 55:55 start 55 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 2
+  162780 nan tOpen None end 60:60 start 60 | 0/0/0/0 | giants - | T 4/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  178661 nan tOpen None end 40:40 start 40 | 0/0/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  210421 nan tOpen None end 70:70 start 70 | 0/0/0/0 | giants - | T 5/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 7 vs 5
+  226300 nan tOpen None end 85:85 start 85 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 1
+  226301 nan tOpen None end 85:85 start 85 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 0 vs 2
+  242180 nan tOpen None end 80:80 start 80 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 3
+  262031 nan tOpen None end 53:53 start 55 | 0/2/0/0 | giants - | T 5/6/6 lost 0/2 | cover<=1 0, defence 0, off-home episodes 2 | income 4 vs 8
+  266001 nan tOpen None end 55:55 start 55 | 0/0/0/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  269971 nan tOpen None end 80:80 start 80 | 0/0/0/0 | giants - | T 4/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 1
+  289820 nan tOpen None end 94:94 start 95 | 0/0/1/0 | giants - | T 4/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 3
+  329520 nan tOpen None end 84:84 start 85 | 0/0/0/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 1
+  337461 nan tOpen None end 85:85 start 85 | 0/0/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 5
+  345400 nan tOpen None end 75:75 start 75 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 4
+  345401 nan tOpen None end 75:75 start 75 | 0/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  357310 nan tOpen None end 100:100 start 100 | 0/0/0/0 | giants - | T 4/4/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 5
+  377161 nan tOpen None end 32:32 start 35 | 0/0/1/0 | giants - | T 5/5/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 2 vs 6
+  385100 nan tOpen None end 25:25 start 25 | 0/0/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 2 vs 5
+  404951 nan tOpen None end 39:39 start 40 | 0/0/1/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 1 | income 1 vs 6
+  428770 nan tOpen None end 99:99 start 100 | 0/0/0/1 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 4
+  432740 nan tOpen None end 41:41 start 45 | 0/0/0/1 | giants - | T 4/5/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 6
+  436711 nan tOpen None end 33:33 start 40 | 0/0/0/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 1
+  440681 nan tOpen None end 33:33 start 35 | 0/0/1/0 | giants - | T 3/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 3
+  452591 nan tOpen None end 55:55 start 55 | 0/0/0/0 | giants - | T 2/4/4 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 7 vs 7
+  456561 nan tOpen None end 55:55 start 55 | 0/0/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 1
+  484351 nan tOpen None end 55:55 start 65 | 1/2/0/0 | giants - | T 5/5/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 3 | income 6 vs 3
+  504201 nan tOpen None end 40:40 start 40 | 0/0/0/0 | giants - | T 4/4/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 7 vs 6
+  520081 nan tOpen None end 59:59 start 60 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  531991 nan tOpen None end 55:55 start 55 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  543901 nan tOpen None end 69:69 start 70 | 0/0/1/0 | giants - | T 5/6/6 lost 0/1 | cover<=1 1, defence 0, off-home episodes 1 | income 2 vs 5
+  563751 nan tOpen None end 85:85 start 85 | 0/0/0/0 | giants - | T 4/4/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 6
+  579630 nan tOpen None end 63:63 start 65 | 2/0/0/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 5
+  591541 nan tOpen None end 60:60 start 60 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 6
+  611390 nan tOpen None end 75:75 start 75 | 0/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 3
+  615360 nan tOpen None end 100:100 start 100 | 0/0/0/0 | giants - | T 5/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  647120 nan tOpen None end 25:25 start 25 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 1
+  670940 nan tOpen None end 59:59 start 60 | 0/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 3
+  678881 nan tOpen None end 85:85 start 85 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 1
+  682850 nan tOpen None end 80:80 start 80 | 0/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 1
+  686820 nan tOpen None end 74:74 start 75 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 3
+  686821 nan tOpen None end 75:75 start 75 | 0/0/0/0 | giants - | T 4/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  718581 nan tOpen None end 20:20 start 35 | 0/0/0/0 | giants - | T 5/5/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 3
+  722551 nan tOpen None end 30:30 start 30 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 4
+  750340 nan tOpen None end 83:83 start 85 | 2/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 2 | income 1 vs 4
+  754311 nan tOpen None end 80:80 start 80 | 0/0/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 2
+  766221 nan tOpen None end 25:25 start 25 | 0/0/0/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 4
+  3981 nan tOpen 188 end 83:84 start 85 | 0/1/1/0 | giants - | T 6/6/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  51620 nan tOpen 193 end 24:25 start 25 | 0/0/1/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 6
+  55590 nan tOpen 204 end 16:17 start 25 | 0/0/0/3 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 8 vs 3
+  111170 nan tOpen 166 end 34:35 start 35 | 0/0/1/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 5
+  131021 nan tOpen 154 end 41:42 start 50 | 2/0/2/0 | giants - | T 6/6/3 lost 0/3 | cover<=1 0, defence 0, off-home episodes 2 | income 5 vs 3
+  146900 nan tOpen 200 end 25:26 start 65 | 4/5/18/1 | giants - | T 2/4/5 lost 0/1 | cover<=1 17, defence 8, off-home episodes 8 | income 5 vs 5
+  154840 nan tOpen 138 end 59:60 start 60 | 0/1/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 5
+  194540 nan tOpen 245 end 50:51 start 55 | 0/0/0/4 | giants - | T 4/4/4 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 1 vs 8
+  202481 nan tOpen 148 end 49:50 start 50 | 0/1/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  210420 nan tOpen 99 end 67:68 start 70 | 1/2/0/0 | giants - | T 5/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 7
+  234240 nan tOpen 93 end 71:72 start 85 | 1/0/2/0 | giants - | T 4/5/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 1 | income 3 vs 3
+  277911 nan tOpen 149 end 72:73 start 75 | 0/1/1/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 2 | income 3 vs 5
+  293790 nan tOpen 111 end 87:88 start 90 | 0/3/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 3 | income 2 vs 7
+  301731 nan tOpen 142 end 78:79 start 90 | 1/1/0/0 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 2 | income 2 vs 2
+  325550 nan tOpen 225 end 90:91 start 100 | 0/0/0/1 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 5
+  369220 nan tOpen 67 end 34:35 start 35 | 1/0/0/0 | giants - | T 5/6/6 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 2 vs 4
+  404950 nan tOpen 83 end 39:40 start 40 | 1/0/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 3
+  504200 nan tOpen 141 end 39:40 start 40 | 0/1/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 1 | income 3 vs 7
+  547871 nan tOpen 174 end 64:65 start 65 | 0/0/1/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 6
+  551840 nan tOpen 99 end 69:70 start 70 | 1/0/0/0 | giants - | T 5/6/5 lost 0/2 | cover<=1 1, defence 0, off-home episodes 1 | income 6 vs 6
+  551841 nan tOpen 133 end 69:70 start 70 | 0/1/0/0 | giants - | T 4/5/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 1 | income 4 vs 7
+  599480 nan tOpen 185 end 79:80 start 80 | 0/0/1/0 | giants - | T 4/5/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 2
+  607421 nan tOpen 189 end 78:79 start 80 | 0/0/2/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 2 | income 3 vs 3
+  619331 nan tOpen 118 end 91:92 start 100 | 0/1/0/0 | giants - | T 5/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 5
+  627270 nan tOpen 69 end 94:95 start 95 | 1/0/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 6
+  647121 nan tOpen 196 end 24:25 start 25 | 0/0/1/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 5
+  651090 nan tOpen 227 end 24:25 start 25 | 0/0/0/1 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 1 | income 4 vs 1
+  674911 nan tOpen 93 end 59:60 start 60 | 1/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  762251 nan tOpen 208 end 28:29 start 30 | 0/0/0/2 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 4
+  766220 nan tOpen 210 end 24:25 start 25 | 0/0/0/1 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 6 vs 7
+  111171 nan tOpen 244 end 33:35 start 35 | 0/0/0/2 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 2 | income 3 vs 5
+  186600 nan tOpen 162 end 47:49 start 60 | 0/0/4/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 3 vs 5
+  250120 nan tOpen 78 end 62:64 start 65 | 2/1/0/0 | giants - | T 5/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 3 | income 4 vs 3
+  488321 nan tOpen 123 end 54:56 start 60 | 0/5/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 4
+  492290 nan tOpen 218 end 44:46 start 50 | 0/0/0/3 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 4
+  492291 nan tOpen 94 end 45:47 start 50 | 1/0/1/0 | giants - | T 5/5/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 1 | income 4 vs 3
+  516110 nan tOpen 52 end 63:65 start 65 | 1/0/1/0 | giants - | T 4/5/6 lost 0/0 | cover<=1 1, defence 0, off-home episodes 1 | income 5 vs 3
+  571690 nan tOpen 94 end 82:84 start 85 | 2/0/0/1 | giants - | T 5/5/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 1 | income 3 vs 4
+  615361 nan tOpen 99 end 98:100 start 100 | 1/1/0/0 | giants - | T 4/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 4
+  627271 nan tOpen 54 end 93:95 start 95 | 2/0/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 3
+  663001 nan tOpen 120 end 63:65 start 65 | 0/2/0/0 | giants - | T 4/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 2 | income 4 vs 5
+  674910 nan tOpen 210 end 58:60 start 60 | 0/0/0/2 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 1
+  10 nan tOpen 166 end 77:80 start 80 | 0/0/3/0 | giants - | T 4/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 3 | income 4 vs 2
+  182630 nan tOpen 66 end 25:28 start 35 | 3/0/0/1 | giants - | T 4/4/4 lost 0/0 | cover<=1 0, defence 0, off-home episodes 1 | income 5 vs 5
+  305700 nan tOpen 108 end 76:79 start 85 | 0/5/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 1, off-home episodes 0 | income 1 vs 2
+  341430 nan tOpen 170 end 68:71 start 80 | 0/0/4/0 | giants - | T 4/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  583600 nan tOpen 121 end 66:69 start 70 | 0/2/0/1 | giants - | T 4/4/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 5 vs 3
+  690790 nan tOpen 92 end 75:78 start 80 | 3/0/0/0 | giants - | T 5/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 3 | income 4 vs 3
+  123081 nan tOpen 111 end 45:49 start 50 | 0/4/0/1 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 1 | income 5 vs 1
+  361281 nan tOpen 89 end 91:95 start 95 | 4/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 4 | income 5 vs 1
+  369221 nan tOpen 123 end 31:35 start 35 | 0/4/0/0 | giants - | T 6/6/5 lost 0/2 | cover<=1 1, defence 0, off-home episodes 4 | income 5 vs 2
+  416860 nan tOpen 224 end 16:20 start 25 | 0/0/0/4 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 1 vs 4
+  416861 nan tOpen 77 end 14:18 start 25 | 0/0/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 6
+  436710 nan tOpen 230 end 27:31 start 40 | 0/0/0/6 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 6 | income 4 vs 5
+  496261 nan tOpen 177 end 44:48 start 50 | 0/0/4/1 | giants - | T 6/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 2 vs 4
+  524050 nan tOpen 53 end 49:53 start 55 | 6/0/0/0 | giants - | T 4/4/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 3 | income 5 vs 5
+  603450 nan tOpen 77 end 66:70 start 85 | 13/0/0/0 | giants - | T 4/5/6 lost 0/1 | cover<=1 7, defence 2, off-home episodes 4 | income 5 vs 3
+  619330 nan tOpen 182 end 87:91 start 100 | 0/0/1/3 | giants - | T 6/6/5 lost 0/2 | cover<=1 0, defence 0, off-home episodes 3 | income 3 vs 6
+  706671 nan tOpen 202 end 91:95 start 95 | 0/0/0/4 | giants - | T 6/6/6 lost 0/3 | cover<=1 0, defence 0, off-home episodes 4 | income 0 vs 7
+  754310 nan tOpen 150 end 76:80 start 80 | 0/0/4/0 | giants - | T 3/3/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 0 vs 6
+  770191 nan tOpen 179 end 94:98 start 100 | 0/0/4/0 | giants - | T 4/4/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 3 vs 5
+  198511 nan tOpen 132 end 17:22 start 55 | 0/18/3/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 3 vs 6
+  361280 nan tOpen 88 end 90:95 start 95 | 3/1/1/0 | giants - | T 5/6/6 lost 0/2 | cover<=1 0, defence 0, off-home episodes 3 | income 4 vs 5
+  400980 nan tOpen 69 end 40:45 start 45 | 1/0/3/1 | giants - | T 4/4/4 lost 0/1 | cover<=1 1, defence 1, off-home episodes 3 | income 3 vs 7
+  718580 nan tOpen 61 end 13:18 start 35 | 1/0/3/2 | giants - | T 5/5/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 3
+  726521 nan tOpen 63 end 30:35 start 35 | 5/0/0/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 5 | income 6 vs 5
+  742401 nan tOpen 109 end 85:90 start 90 | 0/5/0/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 5 | income 5 vs 3
+  512141 nan tOpen 72 end 50:56 start 65 | 8/0/0/0 | giants - | T 3/4/6 lost 0/0 | cover<=1 6, defence 0, off-home episodes 0 | income 3 vs 5
+  655060 nan tOpen 116 end 18:24 start 25 | 0/7/0/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 3, defence 3, off-home episodes 7 | income 4 vs 5
+  75440 nan tOpen 194 end 33:40 start 40 | 0/0/6/1 | giants - | T 3/5/6 lost 0/1 | cover<=1 0, defence 0, off-home episodes 7 | income 2 vs 3
+  297761 nan tOpen 236 end 66:74 start 85 | 0/0/7/12 | giants - | T 2/2/2 lost 0/0 | cover<=1 0, defence 0, off-home episodes 19 | income 3 vs 6
+  464500 nan tOpen 143 end 41:49 start 50 | 0/6/1/2 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 6 | income 1 vs 1
+  472440 nan tOpen 69 end 59:67 start 70 | 4/0/0/7 | giants - | T 6/6/6 lost 0/0 | cover<=1 3, defence 3, off-home episodes 0 | income 4 vs 3
+  655061 nan tOpen 154 end 17:25 start 25 | 0/0/8/0 | giants - | T 4/5/6 lost 0/2 | cover<=1 0, defence 0, off-home episodes 8 | income 3 vs 5
+  321581 nan tOpen 102 end 16:25 start 25 | 0/3/1/0 | giants - | T 4/4/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 4 | income 1 vs 7
+  524051 nan tOpen 54 end 43:54 start 55 | 11/1/0/0 | giants - | T 5/6/6 lost 0/1 | cover<=1 8, defence 8, off-home episodes 10 | income 6 vs 4
+  623300 nan tOpen 144 end 83:94 start 95 | 0/4/8/0 | giants - | T 4/5/5 lost 0/1 | cover<=1 1, defence 0, off-home episodes 12 | income 1 vs 5
+  99260 nan tOpen 155 end 78:90 start 90 | 0/0/12/0 | giants - | T 5/6/5 lost 0/1 | cover<=1 0, defence 0, off-home episodes 0 | income 4 vs 4
+  127050 nan tOpen 181 end 41:54 start 55 | 0/0/14/0 | giants - | T 4/6/6 lost 0/0 | cover<=1 0, defence 0, off-home episodes 0 | income 1 vs 1
+  250121 nan tOpen 84 end 51:65 start 65 | 1/1/12/0 | giants - | T 2/5/6 lost 0/1 | cover<=1 2, defence 1, off-home episodes 13 | income 4 vs 3
+  480381 nan tOpen 123 end 36:52 start 70 | 0/17/0/3 | giants - | T 4/5/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 17 | income 5 vs 2
+  83380 nan tOpen 132 end 7:24 start 25 | 1/16/1/0 | giants - | T 6/6/6 lost 0/0 | cover<=1 4, defence 0, off-home episodes 17 | income 4 vs 4
+  166750 nan tOpen 105 end 26:45 start 45 | 0/8/11/0 | giants - | T 4/5/5 lost 0/1 | cover<=1 8, defence 4, off-home episodes 18 | income 4 vs 6
+  353340 nan tOpen 113 end 71:91 start 95 | 0/4/11/6 | giants - | T 5/5/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 11 | income 6 vs 6
+  567721 nan tOpen 108 end 68:88 start 90 | 0/10/8/3 | giants - | T 4/4/5 lost 0/0 | cover<=1 0, defence 0, off-home episodes 12 | income 7 vs 4
+  218360 nan tOpen 154 end 42:65 start 65 | 0/0/20/3 | giants - | T 4/5/3 lost 0/2 | cover<=1 3, defence 3, off-home episodes 23 | income 3 vs 5
+  59560 nan tOpen 58 end 43:68 start 100 | 9/5/0/14 | giants - | T 4/6/6 lost 0/1 | cover<=1 2, defence 0, off-home episodes 12 | income 3 vs 1
+  762250 nan tOpen 111 end 5:30 start 30 | 0/19/5/1 | giants - | T 5/6/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 3 | income 5 vs 8
+  464501 nan tOpen 126 end 18:45 start 50 | 0/28/4/0 | giants - | T 6/6/6 lost 0/1 | cover<=1 13, defence 11, off-home episodes 32 | income 5 vs 5
+  35740 nan tOpen 92 end 54:90 start 90 | 0/0/18/3 | giants - | T 5/5/4 lost 0/2 | cover<=1 0, defence 0, off-home episodes 21 | income 1 vs 6
+  528021 nan tOpen 154 end 7:44 start 50 | 0/0/23/2 | giants - | T 5/6/6 lost 0/0 | cover<=1 16, defence 0, off-home episodes 23 | income 5 vs 5
+walk-outs within strata (peak knights x towers standing at the alarm), excess over a home start:
+  tower site             n  351, excess +0.36 an episode, +0.31 HP a game
+  mine, income 3+        n  252, excess +0.17 an episode, +0.11 HP a game
+  barracks               n  200, excess +0.29 an episode, +0.15 HP a game
+  mine, income <3        n  137, excess +0.39 an episode, +0.13 HP a game
+  off, from home         n   39, excess +0.47 an episode, +0.05 HP a game
+  off, unknown           n    2, excess -0.06 an episode, -0.00 HP a game
+  all off-home starts: excess +0.74 HP a game (95 % +0.40..+1.11; games resampled, the home baseline held fixed)
+  counterfactual, each game's net stratum excess saved (where positive): lost races flipped 17, deaths survived 1 (ahead then 0)

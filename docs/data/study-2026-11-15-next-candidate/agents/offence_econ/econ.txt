@@ -1,0 +1,60 @@
+==============================================================================================================
+v17 games (referee removals dropped): 269
+1a. Timelines at the start of turn t (games still running): mines M, income, gold banked, towers T, barracks B, cumulative gold mined
+  t 25 n=269 | us: M 2.07 inc 4.29 gold  35.6 T 1.65 B 1.00 mined   94.7 | them: M 2.04 inc 4.10 gold  60.5 T 1.45 B 0.93 mined   89.3 | income us-them +0.20 +-0.17, mined us-them +5
+  t 50 n=264 | us: M 2.12 inc 4.39 gold  36.1 T 2.78 B 1.00 mined  201.9 | them: M 2.33 inc 4.59 gold  54.6 T 2.86 B 1.03 mined  191.6 | income us-them -0.21 +-0.25, mined us-them +10
+  t 75 n=259 | us: M 2.03 inc 4.01 gold  63.0 T 3.64 B 1.21 mined  311.3 | them: M 2.52 inc 4.85 gold  70.8 T 3.30 B 1.24 mined  314.7 | income us-them -0.84 +-0.33, mined us-them -3
+  t100 n=249 | us: M 1.90 inc 3.36 gold  63.2 T 3.98 B 1.40 mined  388.1 | them: M 2.63 inc 4.81 gold  66.6 T 3.65 B 1.37 mined  425.0 | income us-them -1.45 +-0.46, mined us-them -37
+  t150 n=229 | us: M 1.72 inc 3.30 gold  68.6 T 4.54 B 1.66 mined  539.9 | them: M 2.70 inc 5.12 gold  73.7 T 4.43 B 1.56 mined  661.3 | income us-them -1.82 +-0.64, mined us-them -121
+  t200 n=208 | us: M 1.66 inc 2.92 gold  72.3 T 4.90 B 1.74 mined  701.2 | them: M 2.59 inc 4.78 gold  70.1 T 4.95 B 1.67 mined  869.2 | income us-them -1.87 +-0.69, mined us-them -168
+  t249 n=188 | us: M 0.97 inc 2.01 gold  70.0 T 4.74 B 1.78 mined  832.0 | them: M 2.10 inc 4.36 gold  62.7 T 5.34 B 1.65 mined 1035.3 | income us-them -2.36 +-0.79, mined us-them -203
+1b. Income at t50/t100/t150/t200 by result (us | them)
+  wonrace  n=132 | t50: 4.41 | 4.29 (n=132); t100: 3.47 | 4.02 (n=132); t150: 3.53 | 4.30 (n=132); t200: 3.04 | 4.07 (n=132);
+  lostrace n= 56 | t50: 4.30 | 4.41 (n=56); t100: 2.93 | 4.20 (n=56); t150: 3.36 | 4.70 (n=56); t200: 2.84 | 4.70 (n=56);
+  kill     n= 45 | t50: 4.75 | 4.85 (n=40); t100: 3.89 | 5.18 (n=28); t150: 3.85 | 5.15 (n=13); t200: 3.71 | 9.00 (n=7);
+  death    n= 36 | t50: 4.03 | 5.72 (n=36); t100: 3.21 | 8.70 (n=33); t150: 1.82 | 9.79 (n=28); t200: 1.62 | 10.15 (n=13);
+1c. Gold mined per game: us 736, them 1003 (diff -267 +- 69); bank at the last turn's start: us 66.7, them 69.8
+1d. Mines built and lost per game by phase and cause
+  us  : t0-50: built 2.14 (new sites 2.14), exhausted 0.00, creep 0.02, queen 0.00, rebuilt 0.00; t50-100: built 0.56 (new sites 0.56), exhausted 0.71, creep 0.08, queen 0.00, rebuilt 0.00; t100-150: built 0.77 (new sites 0.77), exhausted 0.67, creep 0.27, queen 0.01, rebuilt 0.00; t150-200: built 0.48 (new sites 0.48), exhausted 0.28, creep 0.29, queen 0.01, rebuilt 0.00; t200-250: built 0.39 (new sites 0.39), exhausted 0.74, creep 0.18, queen 0.00, rebuilt 0.00;
+     total lost/game: exhausted 2.40 creep 0.84 queen 0.02 rebuilt 0.00; creep-lost mines: covered at loss 92%, rate 2.63, gold left 192, homeDist 808, fwd 0.356
+  them: t0-50: built 2.57 (new sites 2.46), exhausted 0.00, creep 0.12, queen 0.00, rebuilt 0.12; t50-100: built 1.33 (new sites 0.98), exhausted 0.59, creep 0.31, queen 0.00, rebuilt 0.11; t100-150: built 1.38 (new sites 1.03), exhausted 0.79, creep 0.41, queen 0.00, rebuilt 0.09; t150-200: built 0.95 (new sites 0.71), exhausted 0.51, creep 0.37, queen 0.00, rebuilt 0.03; t200-250: built 0.92 (new sites 0.59), exhausted 0.84, creep 0.30, queen 0.00, rebuilt 0.03;
+     total lost/game: exhausted 2.73 creep 1.51 queen 0.00 rebuilt 0.37; creep-lost mines: covered at loss 90%, rate 2.43, gold left 193, homeDist 826, fwd 0.360
+     (built events by cause, us): {'free': 1170}
+1e. Our income <= 1 at some turn from 50 on: 81% of games; mean turns at <=1 from t50: 39.3; free gold sites under our cover then (covFreeGold) mean 2.05
+     opponents: 55% of games; mean turns 30.2
+1f. TRAIN_SYNC: games with two barracks 205 (76%); second barracks first seen at turn median 95
+     turns with two barracks: 91.7/game; of them bank 80-159 and no training (held by sync): 46.6/game (51%); bank mean on two-barracks turns 83; on one-barracks turns from t50 43
+     bank at the last turn by result: {'wonrace': np.float64(64.6), 'lostrace': np.float64(82.7), 'kill': np.float64(57.8), 'death': np.float64(60.4)}
+     wonrace n=132: bank at t249 >=80: 45 (34%); with B>=2 and 80<=bank<160: 44; with B==1 and bank>=80: 0; bank>=160: 1
+     lostrace n=56: bank at t249 >=80: 29 (52%); with B>=2 and 80<=bank<160: 28; with B==1 and bank>=80: 0; bank>=160: 1
+     opponents' bank at the last turn by result: {'wonrace': np.float64(63.7), 'lostrace': np.float64(60.2), 'kill': np.float64(101.6), 'death': np.float64(67.2)}
+==============================================================================================================
+v16 games (referee removals dropped): 266
+1a. Timelines at the start of turn t (games still running): mines M, income, gold banked, towers T, barracks B, cumulative gold mined
+  t 25 n=266 | us: M 2.11 inc 4.30 gold  36.7 T 1.59 B 1.00 mined   93.7 | them: M 2.05 inc 4.12 gold  58.2 T 1.43 B 0.95 mined   88.7 | income us-them +0.19 +-0.20, mined us-them +5
+  t 50 n=254 | us: M 2.15 inc 4.38 gold  37.9 T 2.70 B 1.00 mined  200.9 | them: M 2.27 inc 4.50 gold  54.2 T 2.92 B 1.02 mined  189.4 | income us-them -0.12 +-0.27, mined us-them +11
+  t 75 n=249 | us: M 2.02 inc 3.88 gold  62.5 T 3.47 B 1.16 mined  309.2 | them: M 2.51 inc 4.86 gold  65.1 T 3.33 B 1.23 mined  312.6 | income us-them -0.98 +-0.38, mined us-them -3
+  t100 n=239 | us: M 1.85 inc 3.21 gold  59.7 T 3.85 B 1.36 mined  385.3 | them: M 2.69 inc 5.07 gold  63.9 T 3.73 B 1.36 mined  427.0 | income us-them -1.86 +-0.50, mined us-them -42
+  t150 n=220 | us: M 1.63 inc 3.19 gold  63.6 T 4.39 B 1.60 mined  534.8 | them: M 2.69 inc 5.25 gold  62.8 T 4.33 B 1.60 mined  671.0 | income us-them -2.07 +-0.74, mined us-them -136
+  t200 n=189 | us: M 1.59 inc 2.92 gold  77.2 T 4.97 B 1.78 mined  698.0 | them: M 2.49 inc 4.51 gold  70.3 T 4.89 B 1.67 mined  872.6 | income us-them -1.59 +-0.72, mined us-them -175
+  t249 n=166 | us: M 0.88 inc 1.87 gold  69.1 T 4.91 B 1.80 mined  831.8 | them: M 2.05 inc 4.04 gold  73.0 T 5.20 B 1.69 mined 1040.0 | income us-them -2.17 +-0.71, mined us-them -208
+1b. Income at t50/t100/t150/t200 by result (us | them)
+  wonrace  n=109 | t50: 4.41 | 4.55 (n=109); t100: 3.26 | 4.46 (n=109); t150: 3.47 | 4.14 (n=109); t200: 3.10 | 4.03 (n=109);
+  lostrace n= 57 | t50: 4.32 | 3.46 (n=57); t100: 3.47 | 3.98 (n=57); t150: 3.32 | 4.91 (n=57); t200: 2.98 | 4.40 (n=57);
+  kill     n= 48 | t50: 4.44 | 4.26 (n=39); t100: 3.32 | 4.89 (n=28); t150: 3.84 | 4.84 (n=19); t200: 3.44 | 2.67 (n=9);
+  death    n= 52 | t50: 4.35 | 5.82 (n=49); t100: 2.67 | 8.02 (n=45); t150: 1.74 | 9.51 (n=35); t200: 0.86 | 9.86 (n=14);
+1c. Gold mined per game: us 697, them 976 (diff -279 +- 71); bank at the last turn's start: us 65.3, them 71.4
+1d. Mines built and lost per game by phase and cause
+  us  : t0-50: built 2.18 (new sites 2.18), exhausted 0.00, creep 0.02, queen 0.00, rebuilt 0.00; t50-100: built 0.47 (new sites 0.47), exhausted 0.67, creep 0.10, queen 0.00, rebuilt 0.00; t100-150: built 0.74 (new sites 0.74), exhausted 0.66, creep 0.27, queen 0.02, rebuilt 0.00; t150-200: built 0.44 (new sites 0.44), exhausted 0.28, creep 0.23, queen 0.00, rebuilt 0.00; t200-250: built 0.33 (new sites 0.33), exhausted 0.68, creep 0.18, queen 0.00, rebuilt 0.00;
+     total lost/game: exhausted 2.29 creep 0.80 queen 0.02 rebuilt 0.00; creep-lost mines: covered at loss 96%, rate 2.62, gold left 202, homeDist 821, fwd 0.360
+  them: t0-50: built 2.57 (new sites 2.49), exhausted 0.00, creep 0.19, queen 0.00, rebuilt 0.12; t50-100: built 1.41 (new sites 1.11), exhausted 0.53, creep 0.35, queen 0.00, rebuilt 0.11; t100-150: built 1.37 (new sites 1.06), exhausted 0.79, creep 0.36, queen 0.00, rebuilt 0.06; t150-200: built 0.89 (new sites 0.66), exhausted 0.53, creep 0.34, queen 0.00, rebuilt 0.06; t200-250: built 0.81 (new sites 0.62), exhausted 0.75, creep 0.23, queen 0.00, rebuilt 0.05;
+     total lost/game: exhausted 2.60 creep 1.47 queen 0.00 rebuilt 0.40; creep-lost mines: covered at loss 87%, rate 2.38, gold left 192, homeDist 814, fwd 0.351
+     (built events by cause, us): {'free': 1105}
+1e. Our income <= 1 at some turn from 50 on: 80% of games; mean turns at <=1 from t50: 41.3; free gold sites under our cover then (covFreeGold) mean 2.30
+     opponents: 52% of games; mean turns 25.6
+1f. TRAIN_SYNC: games with two barracks 191 (72%); second barracks first seen at turn median 99
+     turns with two barracks: 82.5/game; of them bank 80-159 and no training (held by sync): 42.2/game (51%); bank mean on two-barracks turns 83; on one-barracks turns from t50 43
+     bank at the last turn by result: {'wonrace': np.float64(68.3), 'lostrace': np.float64(70.7), 'kill': np.float64(52.9), 'death': np.float64(64.4)}
+     wonrace n=109: bank at t249 >=80: 40 (37%); with B>=2 and 80<=bank<160: 40; with B==1 and bank>=80: 0; bank>=160: 0
+     lostrace n=57: bank at t249 >=80: 23 (40%); with B>=2 and 80<=bank<160: 23; with B==1 and bank>=80: 0; bank>=160: 0
+     opponents' bank at the last turn by result: {'wonrace': np.float64(74.9), 'lostrace': np.float64(69.3), 'kill': np.float64(80.5), 'death': np.float64(57.9)}

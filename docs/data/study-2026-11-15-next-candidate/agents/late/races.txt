@@ -1,0 +1,162 @@
+==============================================================================================================
+v17: lost races 56: the losing gap opens before turn 50 (and never closes) in 38, at turn 50 or later in 18; won races 132
+  late ones by the turn the gap opens: 50-99 1, 100-149 1, 150-199 9, 200-249 6; equal score (margin 0) 1
+  margins of late lost races: <=5: 13, <=10: 14, <=20: 14, >20: 4 | of early: <=5: 15, <=10: 23, >10: 15
+  lost races, late bleed       n=18 | margin mean -8.3 (median -3) | opp rating 20.60 | start HP 63.9 | giants in 7 | gap at t50 +7.8, t100 +8.2, t200 -3.8
+      our HP to knights by phase 0-49/50-99/100-149/150-199/200-249: 7.3 / 2.4 / 4.3 / 12.6 / 5.9  (towers: 0.0 / 0.0 / 0.0 / 0.0 / 0.0)
+      their HP to our knights:                                        15.2 / 2.8 / 3.7 / 1.2 / 1.4  (towers: 0.0 / 0.0 / 0.0 / 0.0 / 0.0)
+      t 50- 99: contact turns 12.6 a game, HP/contact turn 0.190; own towers 3.11 (HP sum 1854, below 700: 1.85, min tower HP 424); cover on contact 0/1/2/3+: 0%/11%/37%/52%; HP by cover: 0.0/0.9/0.7/0.8
+                contact turns by command (HP/turn): move 10.1 (0.15), deadTop 1.1 (0.05), topup 0.6 (0.27), walkT 0.4 (0.25), walkNewT 0.3 (1.33), newT 0.1 (1.00)
+                all turns a game: move 19.2, topup 10.7, walkNewT 4.6, deadTop 4.3, walkMine 4.1, walkT 2.8, barr 2.2, newT 1.2, mine 1.0 | enemy knights alive 2.2, k250 on contact 1.8, their knight batches 2.6, ours 1.6, income 3.24 vs 5.18
+      t100-149: contact turns 12.1 a game, HP/contact turn 0.355; own towers 3.76 (HP sum 2079, below 700: 2.68, min tower HP 338); cover on contact 0/1/2/3+: 0%/10%/30%/59%; HP by cover: 0.0/1.2/1.6/1.5
+                contact turns by command (HP/turn): move 9.9 (0.34), topup 0.9 (0.12), deadTop 0.6 (0.18), walkT 0.3 (1.00), walkNewT 0.2 (1.50), newT 0.1 (0.00)
+                all turns a game: move 17.3, topup 9.2, walkNewT 4.9, deadTop 4.8, walkMine 4.4, walkT 3.3, mine 2.7, barr 2.5, newT 0.9 | enemy knights alive 2.3, k250 on contact 1.9, their knight batches 3.1, ours 1.9, income 3.24 vs 5.73
+      t150-199: contact turns 16.1 a game, HP/contact turn 0.783; own towers 3.61 (HP sum 1688, below 700: 2.84, min tower HP 237); cover on contact 0/1/2/3+: 1%/27%/35%/37%; HP by cover: 0.3/7.1/2.8/2.4
+                contact turns by command (HP/turn): move 12.4 (0.52), walkNewT 1.4 (2.58), topup 0.7 (0.77), newT 0.7 (2.08), walkT 0.5 (1.00), deadTop 0.4 (0.00)
+                all turns a game: move 17.8, deadTop 8.3, topup 7.8, walkT 4.2, walkNewT 4.2, walkMine 3.7, barr 1.7, newT 1.3, mine 1.1 | enemy knights alive 3.4, k250 on contact 2.8, their knight batches 3.5, ours 1.8, income 2.68 vs 6.06
+      t200-249: contact turns 11.5 a game, HP/contact turn 0.512; own towers 3.38 (HP sum 1559, below 700: 2.67, min tower HP 230); cover on contact 0/1/2/3+: 0%/22%/41%/37%; HP by cover: 0.0/2.2/2.6/1.2
+                contact turns by command (HP/turn): move 8.9 (0.56), deadTop 1.2 (0.05), topup 1.1 (0.42), walkT 0.2 (2.00), newT 0.1 (0.50), walkNewT 0.1 (0.00)
+                all turns a game: move 13.8, deadTop 11.2, topup 8.9, walkT 5.5, walkMine 5.4, mine 2.3, walkNewT 1.9, barr 0.7, newT 0.3 | enemy knights alive 3.0, k250 on contact 2.4, their knight batches 3.1, ours 0.9, income 2.06 vs 5.27
+  lost races, early            n=38 | margin mean -9.7 (median -7) | opp rating 21.10 | start HP 60.1 | giants in 3 | gap at t50 -7.8, t100 -9.6, t200 -10.2
+      our HP to knights by phase 0-49/50-99/100-149/150-199/200-249: 12.6 / 2.8 / 1.2 / 1.0 / 0.9  (towers: 0.0 / 0.2 / 0.1 / 0.0 / 0.1)
+      their HP to our knights:                                        4.8 / 1.3 / 0.7 / 0.9 / 1.3  (towers: 0.0 / 0.0 / 0.0 / 0.0 / 0.2)
+      t 50- 99: contact turns 11.8 a game, HP/contact turn 0.236; own towers 3.23 (HP sum 1908, below 700: 2.06, min tower HP 373); cover on contact 0/1/2/3+: 0%/11%/33%/56%; HP by cover: 0.0/0.5/1.8/0.6
+                contact turns by command (HP/turn): move 10.3 (0.21), deadTop 0.6 (0.17), topup 0.6 (0.52), walkT 0.3 (0.50), walkNewT 0.1 (0.00), newT 0.0 (1.00)
+                all turns a game: move 17.9, topup 12.2, walkNewT 4.8, barr 3.9, walkMine 3.4, walkT 2.8, deadTop 2.6, newT 1.3, mine 1.1 | enemy knights alive 1.8, k250 on contact 1.8, their knight batches 2.1, ours 2.0, income 3.64 vs 3.97
+      t100-149: contact turns 7.1 a game, HP/contact turn 0.170; own towers 4.23 (HP sum 2489, below 700: 3.01, min tower HP 400); cover on contact 0/1/2/3+: 0%/6%/21%/73%; HP by cover: 0.0/0.2/0.7/0.3
+                contact turns by command (HP/turn): move 6.3 (0.16), topup 0.4 (0.14), deadTop 0.2 (0.00), walkT 0.2 (0.29), walkNewT 0.1 (1.50)
+                all turns a game: move 13.8, topup 9.6, deadTop 6.9, walkMine 5.4, walkT 4.5, walkNewT 4.2, barr 2.7, mine 1.9, newT 1.0 | enemy knights alive 1.8, k250 on contact 1.7, their knight batches 2.4, ours 1.7, income 2.92 vs 3.86
+      t150-199: contact turns 7.7 a game, HP/contact turn 0.130; own towers 4.61 (HP sum 2494, below 700: 3.38, min tower HP 323); cover on contact 0/1/2/3+: 0%/2%/17%/81%; HP by cover: 0.0/0.1/0.3/0.6
+                contact turns by command (HP/turn): move 6.6 (0.13), deadTop 0.4 (0.00), topup 0.4 (0.19), walkT 0.2 (0.43)
+                all turns a game: deadTop 15.6, move 11.9, topup 7.7, walkT 5.6, walkNewT 3.4, walkMine 3.1, mine 1.3, barr 0.7, newT 0.6 | enemy knights alive 1.8, k250 on contact 1.8, their knight batches 2.5, ours 2.0, income 3.27 vs 4.08
+      t200-249: contact turns 6.3 a game, HP/contact turn 0.146; own towers 4.73 (HP sum 2378, below 700: 3.46, min tower HP 203); cover on contact 0/1/2/3+: 0%/2%/22%/76%; HP by cover: 0.0/0.0/0.3/0.6
+                contact turns by command (HP/turn): move 5.4 (0.13), walkT 0.3 (0.58), deadTop 0.3 (0.00), topup 0.2 (0.22)
+                all turns a game: deadTop 14.4, move 11.4, topup 7.8, walkT 6.6, walkMine 4.8, walkNewT 2.2, mine 1.8, barr 0.6, newT 0.3 | enemy knights alive 1.8, k250 on contact 1.5, their knight batches 2.3, ours 1.8, income 2.78 vs 3.70
+  won races (control)          n=132 | margin mean +19.7 (median +15) | opp rating 19.95 | start HP 63.5 | giants in 21 | gap at t50 +8.9, t100 +11.0, t200 +16.3
+      our HP to knights by phase 0-49/50-99/100-149/150-199/200-249: 5.2 / 1.2 / 1.1 / 1.4 / 1.2  (towers: 0.0 / 0.0 / 0.1 / 0.0 / 0.0)
+      their HP to our knights:                                        14.1 / 3.2 / 3.2 / 4.2 / 4.3  (towers: 0.0 / 0.1 / 0.5 / 0.1 / 0.3)
+      t 50- 99: contact turns 9.8 a game, HP/contact turn 0.122; own towers 3.43 (HP sum 2167, below 700: 2.01, min tower HP 483); cover on contact 0/1/2/3+: 0%/3%/26%/71%; HP by cover: 0.0/0.1/0.5/0.5
+                contact turns by command (HP/turn): move 7.7 (0.10), deadTop 1.3 (0.09), topup 0.5 (0.13), walkT 0.2 (0.61), walkNewT 0.1 (0.75), newT 0.0 (1.33)
+                all turns a game: move 16.1, topup 11.9, walkNewT 5.2, deadTop 4.6, walkMine 3.7, barr 3.2, walkT 2.4, newT 1.5, mine 1.5 | enemy knights alive 1.9, k250 on contact 1.6, their knight batches 2.4, ours 2.1, income 3.87 vs 4.16
+      t100-149: contact turns 8.0 a game, HP/contact turn 0.142; own towers 4.28 (HP sum 2489, below 700: 3.16, min tower HP 395); cover on contact 0/1/2/3+: 0%/4%/19%/76%; HP by cover: 0.0/0.3/0.4/0.4
+                contact turns by command (HP/turn): move 6.5 (0.12), deadTop 0.8 (0.00), topup 0.5 (0.41), walkT 0.1 (0.31), walkNewT 0.1 (0.60), newT 0.0 (1.00)
+                all turns a game: move 13.9, topup 9.9, deadTop 5.7, walkMine 5.1, walkNewT 4.7, walkT 4.6, barr 2.7, mine 2.5, newT 1.0 | enemy knights alive 1.8, k250 on contact 1.7, their knight batches 2.3, ours 2.0, income 3.22 vs 4.14
+      t150-199: contact turns 7.6 a game, HP/contact turn 0.180; own towers 4.37 (HP sum 2380, below 700: 3.15, min tower HP 318); cover on contact 0/1/2/3+: 0%/5%/25%/70%; HP by cover: 0.0/0.3/0.7/0.5
+                contact turns by command (HP/turn): move 6.4 (0.16), deadTop 0.5 (0.08), topup 0.4 (0.40), walkT 0.2 (0.67), walkNewT 0.0 (1.00), newT 0.0 (1.00)
+                all turns a game: deadTop 13.4, move 11.8, topup 8.2, walkT 6.4, walkMine 4.2, walkNewT 2.6, mine 1.7, barr 1.1, newT 0.5 | enemy knights alive 1.9, k250 on contact 1.9, their knight batches 2.5, ours 2.1, income 3.39 vs 4.27
+      t200-249: contact turns 6.4 a game, HP/contact turn 0.195; own towers 4.13 (HP sum 2174, below 700: 2.91, min tower HP 282); cover on contact 0/1/2/3+: 0%/9%/25%/65%; HP by cover: 0.0/0.3/0.5/0.4
+                contact turns by command (HP/turn): move 5.3 (0.19), deadTop 0.5 (0.07), topup 0.4 (0.38), walkT 0.2 (0.32)
+                all turns a game: deadTop 22.2, move 10.0, walkT 7.3, topup 7.0, walkMine 1.8, mine 1.3, walkNewT 0.2, newT 0.1, barr 0.0 | enemy knights alive 1.8, k250 on contact 1.8, their knight batches 2.5, ours 1.6, income 2.46 vs 4.18
+  late   from turn 50: we lose 25.2 (95% 14.1..37.1), they lose 9.0; before 50: we 7.3, they 15.2
+  early  from turn 50: we lose 6.3 (95% 4.2..8.6), they lose 4.4; before 50: we 12.6, they 4.8
+  won    from turn 50: we lose 5.1 (95% 3.8..6.6), they lose 15.8; before 50: we 5.2, they 14.1
+--------------------------------------------------------------------------------------------------------------
+v17, last 50 turns: games alive at turn 200 (both queens)
+  alive at 200: 208; we trail 67, lead 136, level 5
+  trail at 200  n= 67: won 10 (15%) | {'lost race': 50, 'lost death': 7, 'won race': 10} | gap at 200 mean -10.4 (median -7) | final margin mean -10.0
+      our turns 200-249 a game: deadTop 13.1, move 10.6, topup 7.3, walkT 6.1, walkMine 4.2, walkNewT 2.4, mine 2.0, barr 0.5, newT 0.4
+      we lose 2.8 HP (knights 2.7, towers 0.0), they lose 3.1 (our knights 3.0, our towers 0.1); our knight batches 1.63, theirs 2.25; our gold at 200 75, at the end 77; income at 200 2.97 vs 4.42; our barracks at 200 1.70, towers 4.79
+  lead at 200   n=136: won 125 (92%) | {'won race': 118, 'lost race': 5, 'lost death': 6, 'won kill': 7} | gap at 200 mean +19.0 (median +16) | final margin mean +19.6
+      our turns 200-249 a game: deadTop 19.9, move 11.1, walkT 6.9, topup 6.6, walkMine 1.7, mine 1.2, walkNewT 0.1, newT 0.1
+      we lose 3.7 HP (knights 3.7, towers 0.0), they lose 4.4 (our knights 4.0, our towers 0.4); our knight batches 1.45, theirs 2.81; our gold at 200 71, at the end 63; income at 200 2.82 vs 5.09; our barracks at 200 1.76, towers 4.91
+  level at 200  n=  5: won 4 (80%) | {'won race': 4, 'lost race': 1} | gap at 200 mean +0.0 (median +0) | final margin mean +4.4
+      our turns 200-249 a game: deadTop 24.8, topup 9.4, move 4.4, walkMine 4.2, walkT 4.0, barr 1.2, walkNewT 1.0, mine 0.8, newT 0.2
+      we lose 0.0 HP (knights 0.0, towers 0.0), they lose 4.4 (our knights 4.4, our towers 0.0); our knight batches 1.80, theirs 0.80; our gold at 200 73, at the end 66; income at 200 5.00 vs 1.40; our barracks at 200 1.80, towers 6.00
+  trail at 200 by 1-5: 25 (won 8), 6-10: 19 (won 1), 11-20: 13 (won 1), >20: 10 (won 0)
+  lead at 200 by 1-5: 28 (lost 3), 6-10: 19 (lost 0), 11-20: 44 (lost 3), >20: 45 (lost 5)
+  led at 200 and lost: 11 (deaths 6, races 5); giants in 9; in them we lose 30.0 HP on 200-249 (knights 29.8), they lose 1.8; gap at 200 +18.7; our T at 200 3.27, cover>=1 on contact turns 88%
+      921605838 lost race gap200 +39 final -24 giants 1 opp nhanh r=13.5 T200 2 lost200+ 63 dealt200+ 0
+      921605926 lost death gap200 +33 final -10 giants 1 opp realize r=13.3 T200 3 lost200+ 54 dealt200+ 11
+      921607088 lost race gap200 +1 final -2 giants 1 opp fabianoliver.a r=19.2 T200 4 lost200+ 3 dealt200+ 0
+      921607157 lost race gap200 +2 final -1 giants 1 opp Dingodino r=19.0 T200 6 lost200+ 3 dealt200+ 0
+      921612284 lost race gap200 +1 final -3 giants 1 opp YALOKGAR r=23.8 T200 4 lost200+ 6 dealt200+ 2
+      921612454 lost death gap200 +15 final -16 giants 0 opp 40R15T3 r=23.1 T200 3 lost200+ 37 dealt200+ 6
+      921614311 lost race gap200 +11 final -2 giants 0 opp Stilgart r=18.8 T200 5 lost200+ 13 dealt200+ 0
+      921618900 lost death gap200 +23 final -7 giants 1 opp PACO_SponQy r=23.6 T200 2 lost200+ 30 dealt200+ 0
+      921622411 lost death gap200 +20 final -20 giants 1 opp PACO_Adel-Le-b r=21.4 T200 3 lost200+ 41 dealt200+ 1
+      921623615 lost death gap200 +21 final -13 giants 1 opp Temba r=22.3 T200 1 lost200+ 35 dealt200+ 0
+      921624866 lost death gap200 +40 final -5 giants 1 opp PACO_SponQy r=23.8 T200 3 lost200+ 45 dealt200+ 0
+  trailed at 200 and won: 10 (kills 0, races 10)
+  trailed at 200, lost the race by <=10: 32; our gold at 200 82, max gold on 200-249 135, knight batches on 200-249 ours 1.62; barracks 1.78; HP dealt on 200-249 2.4; turns of our knights within 250 of their queen: n/a
+==============================================================================================================
+v16: lost races 57: the losing gap opens before turn 50 (and never closes) in 33, at turn 50 or later in 24; won races 109
+  late ones by the turn the gap opens: 50-99 6, 100-149 6, 150-199 5, 200-249 7; equal score (margin 0) 0
+  margins of late lost races: <=5: 11, <=10: 11, <=20: 17, >20: 7 | of early: <=5: 7, <=10: 17, >10: 16
+  lost races, late bleed       n=24 | margin mean -13.4 (median -11) | opp rating 21.54 | start HP 67.9 | giants in 4 | gap at t50 +7.0, t100 +5.5, t200 -7.0
+      our HP to knights by phase 0-49/50-99/100-149/150-199/200-249: 6.5 / 4.1 / 9.5 / 8.1 / 7.8  (towers: 0.0 / 0.2 / 0.1 / 0.1 / 0.0)
+      their HP to our knights:                                        13.5 / 2.8 / 2.0 / 2.9 / 1.4  (towers: 0.0 / 0.0 / 0.1 / 0.3 / 0.0)
+      t 50- 99: contact turns 11.8 a game, HP/contact turn 0.349; own towers 3.36 (HP sum 2159, below 700: 2.12, min tower HP 521); cover on contact 0/1/2/3+: 0%/2%/34%/64%; HP by cover: 0.0/0.3/1.0/2.8
+                contact turns by command (HP/turn): move 10.9 (0.32), topup 0.3 (1.25), deadTop 0.3 (0.14), walkT 0.3 (0.71)
+                all turns a game: move 18.9, topup 12.8, walkNewT 5.1, barr 3.4, walkMine 2.9, deadTop 2.3, walkT 1.8, newT 1.6, mine 1.2 | enemy knights alive 1.6, k250 on contact 2.2, their knight batches 2.0, ours 1.9, income 3.63 vs 4.19
+      t100-149: contact turns 14.5 a game, HP/contact turn 0.657; own towers 4.18 (HP sum 2381, below 700: 3.23, min tower HP 399); cover on contact 0/1/2/3+: 2%/10%/30%/58%; HP by cover: 0.9/2.5/3.8/2.3
+                contact turns by command (HP/turn): move 12.4 (0.48), walkNewT 0.9 (1.95), topup 0.6 (1.43), newT 0.4 (2.56), deadTop 0.1 (0.33), walkT 0.1 (0.50)
+                all turns a game: move 18.5, topup 9.7, walkNewT 5.3, walkMine 5.0, walkT 3.7, deadTop 3.2, mine 1.8, barr 1.5, newT 1.3 | enemy knights alive 2.3, k250 on contact 2.8, their knight batches 3.1, ours 1.9, income 2.89 vs 5.15
+      t150-199: contact turns 12.9 a game, HP/contact turn 0.628; own towers 4.49 (HP sum 2296, below 700: 3.56, min tower HP 288); cover on contact 0/1/2/3+: 0%/9%/40%/50%; HP by cover: 0.0/1.4/5.1/1.5
+                contact turns by command (HP/turn): move 11.1 (0.48), deadTop 0.5 (0.62), walkNewT 0.5 (1.64), walkT 0.4 (1.20), topup 0.2 (4.60), newT 0.2 (1.00)
+                all turns a game: move 16.3, deadTop 12.5, topup 6.7, walkT 5.4, walkMine 4.4, walkNewT 2.2, mine 1.6, barr 0.5, newT 0.5 | enemy knights alive 2.1, k250 on contact 2.5, their knight batches 3.0, ours 1.4, income 2.72 vs 5.27
+      t200-249: contact turns 13.8 a game, HP/contact turn 0.560; own towers 4.56 (HP sum 2069, below 700: 3.58, min tower HP 190); cover on contact 0/1/2/3+: 1%/18%/29%/53%; HP by cover: 0.2/2.0/2.8/2.8
+                contact turns by command (HP/turn): move 12.3 (0.45), walkT 0.6 (1.00), topup 0.5 (1.91), walkNewT 0.2 (3.00), newT 0.2 (1.75), deadTop 0.2 (0.00)
+                all turns a game: move 20.1, topup 9.6, walkMine 6.8, deadTop 5.4, walkT 3.5, walkNewT 2.0, mine 1.7, newT 0.5, barr 0.5 | enemy knights alive 2.6, k250 on contact 2.5, their knight batches 3.0, ours 1.2, income 1.87 vs 4.83
+  lost races, early            n=33 | margin mean -14.1 (median -9) | opp rating 21.24 | start HP 65.8 | giants in 6 | gap at t50 -12.0, t100 -13.4, t200 -14.0
+      our HP to knights by phase 0-49/50-99/100-149/150-199/200-249: 16.9 / 3.0 / 0.5 / 2.5 / 2.6  (towers: 0.0 / 0.0 / 0.0 / 0.0 / 0.0)
+      their HP to our knights:                                        4.9 / 1.2 / 1.5 / 0.6 / 2.4  (towers: 0.0 / 0.4 / 0.2 / 0.0 / 0.2)
+      t 50- 99: contact turns 9.7 a game, HP/contact turn 0.310; own towers 3.07 (HP sum 1865, below 700: 1.86, min tower HP 434); cover on contact 0/1/2/3+: 0%/10%/44%/47%; HP by cover: 0.0/0.5/2.4/0.0
+                contact turns by command (HP/turn): move 8.6 (0.17), deadTop 0.6 (1.60), walkT 0.2 (1.43), topup 0.2 (1.00), walkNewT 0.1 (0.67), newT 0.0 (2.00)
+                all turns a game: move 16.1, topup 12.7, walkNewT 4.5, barr 4.2, walkMine 4.0, deadTop 3.1, walkT 2.5, mine 1.7, newT 1.4 | enemy knights alive 1.7, k250 on contact 1.9, their knight batches 2.1, ours 2.2, income 4.05 vs 3.65
+      t100-149: contact turns 5.8 a game, HP/contact turn 0.083; own towers 4.11 (HP sum 2489, below 700: 2.89, min tower HP 436); cover on contact 0/1/2/3+: 0%/0%/20%/80%; HP by cover: 0.0/0.0/0.3/0.2
+                contact turns by command (HP/turn): move 5.5 (0.09), deadTop 0.2 (0.00), topup 0.1 (0.00), walkT 0.0 (0.00)
+                all turns a game: move 12.9, topup 10.5, deadTop 7.5, walkMine 5.0, walkT 4.2, walkNewT 4.1, mine 2.5, barr 2.2, newT 1.1 | enemy knights alive 1.6, k250 on contact 1.6, their knight batches 2.2, ours 2.0, income 3.48 vs 4.04
+      t150-199: contact turns 8.5 a game, HP/contact turn 0.288; own towers 4.31 (HP sum 2321, below 700: 3.22, min tower HP 340); cover on contact 0/1/2/3+: 0%/4%/30%/65%; HP by cover: 0.0/0.2/0.8/1.4
+                contact turns by command (HP/turn): move 7.3 (0.29), deadTop 0.6 (0.00), walkT 0.3 (0.55), topup 0.2 (0.25), walkNewT 0.0 (2.00)
+                all turns a game: deadTop 14.4, move 12.8, topup 7.2, walkT 7.2, walkMine 3.5, walkNewT 2.6, mine 1.2, barr 0.6, newT 0.5 | enemy knights alive 2.0, k250 on contact 2.1, their knight batches 2.7, ours 2.2, income 3.37 vs 4.63
+      t200-249: contact turns 7.6 a game, HP/contact turn 0.347; own towers 4.38 (HP sum 2032, below 700: 3.45, min tower HP 217); cover on contact 0/1/2/3+: 1%/19%/31%/49%; HP by cover: 0.1/0.9/0.9/0.8
+                contact turns by command (HP/turn): move 7.1 (0.31), topup 0.2 (0.57), walkT 0.2 (0.86), walkNewT 0.1 (1.00), newT 0.0 (1.00)
+                all turns a game: move 11.2, deadTop 10.2, topup 8.8, walkT 7.9, walkMine 7.6, walkNewT 1.9, mine 1.9, newT 0.4, barr 0.0 | enemy knights alive 1.7, k250 on contact 2.2, their knight batches 1.8, ours 1.8, income 2.75 vs 3.24
+  won races (control)          n=109 | margin mean +20.0 (median +16) | opp rating 20.14 | start HP 64.2 | giants in 8 | gap at t50 +9.0, t100 +11.7, t200 +16.4
+      our HP to knights by phase 0-49/50-99/100-149/150-199/200-249: 5.0 / 1.5 / 1.7 / 1.3 / 0.6  (towers: 0.0 / 0.1 / 0.0 / 0.0 / 0.0)
+      their HP to our knights:                                        14.0 / 4.1 / 3.1 / 4.0 / 3.9  (towers: 0.0 / 0.2 / 0.3 / 0.3 / 0.3)
+      t 50- 99: contact turns 11.7 a game, HP/contact turn 0.131; own towers 3.10 (HP sum 1972, below 700: 1.76, min tower HP 490); cover on contact 0/1/2/3+: 0%/6%/37%/57%; HP by cover: 0.0/0.3/0.7/0.5
+                contact turns by command (HP/turn): move 10.7 (0.10), deadTop 0.5 (0.18), topup 0.2 (0.19), walkT 0.1 (1.00), walkNewT 0.1 (0.90), newT 0.0 (1.25)
+                all turns a game: move 19.4, topup 10.9, walkNewT 4.4, deadTop 4.2, walkMine 3.0, walkT 2.7, barr 2.7, mine 1.3, newT 1.3 | enemy knights alive 2.4, k250 on contact 1.6, their knight batches 2.8, ours 2.1, income 3.80 vs 4.61
+      t100-149: contact turns 9.2 a game, HP/contact turn 0.183; own towers 3.82 (HP sum 2333, below 700: 2.59, min tower HP 461); cover on contact 0/1/2/3+: 0%/3%/30%/67%; HP by cover: 0.0/0.3/0.4/1.0
+                contact turns by command (HP/turn): move 8.6 (0.17), deadTop 0.3 (0.13), walkT 0.1 (0.00), topup 0.1 (0.25), walkNewT 0.1 (1.60)
+                all turns a game: move 16.5, topup 8.3, deadTop 5.6, walkMine 5.5, walkT 4.1, walkNewT 3.8, mine 2.8, barr 2.7, newT 0.8 | enemy knights alive 2.1, k250 on contact 1.9, their knight batches 2.6, ours 1.9, income 3.13 vs 4.37
+      t150-199: contact turns 8.1 a game, HP/contact turn 0.166; own towers 4.25 (HP sum 2352, below 700: 3.06, min tower HP 350); cover on contact 0/1/2/3+: 0%/3%/30%/67%; HP by cover: 0.0/0.2/0.5/0.7
+                contact turns by command (HP/turn): move 7.8 (0.15), deadTop 0.1 (0.25), topup 0.1 (0.62), walkT 0.1 (0.25), walkNewT 0.1 (0.71), newT 0.0 (1.00)
+                all turns a game: move 14.0, deadTop 9.4, topup 9.1, walkT 5.6, walkMine 4.3, walkNewT 3.7, mine 1.7, barr 1.5, newT 0.8 | enemy knights alive 1.9, k250 on contact 1.9, their knight batches 2.4, ours 1.8, income 3.34 vs 4.12
+      t200-249: contact turns 5.8 a game, HP/contact turn 0.097; own towers 4.16 (HP sum 2205, below 700: 2.90, min tower HP 309); cover on contact 0/1/2/3+: 0%/4%/29%/67%; HP by cover: 0.0/0.0/0.3/0.2
+                contact turns by command (HP/turn): move 5.5 (0.09), deadTop 0.2 (0.00), topup 0.1 (0.00), walkT 0.0 (1.40)
+                all turns a game: deadTop 21.7, move 11.4, walkT 7.6, topup 6.7, walkMine 1.5, mine 0.9, walkNewT 0.1, barr 0.0, newT 0.0 | enemy knights alive 1.8, k250 on contact 1.7, their knight batches 2.4, ours 1.7, income 2.50 vs 4.14
+  late   from turn 50: we lose 29.9 (95% 21.5..39.2), they lose 9.5; before 50: we 6.5, they 13.5
+  early  from turn 50: we lose 8.6 (95% 4.6..13.7), they lose 6.5; before 50: we 16.9, they 4.9
+  won    from turn 50: we lose 5.2 (95% 3.9..6.6), they lose 16.3; before 50: we 5.0, they 14.0
+--------------------------------------------------------------------------------------------------------------
+v16, last 50 turns: games alive at turn 200 (both queens)
+  alive at 200: 189; we trail 63, lead 123, level 3
+  trail at 200  n= 63: won 6 (10%) | {'lost race': 50, 'won race': 5, 'lost death': 7, 'won kill': 1} | gap at 200 mean -15.1 (median -10) | final margin mean -17.4
+      our turns 200-249 a game: move 14.4, deadTop 8.1, topup 8.1, walkMine 6.0, walkT 5.7, mine 1.8, walkNewT 1.8, newT 0.5, barr 0.3
+      we lose 4.7 HP (knights 4.7, towers 0.0), they lose 2.4 (our knights 2.3, our towers 0.1); our knight batches 1.59, theirs 2.22; our gold at 200 81, at the end 67; income at 200 2.83 vs 4.95; our barracks at 200 1.76, towers 5.05
+  lead at 200   n=123: won 110 (89%) | {'won race': 102, 'won kill': 8, 'lost death': 7, 'lost race': 6} | gap at 200 mean +18.2 (median +14) | final margin mean +18.8
+      our turns 200-249 a game: deadTop 19.4, move 11.9, walkT 7.0, topup 6.6, walkMine 1.7, mine 0.8, walkNewT 0.2, newT 0.1
+      we lose 3.9 HP (knights 3.4, towers 0.5), they lose 4.5 (our knights 4.2, our towers 0.3); our knight batches 1.48, theirs 2.50; our gold at 200 75, at the end 68; income at 200 2.99 vs 4.28; our barracks at 200 1.78, towers 4.93
+  level at 200  n=  3: won 2 (67%) | {'lost race': 1, 'won race': 2} | gap at 200 mean +0.0 (median +0) | final margin mean +1.0
+      our turns 200-249 a game: deadTop 15.3, move 11.3, walkT 9.0, walkMine 7.7, topup 5.0, mine 1.7
+      we lose 0.3 HP (knights 0.3, towers 0.0), they lose 1.3 (our knights 1.3, our towers 0.0); our knight batches 2.00, theirs 3.00; our gold at 200 80, at the end 33; income at 200 1.67 vs 4.33; our barracks at 200 2.00, towers 5.00
+  trail at 200 by 1-5: 19 (won 5), 6-10: 14 (won 1), 11-20: 12 (won 0), >20: 18 (won 0)
+  lead at 200 by 1-5: 26 (lost 4), 6-10: 23 (lost 1), 11-20: 34 (lost 4), >20: 40 (lost 4)
+  led at 200 and lost: 13 (deaths 7, races 6); giants in 5; in them we lose 31.0 HP on 200-249 (knights 26.7), they lose 3.2; gap at 200 +15.8; our T at 200 3.77, cover>=1 on contact turns 97%
+      921354715 lost death gap200 +43 final -23 giants 0 opp tan.vd r=16.5 T200 3 lost200+ 67 dealt200+ 0
+      921355350 lost death gap200 +2 final -20 giants 0 opp Teunisv r=16.8 T200 2 lost200+ 22 dealt200+ 0
+      921362206 lost race gap200 +11 final -3 giants 1 opp Taohbi r=21.8 T200 3 lost200+ 14 dealt200+ 0
+      921458323 lost death gap200 +14 final -22 giants 0 opp I_love_CoC r=19.1 T200 3 lost200+ 36 dealt200+ 0
+      921459516 lost race gap200 +3 final -12 giants 0 opp matleg r=20.4 T200 3 lost200+ 15 dealt200+ 0
+      921463837 lost race gap200 +2 final -5 giants 0 opp Kristijonas r=21.3 T200 6 lost200+ 7 dealt200+ 0
+      921467479 lost death gap200 +32 final -32 giants 1 opp yoyo_305 r=23.2 T200 3 lost200+ 67 dealt200+ 3
+      921469896 lost death gap200 +34 final -4 giants 1 opp PACO_SponQy r=23.3 T200 2 lost200+ 38 dealt200+ 0
+      921472844 lost race gap200 +23 final -2 giants 1 opp Tyir r=19.2 T200 5 lost200+ 42 dealt200+ 17
+      921475105 lost death gap200 +13 final -2 giants 1 opp IFleeXyZz r=21.4 T200 3 lost200+ 25 dealt200+ 10
+      921476533 lost race gap200 +8 final -1 giants 0 opp Kristijonas r=21.3 T200 6 lost200+ 9 dealt200+ 0
+      921479073 lost race gap200 +2 final -11 giants 0 opp Kristijonas r=21.4 T200 6 lost200+ 13 dealt200+ 0
+      921480385 lost death gap200 +19 final -18 giants 0 opp accorp r=21.8 T200 4 lost200+ 48 dealt200+ 11
+  trailed at 200 and won: 6 (kills 1, races 5)
+  trailed at 200, lost the race by <=10: 23; our gold at 200 83, max gold on 200-249 146, knight batches on 200-249 ours 1.74; barracks 1.87; HP dealt on 200-249 2.6; turns of our knights within 250 of their queen: n/a
