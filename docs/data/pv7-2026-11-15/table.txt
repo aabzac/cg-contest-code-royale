@@ -1,0 +1,12 @@
+| step | G6 on the control's games: scripts, HP to knights 0-49 | 0-99 | expected points | G6 | forward on the candidate's games: scripts, 0-49 | forward | arena |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v12 − v11 | 175, -4.83 (-6.41..-3.26) | -4.11 | +2.75 | pass | 268, -4.49 (-5.67..-3.31) | agrees | +3.48 |
+| v13 − v12 | 268, -0.22 (-0.42..-0.03) | -2.49 | +1.67 | pass | 179, -0.39 (-0.70..-0.07) | agrees | +1.48 |
+| v14 − v13 | 179, -0.09 (-0.23..+0.04) | -0.74 | +0.50 | pass | 178, -0.02 (-0.09..+0.05) | agrees | +0.50 |
+| v15 − v14 | 178, +0.15 (-0.51..+0.81) | -0.47 | +0.32 | pass | 302, +0.27 (-0.31..+0.85) | agrees | -0.26 |
+| v16 − v15 | 302, +0.00 (-0.00..+0.01) | +0.08 | -0.06 | pass | 266, +0.00 (+0.00..+0.00) | agrees | -0.06 |
+| v17 − v16 | 266, -1.35 (-1.94..-0.77) | -2.15 | +1.44 | pass | 269, -2.02 (-2.59..-1.46) | agrees | +1.00 |
+
+Pearson, G6's HP step on turns 0-49 against the arena's step: -0.92
+Pearson, G6's expected points against the arena's step: 0.96
+expected less arena, points: -0.73, +0.19, -0.00, +0.58, +0.00, +0.44; RMS 0.43

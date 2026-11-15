@@ -5471,3 +5471,45 @@ own 266 scripts, −1.79 and −2.15 on 0-99.
 - Records: the study's README (predictions, data, findings, limits), `docs/arena-uploads.md` (v17's section), STATUS (the
   next step, the selected version, PV7's evidence), SUMMARY (Сейчас, an entry), PLAN (the item closed),
   `docs/local-screen.md` (v17's row), `docs/bot-architecture.html` (the kiting section's caption).
+
+## 2026-11-15 — PV7: the arena replay proxy joins P2 as gate G6 (`docs/data/pv7-2026-11-15/`)
+
+The user's "Да, оформи PV7" on the proposal of the v17 study's section 6: read the candidate on the selected version's
+Gold games, take the older scripts as context, and use the candidate's own later games as a check, not as the measure.
+- **The rule** (`docs/local-screen.md`: PV7, the gate G6, the targeted fix, the upload recommendation, records, commands;
+  `.ai/project.md`, synchronized with kit f4a5bd6 unchanged):
+  - G6 runs the proxy on the selected version's Gold games, paired by script: the candidate's HP lost to knights on turns
+    0-49 at most 0.5 above the control's (the mean), and the covered share of contact turns on 0-99 at most 2 points below;
+  - G6 is not read when the opponent's script diverges before turn 50 in 20 % of the scripts or more (V2's bar); the panel
+    and the arena then judge, and the record says so;
+  - after each upload, the forward check runs the same comparison on the candidate's own games; it agrees when the two
+    95 % intervals overlap, otherwise PV7 is reviewed before the next decision;
+  - arms are chosen on the older scripts, and G6 reads the selected version's once per candidate (a guard's data, not a
+    holdout);
+  - targeted fixes pass G6 too; the upload recommendation stays S ≥ 0.60, with G6's expected points beside it as context.
+- **The tool:** `tools/proxy_pair.py`, with `gate` and `forward` (exit 0 pass or agrees, 1 fail or contradicts, 2 invalid,
+  3 not read). A bot named as the measured version must repeat its record on every script (V1), otherwise the input is
+  invalid. Tests: `tools/tests/test_proxy_pair.py`, 10.
+- **The limits** (0.5 HP, 2 points, 20 %, the overlap, 100 scripts) were fixed in the tool's defaults before the retro run.
+- **The retro check** (`retro.sh`, `table.py`):
+  - The proxy study's `matrix.csv` predates the cover columns, so the tool refused it. The proxy was rerun: v11-v17 on every
+    Gold game of v11-v17, 1,654 files, 1,637 scripts, 17 removals skipped, 127 s at 8 threads (`retro.csv`, `dea60afd…`).
+  - The rerun repeats every earlier row on their common columns: `matrix.csv` 8,208 rows × 64, the v17 study's `proxy.csv`
+    1,070 × 71, and `kite-sim.csv`'s v16 and `KITE_SIM=3` rows 2,736 × 71. The `KITE_SIM=3` rows equal v17's.
+  - G6 passes all six Gold steps on the then selected version's games: v12 −4.83, v13 −0.22, v14 −0.09, v15 +0.15,
+    v16 +0.00, v17 −1.35 HP on turns 0-49.
+  - The forward check agrees with each; v17's own games give −2.02 against −1.35, with overlapping intervals.
+  - G6's expected points follow the arena's steps: Pearson 0.96, RMS 0.43 points, but the 0.67 points an HP was fitted on
+    these steps. Its HP step alone correlates at −0.92.
+  - The documented G6 commands, run end to end with `current?KITE_SIM=0` (v17 with the rollout off, which plays as v16)
+    against v17: 38 s for both bots on the 1,654 games. G6 fails it, exit 1, at +2.02 (+1.46..+2.59) HP on v17's games;
+    on the arena v16 stood 1.00 ± 0.59 below v17 (`demo.txt`).
+  - Not shown: a real candidate's failure. No Gold step was rolled back, and the refuted first-wave hold was never run on
+    the proxy.
+- **The sync** also brought into `AGENTS.md` the version ranges that v17's freeze had written into `.ai/project.md` (the
+  run and visualizer rows): `tools/freeze.py` edits that file without resynchronizing.
+- **Checks:** the tools' tests, `python -B -I -m unittest discover -s tools/tests -p "test_*.py"`: 90 tests, OK. No Java code
+  changed; the Java suite was not run.
+- Records: `docs/local-screen.md`, `.ai/project.md` with `AGENTS.md` and the lock, STATUS (the date, PV7, the next step,
+  waiting, policies), SUMMARY (Сейчас, an entry), PLAN (the item checked), `docs/bot-architecture.html` (one sentence on
+  the policy).

@@ -306,7 +306,8 @@
   replay proxy with `KITE_SIM` as its first candidate
 - [x] The arena replay proxy `cgCounter` (2026-11-14, the user's "Да, строй прокси"; `docs/data/study-2026-11-14-replay-proxy/`):
   built and validated on the v11-v16 Gold steps (V1, V3, V4 pass; H = 75, judged strictly at 50)
-- [ ] PV7, if the user decides: the proxy as a P2 check (`docs/local-screen.md`)
+- [x] PV7 (2026-11-15, the user's "Да, оформи PV7"): the replay proxy as gate G6 of P2, with the forward check after each
+  upload (`docs/local-screen.md`, `tools/proxy_pair.py`, `docs/data/pv7-2026-11-15/`)
 - [x] `KITE_SIM` (2026-11-14, the user's "Да, KITE_SIM"; `docs/data/exp-2026-11-14-kite-sim/`): the kiting step by a 3-turn
   `Rules` rollout; `KITE_SIM=3` passes the development bar and the proxy and the P2 screen on screen-pv3 block 10: the local
   champion by P2

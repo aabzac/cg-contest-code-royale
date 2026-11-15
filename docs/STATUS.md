@@ -5,7 +5,7 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-14. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+- Date: 2026-11-15. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
   1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
@@ -20,8 +20,13 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV4** (2026-11-06, the user's decision) adds the rival R0 as gate G5 (spec `rival`). P2's gates are
   G0-G5, kept for Gold by PV5 (2026-11-07); **PV6** (2026-11-14, the user's decision) puts the rival R1 (`rival1`) in
   R0's place as G5. Since 2026-11-14 (the user's decision) the final evaluation runs only when several arms were screened on one block, a freeze is one command (`tools/freeze.py`), and BOTS' version row and the architecture page follow the selection by P1.
-- Next step: the user's decision on PV7 (the replay proxy as a P2 check) and on the next candidate. **The proxy's first
-  forward check is done** (2026-11-15, `docs/data/study-2026-11-14-v17-kiting/`): on local games whose true step is known
+  **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
+  the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
+  `docs/data/pv7-2026-11-15/`).
+- Next step: the next candidate, screened against v17 by P2 with G6 (PV7, adopted 2026-11-15; G6 reads v17's 269 Gold
+  games). The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
+  (`docs/data/pv7-2026-11-15/`). **The proxy's first forward check** (2026-11-15,
+  `docs/data/study-2026-11-14-v17-kiting/`): on local games whose true step is known
   every estimate the proxy makes reproduces it to 0.02 HP on turns 0-49 (third-party scripts near and far, both half-real
   halves); on the arena v17's HP step agrees with the prediction (−0.99, −2.43..+0.42, against −1.12) without being
   resolved at the placement level; the proxy's step on v16's scripts matches the prediction (−1.35) and on v17's own is
@@ -575,11 +580,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - Waiting on the user:
   - nothing P1 requires: v17 is the selected version (three placements, mean 23.06 against v16's 21.66: not clearly
     worse, +1.39 below M);
-  - PV7 (the replay proxy as a P2 check, judged at turns 0-49;
-    `docs/data/study-2026-11-14-replay-proxy/`; the forward check on v17, `docs/data/study-2026-11-14-v17-kiting/`, section 6,
-    is the evidence: exact against bots, the arena step consistent, larger on the candidate's own later scripts for a
-    reason not told apart). Done since 2026-11-13: the rival with the forward barracks (R1, gate G5) and the economy with the
-    dead turns (v16). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
+  - the choice of the next candidate, judged by P2 with G6 (PV7, 2026-11-15). Done since 2026-11-13: the rival with the
+    forward barracks (R1, gate G5), the economy with the dead turns (v16), the kiting rollout (v17) and the replay proxy as
+    gate G6 (PV7). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of
     the 19.5 HP a game the queen loses to knights, and the turns with two own towers or fewer standing (5.1), while the
     class the sites act on holds 1.0 (the measurement of v15's games) — explored on 2026-11-14 (`docs/data/study-2026-11-14-first-wave/`,
@@ -594,8 +597,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
     eligible, top 26.54 (`docs/data/leaderboard-gold-2026-11-08.json`); the boss's own score was 27.37 on 2026-11-11
     (Gold boss, above): v17's mean is 4.3 below it, v16's 5.7, v15's 5.1, v14's 4.8;
   - the code of 3315948 in `refs/old-3315948/Player.java` (opponent `old`, gate G3 of P2).
-- Policies: P2 locally with gates G0-G5 (`docs/local-screen.md`; PV4 since 2026-11-06), then `submit` and both `procCheck`, then P1 on the arena
-  (`docs/arena-uploads.md`, `tools/arena_compare.py`, registry `docs/data/arena-uploads.json`).
+- Policies: P2 locally with gates G0-G6 (`docs/local-screen.md`; PV7 since 2026-11-15, G6 by `tools/proxy_pair.py`), then `submit` and both `procCheck`, then P1 on the arena
+  (`docs/arena-uploads.md`, `tools/arena_compare.py`, registry `docs/data/arena-uploads.json`), then the proxy's forward
+  check on the candidate's own games (PV7).
 - Simulator: live rules in `cr.core`, listed in `docs/rules/inferred.md`; original validation corpora
   `replays/cg/legend-top` (88), `replays/arena/legacy/bronze/upload-01/games` (10) and
   `replays/cg2` (138, Bronze/Silver/Gold). Arena storage: `docs/arena-uploads.md`, Replay storage. Open questions:

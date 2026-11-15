@@ -7,7 +7,8 @@ checks (`submit`, both `procCheck` runs), then P1 on the arena. Proxy validation
 (2026-11-03, `field`), **PV3 (2026-11-05, Silver; the user's decision)**: strided seed blocks and a record of
 what the panel represents; **PV4 (2026-11-06; the user's decision)**: the rival R0 as gate G5; **PV5 (2026-11-07,
 Gold; the user's decision)**: the panel and the gates kept for Gold (below); **PV6 (2026-11-14; the user's decision)**:
-the rival R1 (`rival1`, the knight barracks forward) in R0's place as gate G5 (below).
+the rival R1 (`rival1`, the knight barracks forward) in R0's place as gate G5 (below); **PV7 (2026-11-15; the user's
+decision)**: the arena replay proxy on the selected version's Gold games as gate G6 (below).
 
 ## Why
 
@@ -31,7 +32,7 @@ the rival R1 (`rival1`, the knight barracks forward) in R0's place as gate G5 (b
   and the next candidates are screened against it.
 - **Selected version**: the arena's (P1; `docs/STATUS.md`).
 
-## Opponents and proxy validation PV1-PV5
+## Opponents and proxy validation PV1-PV7
 
 | Spec | Role | What it is |
 | --- | --- | --- |
@@ -41,6 +42,7 @@ the rival R1 (`rival1`, the knight barracks forward) in R0's place as gate G5 (b
 | `field` | G4, the field's balance (since 2026-11-03, PV2) | `cr.bot.field.FieldBot` (in-process, `field?K=v`): a greedy ladder with the arena field's balance — a mine first, 3 mines upgraded to income 8, 4 towers at 600, v06's defence, 17 knight waves; giants optional and off. Its play is not our ladder (income 7 against 3, 4 towers at 600 against 6 at 700). S 0.255 against v06, 0.735 against v03, 60/60 against `boss` (`docs/data/exp-2026-11-03-field-opponent/`). Not the arena's strong players, who beat v06 |
 | `rival` | G5 from 2026-11-06 (PV4) to 2026-11-14 (PV6), the strongest Silver players' build; kept as a spec for the earlier reports | the rival R0: `FieldBot` with `FieldParams.RIVAL` = `KITE=1,MINES_FIRST=2,TOWER_HP=700,GIANTS=1,GIANT_TURN=80,GIANTS_MAX=2` (in-process, `rival?K=v`): two mines first, income 5, 13 knight and 2 giant trainings, v08's kiting. v09 scores 0.703 against it (`field` 0.93); the versions v05-v09 score 0.27, 0.37, 0.41, 0.65, 0.70 (`docs/data/exp-2026-11-06-rival/`). Far weaker than the strongest Silver players, who score 70 % against v08 |
 | `rival1` | G5, the Gold field's midgame pressure (since 2026-11-14, PV6) | the rival R1: `FieldBot` with `FieldParams.RIVAL1` = R0's parameters + `BARRACKS_FORWARD=35` (in-process, `rival1?K=v`): the knight barracks on the free site nearest the point 35 % of the way from its corner to the enemy's, so its waves come from 954 away (R0 1,209; the Gold field 984). v15 scores 0.587 against it (0.873 against R0); v11-v15 score 0.362, 0.403, 0.502, 0.539, 0.587, every paired step off zero. Its pressure is Gold's median field (3.77 HP a release, 7.4 HP on turns 50-199; v15's own Gold games 4.20 and 8.9 in uploads 1-2, 6.79 and 13.4 in upload 3), its first wave, economy and line the Gold field's (`docs/data/exp-2026-11-13-rival-forward/`) |
+| the recorded Gold field (`cgCounter`) | G6, the real field's early waves (since 2026-11-15, PV7) | the arena replay proxy (`cr.referee.Counter`, `docs/data/study-2026-11-14-replay-proxy/`). The candidate and the control play our seat of the selected version's recorded Gold games against the opponents' recorded lines, on the turns `cgValidate` matched. The opponents' knights chase our queen and their towers fire by the rules. Judged on turns 0-49 (H = 50). It cannot judge the deaths, the economy after turn ~75, the giants, the offence or players' reactions |
 
 Process opponents run with `-Pthreads=3 -PturnMs=200`, which avoids timeouts from CPU contention.
 
@@ -163,6 +165,53 @@ for the earlier reports. The alternative, R1 beside R0 as G6 at one more 2000-ma
   missed by 0.2 and 0.6 HP; against v15's own games the arm is within 17 %.
 - PV6 lapses as PV1 does.
 
+**PV7** (2026-11-15, the user's decision "Да, оформи PV7" on the proposal of `docs/data/study-2026-11-14-v17-kiting/`,
+section 6): the arena replay proxy joins P2 as gate G6. The record and the retro check: `docs/data/pv7-2026-11-15/`.
+- **Built for** what no opponent of the panel ranks: the HP our queen loses to the real Gold field's knights in the first
+  50 turns. The arena prices it highest (−0.27 rating points an HP at equal opponent rating), and the panel misjudged it:
+  v12's step was +0.004 against R0 and +3.48 on the arena (`docs/data/study-2026-11-14-next-step/`).
+- **The checks:**
+  - backward, on the Gold steps v11 → v16 (1,368 scripts; `docs/data/study-2026-11-14-replay-proxy/`):
+    - every version repeats its own record (V1);
+    - the opponent's script diverges before turn 50 in 5-11 % of the runs (V2);
+    - v12 − v11 is −5.03 HP on turns 0-49, where the arena's first wave went 11.4 → 6.9 (V3);
+    - the null steps lie within ±0.15 (V4);
+    - the five steps correlate −0.92 with the arena's;
+  - forward, on v17 (predicted before its upload, measured after; `docs/data/study-2026-11-14-v17-kiting/`):
+    - on local games whose true step is known, every estimate the proxy makes reproduces it to 0.02 HP on turns 0-49;
+    - v17's raw arena step, −0.99 (−2.43..+0.42), holds the prediction, though the placement level does not resolve it;
+    - the rating moved about as predicted (+1.2 against +1.00 ± 0.59 and +1.39);
+  - the retro check of the rule, with its limits fixed before the run: G6 passes all six Gold steps v12-v17 and the
+    forward check agrees with each. The expected points follow the arena's steps (Pearson 0.96, RMS 0.43 points), but the
+    points an HP were fitted on these same steps. G6 fails v17 with its kiting rollout off, which plays as v16 (+2.02 HP;
+    the arena put v16 1.00 below v17).
+- **The measure:** all the selected version's Gold games in the current league (v17: 269 scripts, the referee's removals
+  left out).
+  - When the control is the selected version, its runs repeat the record (V1, checked by the tool), so the step is the
+    half-real one that was exact locally.
+  - The older Gold scripts are context.
+  - Arms are compared and chosen on the older scripts. The selected version's games are read once a candidate is chosen,
+    for G6.
+  - Every candidate reads the same games until the next selection: they are a guard's data, not a holdout.
+- **The margin**, 0.5 HP on the mean step on turns 0-49, mirrors the `KITE_SIM` bar's smallest gain. At the Gold steps'
+  0.67 points an HP it is about a third of a rating point, a seventh of M.
+  - On about 270 scripts the step's standard error was at most 0.3 HP for v13-v17 (0.65 for v12's large step). At 0.3, a
+    candidate with no effect before turn 50 passes about 19 times in 20, and one that loses a whole HP fails about as often.
+  - The cover tripwire (2 points) is the `KITE_SIM` experiment's bar 5 against kiting away from the towers (the v07
+    failure).
+- **The forward check** follows each upload of a candidate that passed G6: the same comparison on the candidate's own Gold
+  games, the recorded candidate less the proxy's control.
+  - It agrees when its 95 % interval on turns 0-49 overlaps G6's. Otherwise PV7 is reviewed before the next decision.
+  - v17 agrees: −2.02 (−2.59..−1.46) on its own games against G6's −1.35 (−1.94..−0.77).
+- **Not represented:** the deaths; the economy after turn ~75; the giants (first at turn 80-99); the offence (the
+  opponent's queen follows her record); players' reactions to a new play; the proxy's scale (one forward step, v17).
+- **Candidates that change the opponent's early game.** If the opponent's script diverges before turn 50 in 20 % of the
+  scripts or more (V2's bar), G6 is not read. The panel and the arena then judge the candidate, as with PV3's
+  unrepresented play, and its record says so.
+- **G6 is a guard,** not an estimate of the arena step to act on alone. Its expected points are recorded beside the
+  upload recommendation as context; the recommendation stays S ≥ 0.60.
+- PV7 lapses as PV1 does. When P1 selects a new version, G6 moves to that version's Gold games.
+
 **The freeze and the final evaluation since 2026-11-14 (the user's decision, after v16's freeze took 43 minutes):**
 - the final evaluation runs only when several arms were screened on one block (the screen's S is otherwise the
   evaluation and gives the upload recommendation); the replication rule above stays;
@@ -207,15 +256,17 @@ block's use; a used block becomes development data. Since PV3 (2026-11-05) a blo
 | G3 | `old` (once present), 500 maps of the block: Δ ≥ −2 pp. Until then G3 is skipped, and the record says so |
 | G4 | `field` (in-process), the 2000 maps of the block: Δ ≥ −2 pp (since 2026-11-03, PV2) |
 | G5 | `rival1` (in-process), the 2000 maps of the block: Δ ≥ −2 pp (since 2026-11-14, PV6; `rival`, R0, from 2026-11-06 to 2026-11-14, PV4) |
+| G6 | The replay proxy (`cgCounter`, then `tools/proxy_pair.py gate`) on the selected version's Gold games, paired by script (since 2026-11-15, PV7). Two conditions: the candidate's HP lost to knights on turns 0-49 is at most 0.5 above the control's (the mean over scripts); its share of contact turns on turns 0-99 inside an own tower's range is at most 2 points below the control's. G6 is not read when the opponent's script diverges before turn 50 in 20 % of the scripts or more; the record then says so |
 
 - **Replication** is needed only when several arms were screened on one block: the chosen arm repeats
-  G0-G4 on a new screen block.
+  G0-G4 on a new screen block. G6 reads the arena's games, not a block, and is not repeated.
 - A candidate that passes becomes the local champion.
-- **Upload recommendation**: when the local champion passes G0-G5 against the selected version with S ≥ 0.60: on
+- **Upload recommendation**: when the local champion passes G0-G6 against the selected version with S ≥ 0.60: on
   a fresh final-evaluation block when several arms were screened on one block, otherwise on the screen itself
   (2026-11-14, the user's decision: v12-v16's evaluations repeated their screens within 0.01, and a single arm on
-  the screen block carries no selection bias). The user decides whether to upload. The upload then follows the
-  artifact checks and P1.
+  the screen block carries no selection bias). G6's expected points stand beside it as context (PV7). The user decides
+  whether to upload. The upload then follows the artifact checks and P1, and after the placements the forward check
+  (PV7).
 
 ## Targeted fix
 
@@ -224,7 +275,8 @@ the same maps) on fewer than 10 % of the block's maps. It needs:
 - a regression test of its mechanism;
 - G0;
 - S ≥ 0.500 as a point estimate, with no interval requirement;
-- Δ ≥ −1 pp against `boss`.
+- Δ ≥ −1 pp against `boss`;
+- G6, as for a strategy candidate (since 2026-11-15, PV7).
 
 It joins the local champion and needs no upload of its own.
 
@@ -251,6 +303,9 @@ there.
   and of each untracked file, the threads, turnMs and the Java version.
 - Summaries go to `docs/data/exp-<date>-<name>/`: the `bench_pair.py` outputs (`--out`), with the
   experiment's commands.
+- G6's csv goes to `replays/bench/<experiment>/` (gitignored, reproducible from the commit and the replays), its summary
+  to the experiment's folder as `g6.json`. The forward check after the upload writes `forward.json` beside it, and the
+  upload's records cite it.
 - Each experiment gets a DEVLOG entry with the hypothesis, the arms, the gates and the verdict, and its
   blocks are entered in the ledger.
 
@@ -280,9 +335,35 @@ before PV3 has no `seedStride` and reads as stride 1. G3 is run the same way wit
 every gate passes, 1 when one fails, and 2 when the input or the series is invalid. Its tests run with the
 other tools' tests: `python -B -I -m unittest discover -s tools/tests -p "test_*.py"`.
 
+G6 for the same candidate, with v17 as the control and the selected version (since 2026-11-14). Run it from the main
+checkout's root, since the replays are gitignored; from a worktree use `../../../replays/arena`. Both bots on every Gold
+game of v11-v17 take about 40 s at 8 threads:
+
+```
+./gradlew cgCounter -Pout=replays/bench/<exp>/proxy.csv "-Pbots=v17,current?FLAG=1" -Pthreads=8 "-Preplays=replays/arena/v17/gold replays/arena/v11/gold replays/arena/v12/gold replays/arena/v13/gold replays/arena/v14/gold replays/arena/v15/gold replays/arena/v16/gold"
+python -I tools/proxy_pair.py gate replays/bench/<exp>/proxy.csv "--candidate=current?FLAG=1" --control v17 --measure v17 --out docs/data/<exp>/g6.json
+```
+
+The forward check, after the candidate's upload as v18 and its placements:
+
+```
+./gradlew cgCounter -Pout=replays/bench/<exp>/forward.csv -Pbots=v17,v18 -Pthreads=8 "-Preplays=replays/arena/v18/gold"
+python -I tools/proxy_pair.py forward replays/bench/<exp>/forward.csv --candidate v18 --control v17 --g6 docs/data/<exp>/g6.json --out docs/data/<exp>/forward.json
+```
+
+- A spec with several parameters joins them with `;` in `-Pbots` (`current?K=v;K2=v`); `proxy_pair.py` reads a `,` in
+  `--candidate` or `--control` as `;`.
+- `proxy_pair.py` exits with:
+  - 0 when G6 passes (forward: agrees);
+  - 1 when it fails (forward: contradicts);
+  - 2 when the input is invalid; a bot named as the measured version that does not repeat its record is a proxy defect;
+  - 3 when G6 is not read.
+- Its tests are `tools/tests/test_proxy_pair.py`.
+
 ## Local results against the arena
 
-Each uploaded candidate is listed here: its local S against the selected version and its P1 outcome.
+Each uploaded candidate is listed here: its local S against the selected version and its P1 outcome. Since PV7
+(2026-11-15) a row also gives G6's reading and the forward check.
 
 | Candidate | Local S vs selected (block) | P1 outcome |
 | --- | --- | --- |

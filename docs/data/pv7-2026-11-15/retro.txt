@@ -1,0 +1,240 @@
+== gate ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v12 --control v11 --measure v11 --out docs/data/pv7-2026-11-15/g6-v12.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+gate: candidate v12, control v11, measured on the 175 gold scripts of v11
+control's HP to knights: turns 0-49 11.057, 0-99 14.314
+candidate less control, HP to knights: turns 0-49 -4.834 (95 % CI -6.412..-3.256); 0-99 -4.109 (95 % CI -5.924..-2.293); 50-99 +0.726 (95 % CI -0.099..+1.550)
+contact turns 0-99 -0.971 (95 % CI -1.657..-0.285); covered share of contact turns 0-99: control 99.79 %, candidate 99.88 % (drop -0.09 points)
+the opponent diverges by turn 50 / 75: with the candidate 10.3 / 15.4 %, with the control 0.0 / 0.0 %
+scripts where lines differ from the record: candidate 106, control 0
+context v12 scripts (268): turns 0-49 -4.489 (95 % CI -5.671..-3.306); 0-99 -3.776 (95 % CI -4.996..-2.556)
+context v13 scripts (179): turns 0-49 -4.961 (95 % CI -6.602..-3.320); 0-99 -4.179 (95 % CI -5.673..-2.684)
+context v14 scripts (178): turns 0-49 -4.483 (95 % CI -6.075..-2.891); 0-99 -3.472 (95 % CI -5.169..-1.775)
+context v15 scripts (302): turns 0-49 -3.911 (95 % CI -5.034..-2.788); 0-99 -3.563 (95 % CI -4.860..-2.266)
+context v16 scripts (266): turns 0-49 -7.376 (95 % CI -9.095..-5.657); 0-99 -6.857 (95 % CI -8.576..-5.139)
+context v17 scripts (269): turns 0-49 -3.807 (95 % CI -5.076..-2.538); 0-99 -3.524 (95 % CI -4.972..-2.077)
+context, every other script (1462): turns 0-49 -4.826 (95 % CI -5.404..-4.248); 0-99 -4.259 (95 % CI -4.866..-3.651)
+expected rating step (context, 0.67 points per HP saved on turns 0-99): +2.75
+gate delta049 <= 0.5      pass
+gate cover drop <= 2      pass
+verdict: pass
+exit 0
+
+== forward ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v12 --control v11 --g6 docs/data/pv7-2026-11-15/g6-v12.json --out docs/data/pv7-2026-11-15/forward-v12.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+forward: candidate v12, control v11, measured on the 268 gold scripts of v12
+control's HP to knights: turns 0-49 11.410, 0-99 15.276
+candidate less control, HP to knights: turns 0-49 -4.489 (95 % CI -5.671..-3.306); 0-99 -3.776 (95 % CI -4.996..-2.556); 50-99 +0.713 (95 % CI -0.073..+1.498)
+contact turns 0-99 -0.034 (95 % CI -0.684..+0.616); covered share of contact turns 0-99: control 99.73 %, candidate 99.70 % (drop +0.03 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 0.0 %, with the control 9.3 / 14.6 %
+scripts where lines differ from the record: candidate 0, control 155
+context v11 scripts (175): turns 0-49 -4.834 (95 % CI -6.412..-3.256); 0-99 -4.109 (95 % CI -5.924..-2.293)
+context v13 scripts (179): turns 0-49 -4.961 (95 % CI -6.602..-3.320); 0-99 -4.179 (95 % CI -5.673..-2.684)
+context v14 scripts (178): turns 0-49 -4.483 (95 % CI -6.075..-2.891); 0-99 -3.472 (95 % CI -5.169..-1.775)
+context v15 scripts (302): turns 0-49 -3.911 (95 % CI -5.034..-2.788); 0-99 -3.563 (95 % CI -4.860..-2.266)
+context v16 scripts (266): turns 0-49 -7.376 (95 % CI -9.095..-5.657); 0-99 -6.857 (95 % CI -8.576..-5.139)
+context v17 scripts (269): turns 0-49 -3.807 (95 % CI -5.076..-2.538); 0-99 -3.524 (95 % CI -4.972..-2.077)
+context, every other script (1369): turns 0-49 -4.893 (95 % CI -5.500..-4.287); 0-99 -4.334 (95 % CI -4.980..-3.687)
+G6 reading (docs/data/pv7-2026-11-15/g6-v12.json, candidate v12, on v11): turns 0-49 -4.834 (95 % CI -6.412..-3.256)
+verdict: agrees
+exit 0
+
+== gate ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v13 --control v12 --measure v12 --out docs/data/pv7-2026-11-15/g6-v13.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+gate: candidate v13, control v12, measured on the 268 gold scripts of v12
+control's HP to knights: turns 0-49 6.922, 0-99 11.500
+candidate less control, HP to knights: turns 0-49 -0.224 (95 % CI -0.421..-0.027); 0-99 -2.489 (95 % CI -3.321..-1.657); 50-99 -2.265 (95 % CI -3.055..-1.475)
+contact turns 0-99 -2.746 (95 % CI -3.256..-2.236); covered share of contact turns 0-99: control 99.70 %, candidate 99.85 % (drop -0.15 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.7 / 6.3 %, with the control 0.0 / 0.0 %
+scripts where lines differ from the record: candidate 255, control 0
+context v11 scripts (175): turns 0-49 -0.006 (95 % CI -0.166..+0.154); 0-99 -1.794 (95 % CI -2.627..-0.961)
+context v13 scripts (179): turns 0-49 -0.385 (95 % CI -0.701..-0.070); 0-99 -2.698 (95 % CI -3.770..-1.626)
+context v14 scripts (178): turns 0-49 -0.197 (95 % CI -0.391..-0.002); 0-99 -2.270 (95 % CI -3.060..-1.479)
+context v15 scripts (302): turns 0-49 -0.272 (95 % CI -0.472..-0.071); 0-99 -2.000 (95 % CI -2.589..-1.411)
+context v16 scripts (266): turns 0-49 -0.293 (95 % CI -0.505..-0.082); 0-99 -2.372 (95 % CI -3.205..-1.540)
+context v17 scripts (269): turns 0-49 -0.361 (95 % CI -0.593..-0.128); 0-99 -1.885 (95 % CI -2.593..-1.177)
+context, every other script (1369): turns 0-49 -0.264 (95 % CI -0.357..-0.172); 0-99 -2.150 (95 % CI -2.472..-1.828)
+expected rating step (context, 0.67 points per HP saved on turns 0-99): +1.67
+gate delta049 <= 0.5      pass
+gate cover drop <= 2      pass
+verdict: pass
+exit 0
+
+== forward ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v13 --control v12 --g6 docs/data/pv7-2026-11-15/g6-v13.json --out docs/data/pv7-2026-11-15/forward-v13.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+forward: candidate v13, control v12, measured on the 179 gold scripts of v13
+control's HP to knights: turns 0-49 7.615, 0-99 13.285
+candidate less control, HP to knights: turns 0-49 -0.385 (95 % CI -0.701..-0.070); 0-99 -2.698 (95 % CI -3.770..-1.626); 50-99 -2.313 (95 % CI -3.367..-1.259)
+contact turns 0-99 -1.816 (95 % CI -2.527..-1.104); covered share of contact turns 0-99: control 99.71 %, candidate 99.83 % (drop -0.12 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 0.0 %, with the control 0.0 / 5.6 %
+scripts where lines differ from the record: candidate 0, control 167
+context v11 scripts (175): turns 0-49 -0.006 (95 % CI -0.166..+0.154); 0-99 -1.794 (95 % CI -2.627..-0.961)
+context v12 scripts (268): turns 0-49 -0.224 (95 % CI -0.421..-0.027); 0-99 -2.489 (95 % CI -3.321..-1.657)
+context v14 scripts (178): turns 0-49 -0.197 (95 % CI -0.391..-0.002); 0-99 -2.270 (95 % CI -3.060..-1.479)
+context v15 scripts (302): turns 0-49 -0.272 (95 % CI -0.472..-0.071); 0-99 -2.000 (95 % CI -2.589..-1.411)
+context v16 scripts (266): turns 0-49 -0.293 (95 % CI -0.505..-0.082); 0-99 -2.372 (95 % CI -3.205..-1.540)
+context v17 scripts (269): turns 0-49 -0.361 (95 % CI -0.593..-0.128); 0-99 -1.885 (95 % CI -2.593..-1.177)
+context, every other script (1458): turns 0-49 -0.242 (95 % CI -0.328..-0.157); 0-99 -2.145 (95 % CI -2.457..-1.832)
+G6 reading (docs/data/pv7-2026-11-15/g6-v13.json, candidate v13, on v12): turns 0-49 -0.224 (95 % CI -0.421..-0.027)
+verdict: agrees
+exit 0
+
+== gate ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v14 --control v13 --measure v13 --out docs/data/pv7-2026-11-15/g6-v14.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+gate: candidate v14, control v13, measured on the 179 gold scripts of v13
+control's HP to knights: turns 0-49 7.229, 0-99 10.587
+candidate less control, HP to knights: turns 0-49 -0.095 (95 % CI -0.227..+0.037); 0-99 -0.743 (95 % CI -1.230..-0.256); 50-99 -0.648 (95 % CI -1.122..-0.174)
+contact turns 0-99 -0.877 (95 % CI -1.399..-0.355); covered share of contact turns 0-99: control 99.83 %, candidate 99.82 % (drop +0.01 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.6 / 1.7 %, with the control 0.0 / 0.0 %
+scripts where lines differ from the record: candidate 161, control 0
+context v11 scripts (175): turns 0-49 +0.029 (95 % CI -0.052..+0.109); 0-99 +0.051 (95 % CI -0.505..+0.608)
+context v12 scripts (268): turns 0-49 +0.056 (95 % CI -0.045..+0.157); 0-99 -0.433 (95 % CI -0.996..+0.131)
+context v14 scripts (178): turns 0-49 -0.022 (95 % CI -0.092..+0.047); 0-99 -0.202 (95 % CI -0.458..+0.053)
+context v15 scripts (302): turns 0-49 -0.099 (95 % CI -0.218..+0.020); 0-99 -0.772 (95 % CI -1.212..-0.331)
+context v16 scripts (266): turns 0-49 -0.008 (95 % CI -0.102..+0.087); 0-99 -0.365 (95 % CI -0.802..+0.072)
+context v17 scripts (269): turns 0-49 +0.048 (95 % CI -0.034..+0.130); 0-99 +0.208 (95 % CI -0.094..+0.510)
+context, every other script (1458): turns 0-49 -0.002 (95 % CI -0.043..+0.039); 0-99 -0.286 (95 % CI -0.471..-0.101)
+expected rating step (context, 0.67 points per HP saved on turns 0-99): +0.50
+gate delta049 <= 0.5      pass
+gate cover drop <= 2      pass
+verdict: pass
+exit 0
+
+== forward ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v14 --control v13 --g6 docs/data/pv7-2026-11-15/g6-v14.json --out docs/data/pv7-2026-11-15/forward-v14.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+forward: candidate v14, control v13, measured on the 178 gold scripts of v14
+control's HP to knights: turns 0-49 7.275, 0-99 9.545
+candidate less control, HP to knights: turns 0-49 -0.022 (95 % CI -0.092..+0.047); 0-99 -0.202 (95 % CI -0.458..+0.053); 50-99 -0.180 (95 % CI -0.436..+0.077)
+contact turns 0-99 -0.365 (95 % CI -0.661..-0.069); covered share of contact turns 0-99: control 99.84 %, candidate 99.89 % (drop -0.05 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 0.0 %, with the control 0.0 / 0.6 %
+scripts where lines differ from the record: candidate 0, control 158
+context v11 scripts (175): turns 0-49 +0.029 (95 % CI -0.052..+0.109); 0-99 +0.051 (95 % CI -0.505..+0.608)
+context v12 scripts (268): turns 0-49 +0.056 (95 % CI -0.045..+0.157); 0-99 -0.433 (95 % CI -0.996..+0.131)
+context v13 scripts (179): turns 0-49 -0.095 (95 % CI -0.227..+0.037); 0-99 -0.743 (95 % CI -1.230..-0.256)
+context v15 scripts (302): turns 0-49 -0.099 (95 % CI -0.218..+0.020); 0-99 -0.772 (95 % CI -1.212..-0.331)
+context v16 scripts (266): turns 0-49 -0.008 (95 % CI -0.102..+0.087); 0-99 -0.365 (95 % CI -0.802..+0.072)
+context v17 scripts (269): turns 0-49 +0.048 (95 % CI -0.034..+0.130); 0-99 +0.208 (95 % CI -0.094..+0.510)
+context, every other script (1459): turns 0-49 -0.011 (95 % CI -0.054..+0.032); 0-99 -0.352 (95 % CI -0.544..-0.161)
+G6 reading (docs/data/pv7-2026-11-15/g6-v14.json, candidate v14, on v13): turns 0-49 -0.095 (95 % CI -0.227..+0.037)
+verdict: agrees
+exit 0
+
+== gate ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v15 --control v14 --measure v14 --out docs/data/pv7-2026-11-15/g6-v15.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+gate: candidate v15, control v14, measured on the 178 gold scripts of v14
+control's HP to knights: turns 0-49 7.253, 0-99 9.343
+candidate less control, HP to knights: turns 0-49 +0.152 (95 % CI -0.509..+0.813); 0-99 -0.472 (95 % CI -1.473..+0.529); 50-99 -0.624 (95 % CI -1.408..+0.160)
+contact turns 0-99 -0.511 (95 % CI -1.243..+0.220); covered share of contact turns 0-99: control 99.89 %, candidate 99.92 % (drop -0.02 points)
+the opponent diverges by turn 50 / 75: with the candidate 5.1 / 12.4 %, with the control 0.0 / 0.0 %
+scripts where lines differ from the record: candidate 155, control 0
+context v11 scripts (175): turns 0-49 +0.229 (95 % CI -0.680..+1.137); 0-99 +0.154 (95 % CI -0.986..+1.294)
+context v12 scripts (268): turns 0-49 +0.086 (95 % CI -0.409..+0.581); 0-99 -0.119 (95 % CI -0.902..+0.663)
+context v13 scripts (179): turns 0-49 +0.391 (95 % CI -0.231..+1.013); 0-99 +0.397 (95 % CI -0.751..+1.545)
+context v15 scripts (302): turns 0-49 +0.268 (95 % CI -0.309..+0.845); 0-99 +0.295 (95 % CI -0.580..+1.170)
+context v16 scripts (266): turns 0-49 -0.147 (95 % CI -0.847..+0.554); 0-99 -0.429 (95 % CI -1.397..+0.540)
+context v17 scripts (269): turns 0-49 +0.141 (95 % CI -0.534..+0.816); 0-99 -0.346 (95 % CI -1.470..+0.778)
+context, every other script (1459): turns 0-49 +0.146 (95 % CI -0.122..+0.414); 0-99 -0.036 (95 % CI -0.443..+0.372)
+expected rating step (context, 0.67 points per HP saved on turns 0-99): +0.32
+gate delta049 <= 0.5      pass
+gate cover drop <= 2      pass
+verdict: pass
+exit 0
+
+== forward ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v15 --control v14 --g6 docs/data/pv7-2026-11-15/g6-v15.json --out docs/data/pv7-2026-11-15/forward-v15.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+forward: candidate v15, control v14, measured on the 302 gold scripts of v15
+control's HP to knights: turns 0-49 7.881, 0-99 10.073
+candidate less control, HP to knights: turns 0-49 +0.268 (95 % CI -0.309..+0.845); 0-99 +0.295 (95 % CI -0.580..+1.170); 50-99 +0.026 (95 % CI -0.509..+0.562)
+contact turns 0-99 +0.066 (95 % CI -0.524..+0.657); covered share of contact turns 0-99: control 99.87 %, candidate 99.90 % (drop -0.03 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 0.0 %, with the control 7.9 / 14.2 %
+scripts where lines differ from the record: candidate 0, control 274
+context v11 scripts (175): turns 0-49 +0.229 (95 % CI -0.680..+1.137); 0-99 +0.154 (95 % CI -0.986..+1.294)
+context v12 scripts (268): turns 0-49 +0.086 (95 % CI -0.409..+0.581); 0-99 -0.119 (95 % CI -0.902..+0.663)
+context v13 scripts (179): turns 0-49 +0.391 (95 % CI -0.231..+1.013); 0-99 +0.397 (95 % CI -0.751..+1.545)
+context v14 scripts (178): turns 0-49 +0.152 (95 % CI -0.509..+0.813); 0-99 -0.472 (95 % CI -1.473..+0.529)
+context v16 scripts (266): turns 0-49 -0.147 (95 % CI -0.847..+0.554); 0-99 -0.429 (95 % CI -1.397..+0.540)
+context v17 scripts (269): turns 0-49 +0.141 (95 % CI -0.534..+0.816); 0-99 -0.346 (95 % CI -1.470..+0.778)
+context, every other script (1335): turns 0-49 +0.119 (95 % CI -0.158..+0.396); 0-99 -0.169 (95 % CI -0.589..+0.252)
+G6 reading (docs/data/pv7-2026-11-15/g6-v15.json, candidate v15, on v14): turns 0-49 +0.152 (95 % CI -0.509..+0.813)
+verdict: agrees
+exit 0
+
+== gate ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v16 --control v15 --measure v15 --out docs/data/pv7-2026-11-15/g6-v16.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+gate: candidate v16, control v15, measured on the 302 gold scripts of v15
+control's HP to knights: turns 0-49 8.149, 0-99 10.368
+candidate less control, HP to knights: turns 0-49 +0.003 (95 % CI -0.003..+0.010); 0-99 +0.083 (95 % CI -0.021..+0.187); 50-99 +0.079 (95 % CI -0.024..+0.183)
+contact turns 0-99 +0.338 (95 % CI +0.141..+0.534); covered share of contact turns 0-99: control 99.90 %, candidate 99.90 % (drop -0.00 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 2.0 %, with the control 0.0 / 0.0 %
+scripts where lines differ from the record: candidate 162, control 0
+context v11 scripts (175): turns 0-49 +0.006 (95 % CI -0.005..+0.017); 0-99 +0.394 (95 % CI -0.132..+0.921)
+context v12 scripts (268): turns 0-49 +0.004 (95 % CI -0.004..+0.011); 0-99 +0.045 (95 % CI -0.097..+0.186)
+context v13 scripts (179): turns 0-49 +0.000 (95 % CI +0.000..+0.000); 0-99 +0.190 (95 % CI -0.031..+0.411)
+context v14 scripts (178): turns 0-49 -0.006 (95 % CI -0.017..+0.005); 0-99 +0.045 (95 % CI -0.066..+0.156)
+context v16 scripts (266): turns 0-49 +0.000 (95 % CI +0.000..+0.000); 0-99 +0.143 (95 % CI -0.018..+0.304)
+context v17 scripts (269): turns 0-49 +0.004 (95 % CI -0.004..+0.011); 0-99 -0.045 (95 % CI -0.186..+0.097)
+context, every other script (1335): turns 0-49 +0.001 (95 % CI -0.001..+0.004); 0-99 +0.112 (95 % CI +0.019..+0.204)
+expected rating step (context, 0.67 points per HP saved on turns 0-99): -0.06
+gate delta049 <= 0.5      pass
+gate cover drop <= 2      pass
+verdict: pass
+exit 0
+
+== forward ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v16 --control v15 --g6 docs/data/pv7-2026-11-15/g6-v16.json --out docs/data/pv7-2026-11-15/forward-v16.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+forward: candidate v16, control v15, measured on the 266 gold scripts of v16
+control's HP to knights: turns 0-49 8.147, 0-99 10.680
+candidate less control, HP to knights: turns 0-49 +0.000 (95 % CI +0.000..+0.000); 0-99 +0.143 (95 % CI -0.018..+0.304); 50-99 +0.143 (95 % CI -0.018..+0.304)
+contact turns 0-99 +0.350 (95 % CI +0.135..+0.564); covered share of contact turns 0-99: control 99.95 %, candidate 99.95 % (drop -0.00 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 0.0 %, with the control 0.0 / 2.6 %
+scripts where lines differ from the record: candidate 0, control 138
+context v11 scripts (175): turns 0-49 +0.006 (95 % CI -0.005..+0.017); 0-99 +0.394 (95 % CI -0.132..+0.921)
+context v12 scripts (268): turns 0-49 +0.004 (95 % CI -0.004..+0.011); 0-99 +0.045 (95 % CI -0.097..+0.186)
+context v13 scripts (179): turns 0-49 +0.000 (95 % CI +0.000..+0.000); 0-99 +0.190 (95 % CI -0.031..+0.411)
+context v14 scripts (178): turns 0-49 -0.006 (95 % CI -0.017..+0.005); 0-99 +0.045 (95 % CI -0.066..+0.156)
+context v15 scripts (302): turns 0-49 +0.003 (95 % CI -0.003..+0.010); 0-99 +0.083 (95 % CI -0.021..+0.187)
+context v17 scripts (269): turns 0-49 +0.004 (95 % CI -0.004..+0.011); 0-99 -0.045 (95 % CI -0.186..+0.097)
+context, every other script (1371): turns 0-49 +0.002 (95 % CI -0.001..+0.005); 0-99 +0.099 (95 % CI +0.012..+0.187)
+G6 reading (docs/data/pv7-2026-11-15/g6-v16.json, candidate v16, on v15): turns 0-49 +0.003 (95 % CI -0.003..+0.010)
+verdict: agrees
+exit 0
+
+== gate ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v17 --control v16 --measure v16 --out docs/data/pv7-2026-11-15/g6-v17.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+gate: candidate v17, control v16, measured on the 266 gold scripts of v16
+control's HP to knights: turns 0-49 8.147, 0-99 10.823
+candidate less control, HP to knights: turns 0-49 -1.353 (95 % CI -1.937..-0.770); 0-99 -2.154 (95 % CI -2.943..-1.365); 50-99 -0.801 (95 % CI -1.305..-0.296)
+contact turns 0-99 -1.278 (95 % CI -1.804..-0.752); covered share of contact turns 0-99: control 99.95 %, candidate 99.92 % (drop +0.04 points)
+the opponent diverges by turn 50 / 75: with the candidate 5.6 / 16.2 %, with the control 0.0 / 0.0 %
+scripts where lines differ from the record: candidate 265, control 0
+context v11 scripts (175): turns 0-49 -0.691 (95 % CI -1.217..-0.166); 0-99 -1.743 (95 % CI -2.816..-0.669)
+context v12 scripts (268): turns 0-49 -0.840 (95 % CI -1.292..-0.387); 0-99 -1.127 (95 % CI -1.729..-0.524)
+context v13 scripts (179): turns 0-49 -1.274 (95 % CI -1.887..-0.660); 0-99 -2.291 (95 % CI -3.307..-1.274)
+context v14 scripts (178): turns 0-49 -1.146 (95 % CI -1.809..-0.483); 0-99 -1.444 (95 % CI -2.355..-0.533)
+context v15 scripts (302): turns 0-49 -1.315 (95 % CI -1.738..-0.891); 0-99 -1.983 (95 % CI -2.677..-1.290)
+context v17 scripts (269): turns 0-49 -2.022 (95 % CI -2.588..-1.456); 0-99 -2.610 (95 % CI -3.360..-1.859)
+context, every other script (1371): turns 0-49 -1.254 (95 % CI -1.472..-1.036); 0-99 -1.878 (95 % CI -2.209..-1.547)
+expected rating step (context, 0.67 points per HP saved on turns 0-99): +1.44
+gate delta049 <= 0.5      pass
+gate cover drop <= 2      pass
+verdict: pass
+exit 0
+
+== forward ../../../replays/study/pv7-2026-11-15/retro.csv --candidate v17 --control v16 --g6 docs/data/pv7-2026-11-15/g6-v17.json --out docs/data/pv7-2026-11-15/forward-v17.json
+input ../../../replays/study/pv7-2026-11-15/retro.csv sha256 dea60afd2fa9: 11459 rows
+forward: candidate v17, control v16, measured on the 269 gold scripts of v17
+control's HP to knights: turns 0-49 9.141, 0-99 11.517
+candidate less control, HP to knights: turns 0-49 -2.022 (95 % CI -2.588..-1.456); 0-99 -2.610 (95 % CI -3.360..-1.859); 50-99 -0.587 (95 % CI -1.111..-0.064)
+contact turns 0-99 -0.509 (95 % CI -1.111..+0.092); covered share of contact turns 0-99: control 99.92 %, candidate 99.92 % (drop +0.00 points)
+the opponent diverges by turn 50 / 75: with the candidate 0.0 / 0.0 %, with the control 3.7 / 10.0 %
+scripts where lines differ from the record: candidate 0, control 265
+context v11 scripts (175): turns 0-49 -0.691 (95 % CI -1.217..-0.166); 0-99 -1.743 (95 % CI -2.816..-0.669)
+context v12 scripts (268): turns 0-49 -0.840 (95 % CI -1.292..-0.387); 0-99 -1.127 (95 % CI -1.729..-0.524)
+context v13 scripts (179): turns 0-49 -1.274 (95 % CI -1.887..-0.660); 0-99 -2.291 (95 % CI -3.307..-1.274)
+context v14 scripts (178): turns 0-49 -1.146 (95 % CI -1.809..-0.483); 0-99 -1.444 (95 % CI -2.355..-0.533)
+context v15 scripts (302): turns 0-49 -1.315 (95 % CI -1.738..-0.891); 0-99 -1.983 (95 % CI -2.677..-1.290)
+context v16 scripts (266): turns 0-49 -1.353 (95 % CI -1.937..-0.770); 0-99 -2.154 (95 % CI -2.943..-1.365)
+context, every other script (1368): turns 0-49 -1.122 (95 % CI -1.341..-0.903); 0-99 -1.788 (95 % CI -2.122..-1.454)
+G6 reading (docs/data/pv7-2026-11-15/g6-v17.json, candidate v17, on v16): turns 0-49 -1.353 (95 % CI -1.937..-0.770)
+verdict: agrees
+exit 0
+
