@@ -26,7 +26,9 @@ gate     G6 (PV7). --measure is the selected version. On its scripts:
 forward  The forward check after an upload: --candidate is the uploaded candidate's frozen version, measured on its own
          games (the recorded candidate less the proxy's control, which must be the G6 summary's control). It agrees with
          the G6 summary when the two 95 % intervals of the step on turns 0-49 overlap, and contradicts it otherwise
-         (PV7 is then reviewed before the next decision).
+         (PV7 is then reviewed before the next decision). The G6 summary's sha256 is taken with CRLF read as LF: the
+         summary is committed, and a checkout's line endings (core.autocrlf) must not change it. A csv's sha256 is of its
+         bytes on disk, as sha256sum prints it (the csvs stay out of Git).
 
 A bot named as the measured version must repeat its record on every measured script (V1: no line differs from the
 record and the opponent never diverges); otherwise the proxy is broken and the input invalid. A spec's parameters are
@@ -219,7 +221,7 @@ def forward(rows, args):
     check_v1(meas, 0, cand)
     out = summary(pr, meas, league, cand, ctrl, cand)
     step = out["delta049"]
-    out["g6"] = {"path": args.g6, "sha256": hashlib.sha256(data).hexdigest(), "candidate": g6.get("candidate"),
+    out["g6"] = {"path": args.g6, "sha256": hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest(), "candidate": g6.get("candidate"),
                  "measure": g6.get("measure"), "delta049": pred}
     out["agrees"] = not (step["upper"] < lo - EPS or step["lower"] > hi + EPS)
     out["verdict"] = "agrees" if out["agrees"] else "contradicts"

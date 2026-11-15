@@ -216,6 +216,25 @@ class ProxyPairTest(unittest.TestCase):
         p = self.csv(scripts("v18", [-1] * 120, cand="v18", ctrl="v17", v1="v18"), "fw.csv")
         self.assertEqual(self.run_main("forward", p, "--candidate", "v18", "--control", "v17", "--g6", p)[0], 2)
 
+    def test_the_g6_summary_hash_does_not_depend_on_the_checkouts_line_endings(self):
+        g6 = os.path.join(self.dir.name, "g6.json")
+        self.gate(self.csv(scripts("v17", [0, -3] * 60, cand="current?X=1", ctrl="v17", v1="v17"), "g6.csv"), "current?X=1",
+                  out=g6)
+        with open(g6, "rb") as f:
+            lf = f.read()
+        self.assertNotIn(b"\r\n", lf)
+        crlf = os.path.join(self.dir.name, "g6-crlf.json")  # as core.autocrlf checks the committed summary out
+        with open(crlf, "wb") as f:
+            f.write(lf.replace(b"\n", b"\r\n"))
+        p = self.csv(scripts("v18", [0, -4] * 60, cand="v18", ctrl="v17", v1="v18"), "fw.csv")
+        hashes = []
+        for path in (g6, crlf):
+            out = os.path.join(self.dir.name, "fw.json")
+            code, text = self.run_main("forward", p, "--candidate", "v18", "--control", "v17", "--g6", path, "--out", out)
+            self.assertEqual(code, 0, text)
+            hashes.append(self.summary(out)["g6"]["sha256"])
+        self.assertEqual(hashes, [hashlib.sha256(lf).hexdigest()] * 2)
+
 
 if __name__ == "__main__":
     unittest.main()

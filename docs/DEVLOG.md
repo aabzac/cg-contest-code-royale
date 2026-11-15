@@ -5513,3 +5513,12 @@ Gold games, take the older scripts as context, and use the candidate's own later
 - Records: `docs/local-screen.md`, `.ai/project.md` with `AGENTS.md` and the lock, STATUS (the date, PV7, the next step,
   waiting, policies), SUMMARY (Сейчас, an entry), PLAN (the item checked), `docs/bot-architecture.html` (one sentence on
   the policy).
+- **After the merge** (commit 4f6f80c; master fast-forwarded):
+  - The main checkout reproduced the evidence: 90 tool tests, the kit check, both csv hashes, the seven G6 summaries apart
+    from paths, and `table.txt` byte for byte.
+  - The six forward summaries differed in one field, the G6 summary's sha256. Git checks the committed JSON out with CRLF
+    there (core.autocrlf), while the worktree's files are LF.
+  - `tools/proxy_pair.py` now hashes the G6 summary with CRLF read as LF, and a test pins it (the tools' suite: 91 tests,
+    OK). The csvs stay out of Git, so their hashes are still of the bytes on disk.
+  - The committed forward summaries were written from LF files and keep their hashes. A rerun in the worktree repeats all
+    six byte for byte, and a rerun on the main checkout's CRLF summaries differs only in the path.
