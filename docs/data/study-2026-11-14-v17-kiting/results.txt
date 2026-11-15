@@ -1,0 +1,181 @@
+data: replays\study\gold-v17-2026-11-14; rating model: ..\..\..\replays\arena\v17\gold\upload-03\checks\arena-compare.json (scale 3.136, v16 21.89, v17 22.89)
+manifest against the probe, v16: 270 games; mismatches: death by the probe differs from our score 0: 0; length differs ((frames - 1) / 2 against the traced turns): 0; our score differs from our queen's HP at the end: 0; the ranks differ from the end state: 0; their score differs from their queen's HP at the end: 0
+manifest against the probe, v17: 270 games; mismatches: death by the probe differs from our score 0: 0; length differs ((frames - 1) / 2 against the traced turns): 0; our score differs from our queen's HP at the end: 0; the ranks differ from the end state: 0; their score differs from their queen's HP at the end: 0
+
+## 1. The results (the 270 placement games of each version)
+
+- v16: 270 games, won 161 (59.6 %): races 109, kills 48, other 4; lost 109: races 57 (within 10 HP 28), deaths 52, other 0; equal scores 3; opponent removed 4
+  - upload 1:  90 games, won  54 (60.0 %): races 35, kills 17, other 2; lost  36: races 16 (within 10 HP 8), deaths 20, other 0; equal scores 0; opponent removed 2
+  - upload 2:  90 games, won  53 (58.9 %): races 36, kills 16, other 1; lost  37: races 19 (within 10 HP 11), deaths 18, other 0; equal scores 1; opponent removed 1
+  - upload 3:  90 games, won  54 (60.0 %): races 38, kills 15, other 1; lost  36: races 22 (within 10 HP 9), deaths 14, other 0; equal scores 2; opponent removed 1
+  - equal scores: 921463673 (39:39, player 0 was us, counted won by the ranks); 921474921 (84:84, player 0 was us, counted won by the ranks); 921481455 (25:25, player 0 was us, counted won by the ranks)
+- v17: 270 games, won 178 (65.9 %): races 132, kills 45, other 1; lost  92: races 56 (within 10 HP 37), deaths 36, other 0; equal scores 1; opponent removed 1
+  - upload 1:  90 games, won  62 (68.9 %): races 44, kills 18, other 0; lost  28: races 16 (within 10 HP 10), deaths 12, other 0; equal scores 0; opponent removed 0
+  - upload 2:  90 games, won  56 (62.2 %): races 39, kills 16, other 1; lost  34: races 21 (within 10 HP 12), deaths 13, other 0; equal scores 0; opponent removed 1
+  - upload 3:  90 games, won  60 (66.7 %): races 49, kills 11, other 0; lost  30: races 19 (within 10 HP 15), deaths 11, other 0; equal scores 1; opponent removed 0
+  - equal scores: 921623688 (50:50, player 0 was the opponent, counted lost by the ranks)
+
+| measure | v16 → v17 | v17 less v16 (95 %) |
+| --- | --- | --- |
+| games won, % (the ranks) | 59.6 → 65.9 | +6.3 (-1.9..+14.4) |
+| S, % (an equal score 1/2) | 59.1 → 66.1 | +7.0 (-1.1..+15.2) |
+| queen deaths, % | 19.3 → 13.3 | -5.9 (-12.2..+0.4) |
+| enemy queens killed, % | 17.8 → 16.7 | -1.1 (-7.4..+5.2) |
+| games to turn 250 with both queens alive, % | 61.5 → 69.6 | +8.1 (+0.4..+16.3) |
+| lost races, % | 21.1 → 20.7 | -0.4 (-7.4..+6.7) |
+| ... lost by 10 HP or less, % | 10.4 → 13.7 | +3.3 (-2.2..+8.9) |
+| won races, % | 40.4 → 48.9 | +8.5 (+0.4..+17.0) |
+| ... won by 10 HP or less, % | 13.7 → 18.5 | +4.8 (-1.1..+11.1) |
+| equal scores, % | 1.1 → 0.4 | -0.7 (-2.2..+0.7) |
+| opponent removed, % | 1.5 → 0.4 | -1.1 (-3.0..+0.4) |
+| game length, turns | 209.0 → 219.2 | +10.2 (+0.4..+20.6) |
+| the race's margin (their HP less ours at the end), over races | -8.4 → -11.0 | -2.6 (-6.9..+1.8) |
+| ... over lost races | 13.8 → 9.3 | -4.5 (-8.5..-0.6) |
+| ... over won races | -20.0 → -19.7 | +0.4 (-3.6..+4.7) |
+
+The lost races by margin (the opponent's HP less ours at turn 250):
+- v16: 57 lost races, 0 (equal) 0, 1-5 18, 6-10 10, 11-20 14, 21-40 12, 41+ 3; median margin 11.0
+  won races by margin (ours less theirs): 109, 0 (equal) 3, 1-5 19, 6-10 15, 11-20 30, 21-40 29, 41+ 13
+- v17: 56 lost races, 0 (equal) 1, 1-5 27, 6-10 9, 11-20 12, 21-40 6, 41+ 1; median margin 5.5
+  won races by margin (ours less theirs): 132, 0 (equal) 0, 1-5 28, 6-10 22, 11-20 32, 21-40 35, 41+ 15
+
+### By the opponent's rating at the fetch
+
+| opponents rated | version | games | won | deaths | kills | lost races (within 10 HP) | won, v17 less v16 (95 %) | deaths, v17 less v16 (95 %) | lost races, v17 less v16 (95 %) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| below 17 | v16 | 27 | 21 (77.8 %) | 4 (14.8 %) | 7 | 2 (1) |  |  |  |
+| below 17 | v17 | 34 | 31 (91.2 %) | 1 (2.9 %) | 13 | 2 (1) | +13.4 (-4.4..+31.9) | -11.9 (-26.7..+2.2) | -1.5 (-15.6..+11.0) |
+| 17-20 | v16 | 48 | 40 (83.3 %) | 3 (6.2 %) | 13 | 5 (3) |  |  |  |
+| 17-20 | v17 | 60 | 44 (73.3 %) | 2 (3.3 %) | 8 | 14 (10) | -10.0 (-25.0..+7.1) | -2.9 (-11.2..+4.6) | +12.9 (-1.7..+27.5) |
+| 20-22 | v16 | 136 | 79 (58.1 %) | 25 (18.4 %) | 22 | 32 (13) |  |  |  |
+| 20-22 | v17 | 86 | 54 (62.8 %) | 11 (12.8 %) | 10 | 21 (11) | +4.7 (-8.6..+17.7) | -5.6 (-15.2..+4.3) | +0.9 (-10.7..+12.3) |
+| 22 and up | v16 | 59 | 21 (35.6 %) | 20 (33.9 %) | 6 | 18 (11) |  |  |  |
+| 22 and up | v17 | 90 | 49 (54.4 %) | 22 (24.4 %) | 14 | 19 (15) | +18.9 (+2.6..+35.7) | -9.5 (-24.6..+5.8) | -9.4 (-23.8..+4.7) |
+
+### Placement by placement
+
+| version, upload | placement score | performance rating (SE) | games, won | deaths | kills | lost races (within 10 HP) | equal scores | opponent removed | opponents' median | start HP mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v16/upload-1 | 20.94 | 21.21 (0.72) | 90, 54 (60.0 %) | 20 (22.2 %) | 17 | 16 (8) | 0 | 2 | 20.95 | 61.8 |
+| v16/upload-2 | 22.07 | 22.26 (0.70) | 90, 53 (58.9 %) | 18 (20.0 %) | 16 | 19 (11) | 1 | 1 | 21.36 | 59.6 |
+| v16/upload-3 | 21.98 | 22.15 (0.69) | 90, 54 (60.0 %) | 14 (15.6 %) | 15 | 22 (9) | 2 | 1 | 21.07 | 61.7 |
+| v17/upload-1 | 22.49 | 22.27 (0.75) | 90, 62 (68.9 %) | 12 (13.3 %) | 18 | 16 (10) | 0 | 0 | 20.45 | 60.4 |
+| v17/upload-2 | 22.84 | 22.83 (0.72) | 90, 56 (62.2 %) | 13 (14.4 %) | 16 | 21 (12) | 0 | 1 | 22.00 | 58.6 |
+| v17/upload-3 | 23.84 | 23.55 (0.75) | 90, 60 (66.7 %) | 11 (12.2 %) | 11 | 19 (15) | 1 | 0 | 21.31 | 61.8 |
+- v16: the three placements' wins span 58.9..60.0 % (SD 0.6 points), deaths 15.6..22.2 % (SD 3.4 points)
+- v17: the three placements' wins span 62.2..68.9 % (SD 3.4 points), deaths 12.2..14.4 % (SD 1.1 points)
+
+## 2. The deaths
+
+v16: 52 deaths in 270 games; v17: 36 in 270.
+
+| death on turns | v16: deaths, % of games, hazard | v17: deaths, % of games, hazard | % of games, v17 less v16 (95 %) |
+| --- | --- | --- | --- |
+| 0-24 | 0, 0.0 %, 0.0 % of 270 | 0, 0.0 %, 0.0 % of 270 | +0.0 (+0.0..+0.0) |
+| 25-49 | 3, 1.1 %, 1.1 % of 267 | 0, 0.0 %, 0.0 % of 269 | -1.1 (-2.6..+0.0) |
+| 50-74 | 1, 0.4 %, 0.4 % of 255 | 1, 0.4 %, 0.4 % of 264 | +0.0 (-1.1..+1.1) |
+| 75-99 | 3, 1.1 %, 1.2 % of 250 | 2, 0.7 %, 0.8 % of 259 | -0.4 (-2.2..+1.1) |
+| 100-149 | 10, 3.7 %, 4.2 % of 240 | 5, 1.9 %, 2.0 % of 249 | -1.9 (-4.8..+0.7) |
+| 150-199 | 21, 7.8 %, 9.5 % of 220 | 15, 5.6 %, 6.6 % of 229 | -2.2 (-6.3..+1.9) |
+| 200-249 | 14, 5.2 %, 7.4 % of 189 | 13, 4.8 %, 6.2 % of 208 | -0.4 (-4.1..+3.3) |
+| 0-49 | 3, 1.1 %, 1.1 % of 270 | 0, 0.0 %, 0.0 % of 270 | -1.1 (-2.6..+0.0) |
+| 50-249 | 49, 18.1 %, 19.2 % of 255 | 36, 13.3 %, 13.6 % of 264 | -4.8 (-10.7..+1.5) |
+| 0-249 | 52, 19.3 %, 19.3 % of 270 | 36, 13.3 %, 13.3 % of 270 | -5.9 (-12.2..+0.4) |
+
+The death turns: v16 median 166.0 (quartiles 143, 220); v17 median 185.0 (quartiles 150, 216)
+
+### The 30 turns before each death (means over the deaths; the interval resamples the deaths)
+
+| measure, a death | v16 → v17 | v17 less v16 (95 %) |
+| --- | --- | --- |
+| HP at the window's start | 38.3 → 33.9 | -4.4 (-13.5..+5.1) |
+| HP lost to knights in the window | 37.6 → 33.3 | -4.3 (-13.4..+5.0) |
+| HP lost to towers in the window | 0.8 → 0.6 | -0.2 (-1.9..+1.5) |
+| contact turns in the window | 22.1 → 23.0 | +0.9 (-2.3..+4.1) |
+| ... with a MOVE (the rollout's step) | 13.7 → 14.7 | +1.0 (-1.6..+3.7) |
+| HP lost to knights on contact turns in the window | 37.6 → 33.3 | -4.3 (-13.4..+5.0) |
+| ... on contact turns with a MOVE | 15.6 → 16.9 | +1.4 (-3.1..+5.9) |
+| ... on contact turns with a BUILD (the defence or touch rules) | 22.0 → 16.4 | -5.6 (-13.3..+1.6) |
+| HP lost to knights in the game | 61.8 → 60.0 | -1.8 (-11.1..+7.3) |
+| HP lost to towers in the game | 1.8 → 0.6 | -1.2 (-4.6..+1.1) |
+| the death turn is a contact turn, % | 98.1 → 100.0 | +1.9 (+0.0..+5.8) |
+| knights took more than towers in the window, % | 98.1 → 100.0 | +1.9 (+0.0..+5.8) |
+| no contact turn in the window, % | 0.0 → 0.0 | +0.0 (+0.0..+0.0) |
+| 10 contact turns or more in the window, % | 96.2 → 91.7 | -4.5 (-15.6..+4.9) |
+- v16: in the windows 1954 HP to knights (1954 of it on contact turns, 100 %) and 40 to towers; the knights' share 98 %
+- v17: in the windows 1199 HP to knights (1199 of it on contact turns, 100 %) and 22 to towers; the knights' share 98 %
+
+Deaths as a share of all games, by the window's kind (v17 less v16, 95 %):
+- knights took more than towers in the window: 18.9 → 13.3 | -5.6 (-11.5..+0.7)
+- towers took as much or more: 0.4 → 0.0 | -0.4 (-1.1..+0.0)
+- with 1 contact turn or more in the window: 19.3 → 13.3 | -5.9 (-12.2..+0.4)
+- with no contact turn in the window: 0.0 → 0.0 | +0.0 (+0.0..+0.0)
+
+Deaths by the starting HP (both queens start equal):
+- start HP 25-40: v16 12 of 73 (16.4 %), won 67.1 %; v17 8 of 70 (11.4 %), won 70.0 %
+- start HP 45-60: v16 15 of 77 (19.5 %), won 63.6 %; v17 11 of 77 (14.3 %), won 66.2 %
+- start HP 65-80: v16 9 of 55 (16.4 %), won 56.4 %; v17 10 of 66 (15.2 %), won 62.1 %
+- start HP 85-100: v16 16 of 65 (24.6 %), won 49.2 %; v17 7 of 57 (12.3 %), won 64.9 %
+
+## 3. Against the rating model (P(win) = 1 / (1 + exp(-(R - s) / 3.136)); R: v16 21.89, v17 22.89; wins by the ranks)
+
+| opponents rated | v16 at its rating: games, won, expected, SD | v17 at its rating | v17's field at v16's rating: expected, v17 won, SD | v16's field at v17's rating: expected, v16 won, SD |
+| --- | --- | --- | --- | --- |
+| below 17 | 27, 21, 23.9, -1.8 | 34, 31, 31.4, -0.3 | 30.5, 31, +0.3 | 24.7, 21, -2.6 |
+| 17-20 | 48, 40, 35.9, +1.4 | 60, 44, 48.1, -1.3 | 44.9, 44, -0.3 | 38.5, 40, +0.5 |
+| 20-22 | 136, 79, 75.4, +0.6 | 86, 54, 55.1, -0.3 | 48.6, 54, +1.2 | 85.8, 79, -1.2 |
+| 22 and up | 59, 21, 25.7, -1.2 | 90, 49, 43.3, +1.2 | 36.4, 49, +2.7 | 30.4, 21, -2.4 |
+| all | 270, 161, 161.0, +0.0 | 270, 178, 178.0, +0.0 | 160.5, 178, +2.3 | 179.4, 161, -2.5 |
+- v16 upload 1: won 54 of 90; at v16's rating 58.1 expected (-1.0 SD); at the other version's rating 63.7 (-2.4 SD)
+- v16 upload 2: won 53 of 90; at v16's rating 50.6 expected (+0.5 SD); at the other version's rating 57.0 (-0.9 SD)
+- v16 upload 3: won 54 of 90; at v16's rating 52.3 expected (+0.4 SD); at the other version's rating 58.7 (-1.1 SD)
+- v17 upload 1: won 62 of 90; at v17's rating 65.4 expected (-0.8 SD); at the other version's rating 59.9 (+0.5 SD)
+- v17 upload 2: won 56 of 90; at v17's rating 56.4 expected (-0.1 SD); at the other version's rating 50.2 (+1.3 SD)
+- v17 upload 3: won 60 of 90; at v17's rating 56.3 expected (+0.9 SD); at the other version's rating 50.4 (+2.2 SD)
+- The equal scores as draws (1/2 each) move v16's points by -1.5 and v17's by +0.5.
+
+## 4. The two fields (v16's opponents → v17's opponents)
+
+| measure | v16's field → v17's field | v17's less v16's (95 %) |
+| --- | --- | --- |
+| opponent's rating at the fetch, mean | 20.33 → 20.33 | +0.00 (-0.51..+0.52) |
+| ... median | 21.07 → 20.96 | -0.11 (-0.43..+0.25) |
+| opponents rated below 17, % | 10.0 → 12.6 | +2.6 (-2.6..+8.1) |
+| opponents rated 17-20, % | 17.8 → 22.2 | +4.4 (-2.2..+11.5) |
+| opponents rated 20-22, % | 50.4 → 31.9 | -18.5 (-26.7..-10.4) |
+| opponents rated 22 and up, % | 21.9 → 33.3 | +11.5 (+3.7..+18.9) |
+| the starting HP, mean | 61.0 → 60.3 | -0.7 (-4.5..+3.4) |
+| starting HP 25-40, % | 27.0 → 25.9 | -1.1 (-9.3..+6.7) |
+| starting HP 45-60, % | 28.5 → 28.5 | +0.0 (-7.4..+7.4) |
+| starting HP 65-80, % | 20.4 → 24.4 | +4.1 (-3.0..+11.5) |
+| starting HP 85-100, % | 24.1 → 21.1 | -3.0 (-10.0..+4.4) |
+| our seat 0, % | 53.0 → 54.8 | +1.9 (-7.0..+10.4) |
+| the opponent's first knight release: turn, mean | 14.9 → 15.3 | +0.3 (-1.5..+2.2) |
+| ... turn, median | 14.0 → 13.0 | -1.0 (-2.0..+1.0) |
+| ... before turn 50, % of games | 97.4 → 96.3 | -1.1 (-4.1..+1.9) |
+| ... distance from its barracks to our queen | 997 → 1018 | +21 (-24..+65) |
+| ... the same, releases before turn 50 only | 1002 → 1023 | +21 (-24..+67) |
+| the opponent's knight releases before turn 50 | 2.84 → 2.85 | +0.01 (-0.18..+0.20) |
+| the opponent's income at turn 50 | 4.51 → 4.59 | +0.09 (-0.24..+0.42) |
+| the opponent's income at turn 100 | 5.07 → 4.81 | -0.26 (-0.87..+0.37) |
+
+The fields' difficulty by the rating model: at v16's rating v16's field expects 161.0 wins and v17's 160.5; at v17's rating 179.4 and 178.0.
+Games without a traced row at turn 50 / 100: v16 15 / 30, v17 6 / 21; without any knight release by the opponent: v16 3, v17 4.
+
+Opponents: v16 met 117 players, v17 129; 64 met both (by pseudo), 64 of them with the same agent (program); v16's games against them 210, v17's 179.
+The same opponent's rating at v17's fetch less at v16's: mean -0.01, median -0.06 over 64 opponents.
+Against the common opponents: v16 won 112 of 210 (53.3 %), v17 114 of 179 (63.7 %); their rating mean 21.28 and 21.31; v16 died in 47, v17 in 27.
+Paired by opponent (each common opponent weighs one; v17's mean less v16's against it; bootstrap over opponents, 2000, seed 1): wins +10.8 points (-1.4..+22.8), deaths -10.5 points (-19.6..-2.0).
+
+## 5. The local games (200 maps 1 + 397 k, both seats; v17 and v16 against the same opponent paired by game id)
+
+probe-run.log: the whole run finished (the sha256sum lines list local-v16-vs-field/turns.csv); finished local runs: v16 vs field, v16 vs rival, v16 vs rival1, v16 vs v16, v17 vs field, v17 vs rival, v17 vs rival1, v17 vs v16
+
+| opponent | maps | v16: S, deaths | v17: S, deaths | S, v17 less v16 (95 %) | deaths, v17 less v16, points (95 %) | deaths before turn 50, v17 less v16 | local game-id pairs, the probe's death against score 0 mismatches |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v16 | 200 | 0.500 ± 0.000, 1.8 % (7) | 0.561 ± 0.045, 0.8 % (3) | +0.061 (+0.017..+0.106) | -1.0 (-2.2..+0.2) | +0.0 (+0.0..+0.0) | 400, 0 / 0 |
+|  | | (the mirror: v16 against v16 scores 1/2 on every map) | | | | | |
+| rival1 | 200 | 0.631 ± 0.054, 11.8 % (47) | 0.711 ± 0.051, 8.5 % (34) | +0.080 (+0.029..+0.131) | -3.2 (-7.0..+0.5) | -0.8 (-1.8..+0.3) | 400, 0 / 0 |
+| rival | 200 | 0.904 ± 0.030, 2.5 % (10) | 0.945 ± 0.022, 1.2 % (5) | +0.041 (+0.010..+0.073) | -1.2 (-3.0..+0.5) | +0.0 (+0.0..+0.0) | 400, 0 / 0 |
+| field | 200 | 0.980 ± 0.017, 0.0 % (0) | 0.983 ± 0.016, 0.0 % (0) | +0.003 (-0.010..+0.015) | +0.0 (+0.0..+0.0) | +0.0 (+0.0..+0.0) | 400, 0 / 0 |
+| arena (270 games each, bootstrap) | | 19.3 % deaths | 13.3 % deaths | | -5.9 (-12.2..+0.4) | -1.1 (-2.6..+0.0) | |

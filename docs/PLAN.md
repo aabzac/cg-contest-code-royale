@@ -312,7 +312,10 @@
   champion by P2
 - [x] `KITE_SIM=3` the default and frozen as v17 (2026-11-14, the user's "Да, v17"; `tools/freeze.py`, commit f415b14, master
   fast-forwarded; artifact `80e4081d`)
-- [ ] v17 on the arena, if the user decides: two Gold placements and P1 against v16 (`tools/arena.py follow v17 --selected v16`)
+- [x] v17 in Gold, three uploads (2026-11-14, an exception; the user's "Прогнал 3 загрузки"): P1 against v16 not clearly
+  worse, **v17 selected** (`docs/arena-uploads.md`)
+- [x] What `KITE_SIM` did on the arena, the proxy's first forward check (2026-11-15, the user's "Да, замерь";
+  `docs/data/study-2026-11-14-v17-kiting/`)
 - [x] P2 amended (2026-11-14, the user's decision): the final evaluation on a fresh block only when several arms were
   screened on one block; otherwise the screen is the evaluation (`.ai/project.md`, `docs/local-screen.md`)
 - [x] The freeze in one command, `tools/freeze.py` (2026-11-14, the user's decision): the copy, the snapshot, the factory

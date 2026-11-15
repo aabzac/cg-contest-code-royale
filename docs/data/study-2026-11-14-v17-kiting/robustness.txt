@@ -1,0 +1,302 @@
+# The robustness of the arena readings: v17's 270 Gold placement games beside v16's 270 (robustness.py)
+
+input probe-v16/turns.csv sha256 fddc4bf65150c1b86d6ecce70a1ecdd2bf7042320138741cca61275de38f3beb
+input probe-v16/waves.csv sha256 e9cb7c017b85da6f146617f97c0d265d7d306931e9731fdfe3ba56b46f457616
+input probe-v17/turns.csv sha256 cc47fd5dd0c5266d431554ee8acfe469fe9f770caa17b77a1ee033fd5cfb60f8
+input probe-v17/waves.csv sha256 a260b10791187957bc147a855acfecf1b74a39cad4b052d77693d72c0ee881b8
+input proxy.csv sha256 30966127540312588a6221c1774ffd5102e6e44bfbb7b6153fecf3a869d8f718
+input answers-v16.csv sha256 5c7314a17feaae349b4f593ae37ddb23fb9965bad5bb81411c41a6c01f934945
+input local-v16-vs-v16/turns.csv sha256 04b5b62a6de356a492c3fb62b0ab49489ff1a1b2dd70dc12951baa37d2318d73
+input local-v16-vs-v16/games.csv sha256 f4ede5666698f0605173682027d49416a2f77fa0f7632d55d152142ca92a714e
+input local-v17-vs-v16/turns.csv sha256 924e1414edfd7da8e9c58e619196910f28178bd77bf1e5e60197b5eef257067c
+input local-v17-vs-v16/games.csv sha256 ca7b5a10951657badb466c9cc6d088dcae746d3168021bacd6e79195c040c94a
+input local-v16-vs-rival1/turns.csv sha256 7b1abbfd6b115c9e14799b0f1b121ec11fd46b2dcfa3272c5943ff15fa436ba3
+input local-v16-vs-rival1/games.csv sha256 7756f180b4c77cc145c38912470266f6029cfccbdadcb92bb782699a3a0cb0bf
+input local-v17-vs-rival1/turns.csv sha256 25f973685db81fc5409eb4837bdaacf4b1521d8bc42ca54bad7364fa9598bf86
+input local-v17-vs-rival1/games.csv sha256 fdc9c95ee74a178c2bb093c5ba1d2e30d3b353b433b338afc82a6102b661fa5b
+input ../../../replays/arena/v17/gold/upload-03/checks/arena-compare.json sha256 32d14688d741675be14b6a92b82c53f844dbc27afb55fb21e6a5f8082599a156
+input ../../../replays/study/replay-proxy-2026-11-14/kite-sim.csv sha256 f1ef4ba30c7a9c94950408968e6a7a9a160ed42bcf3bafdeb88c583ec0dc748c
+
+data: replays\study\gold-v17-2026-11-14; v16 270 games, v17 270; three placements of 90 games each (uploads 1-3 = agents 6881398/6881967/6882053 and 6882833/6882862/6882887)
+game order: sorted by game id = the manifests' order = the first round's order (asserted), so the game-level draws reproduce its intervals
+
+
+## The headline measures by placement
+
+| measure | v16: upload 1, 2, 3 | v17: upload 1, 2, 3 | v16 → v17 (270 games) | v17 less v16 (270 games) | difference of the placement means |
+| --- | --- | --- | --- | --- | --- |
+| HP to knights, turns 0-24 (placebo) | 1.10, 0.91, 0.59 | 0.74, 0.72, 1.09 | 0.87 → 0.85 | -0.01 | -0.015 |
+| HP to knights, turns 25-49 | 7.12, 8.94, 5.59 | 6.50, 6.32, 5.90 | 7.22 → 6.24 | -0.98 | -0.978 |
+| HP to knights, turns 0-49 | 8.22, 9.86, 6.18 | 7.24, 7.04, 6.99 | 8.09 → 7.09 | -0.99 | -0.993 |
+| HP to knights, turns 50-99 | 3.30, 2.19, 2.42 | 2.19, 1.83, 1.32 | 2.64 → 1.78 | -0.86 | -0.856 |
+| HP to knights, turns 0-99 | 11.52, 12.04, 8.60 | 9.43, 8.88, 8.31 | 10.72 → 8.87 | -1.85 | -1.848 |
+| HP to knights, the game | 27.50, 23.63, 21.90 | 19.78, 20.02, 18.59 | 24.34 → 19.46 | -4.88 | -4.881 |
+| queen deaths, % | 22.2, 20.0, 15.6 | 13.3, 14.4, 12.2 | 19.3 → 13.3 | -5.9 | -5.93 |
+| games won, % | 60.0, 58.9, 60.0 | 68.9, 62.2, 66.7 | 59.6 → 65.9 | +6.3 | +6.30 |
+| contact turns 0-99 under 3+ towers, % | 23.4, 23.3, 28.3 | 29.9, 26.1, 31.3 | 24.9 → 29.1 | +4.2 | +4.13 |
+| HP a contact turn, turns 0-99 | 0.483, 0.508, 0.379 | 0.402, 0.406, 0.369 | 0.458 → 0.393 | -0.066 | -0.0644 |
+| contact episodes a game | 9.31, 9.46, 9.28 | 10.12, 9.83, 11.23 | 9.35 → 10.40 | +1.05 | +1.048 |
+| HP an episode | 2.953, 2.499, 2.360 | 1.954, 2.036, 1.655 | 2.604 → 1.872 | -0.732 | -0.7228 |
+| contact turns 0-99 under 1+ tower, % (check 5) | 99.86, 100.00, 100.00 | 100.00, 99.95, 99.80 | 99.95 → 99.92 | -0.03 | -0.036 |
+
+(The per-game means weigh each placement's 90 games equally, so the two differences agree; for the ratios the placement level weighs the placements equally, the 270-game value by their denominators.)
+
+## 1. The exact placement-level permutation test (the six placement values, all 20 ways to call three of them v17)
+
+| measure | v17 less v16, placement means | one-sided p (its own direction) | two-sided p | v17's three all beyond v16's three |
+| --- | --- | --- | --- | --- |
+| HP to knights, turns 0-24 (placebo) | -0.015 | 0.45 | 0.90 | no |
+| HP to knights, turns 25-49 | -0.978 | 0.25 | 0.50 | no |
+| HP to knights, turns 0-49 | -0.993 | 0.20 | 0.40 | no |
+| HP to knights, turns 50-99 | -0.856 | 0.10 | 0.20 | no |
+| HP to knights, turns 0-99 | -1.848 | 0.15 | 0.30 | no |
+| HP to knights, the game | -4.881 | 0.05 | 0.10 | yes |
+| queen deaths, % | -5.93 | 0.05 | 0.10 | yes |
+| games won, % | +6.30 | 0.05 | 0.10 | yes |
+| contact turns 0-99 under 3+ towers, % | +4.13 | 0.10 | 0.20 | no |
+| HP a contact turn, turns 0-99 | -0.0644 | 0.15 | 0.30 | no |
+| contact episodes a game | +1.048 | 0.05 | 0.10 | yes |
+| HP an episode | -0.7228 | 0.05 | 0.10 | yes |
+| contact turns 0-99 under 1+ tower, % (check 5) | -0.036 | 0.35 | 0.70 | no |
+
+With three placements a side the smallest one-sided p is 1/20 = 0.05 (v17's three all beyond v16's three) and the smallest two-sided p is 0.10.
+
+## 2. The two-level bootstrap (placements, then games within them) beside the game-level one (2000 resamples, seed 1)
+
+| measure | v17 less v16 (270 games) | game level, 95 % | the first round | two-level, 95 % | two-level width / game-level width | reading, game level → two-level |
+| --- | --- | --- | --- | --- | --- | --- |
+| HP to knights, turns 0-24 (placebo) | -0.01 | -0.43..+0.40 | reproduced | -0.53..+0.49 | 1.22 | holds zero → holds zero |
+| HP to knights, turns 25-49 | -0.98 | -2.44..+0.38 | reproduced | -3.15..+1.01 | 1.47 | holds zero → holds zero |
+| HP to knights, turns 0-49 | -0.99 | -2.43..+0.42 | reproduced | -3.28..+1.13 | 1.55 | consistent, direction not shown → consistent, direction not shown |
+| HP to knights, turns 50-99 | -0.86 | -1.74..-0.07 | reproduced | -2.03..+0.17 | 1.32 | off zero → holds zero |
+| HP to knights, turns 0-99 | -1.85 | -3.67..-0.08 | reproduced | -4.34..+0.65 | 1.39 | consistent, direction shown → consistent, direction not shown |
+| HP to knights, the game | -4.88 | -9.00..-0.65 | reproduced | -9.66..-0.32 | 1.12 | off zero → off zero |
+| queen deaths, % | -5.9 | -12.2..+0.4 | reproduced | -12.6..+1.1 | 1.09 | holds zero → holds zero |
+| games won, % | +6.3 | -1.9..+14.4 | reproduced | -3.0..+14.8 | 1.09 | holds zero → holds zero |
+| contact turns 0-99 under 3+ towers, % | +4.2 | +0.2..+8.3 | reproduced | -1.0..+9.5 | 1.31 | off zero → holds zero |
+| HP a contact turn, turns 0-99 | -0.066 | -0.132..-0.003 | reproduced | -0.155..+0.025 | 1.39 | off zero → holds zero |
+| contact episodes a game | +1.05 | +0.07..+2.03 | reproduced | -0.08..+2.22 | 1.17 | off zero → holds zero |
+| HP an episode | -0.732 | -1.208..-0.255 | reproduced | -1.322..-0.199 | 1.18 | off zero → off zero |
+| contact turns 0-99 under 1+ tower, % (check 5) | -0.03 | -0.21..+0.10 | reproduced | -0.26..+0.14 | 1.34 | above -2 → above -2 |
+
+Readings: for HP to knights on turns 0-49 and 0-99 the README's rule (check 1) against the predictions -1.12 and -1.79; for the tripwire's measure its place against -2; for the rest whether the interval is off zero.
+
+## 3. The seed spread of the game-level bootstrap (2000 resamples at each of the seeds 1-20; 20,000 at seed 1)
+
+(The bounds over the seeds and at 20,000 carry one digit more than seed 1's, which the first round printed.)
+
+| measure | seed 1 | lower bound over the 20 seeds | upper bound over the 20 seeds | 20,000 resamples | binary readings: seeds of 20 holding, 20,000 |
+| --- | --- | --- | --- | --- | --- |
+| HP to knights, turns 0-24 (placebo) | -0.43..+0.40 | -0.444..-0.400 (SD 0.011) | +0.374..+0.411 (SD 0.012) | -0.415..+0.396 | off zero: 0 of 20, 20,000 no, stable |
+| HP to knights, turns 25-49 | -2.44..+0.38 | -2.493..-2.307 (SD 0.049) | +0.352..+0.533 (SD 0.048) | -2.426..+0.452 | off zero: 0 of 20, 20,000 no, stable |
+| HP to knights, turns 0-49 | -2.43..+0.42 | -2.530..-2.363 (SD 0.055) | +0.370..+0.544 (SD 0.044) | -2.481..+0.500 | off zero: 0 of 20, 20,000 no, stable; holds -1.12: 20 of 20, 20,000 yes, stable |
+| HP to knights, turns 50-99 | -1.74..-0.07 | -1.796..-1.637 (SD 0.034) | -0.111..-0.004 (SD 0.026) | -1.715..-0.070 | off zero: 20 of 20, 20,000 yes, stable, near the edge (the closest seed +0.0037, seed SD 0.0261) |
+| HP to knights, turns 0-99 | -3.67..-0.08 | -3.748..-3.563 (SD 0.053) | -0.189..+0.085 (SD 0.064) | -3.652..-0.041 | off zero: 17 of 20, 20,000 yes, BORDERLINE; holds -1.79: 20 of 20, 20,000 yes, stable |
+| HP to knights, the game | -9.00..-0.65 | -9.241..-8.733 (SD 0.114) | -1.000..-0.648 (SD 0.117) | -8.941..-0.774 | off zero: 20 of 20, 20,000 yes, stable |
+| queen deaths, % | -12.2..+0.4 | -12.59..-11.85 (SD 0.17) | +0.00..+0.74 (SD 0.24) | -12.22..+0.37 | off zero: 0 of 20, 20,000 no, stable, near the edge (the closest seed -0.000, seed SD 0.243) |
+| games won, % | -1.9..+14.4 | -2.59..-1.48 (SD 0.30) | +14.07..+14.81 (SD 0.24) | -1.85..+14.44 | off zero: 0 of 20, 20,000 no, stable |
+| contact turns 0-99 under 3+ towers, % | +0.2..+8.3 | -0.09..+0.48 (SD 0.15) | +8.11..+8.61 (SD 0.12) | +0.15..+8.32 | off zero: 19 of 20, 20,000 yes, BORDERLINE |
+| HP a contact turn, turns 0-99 | -0.132..-0.003 | -0.1341..-0.1273 (SD 0.0022) | -0.0051..+0.0020 (SD 0.0020) | -0.1305..-0.0003 | off zero: 15 of 20, 20,000 yes, BORDERLINE |
+| contact episodes a game | +0.07..+2.03 | +0.052..+0.152 (SD 0.026) | +1.967..+2.093 (SD 0.033) | +0.085..+2.019 | off zero: 20 of 20, 20,000 yes, stable |
+| HP an episode | -1.208..-0.255 | -1.2269..-1.1792 (SD 0.0134) | -0.2868..-0.2454 (SD 0.0128) | -1.2098..-0.2635 | off zero: 20 of 20, 20,000 yes, stable |
+| contact turns 0-99 under 1+ tower, % (check 5) | -0.21..+0.10 | -0.213..-0.188 (SD 0.005) | +0.086..+0.100 (SD 0.003) | -0.203..+0.095 | off zero: 0 of 20, 20,000 no, stable; above -2: 20 of 20, 20,000 yes, stable |
+
+Borderline readings (a reading that holds in some seeds and not in others, or where 20,000 resamples disagree with all 20 seeds): HP to knights, turns 0-99: off zero; contact turns 0-99 under 3+ towers, %: off zero; HP a contact turn, turns 0-99: off zero
+Stable but near the edge (the seed closest to the threshold within one seed SD of it): HP to knights, turns 50-99: off zero; queen deaths, %: off zero
+
+## 4. The between-placement spread within each version against the version difference
+
+| measure | step (placement means) | v16's three: SD (span) | v17's three: SD (span) | from the games alone: SE of a placement value | Cochran's Q, 4 df (p) | placement t, 4 df (two-sided p) | |step| / larger SD | the v16 study's sentence (SD rule; span rule) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HP to knights, turns 0-24 (placebo) | -0.015 | 0.258 (0.511) | 0.206 (0.367) | 0.253 | 3.34 (0.503) | -0.08 (0.942) | 0.06 | not established (an SD reaches the step); a span reaches the step |
+| HP to knights, turns 25-49 | -0.978 | 1.680 (3.356) | 0.308 (0.600) | 0.891 | 6.80 (0.147) | -0.99 (0.378) | 0.58 | not established (an SD reaches the step); a span reaches the step |
+| HP to knights, turns 0-49 | -0.993 | 1.843 (3.678) | 0.134 (0.256) | 0.918 | 8.05 (0.090) | -0.93 (0.405) | 0.54 | not established (an SD reaches the step); a span reaches the step |
+| HP to knights, turns 50-99 | -0.856 | 0.586 (1.111) | 0.436 (0.867) | 0.517 | 4.54 (0.338) | -2.03 (0.112) | 1.46 | the step exceeds both SDs; a span reaches the step |
+| HP to knights, turns 0-99 | -1.848 | 1.856 (3.444) | 0.561 (1.122) | 1.124 | 6.55 (0.162) | -1.65 (0.174) | 1.00 | not established (an SD reaches the step); a span reaches the step |
+| HP to knights, the game | -4.881 | 2.867 (5.600) | 0.767 (1.433) | 2.548 | 2.45 (0.653) | -2.85 (0.046) | 1.70 | the step exceeds both SDs; a span reaches the step |
+| queen deaths, % | -5.93 | 3.39 (6.67) | 1.11 (2.22) | 3.90 | 1.58 (0.812) | -2.87 (0.045) | 1.75 | the step exceeds both SDs; a span reaches the step |
+| games won, % | +6.30 | 0.64 (1.11) | 3.39 (6.67) | 5.11 | 0.93 (0.919) | +3.16 (0.034) | 1.85 | the step exceeds both SDs; a span reaches the step |
+| contact turns 0-99 under 3+ towers, % | +4.13 | 2.86 (5.01) | 2.70 (5.23) | 2.54 | 4.71 (0.318) | +1.82 (0.143) | 1.44 | the step exceeds both SDs; a span reaches the step |
+| HP a contact turn, turns 0-99 | -0.0644 | 0.0685 (0.1292) | 0.0205 (0.0374) | 0.0401 | 6.66 (0.155) | -1.56 (0.194) | 0.94 | not established (an SD reaches the step); a span reaches the step |
+| contact episodes a game | +1.048 | 0.094 (0.178) | 0.739 (1.400) | 0.598 | 3.37 (0.498) | +2.44 (0.071) | 1.42 | the step exceeds both SDs; a span reaches the step |
+| HP an episode | -0.7228 | 0.3101 (0.5930) | 0.2007 (0.3814) | 0.2950 | 3.09 (0.543) | -3.39 (0.028) | 2.33 | the step exceeds both SDs; the step exceeds both spans |
+| contact turns 0-99 under 1+ tower, % (check 5) | -0.036 | 0.081 (0.140) | 0.102 (0.197) | 0.094 | - (-) | -0.48 (0.657) | 0.35 | not established (an SD reaches the step); a span reaches the step |
+
+At the edge of the SD rule (|step| / the larger SD within 0.9-1.1): HP to knights, turns 0-99; HP a contact turn, turns 0-99.
+Cochran's Q compares the six placements' spread around their version's weighted mean with the SE each placement's 90 games give it; a small p says the placements differ by more than their games, the noise the game-level intervals do not hold. It is not computed where a placement value has SE 0 (every contact turn of a placement covered).
+
+## 5. The step paired by common opponent (the same pseudo; each opponent weighs one; bootstrap over opponents, 2000, seed 1)
+
+Opponents met by both versions: 64 (64 of them with the same agent); games against them: v16 210, v17 179; games per opponent: v16 median 2.0, v17 median 2.0
+
+| measure | v16, mean over the opponents | v17 | v17 less v16, each opponent weighs one (95 %) | the raw step on all 270 games (context) |
+| --- | --- | --- | --- | --- |
+| HP to knights, turns 0-49 | 7.75 | 6.87 | -0.88 (-3.27..+1.42) | -0.99 (-2.43..+0.42) |
+| HP to knights, turns 0-99 | 11.36 | 8.87 | -2.49 (-6.23..+0.88) | -1.85 (-3.67..-0.08) |
+| games won, % | 60.2 | 71.1 | +10.8 (-1.4..+22.8) | +6.3 (-1.9..+14.4) |
+| queen deaths, % | 19.6 | 9.1 | -10.5 (-19.6..-2.0) | -5.9 (-12.2..+0.4) |
+
+(results.txt, the same bootstrap: wins +10.8 points (-1.4..+22.8), deaths -10.5 points (-19.6..-2.0).)
+
+## 6. The opponent's reaction after the first wave (its rows of waves.csv and turns.csv; v16's opponents → v17's)
+
+Our rows are contiguous from turn 0 in every game (turns played in a window = the game's length clipped to it): yes
+
+| measure | v16's opponents → v17's | v17's less v16's (95 %) |
+| --- | --- | --- |
+| **Turns played** | | |
+| turns played, turns 25-49, a game | 24.2 → 24.7 | +0.4 (-0.1..+1.0) |
+| turns played, turns 50-99, a game | 46.0 → 47.9 | +1.9 (+0.1..+3.8) |
+| turns played, turns 100-249, a game | 114.0 → 121.7 | +7.7 (-0.9..+16.6) |
+| turns played, the game, a game | 209.0 → 219.2 | +10.2 (+0.4..+20.6) |
+| **Knight releases (a release: a turn on which one or more of its knight barracks start training)** | | |
+| knight releases, turns 0-24, a game | 1.61 → 1.60 | -0.01 (-0.12..+0.10) |
+| ... per 100 turns played | 6.51 → 6.42 | -0.09 (-0.51..+0.30) |
+| knight releases, turns 25-49, a game | 1.23 → 1.25 | +0.02 (-0.13..+0.18) |
+| ... per 100 turns played | 5.09 → 5.08 | -0.01 (-0.63..+0.62) |
+| knight releases, turns 50-99, a game | 2.39 → 2.36 | -0.03 (-0.28..+0.24) |
+| ... per 100 turns played | 5.18 → 4.92 | -0.26 (-0.78..+0.28) |
+| knight releases, turns 100-249, a game | 5.71 → 6.13 | +0.42 (-0.41..+1.29) |
+| ... per 100 turns played | 5.01 → 5.04 | +0.03 (-0.65..+0.69) |
+| knight releases, turns the game, a game | 10.94 → 11.34 | +0.40 (-0.59..+1.41) |
+| ... per 100 turns played | 5.24 → 5.18 | -0.06 (-0.49..+0.36) |
+| **Knight trainings (the releases' barracks; 4 knights each)** | | |
+| knight trainings, turns 0-24, a game | 1.61 → 1.60 | -0.01 (-0.11..+0.09) |
+| ... per 100 turns played | 6.53 → 6.44 | -0.09 (-0.51..+0.30) |
+| knight trainings, turns 25-49, a game | 1.24 → 1.26 | +0.01 (-0.14..+0.18) |
+| ... per 100 turns played | 5.12 → 5.09 | -0.02 (-0.64..+0.61) |
+| knight trainings, turns 50-99, a game | 2.50 → 2.44 | -0.06 (-0.31..+0.20) |
+| ... per 100 turns played | 5.43 → 5.09 | -0.35 (-0.88..+0.19) |
+| knight trainings, turns 100-249, a game | 6.47 → 6.80 | +0.33 (-0.53..+1.20) |
+| ... per 100 turns played | 5.68 → 5.59 | -0.09 (-0.76..+0.61) |
+| knight trainings, turns the game, a game | 11.83 → 12.09 | +0.27 (-0.74..+1.30) |
+| ... per 100 turns played | 5.66 → 5.52 | -0.14 (-0.56..+0.29) |
+| **Giants and archers** | | |
+| giant releases, the game | 0.41 → 0.52 | +0.11 (-0.05..+0.27) |
+| ... per 100 turns played | 0.197 → 0.237 | +0.040 (-0.036..+0.119) |
+| ... on turns 100-249 | 0.27 → 0.33 | +0.07 (-0.05..+0.20) |
+| games with a giant release, % | 20.7 → 24.1 | +3.3 (-3.7..+10.7) |
+| archer releases, the game | 0.00 → 0.00 | -0.00 (-0.01..+0.00) |
+| ... per 100 turns played | 0.002 → 0.000 | -0.002 (-0.005..+0.000) |
+| ... on turns 100-249 | 0.00 → 0.00 | -0.00 (-0.01..+0.00) |
+| games with an archer release, % | 0.4 → 0.0 | -0.4 (-1.1..+0.0) |
+| **The knights' release distance (the releasing barracks to our queen), a release** | | |
+| knight releases on turns 0-24 | 1007 → 1027 | +20 (-20..+63) |
+| knight releases on turns 25-99 | 951 → 930 | -21 (-59..+18) |
+| knight releases on turns 100-249 | 919 → 934 | +15 (-29..+57) |
+| **The opponent's income (its row at the turn; the games that reach it)** | | |
+| income at turn 50 (results.txt's row) | 4.51 → 4.59 | +0.09 (-0.24..+0.42) |
+| income at turn 100 (results.txt's row) | 5.07 → 4.81 | -0.26 (-0.87..+0.37) |
+| income at turn 150 | 5.25 → 5.12 | -0.14 (-0.89..+0.61) |
+| income at turn 200 | 4.51 → 4.78 | +0.28 (-0.50..+1.05) |
+
+Games reaching turn 150 / 200: v16 220 / 189, v17 229 / 208.
+
+## 7. The rating model as P1 states it, and the end-to-end calibration
+
+- P1's verdict (leagues.gold.verdict): not clearly worse (mean +1.39 vs -M = -2.46; performance +1.00 vs -2 SE = -1.18); placement-mean step +1.39 against -M = -2.46; performance step +1.00 +- 0.59 (SE), 95 % normal -0.16..+2.16, z +1.69, one-sided p 0.045
+- the placement scores: v16 20.94, 22.07, 21.98, v17 22.49, 22.84, 23.84; step +1.39; exact permutation one-sided p 0.05, two-sided 0.10 (v17's three all above v16's: yes); SD within v16 0.63, v17 0.70; placement t +2.56, 4 df, two-sided p 0.062
+- the per-upload performance ratings: v16 21.21, 22.26, 22.15, v17 22.27, 22.83, 23.55; step of the means +1.01; exact permutation one-sided p 0.05, two-sided 0.10 (v17's lowest 22.27 against v16's highest 22.26)
+- the placement noise: the M P1 uses 2.46 (decided 2026-11-07, borrowed from bronze) is 2 SD, so a placement score's SD is 1.23 and the SE of a three-a-side step 1.01; Gold's own pooled SD 0.93 (11 df) gives 0.76
+
+The end-to-end calibration (an inference on five points; the price 0.67 rating points per HP saved on turns 0-99 is the experiment's, the mean of v12's 0.69 and v13's 0.65; the least-squares slope through the origin of the five steps is 0.77, context):
+
+| HP step on turns 0-99 used | HP | expected rating step at 0.67 | arena performance step +1.00 +- 0.59: z | arena placement-mean step +1.39: z (SE 1.01 by M; 0.76 by Gold's own SD) |
+| --- | --- | --- | --- | --- |
+| the proxy's prediction (1,368 scripts of v11-v16; the experiment's) | -1.79 | +1.20 | -0.34 | +0.19; +0.25 |
+| the half-real step on v17's 269 scripts | -2.61 | +1.75 | -1.26 | -0.35; -0.47 |
+| the half-real step on both script sets (535) | -2.38 | +1.60 | -1.01 | -0.20; -0.27 |
+| the raw arena step (270 games a side) | -1.85 | +1.24 | -0.40 | +0.15; +0.20 |
+
+- read backwards at the same price: the arena's performance step +1.00 is 1.49 HP saved on turns 0-99, its placement-mean step +1.39 is 2.08 HP (the raw arena HP step -1.85, the half-real -2.61)
+
+## 8. The placebo window, turns 0-24, on the proxy (proxy.csv, the phase from turn 0: kd0, c0)
+
+| scripts | n | bot v16, kd 0-24 | bot v17, kd 0-24 | half-real step, kd 0-24 (+- 1.96 SE) | ... contact turns 0-24 | for scale: the step on kd 25-49 |
+| --- | --- | --- | --- | --- | --- | --- |
+| v17's placements (recorded v17 less the proxy's v16) | 269 | 0.87 | 0.86 | -0.01 +- 0.04 (-0.05..+0.02) | +0.00 +- 0.01 | -2.01 +- 0.57 |
+| v16's placements (the proxy's v17 less recorded v16) | 266 | 0.88 | 0.86 | -0.02 +- 0.03 (-0.04..+0.01) | -0.01 +- 0.01 | -1.34 +- 0.58 |
+| both | 535 | 0.87 | 0.86 | -0.01 +- 0.02 (-0.04..+0.01) | -0.00 +- 0.01 | -1.67 +- 0.41 |
+
+The field term on turns 0-24 (the same bot on v17's scripts less on v16's; unpaired, +- 1.96 SE):
+- bot v16: 0.87 on v17's scripts, 0.88 on v16's: -0.01 +- 0.41
+- bot v17: 0.86 on v17's scripts, 0.86 on v16's: -0.01 +- 0.40
+- recorded v17 less recorded v16 on the proxy's scripts -0.02 = half-real -0.01 + field (bot v16) -0.01
+- the prediction's file (current?KITE_SIM=3 less v16, paired by script): all 1368 Gold scripts of v11-v16 -0.01 +- 0.02; v16's 266 -0.02 +- 0.03 (the README: -0.01)
+- the raw arena step on turns 0-24 (section 2): -0.01 (-0.43..+0.40)
+
+## 9. The robustness of the README's checks 2, 3, 4, 6 and 8 (for the closing table)
+
+### Check 2: the adjusted step (hp.py's regression: the v17 dummy with the first wave, the rating, the starting HP and the seat held)
+
+| outcome | v17 dummy | game level, seed 1 (the first round) | lower bound over seeds 1-20 | upper bound over seeds 1-20 | 20,000 | two-level | readings: game level; two-level | seeds: consistent / direction shown, of 20; 20,000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HP to knights, turns 0-49 | -0.73 | -2.08..+0.57 (reproduced) | -2.15..-1.97 | +0.51..+0.62 | -2.09..+0.59 | -2.67..+1.12 | consistent, direction not shown; consistent, direction not shown | 20 / 0; yes / no; direction shown: the closest seed's upper bound +0.510, seed SD 0.036: not near the edge |
+| HP to knights, turns 0-99 | -1.49 | -3.14..+0.15 (reproduced) | -3.22..-3.02 | +0.01..+0.17 | -3.10..+0.13 | -3.54..+0.68 | consistent, direction not shown; consistent, direction not shown | 20 / 0; yes / no; direction shown: the closest seed's upper bound +0.007, seed SD 0.045: near the edge |
+
+Placement level: the residuals of the covariates-only fit (the v17 dummy left out), averaged within each placement, under the permutation:
+- turns 0-49: v16 +0.71, +1.59, -1.21, v17 -0.12, -0.88, -0.09; step of the adjusted placement means -0.73; one-sided p 0.25, two-sided 0.50; SD within v16 1.43, v17 0.44
+- turns 0-99: v16 +1.83, +1.34, -0.94, v17 -0.38, -1.15, -0.69; step of the adjusted placement means -1.48; one-sided p 0.15, two-sided 0.30; SD within v16 1.48, v17 0.39
+
+### Check 3: the half-real step by placement, and a bootstrap over scripts
+
+| scripts | n | kd 0-49 (+- 1.96 SE) | kd 0-99 (+- 1.96 SE) |
+| --- | --- | --- | --- |
+| v16's upload 01 | 88 | -1.88 +- 1.12 | -2.58 +- 1.55 |
+| v16's upload 02 | 89 | -1.45 +- 1.10 | -2.09 +- 1.36 |
+| v16's upload 03 | 89 | -0.74 +- 0.77 | -1.80 +- 1.19 |
+| v17's upload 01 | 90 | -1.73 +- 1.10 | -3.14 +- 1.41 |
+| v17's upload 02 | 89 | -2.01 +- 0.86 | -2.18 +- 1.31 |
+| v17's upload 03 | 90 | -2.32 +- 0.97 | -2.50 +- 1.18 |
+- kd0-49: v16's three SD 0.57 (one placement's SE 0.51); v17's three SD 0.29 (one placement's SE 0.50); Cochran's Q 3.58, 4 df, p 0.466; negative in 6 of the 6 placements
+- kd0-99: v16's three SD 0.40 (one placement's SE 0.70); v17's three SD 0.49 (one placement's SE 0.66); Cochran's Q 1.62, 4 df, p 0.806; negative in 6 of the 6 placements
+
+A percentile bootstrap over v17's 269 scripts in place of the normal interval (random.Random(s); 2000 resamples at seeds 1-20, 20,000 at seed 1):
+
+| measure | half-real step (+- 1.96 SE) | seed 1 | lower bound over seeds 1-20 | upper bound over seeds 1-20 | 20,000 | holds the 1,368-row prediction: seeds of 20, 20,000 | holds the 266-row prediction | off zero |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| kd0-49 | -2.02 +- 0.57 | -2.62..-1.47 | -2.64..-2.58 | -1.51..-1.44 | -2.60..-1.48 | 0, no (normal: no) | 0, no (normal: no) | 20, yes |
+| kd0-99 | -2.61 +- 0.75 | -3.35..-1.87 | -3.42..-3.34 | -1.92..-1.84 | -3.39..-1.88 | 0, no (normal: no) | 20, yes (normal: yes) | 20, yes |
+
+### Check 4: V1 identity by placement (each bot on its own version's scripts)
+
+- bot v16 on v16's scripts: upload 01: 88 scripts, line differences in 0, the opponent diverges in 0; upload 02: 89 scripts, line differences in 0, the opponent diverges in 0; upload 03: 89 scripts, line differences in 0, the opponent diverges in 0
+- bot v17 on v17's scripts: upload 01: 90 scripts, line differences in 0, the opponent diverges in 0; upload 02: 89 scripts, line differences in 0, the opponent diverges in 0; upload 03: 90 scripts, line differences in 0, the opponent diverges in 0
+
+### Check 6: the footprint by placement (v16's answers on v17's recorded games; answers-v16.csv joined with probe-v17's k250)
+
+| v17's upload | turns compared | contact turns | differing turns | of them on contact turns | differing rate on contact turns |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 19212 | 4131 | 3490 | 3490 (100.0 %) | 84.5 % |
+| 2 | 19541 | 4030 | 3352 | 3352 (100.0 %) | 83.2 % |
+| 3 | 20418 | 4500 | 3784 | 3784 (100.0 %) | 84.1 % |
+| all | 59171 | 12661 | 10626 | 10626 (100.0 %) | 83.9 % |
+
+### Check 8: the local column, per map (both seats averaged first, 200 maps); +- 1.96 SE as the first round, and a bootstrap over maps
+
+| opponent | measure | v16 → v17 | v17 less v16 (+- 1.96 SE over maps) | map bootstrap, seed 1 | lower bound over seeds 1-20 | upper bound over seeds 1-20 | 20,000 | off zero: normal; seeds of 20; 20,000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v16 | HP to knights, turns 0-49 | 4.36 → 3.67 | -0.69 +- 0.34 | -1.05..-0.38 | -1.06..-1.02 | -0.38..-0.36 | -1.05..-0.37 | yes; 20; yes |
+| v16 | HP to knights, turns 0-99 | 4.86 → 4.14 | -0.71 +- 0.39 | -1.10..-0.34 | -1.14..-1.10 | -0.34..-0.31 | -1.13..-0.34 | yes; 20; yes |
+| v16 | queen deaths, % | 1.8 → 0.8 | -1.0 +- 1.2 | -2.2..+0.0 | -2.2..-2.2 | +0.0..+0.2 | -2.2..+0.0 | no; 0; no |
+| v16 | S | 0.500 → 0.561 | +0.061 +- 0.045 | +0.019..+0.107 | +0.014..+0.019 | +0.102..+0.109 | +0.016..+0.106 | yes; 20; yes |
+| rival1 | HP to knights, turns 0-49 | 8.18 → 6.68 | -1.50 +- 0.49 | -2.00..-1.03 | -2.03..-1.97 | -1.03..-0.99 | -2.00..-1.02 | yes; 20; yes |
+| rival1 | HP to knights, turns 0-99 | 9.46 → 7.84 | -1.62 +- 0.59 | -2.21..-1.02 | -2.25..-2.16 | -1.06..-1.01 | -2.23..-1.04 | yes; 20; yes |
+| rival1 | queen deaths, % | 11.8 → 8.5 | -3.2 +- 3.7 | -6.8..+0.2 | -7.2..-6.8 | +0.2..+0.5 | -7.0..+0.5 | no; 0; no |
+| rival1 | S | 0.631 → 0.711 | +0.080 +- 0.051 | +0.030..+0.133 | +0.026..+0.033 | +0.128..+0.133 | +0.030..+0.130 | yes; 20; yes |
+
+(The mirror: v16 against v16 scores 1/2 on every map, so S's step against v16 is v17's S less 0.5.)
+
+## The README's checks 1-8: the reading under the README's rule, its placement-level and its seed robustness
+
+| README check | reading under the README's rule (the first round's, reproduced here) | placement level | seeds |
+| --- | --- | --- | --- |
+| 1. the raw arena step | HP to knights, turns 0-49 -0.99 (-2.43..+0.42): consistent, direction not shown; HP to knights, turns 0-99 -1.85 (-3.67..-0.08): consistent, direction shown | HP to knights, turns 0-49: permutation one-sided p 0.20 (two-sided 0.40); two-level -3.28..+1.13 (consistent, direction not shown); SD rule: not established (|step| / larger SD 0.54); HP to knights, turns 0-99: permutation one-sided p 0.15 (two-sided 0.30); two-level -4.34..+0.65 (consistent, direction not shown); SD rule: not established (|step| / larger SD 1.00) | HP to knights, turns 0-49: off zero 0 of 20, 20,000 no (stable); holds -1.12 20 of 20, 20,000 yes (stable); HP to knights, turns 0-99: off zero 17 of 20, 20,000 yes (BORDERLINE); holds -1.79 20 of 20, 20,000 yes (stable) |
+| 2. the adjusted step | turns 0-49 -0.73 (-2.08..+0.57): consistent, direction not shown; turns 0-99 -1.49 (-3.14..+0.15): consistent, direction not shown | turns 0-49: residual placement means' permutation one-sided p 0.25 (two-sided 0.50); two-level -2.67..+1.12 (consistent, direction not shown); turns 0-99: residual placement means' permutation one-sided p 0.15 (two-sided 0.30); two-level -3.54..+0.68 (consistent, direction not shown) | turns 0-49: consistent 20 of 20, direction shown 0 of 20 (the closest seed's upper bound +0.510, seed SD 0.036: not near the edge); 20,000 -2.09..+0.59 (consistent, direction not shown); turns 0-99: consistent 20 of 20, direction shown 0 of 20 (the closest seed's upper bound +0.007, seed SD 0.045: near the edge); 20,000 -3.10..+0.13 (consistent, direction not shown) |
+| 3. the half-real step | kd0-49 on v17's 269 scripts -2.02 +- 0.57: the measured interval lies off -1.12 (1,368 scripts, z -2.91) and lies off -1.35 (v16's 266, z -1.63); kd0-99 on v17's 269 scripts -2.61 +- 0.75: the measured interval lies off -1.79 (1,368 scripts, z -1.96) and holds -2.15 (v16's 266, z -0.83) | kd0-49: negative in 6 of 6 placements, Cochran's Q p 0.466; kd0-99: negative in 6 of 6 placements, Cochran's Q p 0.806 | kd0-49 script bootstrap: holds -1.12 in 0 of 20 seeds (20,000 no), holds -1.35 in 0 of 20 (20,000 no); kd0-99 script bootstrap: holds -1.79 in 0 of 20 seeds (20,000 no), holds -2.15 in 20 of 20 (20,000 yes) |
+| 4. V1 identity | 535 of 535 scripts repeat every recorded command, the opponent never diverges | line differences or divergences in 0 scripts; per placement: v16/01 0, v16/02 0, v16/03 0, v17/01 0, v17/02 0, v17/03 0 | deterministic, no resampling |
+| 5. the cover tripwire | covered share -0.03 points (-0.21..+0.10): passes (the point estimate is above -2 and the interval lies above -2) | contact turns 0-99 under 1+ tower, % (check 5): permutation one-sided p 0.35 (two-sided 0.70); two-level -0.26..+0.14 (above -2); SD rule: not established (|step| / larger SD 0.35) | contact turns 0-99 under 1+ tower, % (check 5): off zero 0 of 20, 20,000 no (stable); above -2 20 of 20, 20,000 yes (stable) |
+| 6. the mechanism | v16 differs on 10626 turns, 10626 of them contact turns (100.0 %); HP a contact turn on turns 0-99 -0.066 (-0.132..-0.003): off zero | the differing turns on contact turns in each v17 placement: 100.0 %, 100.0 %, 100.0 %; HP a contact turn, turns 0-99: permutation one-sided p 0.15 (two-sided 0.30); two-level -0.155..+0.025 (holds zero); SD rule: not established (|step| / larger SD 0.94) | HP a contact turn, turns 0-99: off zero 15 of 20, 20,000 yes (BORDERLINE) |
+| 7. the deaths and the results | deaths -5.9 (-12.2..+0.4) (holds zero), wins +6.3 (-1.9..+14.4) (holds zero); the rating model: performance +1.00 +- 0.59, not clearly worse | queen deaths, %: permutation one-sided p 0.05 (two-sided 0.10); two-level -12.6..+1.1 (holds zero); SD rule: step beyond both SDs (|step| / larger SD 1.75); games won, %: permutation one-sided p 0.05 (two-sided 0.10); two-level -3.0..+14.8 (holds zero); SD rule: step beyond both SDs (|step| / larger SD 1.85); placement scores' permutation one-sided p 0.05, the per-upload performance ratings' 0.05 | queen deaths, %: off zero 0 of 20, 20,000 no (stable, near the edge (the closest seed -0.000, seed SD 0.243)); games won, %: off zero 0 of 20, 20,000 no (stable) |
+| 8. the local column | descriptive, the README sets no rule: HP to knights, turns 0-49 vs v16 -0.69 +- 0.34; queen deaths, % vs v16 -1.0 +- 1.2; S vs v16 +0.061 +- 0.045; HP to knights, turns 0-49 vs rival1 -1.50 +- 0.49; queen deaths, % vs rival1 -3.2 +- 3.7; S vs rival1 +0.080 +- 0.051 | not applicable: local games have no placements (the unit is the map, both seats averaged) | kd0-49 vs v16: off zero normal yes, 20 of 20 seeds, 20,000 yes; kd0-99 vs v16: off zero normal yes, 20 of 20 seeds, 20,000 yes; died vs v16: off zero normal no, 0 of 20 seeds, 20,000 no; S vs v16: off zero normal yes, 20 of 20 seeds, 20,000 yes; kd0-49 vs rival1: off zero normal yes, 20 of 20 seeds, 20,000 yes; kd0-99 vs rival1: off zero normal yes, 20 of 20 seeds, 20,000 yes; died vs rival1: off zero normal no, 0 of 20 seeds, 20,000 no; S vs rival1: off zero normal yes, 20 of 20 seeds, 20,000 yes |
+

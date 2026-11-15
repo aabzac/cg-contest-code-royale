@@ -1,0 +1,280 @@
+# A reference for the half-real step on v17's new scripts (reference.py)
+
+Inputs (sha256):
+- ..\..\..\replays\study\replay-proxy-2026-11-14\kite-sim.csv f1ef4ba30c7a9c94950408968e6a7a9a160ed42bcf3bafdeb88c583ec0dc748c
+- replays\study\gold-v17-2026-11-14\proxy.csv 30966127540312588a6221c1774ffd5102e6e44bfbb7b6153fecf3a869d8f718
+- replays\study\gold-v17-2026-11-14\reference\contact.csv 8bf180b6838e3dd01ed4cbaa90bf8bfb75e0eb9b92ee3a80387339dca0b233d7
+- replays\study\gold-v17-2026-11-14\probe-v16\turns.csv fddc4bf65150c1b86d6ecce70a1ecdd2bf7042320138741cca61275de38f3beb
+- replays\study\gold-v17-2026-11-14\probe-v17\turns.csv cc47fd5dd0c5266d431554ee8acfe469fe9f770caa17b77a1ee033fd5cfb60f8
+
+## 1. The pre-contact features, and whether the two bots share them
+
+Counter.java (cgCounter's columns), all in the counterfactual game of the bot in our seat: firstContact = the first turn t with an enemy knight within 250 of our queen (exact coordinates) in the state before turn t resolves (-1: none); towersAtContact = our towers standing then; firstRelease = the first turn on which one of OUR barracks starts training (our first release, not the opponent's); releaseDist = that barracks' distance to the enemy queen before that turn.
+
+- kite-sim.csv: 1368 scripts with both bots (of 1368); scripts where bot v16 and bot current?KITE_SIM=3 differ: firstContact 0, towersAtContact 0, firstRelease 0, releaseDist 0
+- proxy.csv: 535 scripts with both bots (of 535); scripts where bot v16 and bot v17 differ: firstContact 0, towersAtContact 0, firstRelease 0, releaseDist 0
+- contact.csv (ReferenceProbe, the counterfactual up to the first contact): 1637 scripts (of 1637) for both bots; our lines before the first contact (a hash) and all 33 columns from startHp on equal for v16 and v17 in 1637 of 1637
+  - its four columns, seat, seed and version equal kite-sim.csv's for bot v16 in 1368 of 1368 scripts (missing in contact.csv: 0)
+  - its four columns, seat, seed and version equal proxy.csv's for bot v16 in 535 of 535 scripts (missing in contact.csv: 0)
+- the starting HP, (nextInt(16) + 5) * 5 of java.util.Random(seed) (MapGen's first draw), replicated here: equals contact.csv's startHp in 1637 of 1637 scripts, ArenaProbe's turn-0 hp in 535 of 535 placement scripts of proxy.csv
+- on the 1637 distinct scripts of both files: {'our first release before the contact': 1613, 'no contact': 24}
+- our queen's HP at the first contact differs from the starting HP in 1 scripts (towers' fire before the contact)
+- an enemy knight release before the first contact in every script with a contact: yes (missing in 0)
+- window 0-49: scripts with no contact before turn 50: kite-sim 62 (step not 0 in 0), proxy 24 (step not 0 in 0)
+- window 0-99: scripts with no contact before turn 100: kite-sim 27 (step not 0 in 0), proxy 7 (step not 0 in 0)
+- v16's scripts in both files: kd of both bots equal in every phase in 266 of 266
+- matched (bot v16 repeats the record's lines on every turn before the first contact): v11 53 of 175, v12 163 of 268, v13 106 of 179, v14 105 of 178, v15 302 of 302, v16 266 of 266, v17 269 of 269
+
+## 2. The training scripts by era, and v17's scripts
+
+step = current?KITE_SIM=3 (training) or v17 (targets) less v16, per script, mean +- 1.96 SE; bot v16's kd 0-49 for context only; feature means over the scripts with a contact before turn 50.
+
+| scripts | n | contact before 50 | bot v16 kd 0-49 | step 0-49 | step 0-99 | firstContact | towersAtContact | firstRelease | releaseDist | seat | startHp | kAlive | k500 | kHp500 | nCover | eFirstKnightRelease | eFirstKnightDist | dQueens | matched |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v11 | 175 | 0.937 | 6.48 | -0.69 +- 0.53 | -1.74 +- 1.07 | 26.56 | 1.63 | 9.55 | 1252.82 | 0.49 | 62.16 | 6.05 | 3.37 | 44.95 | 1.63 | 12.26 | 1133.10 | 1210.66 | 0.31 |
+| v12 | 268 | 0.959 | 6.84 | -0.84 +- 0.45 | -1.13 +- 0.60 | 25.81 | 1.61 | 9.14 | 1216.38 | 0.54 | 60.91 | 5.74 | 3.54 | 49.61 | 1.61 | 12.07 | 1094.53 | 1157.24 | 0.61 |
+| v13 | 179 | 0.950 | 7.53 | -1.27 +- 0.61 | -2.29 +- 1.02 | 26.11 | 1.64 | 9.14 | 1212.57 | 0.56 | 63.53 | 5.66 | 3.57 | 51.72 | 1.64 | 13.15 | 1042.18 | 1135.38 | 0.61 |
+| v14 | 178 | 0.949 | 7.40 | -1.15 +- 0.66 | -1.44 +- 0.91 | 25.94 | 1.67 | 9.30 | 1223.84 | 0.56 | 60.77 | 5.91 | 3.51 | 48.91 | 1.66 | 12.24 | 1089.89 | 1157.84 | 0.59 |
+| v15 | 302 | 0.960 | 8.15 | -1.31 +- 0.42 | -1.98 +- 0.69 | 25.78 | 1.62 | 9.24 | 1207.84 | 0.51 | 63.48 | 5.71 | 3.59 | 51.39 | 1.62 | 12.62 | 1047.77 | 1135.31 | 1.00 |
+| v16 | 266 | 0.962 | 8.15 | -1.35 +- 0.58 | -2.15 +- 0.79 | 26.25 | 1.60 | 9.29 | 1215.04 | 0.45 | 61.48 | 5.91 | 3.61 | 53.74 | 1.59 | 13.54 | 1006.31 | 1137.40 | 1.00 |
+| all training | 1368 | 0.955 | 7.50 | -1.12 +- 0.22 | -1.79 +- 0.33 | 26.04 | 1.62 | 9.26 | 1219.26 | 0.52 | 62.08 | 5.82 | 3.55 | 50.41 | 1.62 | 12.67 | 1064.28 | 1152.42 | 0.73 |
+| v17's (target) | 269 | 0.948 | 9.14 | -2.02 +- 0.57 | -2.61 +- 0.75 | 25.96 | 1.60 | 9.41 | 1217.24 | 0.45 | 60.18 | 5.89 | 3.66 | 54.11 | 1.60 | 13.16 | 1020.18 | 1117.24 | 1.00 |
+| v16's (proxy.csv) | 266 | 0.962 | 8.15 | -1.35 +- 0.58 | -2.15 +- 0.79 | 26.25 | 1.60 | 9.29 | 1215.04 | 0.45 | 61.48 | 5.91 | 3.61 | 53.74 | 1.59 | 13.54 | 1006.31 | 1137.40 | 1.00 |
+
+The half-real steps (the first round's): 0-49 on v17's scripts -2.02 +- 0.57 (n 269); 0-49 on v16's scripts -1.35 +- 0.58 (n 266); 0-99 on v17's scripts -2.61 +- 0.75 (n 269); 0-99 on v16's scripts -2.15 +- 0.79 (n 266)
+
+Era-only references (no features; bootstrap over the training scripts within era, 2000 resamples, random.Random(1)):
+- 0-49: the line through the eras -0.131 per era (+- 0.128), at era 16 -1.42, at era 17 -1.55 +- 0.51 (-2.11..-1.07); the all-era mean -1.12, v16's era -1.35
+- 0-99: the line through the eras -0.133 per era (+- 0.202), at era 16 -2.09, at era 17 -2.23 +- 0.76 (-3.03..-1.48); the all-era mean -1.79, v16's era -2.15
+
+## 3. The models on the training scripts (early scripts of the window; the others predict 0)
+
+### Window 0-49: 1306 early training scripts (of 1368); the null (mean) squared error 17.78
+
+- X: dropped for no variance over the early training scripts: ['barracks']
+
+OLS, era-free (HC1 SE; per SD = the coefficient times the feature's SD over the early training scripts):
+
+| term | B: coef | B: HC1 SE | X: coef | X: HC1 SE | X: z | X: per SD |
+| --- | --- | --- | --- | --- | --- | --- |
+| const | -0.6570 | 1.3603 | -1.1105 | 4.7950 | -0.23 | |
+| firstContact | -0.1317 | 0.0332 | +0.0222 | 0.1206 | +0.18 | +0.102 |
+| towersAtContact | +1.7740 | 0.3105 | +4.5036 | 1.3124 | +3.43 | +2.512 |
+| firstRelease | +0.0809 | 0.0700 | +0.1154 | 0.0940 | +1.23 | +0.206 |
+| releaseDist | -0.0005 | 0.0009 | -0.0019 | 0.0011 | -1.72 | -0.247 |
+| seat | +0.3081 | 0.2382 | +0.3753 | 0.2349 | +1.60 | +0.188 |
+| startHp | -0.0044 | 0.0049 | -0.0025 | 0.0049 | -0.51 | -0.059 |
+| gold |  |  | -0.0014 | 0.0053 | -0.27 | -0.034 |
+| income |  |  | +0.0195 | 0.1576 | +0.12 | +0.020 |
+| mines |  |  | -0.8023 | 0.5140 | -1.56 | -0.261 |
+| ownCreeps |  |  | -0.1131 | 0.0758 | -1.49 | -0.229 |
+| towerHpSum |  |  | -0.0002 | 0.0011 | -0.18 | -0.070 |
+| covered |  |  | +2.4444 | 3.5427 | +0.69 | +0.223 |
+| nCover |  |  | -2.6189 | 1.2969 | -2.02 | -1.453 |
+| dTower |  |  | +0.0021 | 0.0020 | +1.06 | +0.352 |
+| dHome |  |  | +0.0003 | 0.0018 | +0.14 | +0.018 |
+| kAlive |  |  | +0.0783 | 0.2752 | +0.28 | +0.154 |
+| k250 |  |  | -0.2850 | 0.2312 | -1.23 | -0.188 |
+| k500 |  |  | -0.0051 | 0.3569 | -0.01 | -0.004 |
+| k800 |  |  | +0.0097 | 0.0912 | +0.11 | +0.017 |
+| kHp500 |  |  | -0.0228 | 0.0227 | -1.00 | -0.382 |
+| dKnight |  |  | +0.0020 | 0.0046 | +0.44 | +0.060 |
+| eBarracksK |  |  | -0.4496 | 0.6444 | -0.70 | -0.079 |
+| eTrainingK |  |  | -0.2341 | 1.1223 | -0.21 | -0.106 |
+| eBarracksAG |  |  | +1.0843 | 0.7043 | +1.54 | +0.042 |
+| eTowers |  |  | +0.0829 | 0.1884 | +0.44 | +0.059 |
+| eIncome |  |  | -0.1593 | 0.1003 | -1.59 | -0.276 |
+| dQueens |  |  | +0.0010 | 0.0006 | +1.63 | +0.218 |
+| eKnightReleases |  |  | -0.4519 | 1.0716 | -0.42 | -0.259 |
+| eFirstKnightRelease |  |  | -0.1275 | 0.1174 | -1.09 | -0.736 |
+| eFirstKnightDist |  |  | +0.0002 | 0.0011 | +0.15 | +0.042 |
+| eOtherReleases |  |  | -2.9523 | 0.8523 | -3.46 | -0.082 |
+| matched |  |  | -0.0108 | 0.2679 | -0.04 | -0.005 |
+
+Fit and cross-validation (leave-one-out squared error; the null 17.78):
+
+| model | R^2, era-free | LOO error, era-free | given the features: the linear era coefficient (HC1 SE, z, p) | the era dummies' joint Wald test | R^2 with the dummies |
+| --- | --- | --- | --- | --- | --- |
+| OLS-B | 0.0303 | 17.423 (0 by refit) | -0.129 per era (0.067, z -1.92, p 0.055) | chi2 6.01, 5 df, p 0.305 | 0.0342 |
+| OLS-X | 0.1087 | 16.643 (2 by refit) | -0.093 per era (0.076, z -1.21, p 0.225) | chi2 3.31, 5 df, p 0.652 | 0.1110 |
+| kNN-B | | 17.527 (k 91; at k 25 17.691, 100 17.586, 300 17.694, 600 17.711, 1305 17.809) | | | |
+| kNN-X | | 16.269 (k 38; at k 25 16.412, 100 16.559, 300 16.940, 600 17.239, 1305 17.809) | | | |
+
+Context, not the rule: 10-fold cross-validated error with kNN's k chosen inside the training folds (the leave-one-out error of kNN above is the minimum of its own curve, slightly optimistic): kNN-X 16.396, OLS-X 16.640, OLS-B 17.405, kNN-B 17.771
+
+Lead by the rule (training data only): kNN-X, the smallest leave-one-out error (16.269; the next OLS-X 16.643); era treatment free (the linear era coefficient of OLS-X given its features: z -1.21, within 1.96).
+
+### Window 0-99: 1341 early training scripts (of 1368); the null (mean) squared error 40.44
+
+
+OLS, era-free (HC1 SE; per SD = the coefficient times the feature's SD over the early training scripts):
+
+| term | B: coef | B: HC1 SE | X: coef | X: HC1 SE | X: z | X: per SD |
+| --- | --- | --- | --- | --- | --- | --- |
+| const | -0.1362 | 2.3095 | -11.8067 | 8.7956 | -1.34 | |
+| firstContact | -0.1331 | 0.0434 | +0.0784 | 0.1450 | +0.54 | +0.593 |
+| towersAtContact | +1.7399 | 0.4784 | +1.0410 | 1.1192 | +0.93 | +0.726 |
+| firstRelease | +0.0412 | 0.1051 | +0.1203 | 0.1320 | +0.91 | +0.215 |
+| releaseDist | -0.0005 | 0.0014 | -0.0019 | 0.0017 | -1.14 | -0.245 |
+| seat | +0.0914 | 0.3474 | +0.1673 | 0.3420 | +0.49 | +0.084 |
+| startHp | -0.0143 | 0.0070 | -0.0092 | 0.0067 | -1.37 | -0.213 |
+| gold |  |  | -0.0074 | 0.0075 | -1.00 | -0.182 |
+| income |  |  | +0.0963 | 0.2224 | +0.43 | +0.098 |
+| mines |  |  | -0.3166 | 0.7381 | -0.43 | -0.104 |
+| barracks |  |  | -0.5721 | 2.0564 | -0.28 | -0.060 |
+| ownCreeps |  |  | -0.1150 | 0.1082 | -1.06 | -0.239 |
+| towerHpSum |  |  | +0.0001 | 0.0017 | +0.04 | +0.028 |
+| covered |  |  | +14.5517 | 6.2354 | +2.33 | +1.313 |
+| nCover |  |  | +1.3536 | 0.9848 | +1.37 | +0.862 |
+| dTower |  |  | +0.0084 | 0.0034 | +2.48 | +1.411 |
+| dHome |  |  | -0.0019 | 0.0027 | -0.71 | -0.143 |
+| kAlive |  |  | +0.3246 | 0.3388 | +0.96 | +0.640 |
+| k250 |  |  | -0.7239 | 0.4358 | -1.66 | -0.476 |
+| k500 |  |  | +0.5668 | 0.4667 | +1.21 | +0.400 |
+| k800 |  |  | +0.0436 | 0.1317 | +0.33 | +0.078 |
+| kHp500 |  |  | -0.0562 | 0.0275 | -2.05 | -0.965 |
+| dKnight |  |  | -0.0008 | 0.0075 | -0.10 | -0.024 |
+| eBarracksK |  |  | -1.0655 | 0.8249 | -1.29 | -0.203 |
+| eTrainingK |  |  | -0.0493 | 1.3126 | -0.04 | -0.023 |
+| eBarracksAG |  |  | +0.2626 | 2.0007 | +0.13 | +0.018 |
+| eTowers |  |  | -0.2995 | 0.2914 | -1.03 | -0.226 |
+| eIncome |  |  | -0.5948 | 0.1416 | -4.20 | -1.045 |
+| dQueens |  |  | +0.0005 | 0.0009 | +0.61 | +0.116 |
+| eKnightReleases |  |  | -0.3939 | 1.3178 | -0.30 | -0.231 |
+| eFirstKnightRelease |  |  | -0.2058 | 0.1319 | -1.56 | -1.757 |
+| eFirstKnightDist |  |  | -0.0002 | 0.0014 | -0.11 | -0.042 |
+| eOtherReleases |  |  | +5.0557 | 1.8408 | +2.75 | +0.516 |
+| matched |  |  | -0.0527 | 0.4047 | -0.13 | -0.024 |
+
+Fit and cross-validation (leave-one-out squared error; the null 40.44):
+
+| model | R^2, era-free | LOO error, era-free | given the features: the linear era coefficient (HC1 SE, z, p) | the era dummies' joint Wald test | R^2 with the dummies |
+| --- | --- | --- | --- | --- | --- |
+| OLS-B | 0.0151 | 40.274 (0 by refit) | -0.132 per era (0.103, z -1.28, p 0.200) | chi2 5.93, 5 df, p 0.313 | 0.0187 |
+| OLS-X | 0.1050 | 38.461 (0 by refit) | -0.086 per era (0.114, z -0.75, p 0.451) | chi2 4.92, 5 df, p 0.426 | 0.1076 |
+| kNN-B | | 40.214 (k 109; at k 25 40.799, 100 40.303, 300 40.502, 600 40.489, 1340 40.501) | | | |
+| kNN-X | | 38.222 (k 58; at k 25 38.753, 100 38.633, 300 39.199, 600 39.664, 1340 40.501) | | | |
+
+Context, not the rule: 10-fold cross-validated error with kNN's k chosen inside the training folds (the leave-one-out error of kNN above is the minimum of its own curve, slightly optimistic): OLS-X 38.371, kNN-X 38.411, OLS-B 40.293, kNN-B 40.613
+
+Lead by the rule (training data only): kNN-X, the smallest leave-one-out error (38.222; the next OLS-X 38.461); era treatment free (the linear era coefficient of OLS-X given its features: z -0.75, within 1.96).
+
+
+## 4. Predictions for v17's 269 scripts
+
+A prediction is the mean over the target's scripts (0 where the first contact comes at or after the window's end); +- 1.96 SE of the bootstrap (2000 resamples within era of the training scripts), the 95 % percentile interval in brackets. z against the half-real step on the same scripts with both SEs; paired z: the per-script residual (step less prediction) on the same scripts.
+
+### Window 0-49: the half-real step on v17's scripts -2.02 +- 0.57 (n 269; 255 with a contact before turn 50)
+
+| model | era-free | trend, v17 at era 17 | v16's era level |
+| --- | --- | --- | --- |
+| OLS-B | -1.14 +- 0.22 (-1.36..-0.92); z -2.85, paired z -2.88 | -1.54 +- 0.51 (-2.08..-1.06); z -1.25, paired z -1.26 | -1.27 +- 0.57 (-1.87..-0.74); z -1.82, paired z -1.83 |
+| OLS-X | -1.42 +- 0.30 (-1.71..-1.12); z -1.84, paired z -1.97 | -1.65 +- 0.50 (-2.17..-1.17); z -0.96, paired z -1.01 | -1.38 +- 0.58 (-1.96..-0.80); z -1.55, paired z -1.61 |
+| kNN-B | -1.15 +- 0.25 (-1.40..-0.90); z -2.77, paired z -2.78 | -1.54 +- 0.53 (-2.10..-1.05); z -1.21, paired z -1.22 | -1.28 +- 0.60 (-1.89..-0.72); z -1.77, paired z -1.77 |
+| kNN-X | -1.17 +- 0.32 (-1.49..-0.84); z -2.56, paired z -2.74 **lead** | -1.43 +- 0.55 (-2.00..-0.89); z -1.48, paired z -1.55 | -1.15 +- 0.61 (-1.75..-0.54); z -2.05, paired z -2.14 |
+
+- Lead kNN-X (free): the reference for v17's scripts -1.17 +- 0.32 (-1.49..-0.84); the half-real step -2.02 less it -0.85, z -2.56 (p 0.010), paired z -2.74.
+- the first round's reference, all-era (1,368), -1.12 +- 0.22: z -2.91
+- the first round's reference, v16's scripts (266), -1.35 +- 0.58: z -1.63
+- the era-only line at era 17 (no features) -1.55 +- 0.51: z -1.21
+
+### Window 0-99: the half-real step on v17's scripts -2.61 +- 0.75 (n 269; 264 with a contact before turn 100)
+
+| model | era-free | trend, v17 at era 17 | v16's era level |
+| --- | --- | --- | --- |
+| OLS-B | -1.81 +- 0.35 (-2.18..-1.48); z -1.89, paired z -1.91 | -2.24 +- 0.77 (-3.03..-1.48); z -0.68, paired z -0.68 | -2.08 +- 0.78 (-2.92..-1.32); z -0.95, paired z -0.95 |
+| OLS-X | -2.07 +- 0.47 (-2.57..-1.64); z -1.20, paired z -1.27 | -2.29 +- 0.77 (-3.09..-1.56); z -0.59, paired z -0.61 | -2.14 +- 0.79 (-2.95..-1.35); z -0.84, paired z -0.88 |
+| kNN-B | -1.72 +- 0.38 (-2.12..-1.36); z -2.07, paired z -2.07 | -2.15 +- 0.78 (-2.98..-1.40); z -0.84, paired z -0.84 | -2.00 +- 0.80 (-2.85..-1.24); z -1.09, paired z -1.09 |
+| kNN-X | -1.67 +- 0.43 (-2.08..-1.22); z -2.13, paired z -2.21 **lead** | -1.92 +- 0.79 (-2.69..-1.12); z -1.24, paired z -1.27 | -1.77 +- 0.80 (-2.57..-0.97); z -1.50, paired z -1.54 |
+
+- Lead kNN-X (free): the reference for v17's scripts -1.67 +- 0.43 (-2.08..-1.22); the half-real step -2.61 less it -0.94, z -2.13 (p 0.033), paired z -2.21.
+- the first round's reference, all-era (1,368), -1.79 +- 0.33: z -1.96
+- the first round's reference, v16's scripts (266), -2.15 +- 0.79: z -0.83
+- the era-only line at era 17 (no features) -2.23 +- 0.76: z -0.70
+
+## 5. The symmetric estimate: the mean of the two halves against the same reference averaged over both script sets
+
+The halves: a on v17's scripts (recorded v17 less the proxy's v16), b on v16's scripts (the proxy's v17 less the recorded v16); (a + b) / 2 with SE sqrt(SE_a^2 + SE_b^2) / 2. The reference: (prediction on v17's scripts + prediction on v16's) / 2, its SE from the same bootstrap resamples (v16's scripts are training scripts, so their prediction is in-sample).
+
+### Window 0-49: (a + b) / 2 = (-2.02 -1.35) / 2 = -1.69 +- 0.41
+
+| model | era-free | trend (v17 at 17, v16 at 16) | v16's era level |
+| --- | --- | --- | --- |
+| OLS-B | -1.18 +- 0.23; z -2.15 | -1.52 +- 0.45; z -0.55 | -1.31 +- 0.58; z -1.04 |
+| OLS-X | -1.40 +- 0.30; z -1.11 | -1.59 +- 0.45; z -0.31 | -1.37 +- 0.57; z -0.89 |
+| kNN-B | -1.20 +- 0.26; z -1.98 | -1.54 +- 0.48; z -0.47 | -1.33 +- 0.60; z -0.96 |
+| kNN-X | -1.15 +- 0.31; z -2.07 **lead** | -1.36 +- 0.49; z -1.01 | -1.13 +- 0.60; z -1.49 |
+- the first round's reference, all-era (1,368), -1.12 +- 0.22: z -2.41
+- the first round's reference, v16's scripts (266), -1.35 +- 0.58: z -0.93
+
+### Window 0-99: (a + b) / 2 = (-2.61 -2.15) / 2 = -2.38 +- 0.54
+
+| model | era-free | trend (v17 at 17, v16 at 16) | v16's era level |
+| --- | --- | --- | --- |
+| OLS-B | -1.84 +- 0.35; z -1.63 | -2.21 +- 0.68; z -0.39 | -2.12 +- 0.79; z -0.54 |
+| OLS-X | -2.08 +- 0.45; z -0.85 | -2.25 +- 0.67; z -0.29 | -2.15 +- 0.78; z -0.48 |
+| kNN-B | -1.78 +- 0.38; z -1.78 | -2.14 +- 0.69; z -0.54 | -2.06 +- 0.80; z -0.66 |
+| kNN-X | -1.67 +- 0.42; z -2.03 **lead** | -1.87 +- 0.70; z -1.13 | -1.77 +- 0.79; z -1.25 |
+- the first round's reference, all-era (1,368), -1.79 +- 0.33: z -1.82
+- the first round's reference, v16's scripts (266), -2.15 +- 0.79: z -0.47
+
+## 6. Sanity: the same models on v16's 266 scripts (training scripts: in-sample)
+
+### Window 0-49: their actual step -1.35 +- 0.58
+
+| model | era-free | trend (at era 16) | v16's era level |
+| --- | --- | --- | --- |
+| OLS-B | -1.22 +- 0.23; actual less it -0.14 | -1.50 +- 0.41; actual less it +0.15 | -1.35 +- 0.58; actual less it +0.00 |
+| OLS-X | -1.39 +- 0.30; actual less it +0.03 | -1.53 +- 0.40; actual less it +0.18 | -1.35 +- 0.57; actual less it -0.00 |
+| kNN-B | -1.26 +- 0.27; actual less it -0.10 | -1.53 +- 0.43; actual less it +0.18 | -1.39 +- 0.60; actual less it +0.04 |
+| kNN-X | -1.13 +- 0.31; actual less it -0.23 **lead** | -1.29 +- 0.44; actual less it -0.06 | -1.11 +- 0.61; actual less it -0.24 |
+
+### Window 0-99: their actual step -2.15 +- 0.79
+
+| model | era-free | trend (at era 16) | v16's era level |
+| --- | --- | --- | --- |
+| OLS-B | -1.88 +- 0.35; actual less it -0.28 | -2.18 +- 0.60; actual less it +0.03 | -2.15 +- 0.79; actual less it -0.00 |
+| OLS-X | -2.08 +- 0.45; actual less it -0.07 | -2.22 +- 0.58; actual less it +0.06 | -2.15 +- 0.77; actual less it +0.00 |
+| kNN-B | -1.83 +- 0.39; actual less it -0.32 | -2.13 +- 0.61; actual less it -0.02 | -2.11 +- 0.80; actual less it -0.04 |
+| kNN-X | -1.67 +- 0.43; actual less it -0.49 **lead** | -1.83 +- 0.62; actual less it -0.33 | -1.77 +- 0.80; actual less it -0.39 |
+
+## 7. Leave one era out: each era's mean step predicted from the other five
+
+Trend: at the era itself (v11 and v16 are extrapolations, v16 one era past the others as v17 is past v16); v16's level: the previous era's dummy (v12's for v11). +- 1.96 SE; the prediction's SE from 400 resamples within era of the other eras; z with both SEs; chi2 = the sum of the six z^2 (6 df); RMS = the root of the n-weighted mean squared residual.
+
+### Window 0-49
+
+| era | n | actual | OLS-B free | OLS-B trend | OLS-B v16 level | OLS-X free | OLS-X trend | OLS-X v16 level | kNN-B free | kNN-B trend | kNN-B v16 level | kNN-X free | kNN-X trend | kNN-X v16 level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v11 | 175 | -0.69 +- 0.53 | -1.25 +- 0.26 (z +1.86) | -0.97 +- 0.57 (z +0.72) | -0.92 +- 0.45 (z +0.64) | -1.25 +- 0.41 (z +1.63) | -1.04 +- 0.60 (z +0.85) | -1.00 +- 0.55 (z +0.81) | -1.19 +- 0.29 (z +1.65) | -0.92 +- 0.58 (z +0.58) | -0.86 +- 0.48 (z +0.48) | -0.86 +- 0.24 (z +0.56) | -0.59 +- 0.53 (z -0.27) | -0.57 +- 0.46 (z -0.35) |
+| v12 | 268 | -0.84 +- 0.45 | -1.17 +- 0.24 (z +1.28) | -0.93 +- 0.36 (z +0.31) | -0.60 +- 0.54 (z -0.66) | -1.02 +- 0.23 (z +0.72) | -0.95 +- 0.40 (z +0.34) | -0.67 +- 0.65 (z -0.41) | -1.16 +- 0.27 (z +1.18) | -0.91 +- 0.37 (z +0.24) | -0.58 +- 0.54 (z -0.71) | -0.92 +- 0.26 (z +0.29) | -0.82 +- 0.49 (z -0.07) | -0.55 +- 0.73 (z -0.65) |
+| v13 | 179 | -1.27 +- 0.61 | -1.08 +- 0.25 (z -0.59) | -0.97 +- 0.25 (z -0.91) | -0.83 +- 0.44 (z -1.15) | -1.09 +- 0.29 (z -0.53) | -1.04 +- 0.30 (z -0.69) | -0.93 +- 0.46 (z -0.88) | -1.07 +- 0.27 (z -0.60) | -0.96 +- 0.27 (z -0.91) | -0.83 +- 0.45 (z -1.14) | -0.94 +- 0.29 (z -0.96) | -0.84 +- 0.30 (z -1.24) | -0.74 +- 0.44 (z -1.39) |
+| v14 | 178 | -1.15 +- 0.66 | -0.99 +- 0.23 (z -0.42) | -1.04 +- 0.24 (z -0.30) | -1.19 +- 0.62 (z +0.10) | -0.85 +- 0.24 (z -0.83) | -0.89 +- 0.28 (z -0.68) | -1.05 +- 0.58 (z -0.21) | -1.10 +- 0.26 (z -0.13) | -1.14 +- 0.27 (z -0.02) | -1.30 +- 0.64 (z +0.32) | -0.80 +- 0.25 (z -0.96) | -0.82 +- 0.26 (z -0.90) | -0.97 +- 0.58 (z -0.39) |
+| v15 | 302 | -1.31 +- 0.42 | -1.05 +- 0.25 (z -1.04) | -1.24 +- 0.37 (z -0.25) | -1.25 +- 0.68 (z -0.15) | -1.12 +- 0.33 (z -0.70) | -1.20 +- 0.38 (z -0.38) | -1.37 +- 0.74 (z +0.13) | -1.10 +- 0.27 (z -0.83) | -1.29 +- 0.40 (z -0.10) | -1.30 +- 0.68 (z -0.04) | -0.97 +- 0.30 (z -1.30) | -1.07 +- 0.39 (z -0.83) | -1.23 +- 0.70 (z -0.20) |
+| v16 | 266 | -1.35 +- 0.58 | -1.18 +- 0.24 (z -0.53) | -1.68 +- 0.52 (z +0.83) | -1.44 +- 0.42 (z +0.24) | -1.45 +- 0.34 (z +0.27) | -1.78 +- 0.53 (z +1.05) | -1.54 +- 0.44 (z +0.50) | -1.19 +- 0.28 (z -0.49) | -1.69 +- 0.54 (z +0.83) | -1.45 +- 0.44 (z +0.25) | -1.08 +- 0.31 (z -0.81) | -1.45 +- 0.55 (z +0.23) | -1.20 +- 0.45 (z -0.40) |
+| summary | | | chi2 6.97 (p 0.323), RMS 0.30 | chi2 2.28 (p 0.892), RMS 0.22 | chi2 2.25 (p 0.895), RMS 0.21 | chi2 4.70 (p 0.583), RMS 0.27 | chi2 3.01 (p 0.807), RMS 0.27 | chi2 1.91 (p 0.928), RMS 0.21 | chi2 5.40 (p 0.494), RMS 0.27 | chi2 1.92 (p 0.927), RMS 0.21 | chi2 2.20 (p 0.900), RMS 0.22 | chi2 4.57 (p 0.600), RMS 0.27 | chi2 3.16 (p 0.789), RMS 0.23 | chi2 2.81 (p 0.832), RMS 0.25 |
+
+- the era means around their pooled mean -1.12: chi2 5.72 (5 df, p 0.335); the lead kNN-X (free) with v16 left out: predicted -1.08 +- 0.31, actual -1.35 +- 0.58
+
+### Window 0-99
+
+| era | n | actual | OLS-B free | OLS-B trend | OLS-B v16 level | OLS-X free | OLS-X trend | OLS-X v16 level | kNN-B free | kNN-B trend | kNN-B v16 level | kNN-X free | kNN-X trend | kNN-X v16 level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v11 | 175 | -1.74 +- 1.07 | -1.92 +- 0.42 (z +0.29) | -1.37 +- 0.80 (z -0.55) | -1.27 +- 0.66 (z -0.74) | -1.76 +- 0.61 (z +0.03) | -1.33 +- 0.83 (z -0.59) | -1.24 +- 0.78 (z -0.74) | -1.76 +- 0.43 (z +0.02) | -1.22 +- 0.81 (z -0.77) | -1.11 +- 0.68 (z -0.97) | -1.27 +- 0.38 (z -0.81) | -0.72 +- 0.77 (z -1.52) | -0.64 +- 0.68 (z -1.70) |
+| v12 | 268 | -1.13 +- 0.60 | -1.88 +- 0.37 (z +2.09) | -1.77 +- 0.62 (z +1.44) | -1.58 +- 1.03 (z +0.74) | -1.83 +- 0.41 (z +1.90) | -1.95 +- 0.69 (z +1.77) | -1.88 +- 1.15 (z +1.13) | -1.82 +- 0.41 (z +1.86) | -1.70 +- 0.64 (z +1.27) | -1.52 +- 1.05 (z +0.63) | -1.60 +- 0.43 (z +1.26) | -1.76 +- 0.82 (z +1.21) | -1.67 +- 1.29 (z +0.75) |
+| v13 | 179 | -2.29 +- 1.02 | -1.72 +- 0.37 (z -1.04) | -1.59 +- 0.40 (z -1.26) | -1.18 +- 0.64 (z -1.81) | -1.56 +- 0.40 (z -1.31) | -1.51 +- 0.42 (z -1.39) | -1.04 +- 0.67 (z -2.01) | -1.56 +- 0.39 (z -1.31) | -1.43 +- 0.42 (z -1.53) | -1.03 +- 0.67 (z -2.03) | -1.39 +- 0.40 (z -1.61) | -1.29 +- 0.44 (z -1.76) | -0.86 +- 0.66 (z -2.32) |
+| v14 | 178 | -1.44 +- 0.91 | -1.70 +- 0.36 (z +0.51) | -1.74 +- 0.37 (z +0.60) | -2.15 +- 0.97 (z +1.04) | -1.42 +- 0.38 (z -0.04) | -1.46 +- 0.42 (z +0.03) | -1.93 +- 0.90 (z +0.74) | -1.73 +- 0.40 (z +0.56) | -1.77 +- 0.41 (z +0.64) | -2.19 +- 0.98 (z +1.09) | -1.35 +- 0.40 (z -0.19) | -1.36 +- 0.40 (z -0.17) | -1.87 +- 0.95 (z +0.63) |
+| v15 | 302 | -1.98 +- 0.69 | -1.70 +- 0.39 (z -0.70) | -1.90 +- 0.51 (z -0.19) | -1.56 +- 0.93 (z -0.71) | -1.84 +- 0.48 (z -0.34) | -1.93 +- 0.55 (z -0.11) | -1.87 +- 0.99 (z -0.18) | -1.69 +- 0.40 (z -0.72) | -1.88 +- 0.54 (z -0.22) | -1.55 +- 0.96 (z -0.72) | -1.53 +- 0.42 (z -1.10) | -1.65 +- 0.50 (z -0.77) | -1.58 +- 0.89 (z -0.70) |
+| v16 | 266 | -2.15 +- 0.79 | -1.81 +- 0.40 (z -0.77) | -2.18 +- 0.89 (z +0.04) | -2.08 +- 0.71 (z -0.13) | -2.05 +- 0.52 (z -0.22) | -2.28 +- 0.86 (z +0.21) | -2.16 +- 0.71 (z +0.01) | -1.72 +- 0.44 (z -0.93) | -2.09 +- 0.91 (z -0.10) | -2.00 +- 0.74 (z -0.27) | -1.65 +- 0.46 (z -1.08) | -1.91 +- 0.87 (z -0.41) | -1.80 +- 0.74 (z -0.64) |
+| summary | | | chi2 6.89 (p 0.332), RMS 0.46 | chi2 4.37 (p 0.627), RMS 0.42 | chi2 5.98 (p 0.426), RMS 0.58 | chi2 5.48 (p 0.484), RMS 0.42 | chi2 5.46 (p 0.486), RMS 0.49 | chi2 6.44 (p 0.376), RMS 0.62 | chi2 6.88 (p 0.332), RMS 0.48 | chi2 5.01 (p 0.542), RMS 0.46 | chi2 7.23 (p 0.300), RMS 0.64 | chi2 7.26 (p 0.298), RMS 0.52 | chi2 7.67 (p 0.263), RMS 0.62 | chi2 10.14 (p 0.119), RMS 0.75 |
+
+- the era means around their pooled mean -1.79: chi2 7.25 (5 df, p 0.203); the lead kNN-X (free) with v16 left out: predicted -1.65 +- 0.46, actual -2.15 +- 0.79
+
+## Readings
+
+- 0-49: the half-real step on v17's scripts -2.02 +- 0.57 against the lead reference kNN-X free -1.17 +- 0.32 (-1.49..-0.84): z -2.56 (paired -2.74); against the trend variant -1.43 +- 0.55 (-2.00..-0.89): z -1.48; against v16's era level -1.15 +- 0.61 (-1.75..-0.54): z -2.05. All twelve variants: references -1.65..-1.14, z -2.85..-0.96, below -1.96 in 4 of 12.
+  The symmetric estimate -1.69 +- 0.41 against the lead's reference averaged over both script sets -1.15 +- 0.31: z -2.07; all twelve variants: z -2.15..-0.31, below -1.96 in 3 of 12.
+  The lead's leave-one-era-out check: chi2 4.57 over the six eras (6 df, p 0.600), RMS 0.27.
+- 0-99: the half-real step on v17's scripts -2.61 +- 0.75 against the lead reference kNN-X free -1.67 +- 0.43 (-2.08..-1.22): z -2.13 (paired -2.21); against the trend variant -1.92 +- 0.79 (-2.69..-1.12): z -1.24; against v16's era level -1.77 +- 0.80 (-2.57..-0.97): z -1.50. All twelve variants: references -2.29..-1.67, z -2.13..-0.59, below -1.96 in 2 of 12.
+  The symmetric estimate -2.38 +- 0.54 against the lead's reference averaged over both script sets -1.67 +- 0.42: z -2.03; all twelve variants: z -2.03..-0.29, below -1.96 in 1 of 12.
+  The lead's leave-one-era-out check: chi2 7.26 over the six eras (6 df, p 0.298), RMS 0.52.

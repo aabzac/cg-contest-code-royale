@@ -5364,3 +5364,110 @@ The user's decision. `tools/freeze.py v17 "KITE_SIM=3" --block 10` (experiment d
   out `KITE_SIM=0`; and its pattern expected a line break where `cgAttribute` prints `; marker 0e8c725c`, a defect since
   d145ca7 hidden by the skip in worktrees). With two of v16's games copied into the worktree's `replays/`: 167 tests, 0
   failures, 2 skipped; the tools' tests 80 of 80. The freeze commit's attribution line is the tool's fixed text.
+
+
+## 2026-11-14 — v17's three Gold uploads: 22.49, 22.84 and 23.84; P1 against v16: not clearly worse, v17 selected
+
+The user pasted `80e4081d` three times that evening ("Прогнал 3 загрузки"); `python -B -I tools/arena.py follow v17
+--selected v16` ran in the main checkout before each paste (logs `replays/arena/v17/gold/upload-0{1,2,3}/checks/arena.log`;
+the first run's lines before the registration are in v16 upload 3's log). Master was at 57e1dd6 (the freeze f415b14 and
+its follow-up, merged that afternoon).
+- **Upload 1 (agent 6882833, submission 41715144):** at 20:16:21 the tool found the file by its play
+  (`artifacts/80e4081d/Player.java` plays as v17 in 6 of 6 games, told from each of the 17 other versions; the main
+  checkout's `build/submit/Player.java` was v16's `5fe1d7c2`, rejected), saved v16 upload 3 (the same 90 games, 54 won)
+  and named the kept copy at 20:16:28. The paste at 20:18:08; the agent on the leaderboard at 20:18:39 at 11 %,
+  registered at 20:18:45 on game 921605829's marker `d2f5c0b0`. Complete at 20:42:45: 22.49, rank 13/349 (global 136);
+  90 games, 62 won (seat 0 36 of 49, seat 1 26 of 41); opponents' median 20.45 (73 players; 22 and up 4 of 8, 20-22 27
+  of 42, 17-20 17 of 24, below 17 14 of 16); 60 games at turn 250 (16 lost races, 10 within 10 HP), 30 before it (18
+  kills, 12 deaths); no removal, no equal score; SAME 90/90 (19,212 turns). The tool's verdict on one placement: upload
+  again (22.49 against v16's 21.66; the early-rollback line 16.74).
+- **Upload 2 (agent 6882862, submission 41715301):** the tool saved upload 1 and named the copy at 20:45:26; the paste at
+  20:45:57; registered at 20:46:15 at 0 % on game 921613914. Complete at 21:09:15: 22.84, rank 11/349 (global 134); 90
+  games, 56 won (seat 0 32 of 47, seat 1 24 of 43); opponents' median 22.00 (50 players; 22 and up 24 of 45, 20-22 11
+  of 20, 17-20 13 of 17, below 17 8 of 8), the strongest field of the three; 60 at turn 250 (21 lost races, 12 within 10
+  HP), 30 before it (17 kills, 13 deaths); the opponent removed in 921618018 (cdurbin, turn 0, we player 0); SAME 90/90
+  (19,541 turns). P1 on two placements: mean 22.66 against 21.66 (+1.00 against −2.46), performance +0.65 against −1.29:
+  not clearly worse, **v17 selected**; Gold's own M 1.86 on 10 df.
+- **Upload 3 (agent 6882887, submission 41715414):** saved upload 2 and named the copy at 21:11:05; the paste at 21:11:11;
+  registered at 21:11:33 at 0 % on game 921619649. Complete at 21:37:40: **23.84, rank 5/349** (global 128), the best
+  Gold placement so far; 90 games, 60 won (seat 0 36 of 52, seat 1 24 of 38); opponents' median 21.31 (64 players; 22
+  and up 21 of 37, 20-22 16 of 24, 17-20 14 of 19, below 17 9 of 10); 68 at turn 250 (19 lost races, 15 within 10 HP),
+  22 before it (11 kills, 11 deaths); one equal score, 921623688 (Aiwa, 50:50, we player 1, ranked a loss); the Gold
+  boss met once, 921624976 (rated 26.96), lost 83:86 at turn 250 as player 0; SAME 90/90 (20,418 turns).
+- **P1 with three placements:** mean 23.06 (SD 0.70) against v16's 21.66, +1.39 against −M −2.46; performance 22.89 ±
+  0.43 against 21.89 ± 0.41 at Gold's scale refitted at 3.14 on eighteen uploads, +1.00 ± 0.59 against −2 SE −1.18:
+  neither rollback condition holds, **v17 is the selected version**; `80e4081d` is the rollback artifact, the next
+  candidate's early-rollback line 18.13. Gold's own M 1.87 on 11 df (pooled SD 0.93); the verdicts keep Bronze's 2.46.
+  The gain is not established by P1 (below M; 1.7 SE), but it is the largest step since v13's +1.44, and the replay
+  proxy's −1.79 HP on turns 0-99 had been read before the upload as about +1.2 points (an inference on the five Gold
+  steps; the mirror's S 0.555 read as about +0.6). One step does not validate the proxy's scale.
+- **Against v16's 270 placement games:** 178 won (65.9 %) against 161 (59.6 %), 1.5 SE; against players rated 22 or more
+  54 % of 90 against 36 % of 59 (2.3 SE, nominal); 36 deaths (13 %) against 52 (19 %), 1.9 SE; lost races 56 against 57,
+  more of them within 10 HP (37 against 28). The ratings of the one artifact (22.27, 22.83, 23.55) agree within their SE.
+  Placement speed 24, 23 and 26 minutes.
+- **Equal scores:** the twenty-eighth in `docs/rules/inferred.md`, the first since v15's 920032727 with player 0 the
+  opponent; player 0 ranked first again, and its 16 saved battle lists give both players position 0.
+- **Not done:** what `KITE_SIM` did on the arena (the HP to knights by phase against the proxy's −1.12 / −1.79, the
+  covered contact turns, the deaths) is not measured; `docs/PLAN.md` holds it as the proxy's first forward check.
+- Records: `docs/arena-uploads.md` (the section), BOTS (three Uploads rows, the v17 version row, the `KITE_SIM` flag row,
+  the `current` row, v16's version and artifact rows, the v17 artifact row), STATUS (the next step, the champion, the
+  selected version, the candidate judged, the arena entries, the noise and boss lines, the waiting items), SUMMARY
+  (Сейчас, an entry), PLAN (the arena item closed, the measurement opened), `docs/local-screen.md` (v17's row),
+  `docs/rules/inferred.md` (twenty-eight equal scores), `docs/bot-architecture.html` (now v17's page: the kiting
+  rollout in the lead, the flow, the pseudocode, the kiting section and the gaps; the status sentences and the version
+  table); the registry, manifests and placement snapshots as `tools/arena.py follow` wrote them in the main checkout,
+  copied into the worktree.
+
+## 2026-11-15 — What the kiting rollout did on the arena: the replay proxy's first forward check (`docs/data/study-2026-11-14-v17-kiting/`)
+
+The user's "Да, замерь" after v17's selection. The predictions and their reading rules were written into the study's
+README before any trace of v17's games was opened (the placement scores, wins and deaths had been seen for the upload
+records): the proxy's −1.12 ± 0.22 HP to knights on turns 0-49 (all 1,368 Gold scripts of v11-v16) and −1.35 ± 0.58 on v16's
+own 266 scripts, −1.79 and −2.15 on 0-99.
+- **Data** (`probe.sh`, 2026-11-14 22:16-22:27): the v13 study's `ArenaProbe` on the 270 placement games of each version
+  (v16's run repeats the v16 study's files byte for byte); `cgAttribute -Pbot=v16` on v17's games; `cgCounter` with v16
+  and v17 on the 540 scripts (535 run, 5 referee removals skipped); the probe on local games of v17 and v16 against v16,
+  `rival1`, `rival` and `field` (200 maps 1 + 397 k). Study probes: `AnswerProbe`, `LocalProxyProbe`, `ReferenceProbe`,
+  `PriceProbe`. No bot code changed, no P2 block used.
+- **Round 1** (a workflow: three analysts, a verifier each, a critic; all 33 headline claims recomputed and confirmed).
+  Check 1, the raw step: −0.99 (−2.43..+0.42) on turns 0-49, consistent with the proxy, direction not shown; −1.85
+  (−3.67..−0.08) on 0-99, consistent and direction shown by the README's game-level rule. Check 2, adjusted for the first
+  wave, the rating, the starting HP and the seat: −0.73 and −1.49, consistent, direction not shown. Check 3, the half-real
+  step: −2.02 ± 0.57 on v17's 269 scripts, −1.35 ± 0.58 on v16's (the prediction's own row repeated). Check 4: V1 holds on
+  all 535 new scripts; the probe's and the proxy's kd agree on all 3,745 game-phases. Check 5, the cover tripwire: −0.03
+  points, passes. Check 6: v16 would command otherwise on 10,626 turns (18 %) in 265 games, all contact turns; the HP a
+  contact turn on 0-99 −0.066 (−0.132..−0.003). Check 7: deaths 19.3 → 13.3 %, wins 59.6 → 65.9 %, both intervals at zero.
+  Check 8, local, kd 0-49: v16 −0.69, `rival1` −1.50, `rival` −0.62, `field` −0.37. The critic's five major points: no
+  reference for v17's scripts, the field split not unique, the placement level unexamined, the home-script bias untested,
+  the rating model's SD wording.
+- **Round 2** (four analysts, verifiers for three; all 34 checks confirmed, and their objections tightened the readings
+  below). The local truth (`bias.txt`): the true local step on turns 0-49 is
+  −0.79 ± 0.21 (pooled); the proxy's third-party prediction from v15's games errs −0.02 ± 0.02, the two half-real halves
+  +0.01 ± 0.03 and −0.02 ± 0.02, their mean −0.00 ± 0.02, from v11's games +0.00 ± 0.04; no error exceeds 0.06 against one
+  opponent (intervals to ±0.09); on contact turns the halves carry opposite home biases (+0.27, −0.34) that the mean removes,
+  and the arena's halves differ the same way, with an interval at zero. The 50 ms local traces are the true games (3,200 of 3,200; 6,400 identity runs exact). On the arena the
+  symmetric mean −1.69 (−2.12..−1.28) exceeds the prediction by −0.57 (−0.98..−0.19 with the shared v16 games resampled
+  together) where the local test expects +0.01; the excess comes from v17's own scripts (−0.96 against the older third
+  party, bot v16 losing 1.80 HP more there), not from v16's (−0.29, −0.90..+0.36), while both placements' opponents released
+  their first waves alike: a difference of v17's opponents or a players' home-script bias, not told apart. The matched reference from pre-contact features (`reference.txt`; R² 0.03-0.11): −1.17 ± 0.32 by
+  the lead rule (z −2.56), −1.43..−1.65 with the era trend (z −0.96..−1.48). Robustness (`robustness.txt`): permutation
+  over the six placements p 0.20 (kd 0-49), 0.15 (kd 0-99), 0.05 (the floor) for the deaths, the wins, the game's HP and
+  the HP an episode; the two-level bootstrap loses check 1's direction on 0-99; the 0-99 bound is off zero in 17 of 20
+  seeds; common opponents: kd 0-49 −0.88 (−3.27..+1.42), deaths −10.5 (−19.6..−2.0); no reaction of the opponents visible
+  after the first wave (wide intervals, two different fields); 13 measures, no multiplicity correction; the performance step +1.00 ± 0.59 against the expected +1.2 (z −0.34). Prices (`price.txt`, no verifier,
+  five self-checks with 0 mismatches): +0.018 HP a decision on the turn, +0.197 over three turns; v17 ends 5 nearer the
+  knights after one turn and 9 farther after three.
+- **Reading** (the README's section 6, for the user's PV7 decision): the proxy's mechanics are exact and, against bots,
+  so is every estimate it makes of this step; its forward prediction had the right sign and rating size; on v16's scripts,
+  the ones available before an upload, its step matched the prediction, and on v17's own it is larger for a reason this
+  study cannot tell. Not shown by one step: the scale at the placement level, players'
+  reactions, the deaths, candidates that change the opponents' early game.
+- **The overnight stall:** I requested keep-awake with `until: "session_idle"` and ended the turn at 23:24 with round 2
+  running; Modern Standby began at 23:29 (System log 506/507/172), the agents' API requests hung while the network was off
+  in standby, and on each wake the runtime restarted the stalled agents from scratch (the reference analyst three times,
+  local truth and robustness twice; the three verifiers hung 03:02-10:34 until the user woke the laptop and asked why the
+  verifiers looked stuck). Nothing depends on time; the reference probe's and the price probe's reruns were byte-identical to
+  their first runs. The lesson is in the memory note on Modern Standby: a background workflow does not hold the session.
+- Records: the study's README (predictions, data, findings, limits), `docs/arena-uploads.md` (v17's section), STATUS (the
+  next step, the selected version, PV7's evidence), SUMMARY (Сейчас, an entry), PLAN (the item closed),
+  `docs/local-screen.md` (v17's row), `docs/bot-architecture.html` (the kiting section's caption).

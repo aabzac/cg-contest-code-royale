@@ -1704,3 +1704,102 @@ tool does; its placement games are 270.
   main checkout), `docs/data/arena-6881967-placement-2026-11-14.json`, `docs/data/arena-6881967-games-2026-11-14.json`,
   `docs/data/arena-6882053-placement-2026-11-14.json`, `docs/data/arena-6882053-games-2026-11-14.json`, the registry's
   entries; upload 1's manifest re-fetched at 10:22 (the same 90 games, 76 saved lists).
+
+## Fifteenth candidate: v17 (the kiting step chosen by a `Rules` rollout), three Gold uploads and the P1 verdict (2026-11-14): v17 selected
+
+The user pasted the artifact `80e4081d` (v17, frozen that afternoon and merged into master) three times that evening
+and reported "Прогнал 3 загрузки". `python -B -I tools/arena.py follow v17 --selected v16` ran in the main checkout
+before each paste (logs `replays/arena/v17/gold/upload-0{1,2,3}/checks/arena.log`; the first run's lines before the
+registration are in v16 upload 3's log).
+- **Upload 1.** The tool found the file by its play at 20:16:21 (`artifacts/80e4081d/Player.java` plays as v17 in 6 of 6
+  games, on maps that tell v17 from each of the 17 other versions; the main checkout's `build/submit/Player.java` held
+  v16's `5fe1d7c2`), saved v16 upload 3 (the same 90 games, 54 won) and named the kept copy at 20:16:28. The paste at
+  20:18:08 (agent 6882833's creation time, submission 41715144); the agent on the leaderboard at 20:18:39 (11 % played),
+  registered at 20:18:45 once game 921605829 showed build `d2f5c0b0`. Complete at 20:42:45 (the leaderboard's update
+  20:42:23); the report at 20:43:35.
+- **Upload 2.** The tool saved upload 1 and named the kept copy at 20:45:26; the paste at 20:45:57 (agent 6882862,
+  submission 41715301); on the leaderboard at 20:46:10 (0 %), registered at 20:46:15 on game 921613914's marker.
+  Complete at 21:09:15 (update 21:08:57); the report at 21:10:12.
+- **Upload 3.** Saved upload 2 and named the copy at 21:11:05; the paste at 21:11:11 (agent 6882887, submission
+  41715414); on the leaderboard at 21:11:28 (0 %), registered at 21:11:33 on game 921619649's marker. Complete at
+  21:37:40 (update 21:37:07); the report at 21:38:37.
+
+| upload | agent | placement score | games | win % | seat 0 | seat 1 | opp. median | performance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v17/upload-1 (Gold) | 6882833 | 22.49, rank 13/349 | 90 | 68.9 ± 4.9 | 36 of 49 | 26 of 41 | 20.45 | 22.27 ± 0.75 |
+| v17/upload-2 (Gold) | 6882862 | 22.84, rank 11/349 | 90 | 62.2 ± 5.1 | 32 of 47 | 24 of 43 | 22.00 | 22.83 ± 0.72 |
+| v17/upload-3 (Gold) | 6882887 | 23.84, rank 5/349 | 90 | 66.7 ± 5.0 | 36 of 52 | 24 of 38 | 21.31 | 23.55 ± 0.75 |
+| v17 in Gold, three uploads | | mean 23.06, SD 0.70 | 270 | | | | | 22.89 ± 0.43 |
+| v16 in Gold, three uploads | | mean 21.66, SD 0.63 | 270 | | | | 20.95-21.36 | 21.89 ± 0.41 |
+
+The figures come from `arena_compare.py` as `tools/arena.py` ran it (upload 3's `checks/arena-compare.json`). Gold's
+logistic scale is refitted at 3.14 on the eighteen Gold uploads (2.89 on fifteen), which moves every Gold rating a
+little (v16's pooled 21.82 ± 0.38 → 21.89 ± 0.41).
+- **Same code:** `cgAttribute` against the kept copy `artifacts/80e4081d/Player.java`: SAME 90/90 in each upload
+  (19,212, 19,541 and 20,418 turns); the marker `d2f5c0b0` (`TRAIN 13 2 15 5 12 0 11 0`) is in all 270 games.
+- **The placements:** ranks 13, 11 and 5 of 349 (global 136, 134 and 128), `eligibleForPromotion` false in each. 23.84
+  is the best Gold placement so far (v15 upload 3's 23.76, rank 8/350, before).
+- **The fields:** opponents' medians 20.45, 22.00 and 21.31 (73, 50 and 64 distinct players). Upload 1 met 8 games against
+  players rated 22 or more (4 won), 42 at 20-22 (27), 24 at 17-20 (17) and 16 below 17 (14); upload 2 45 (24), 20 (11),
+  17 (13) and 8 (8), the strongest field of the three; upload 3 37 (21), 24 (16), 19 (14) and 10 (9). 60, 60 and 68 games
+  reached turn 250 (16, 21 and 19 lost races, 10, 12 and 15 of them within 10 HP); 30, 30 and 22 ended before it (18, 17
+  and 11 kills, 12, 13 and 11 deaths: 13, 14 and 12 % of the games).
+- **The referee removed the opponent** in one game, an ordinary win: 921618018 of upload 2 (cdurbin, rated −1.12, turn 0,
+  we were player 0).
+- **Equal score:** one game, 921623688 of upload 3 against Aiwa, 50:50 at turn 250 with us as player 1, ranked a loss
+  (the twenty-eighth in `docs/rules/inferred.md`; player 0 ranked first again). Its 16 saved battle lists give both
+  players position 0; the lists' summary and the manifest both count 60 wins.
+- **The Gold boss** (agent 1886843, rated 26.96 at the fetch): met once, 921624976 of upload 3, lost 83:86 at turn 250 as
+  player 0 (v15's one game against it, 920054964, was lost 29:55).
+- **By the opponents' rating** (the 270 placement games of each version, the rating at the fetch):
+
+  | opponents rated | v16, three uploads: games, won | v17, three uploads: games, won |
+  | --- | --- | --- |
+  | below 17 | 27, 78 % | 34, 91 % |
+  | 17-20 | 48, 83 % | 60, 73 % |
+  | 20-22 | 136, 58 % | 86, 63 % |
+  | 22 and up | 59, 36 % | 90, 54 % |
+  | all | 270: 161 won, 52 deaths, 57 lost races | 270: 178 won, 36 deaths, 56 lost races |
+
+  v17 won 17 games more of 270 (65.9 % against 59.6 %, 1.5 SE of the difference) against a field with half again as
+  many games against players rated 22 or more (90 against 59), of which it won 54 % against 36 % (2.3 SE, nominal: the
+  games of one placement share its window). Its queen died in 36 games (13 %) against v16's 52 (19 %), 1.9 SE; the lost races
+  stayed (56 against 57), more of them within 10 HP (37 against 28).
+- **P1 after upload 2** (the report of 21:10:12): mean 22.66 against v16's 21.66, +1.00 against −M = −2.46; performance
+  +0.65 against −2 SE = −1.29. "Not clearly worse": by P1 **v17 is the selected version** (2026-11-14, two placements
+  of the one configuration). Gold's own M was 1.86 on 10 df.
+- **P1 verdict with three placements** (the report of 21:38:37; the table's figures). M is 2.46, borrowed from Bronze.
+  Gold's own M is now **1.87 on 11 df** (pooled SD 0.93 from v11's pair, the threes of v12, v15, v16 and v17 and the
+  pairs of v13 and v14; 1.96 on 9 df before), printed as context.
+  - Mean: 23.06 against 21.66, +1.39 against −M = −2.46.
+  - Performance: 22.89 ± 0.43 against 21.89 ± 0.41, +1.00 ± 0.59 against −2 SE = −1.18.
+  - Neither rollback condition holds: v17 is the selected version. Its artifact `80e4081d` is the rollback artifact for
+    the next candidate, whose first placement rolls back early below 18.13 (23.06 − 2M; 16.74 before).
+  - The gain itself is not established by P1's rules: +1.39 is below M, and +1.00 is 1.7 SE of the difference.
+- **Ratings of identical code:** 22.27, 22.83 and 23.55, SD 0.64 against standard errors of about 0.74: the three
+  placements agree within their standard errors; the placement scores span 1.35 points.
+- **Local and proxy against arena:** P2's screen (the evaluation, one arm on block 10) gave S 0.5551 against v16, and the
+  arena moved +1.39 on three placements (v16's 0.5376 had moved −0.56, v15's 0.5510 −0.38, v14's 0.5533 +0.81, v13's
+  0.5958 +1.44, v12's 0.5716 +3.28). The replay proxy's −1.79 HP to knights on turns 0-99 had been read before the
+  upload as about +1.2 points at the five Gold steps' 0.67 points per HP (`docs/data/exp-2026-11-14-kite-sim/`; an
+  inference, the mirror's S read as about +0.6). The first candidate judged on the proxy is the first since v13 whose
+  placement mean rose by more than a point; one step does not validate the proxy's scale.
+- **What the rule did on the arena** (measured on 2026-11-15, `docs/data/study-2026-11-14-v17-kiting/`: the probe on the
+  270 placement games of each version, v16's answers on v17's positions, the proxy on both placements' scripts and on local
+  games whose true step is known): v16 would command otherwise on 10,626 turns in 265 games, every one a contact turn; the
+  HP to knights falls −0.99 (−2.43..+0.42) on turns 0-49 and −1.85 (−3.67..−0.08) on 0-99, consistent with the proxy's
+  −1.12 and −1.79 but not resolved at the placement level (permutation p 0.20 and 0.15); the deaths fall 52 → 36 and the
+  wins rise 161 → 178 with each v17 placement beyond each v16 placement (p 0.05, the floor); the queen stands under three
+  own towers or more on 29 % of the contact turns before turn 100 (25 %); no reaction of the opponents is visible. On
+  local games the proxy reproduces the true step to 0.02 HP; on the arena its step on v16's scripts (−1.35) matches its
+  prediction, and on v17's own (−2.02) it is larger, a difference of v17's opponents or a home-script bias of players'
+  kind that the study cannot tell apart.
+- **Placement speed:** 24, 23 and 26 minutes from the agents' creation to the leaderboard's last update (v16's 54, 92
+  and 39).
+- **The gap to the boss:** the boss's score 27.37 of 2026-11-11 is 4.3 above v17's mean and 3.5 above its best placement
+  (v16: 5.7 and 5.3); its rating at today's fetch, 26.96, is 3.9 and 3.1 above them.
+- **The arena entry** is agent 6882887, v17 upload 3: the selected version.
+- **Files:** `replays/arena/v17/gold/upload-0{1,2,3}/{games,snapshots,checks}` (the main checkout),
+  `docs/data/arena-6882833-placement-2026-11-14.json`, `docs/data/arena-6882833-games-2026-11-14.json` and the same two
+  files for 6882862 and 6882887, the registry's entries; v16 upload 3's manifest re-fetched at 20:16 (the same 90 games,
+  52 saved lists).

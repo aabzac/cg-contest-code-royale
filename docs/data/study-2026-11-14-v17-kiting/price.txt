@@ -1,0 +1,172 @@
+# The price of the kiting rollout's decisions: v16's answer in place of v17's on v17's recorded Gold states (price.py)
+
+input prices.csv sha256 3ecc08efb32ee8cf7b8e3c6aaee33cf162dd81a94adede0951b7144e0abb8659
+input prices-check.csv sha256 cec16e83bde21efe0263e68a865f8070b707e2698bef93aa177c6d1a9eec6c9c
+input prices.log sha256 0386e317fc5bccd7ce191122e467fc5a6b065c7bd97a5699590a76f5159cbfe3
+input answers-v16.csv sha256 5c7314a17feaae349b4f593ae37ddb23fb9965bad5bb81411c41a6c01f934945
+input probe-v17/turns.csv sha256 cc47fd5dd0c5266d431554ee8acfe469fe9f770caa17b77a1ee033fd5cfb60f8
+input probe-v16/turns.csv sha256 fddc4bf65150c1b86d6ecce70a1ecdd2bf7042320138741cca61275de38f3beb
+input proxy.csv sha256 30966127540312588a6221c1774ffd5102e6e44bfbb7b6153fecf3a869d8f718
+
+## 1. The checks
+
+- the decisions: 10626 rows of prices.csv in 265 games; answers-v16.csv has 270 games and 10626 turns with same = 0 in 265 games; the two sets of (game, turn) are equal
+- PriceProbe's own checks (prices.log):
+    games 270 (without answers 0), decisions 10626 of 10626 expected
+    recorded lines at the decision against answers-v16.csv's recQueen/recTrain: differ on 0
+    plays reaching past the validated turns: 0
+    turns of the plays whose whole loss differs from ArenaProbe's kd + td: 17
+    hud check: r1's end HP equals the replay HUD after turn t on 10626, differs on 0; r3's end HP equals the HUD after its last turn on 10626, differs on 0
+    second path (ArenaProbe.game on the modified record, every 1. decision): 10626 decisions, all fields equal on 10626
+      c1cov: compared 10582, equal 10582
+      c1endHp: compared 10582, equal 10582
+      c1hp: compared 10626, equal 10626
+      c1k250: compared 10582, equal 10582
+      c1kd: compared 10626, equal 10626
+      c1loss: compared 10626, equal 10626
+      c1nearK: compared 10582, equal 10582
+      c1q: compared 10582, equal 10582
+      c1td: compared 10626, equal 10626
+      c3cov: compared 10467, equal 10467
+      c3endHp: compared 10467, equal 10467
+      c3hp: compared 10626, equal 10626
+      c3k250: compared 10467, equal 10467
+      c3kd: compared 10626, equal 10626
+      c3nearK: compared 10467, equal 10467
+      c3q: compared 10467, equal 10467
+      c3td: compared 10626, equal 10626
+      c3turns: compared 10626, equal 10626
+    regen check (v16 through Follow): answers compared 59171, differ 0; games whose answer count differs 0
+    -> replays/study/gold-v17-2026-11-14/prices.csv, replays/study/gold-v17-2026-11-14/prices-check.csv (1782 s)
+- the second path recounted from prices-check.csv (ArenaProbe.game on the record with our lines of turn t replaced by v16's answer, rebuilt from turn 0; its rows t..t+3): 10626 decisions, every field equal on 10626; by field (compared / equal): c1cov 10582/10582, c1endHp 10582/10582, c1hp 10626/10626, c1k250 10582/10582, c1kd 10626/10626, c1loss 10626/10626, c1nearK 10582/10582, c1q 10582/10582, c1td 10626/10626, c3cov 10467/10467, c3endHp 10467/10467, c3hp 10626/10626, c3k250 10467/10467, c3kd 10626/10626, c3nearK 10467/10467, c3q 10467/10467, c3td 10626/10626, c3turns 10626/10626
+- the recorded plays r1 / r3 against the first round's probe-v17/turns.csv (ArenaProbe on the unmodified record), every decision (compared / equal): hp0 10626/10626, nearK0 (to the probe's rounding) 10626/10626, k250_0 10626/10626, cov0 10626/10626, r1kd 10626/10626, r1td 10626/10626, r1hp (hpAfter) 10626/10626, r1hp = row t+1 10584/10584, r1nearK = row t+1 10584/10584, r1k250 = row t+1 10584/10584, r1cov = row t+1 10584/10584, r1qx = row t+1 10584/10584, r1qy = row t+1 10584/10584, r3kd = sum of rows t.. 10626/10626, r3td = sum of rows t.. 10626/10626, r3hp = hpAfter of the last row 10626/10626, r3hp = row t+3 10480/10480, r3nearK = row t+3 10480/10480, r3k250 = row t+3 10480/10480, r3cov = row t+3 10480/10480, r3qx = row t+3 10480/10480, r3qy = row t+3 10480/10480
+- ArenaProbe's split counts each source alone: plays where kd + td differs from the play's whole loss: r1 0, c1 8, r3 0, c3 9; the whole loss less kd + td there: +1 on 17. PriceProbe diagnoses every such turn (17 turns in prices.log); on 17 of them an enemy tower's range, the one it shoots with on the turn, holds her position after the turn but not her position in td's copy, where the enemy knights are removed: their collisions push her into the tower's range, so that hit needs both sources and neither one-source copy sees it. A death capping the loss below kd + td (the other way the two can differ): 0 plays. The prices by both sources below leave such hits out; the whole-loss rows of section 2 keep them:
+    split gap: game 921608523 turn 134 play c3, turn t+1: loss 3, kd 2, td 0; her position after the turn 1089,104, with the enemy knights removed 1078,93; enemy tower 0 of range 214: 202.80 away after the turn, 218.22 with the knights removed
+    split gap: game 921622111 turn 198 play c1, turn t+0: loss 2, kd 1, td 0; her position after the turn 815,121, with the enemy knights removed 813,118; enemy tower 21 of range 331: 328.87 away after the turn, 332.24 with the knights removed
+    split gap: game 921622111 turn 198 play c3, turn t+0: loss 2, kd 1, td 0; her position after the turn 815,121, with the enemy knights removed 813,118; enemy tower 21 of range 331: 328.87 away after the turn, 332.24 with the knights removed
+    split gap: game 921622111 turn 199 play c1, turn t+0: loss 2, kd 1, td 0; her position after the turn 816,121, with the enemy knights removed 813,118; enemy tower 21 of range 329: 328.05 away after the turn, 332.24 with the knights removed
+    split gap: game 921622111 turn 199 play c3, turn t+0: loss 2, kd 1, td 0; her position after the turn 816,121, with the enemy knights removed 813,118; enemy tower 21 of range 329: 328.05 away after the turn, 332.24 with the knights removed
+    split gap: game 921624866 turn 221 play c1, turn t+0: loss 2, kd 1, td 0; her position after the turn 119,722, with the enemy knights removed 115,716; enemy tower 16 of range 490: 485.17 away after the turn, 490.43 with the knights removed
+    split gap: game 921624866 turn 221 play c3, turn t+0: loss 2, kd 1, td 0; her position after the turn 119,722, with the enemy knights removed 115,716; enemy tower 16 of range 490: 485.17 away after the turn, 490.43 with the knights removed
+    split gap: game 921624866 turn 222 play c1, turn t+0: loss 3, kd 2, td 0; her position after the turn 112,754, with the enemy knights removed 109,745; enemy tower 16 of range 489: 485.98 away after the turn, 490.42 with the knights removed
+    split gap: game 921624866 turn 222 play c3, turn t+0: loss 3, kd 2, td 0; her position after the turn 112,754, with the enemy knights removed 109,745; enemy tower 16 of range 489: 485.98 away after the turn, 490.42 with the knights removed
+    split gap: game 921624866 turn 223 play c1, turn t+0: loss 2, kd 1, td 0; her position after the turn 119,722, with the enemy knights removed 106,711; enemy tower 16 of range 487: 485.17 away after the turn, 500.36 with the knights removed
+    split gap: game 921624866 turn 223 play c3, turn t+0: loss 2, kd 1, td 0; her position after the turn 119,722, with the enemy knights removed 106,711; enemy tower 16 of range 487: 485.17 away after the turn, 500.36 with the knights removed
+    split gap: game 921624866 turn 224 play c1, turn t+0: loss 2, kd 1, td 0; her position after the turn 123,724, with the enemy knights removed 111,714; enemy tower 16 of range 486: 480.83 away after the turn, 494.79 with the knights removed
+    split gap: game 921624866 turn 224 play c3, turn t+0: loss 2, kd 1, td 0; her position after the turn 123,724, with the enemy knights removed 111,714; enemy tower 16 of range 486: 480.83 away after the turn, 494.79 with the knights removed
+    split gap: game 921624866 turn 225 play c1, turn t+0: loss 4, kd 3, td 0; her position after the turn 121,722, with the enemy knights removed 118,717; enemy tower 16 of range 485: 483.22 away after the turn, 487.28 with the knights removed
+    split gap: game 921624866 turn 225 play c3, turn t+0: loss 4, kd 3, td 0; her position after the turn 121,722, with the enemy knights removed 118,717; enemy tower 16 of range 485: 483.22 away after the turn, 487.28 with the knights removed
+    split gap: game 921624866 turn 237 play c1, turn t+0: loss 3, kd 2, td 0; her position after the turn 139,726, with the enemy knights removed 130,722; enemy tower 16 of range 469: 464.78 away after the turn, 474.46 with the knights removed
+    split gap: game 921624866 turn 237 play c3, turn t+0: loss 3, kd 2, td 0; her position after the turn 139,726, with the enemy knights removed 130,722; enemy tower 16 of range 469: 464.78 away after the turn, 474.46 with the knights removed
+- three-turn plays cut short (the game over or the record ended): 94 decisions; the recorded and v16's play resolve different numbers of turns on 5
+
+## 2. The prices, a decision (v16's loss less v17's on the same state; positive = v17's decision saved HP)
+
+Interval: v17's games resampled (2000, random.Random(1)), 95 % percentile; a decision's mean is the ratio of the resampled sums.
+
+| window, source | decisions | v17's loss (the record), a decision | v16's loss (its answer), a decision | price, a decision (95 %) | sum over the decisions |
+| --- | --- | --- | --- | --- | --- |
+| 1 turn, knights | 10626 | 0.355 | 0.373 | +0.018 (+0.010..+0.026) | +193 |
+| 1 turn, towers | 10626 | 0.000 | 0.000 | +0.000 (+0.000..+0.000) | +0 |
+| 3 turns, knights | 10626 | 1.031 | 1.229 | +0.197 (+0.174..+0.224) | +2096 |
+| 3 turns, towers | 10626 | 0.000 | 0.002 | +0.002 (+0.000..+0.004) | +17 |
+| 1 turn, both sources | 10626 | | | +0.018 (+0.010..+0.026) | +193 |
+| 3 turns, both sources | 10626 | | | +0.199 (+0.176..+0.226) | +2113 |
+| turns t+1 and t+2 alone, knights (3 turns less 1) | 10626 | | | +0.179 (+0.161..+0.200) | +1903 |
+| 1 turn, the whole loss (the state's own resolution) | 10626 | 0.355 | 0.374 | +0.019 (+0.011..+0.027) | +201 |
+| 3 turns, the whole loss | 10626 | 1.031 | 1.231 | +0.200 (+0.176..+0.227) | +2122 |
+
+## 3. How many decisions cost HP
+
+| window, source | price < 0: v17's choice lost more (95 %) | price = 0 | price > 0: v17's choice saved (95 %) | HP saved on the > 0 | HP lost on the < 0 | net |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 turn, knights | 352 (3.3 %, 2.9..3.7) | 9838 (92.6 %) | 436 (4.1 %, 3.5..4.8) | +562 | -369 | +193 |
+| 1 turn, both | 352 (3.3 %, 2.9..3.7) | 9838 (92.6 %) | 436 (4.1 %, 3.5..4.8) | +562 | -369 | +193 |
+| 3 turns, knights | 571 (5.4 %, 4.8..6.0) | 8284 (78.0 %) | 1771 (16.7 %, 15.4..18.0) | +2764 | -668 | +2096 |
+| 3 turns, both | 570 (5.4 %, 4.8..6.0) | 8281 (77.9 %) | 1775 (16.7 %, 15.4..18.0) | +2778 | -665 | +2113 |
+
+- the price's distribution, 1 turn, knights: -3: 2, -2: 13, -1: 337, +0: 9838, +1: 330, +2: 88, +3: 16, +4: 2
+- the price's distribution, 3 turns, knights: -5: 2, -4: 1, -3: 11, -2: 64, -1: 493, +0: 8284, +1: 1183, +2: 368, +3: 121, +4: 48, +5: 26, +6: 18, +7: 5, +8: 1, +9: 1
+- plays ending with her death, 1 turn: the record 17, v16's answer 16 (v16's answer survives where the record dies on 4, 0 of them only because the record, and so the play, ends with v17's death before the window does; dies where the record survives on 3)
+- plays ending with her death, 3 turns: the record 50, v16's answer 50 (v16's answer survives where the record dies on 14, 10 of them only because the record, and so the play, ends with v17's death before the window does; dies where the record survives on 14)
+
+## 4. By phase (the decision's turn)
+
+| class | decisions | v17's loss to knights, 1 turn | price, 1 turn, knights (95 %) | price, 3 turns, knights (95 %) | price, 3 turns, both (95 %) | cost HP / saved HP, 3 turns, both |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0-49 | 2653 | 0.552 | +0.047 (+0.027..+0.068) | +0.322 (+0.272..+0.374) | +0.322 (+0.272..+0.374) | 164 / 631 |
+| 50-99 | 2480 | 0.169 | +0.002 (-0.008..+0.013) | +0.117 (+0.085..+0.151) | +0.117 (+0.085..+0.151) | 93 / 294 |
+| 100-199 | 4130 | 0.337 | +0.007 (-0.003..+0.017) | +0.159 (+0.124..+0.198) | +0.161 (+0.125..+0.199) | 233 / 616 |
+| 200-249 | 1363 | 0.366 | +0.025 (-0.002..+0.057) | +0.219 (+0.131..+0.320) | +0.226 (+0.136..+0.331) | 80 / 234 |
+
+## 5. By v17's choice (v17's recorded queen line against v16's answer)
+
+Counts as footprint.txt 3c: both MOVE, to another point 8459; v17 BUILD of the touched site where v16 MOVE 1521; v17 BUILD of another site (a walk) where v16 MOVE 345; v17 MOVE where v16 BUILD of the touched site 209; v17 MOVE where v16 BUILD of another site (a walk) 92.
+
+| class | decisions | v17's loss to knights, 1 turn | price, 1 turn, knights (95 %) | price, 3 turns, knights (95 %) | price, 3 turns, both (95 %) | cost HP / saved HP, 3 turns, both |
+| --- | --- | --- | --- | --- | --- | --- |
+| another MOVE (both MOVE, to another point) | 8459 | 0.317 | +0.020 (+0.012..+0.027) | +0.181 (+0.160..+0.204) | +0.183 (+0.161..+0.206) | 397 / 1370 |
+| stand: v17 BUILDs the touched site where v16 MOVEs | 1521 | 0.369 | -0.006 (-0.024..+0.011) | +0.165 (+0.115..+0.218) | +0.168 (+0.118..+0.220) | 77 / 206 |
+| walk: v17 BUILDs another site (walks to it) where v16 MOVEs | 345 | 0.777 | -0.232 (-0.293..-0.168) | +0.014 (-0.134..+0.161) | +0.020 (-0.129..+0.168) | 81 / 68 |
+| v17 MOVEs where v16 BUILDs the touched site | 209 | 0.909 | +0.469 (+0.339..+0.599) | +1.191 (+0.890..+1.508) | +1.196 (+0.896..+1.511) | 7 / 99 |
+| v17 MOVEs where v16 walks by BUILD | 92 | 0.783 | +0.185 (+0.068..+0.309) | +0.609 (+0.366..+0.859) | +0.609 (+0.366..+0.859) | 8 / 32 |
+
+## 6. By the cover class (own towers covering her at the start of the turn)
+
+| class | decisions | v17's loss to knights, 1 turn | price, 1 turn, knights (95 %) | price, 3 turns, knights (95 %) | price, 3 turns, both (95 %) | cost HP / saved HP, 3 turns, both |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 10 | 1.000 | -0.100 (-0.400..+0.333) | -0.200 (-0.455..+0.000) | -0.200 (-0.455..+0.000) | 2 / 0 |
+| 1 | 1090 | 0.847 | +0.023 (-0.014..+0.062) | +0.217 (+0.139..+0.299) | +0.219 (+0.142..+0.302) | 136 / 250 |
+| 2 | 4807 | 0.478 | +0.036 (+0.023..+0.052) | +0.292 (+0.252..+0.337) | +0.295 (+0.255..+0.340) | 286 / 1062 |
+| 3 | 2417 | 0.146 | -0.004 (-0.013..+0.006) | +0.096 (+0.070..+0.123) | +0.096 (+0.070..+0.123) | 91 / 250 |
+| 4+ | 2302 | 0.083 | +0.002 (-0.006..+0.010) | +0.098 (+0.071..+0.127) | +0.098 (+0.071..+0.127) | 55 / 213 |
+
+By phase and choice (price, 3 turns, knights, a decision; decisions in brackets):
+
+| choice | 0-49 | 50-99 | 100-199 | 200-249 |
+| --- | --- | --- | --- | --- |
+| another MOVE (both MOVE, to another point) | +0.268 (2010) | +0.130 (1970) | +0.148 (3377) | +0.218 (1102) |
+| stand: v17 BUILDs the touched site where v16 MOVEs | +0.349 (401) | +0.095 (399) | +0.097 (548) | +0.116 (173) |
+| walk: v17 BUILDs another site (walks to it) where v16 MOVEs | +0.333 (123) | -0.312 (64) | -0.018 (111) | -0.298 (47) |
+| v17 MOVEs where v16 BUILDs the touched site | +1.346 (81) | +0.440 (25) | +1.141 (71) | +1.500 (32) |
+| v17 MOVEs where v16 walks by BUILD | +0.658 (38) | +0.182 (22) | +1.000 (23) | +0.444 (9) |
+
+## 7. Where she ends: the nearest enemy knight and the cover at the end of the play (v17's record less v16's answer)
+
+| class | decisions | nearK at the end, 1 turn: v17 less v16 (95 %) | the same, 3 turns | cov at the end, 1 turn: v17 less v16 | 3 turns | no knight within 250 at the end, 1 turn: v17 / v16 | 3 turns: v17 / v16 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| all decisions | 10626 | -5.1 (-6.2..-4.0) [n 9630] | +8.6 (+6.7..+10.3) [n 7787] | +0.046 (+0.037..+0.055) | +0.034 (+0.027..+0.041) | 23.3 % / 24.5 % | 48.7 % / 46.2 % |
+| another MOVE (both MOVE, to another point) | 8459 | -3.3 (-4.2..-2.4) [n 7916] | +9.0 (+7.1..+10.9) [n 6426] | +0.024 (+0.017..+0.032) | +0.024 (+0.017..+0.032) | 18.3 % / 18.9 % | 44.4 % / 41.9 % |
+| stand: v17 BUILDs the touched site where v16 MOVEs | 1521 | -18.8 (-23.2..-14.5) [n 1128] | -0.3 (-6.2..+5.7) [n 844] | +0.149 (+0.121..+0.180) | +0.063 (+0.038..+0.089) | 51.2 % / 56.8 % | 76.3 % / 74.8 % |
+| walk: v17 BUILDs another site (walks to it) where v16 MOVEs | 345 | -27.1 (-36.2..-19.1) [n 288] | +11.6 (+0.8..+22.5) [n 240] | +0.241 (+0.181..+0.299) | +0.229 (+0.167..+0.288) | 31.3 % / 36.2 % | 53.3 % / 52.5 % |
+| v17 MOVEs where v16 BUILDs the touched site | 209 | +18.7 (+14.6..+23.0) [n 209] | +23.6 (+14.4..+34.6) [n 195] | -0.077 (-0.129..-0.030) | -0.048 (-0.092..-0.005) | 10.0 % / 2.4 % | 22.0 % / 13.9 % |
+| v17 MOVEs where v16 walks by BUILD | 92 | +29.1 (+19.6..+38.7) [n 89] | +23.5 (+6.5..+46.3) [n 82] | -0.130 (-0.200..-0.061) | -0.087 (-0.157..-0.024) | 23.9 % / 7.6 % | 21.7 % / 19.6 % |
+
+## 8. The prices summed over a game, beside the measured arena steps
+
+- v17's games: 270 in answers-v16.csv, 270 of them in hp.py's placement set (missing []); 0 decisions fall in games outside it
+- the measured steps are v17's loss less v16's (negative = v17 lost less); the price sums are v16's loss less v17's, so a sum is set beside the step with its sign turned (+ = v17 lost less in both):
+  - turns 0-49: the raw arena step (hp.py check 1, v17's 270 games less v16's 270, different opponents) -0.99 (-2.43..+0.42), turned +0.99 (-0.42..+2.43); the half-real step on v17's scripts (hp.py check 3, recorded v17 less the proxy's v16 playing the whole game) -2.02 +- 0.57 (n 269), turned +2.02; v17's recorded HP to knights a game 7.09
+  - turns 0-99: the raw arena step (hp.py check 1, v17's 270 games less v16's 270, different opponents) -1.85 (-3.67..-0.08), turned +1.85 (+0.08..+3.67); the half-real step on v17's scripts (hp.py check 3, recorded v17 less the proxy's v16 playing the whole game) -2.61 +- 0.75 (n 269), turned +2.61; v17's recorded HP to knights a game 8.87
+
+| a game (v17's 270 games, 0 where no decision) | decisions a game | v17's loss on them, 1 turn, knights | v16's answers' loss, 1 turn, knights | 1 turn, knights (95 %) | 1 turn, both | 3 turns, knights | 3 turns, both | turned arena step, raw | turned half-real step |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| turns 0-49 | 9.83 | 5.42 | 5.89 | +0.47 (+0.27..+0.69) | +0.47 (+0.27..+0.69) | +3.16 (+2.60..+3.80) | +3.16 (+2.60..+3.80) | +0.99 (-0.42..+2.43) | +2.02 +- 0.57 |
+| turns 0-99 | 19.01 | 6.97 | 7.45 | +0.48 (+0.25..+0.73) | +0.48 (+0.25..+0.73) | +4.23 (+3.54..+5.04) | +4.23 (+3.54..+5.04) | +1.85 (+0.08..+3.67) | +2.61 +- 0.75 |
+| turns 0-249 | 39.36 | 13.98 | 14.69 | +0.71 (+0.39..+1.05) | +0.71 (+0.39..+1.05) | +7.76 (+6.62..+9.03) | +7.83 (+6.66..+9.13) |  |  |
+
+- turns 0-49, knights: the one-turn sum +0.47 is 23 % of the turned half-real step (+2.02) and 47 % of the turned raw step (+0.99); the three-turn sum +3.16 is 156 % and 318 %
+- turns 0-99, knights: the one-turn sum +0.48 is 18 % of the turned half-real step (+2.61) and 26 % of the turned raw step (+1.85); the three-turn sum +4.23 is 162 % and 229 %
+- the windows overlap: 8183 of the 10626 decisions (77.0 %) have another decision on one of the next two turns of their game (7252 on the very next), so the three-turn sums count the HP of one turn up to three times; the decisions form 3374 runs of consecutive turns, 3.15 decisions a run (the longest 33)
+
+Why the sums are not the arena step (they are not additive):
+1. A price changes one decision in v17's game and keeps the rest of v17's record: in (i) the game is v17's again from the next turn, in (ii) two turns later. In v16's own games the first different decision (median turn 27, footprint.txt) moves the queen elsewhere, and every later turn starts from v16's positions under v16's rules: other contact turns, other knight paths, other decisions. The prices are marginal effects along v17's trajectory, not the difference of two trajectories; they add up only if each decision's effect is local and the effects do not interact, and the overlap above shows they share the turns they act on.
+2. Each window sees part of a decision's effect: one turn only the immediate HP (a knight in reach or not), three turns the next two turns under v17's recorded commands; what the position is worth later (the episode's length, the next wave) is outside both. The three-turn windows overlap (above), so their sum counts some HP twice or three times, while the one-turn sum leaves out the delayed part.
+3. The 2,035 contact turns where v16 answers as v17 did (footprint.txt 3c) and the turns without contact price 0 here, though in v16's own games they are reached from other states; the contacts v17 avoided altogether are not decisions at all.
+4. The raw arena step compares v17's 270 games with v16's 270 against different opponents (its interval is about +-1.4 HP on turns 0-49) and carries the field difference (hp.txt section 3: +0.99 on turns 0-49 for bot v16 on v17's scripts against v16's). The half-real step on v17's scripts removes the field, but there the proxy's v16 plays the whole game from its own positions (point 1), against the opponent's recorded commands, as here.
+
+The counterfactual's crudeness:
+- the later turns keep v17's recorded commands: in (ii) the two turns after the decision are v17's lines, chosen for v17's positions; a MOVE target (a kiting point 200 from where v17 stood) is another heading from v16's position, and a BUILD of a site she no longer touches becomes a walk to it. Neither bot would have chosen those lines from the counterfactual position;
+- the opponent does not react: its queen's moves, its builds and its trainings are its recorded lines; only its knights react, since they move by the rules toward wherever our queen is;
+- the price counts our queen's HP inside the window and nothing else: a stand is a top-up of the tower she touches (footprint.txt 3d), whose HP and range pay later (the range used on the turn is the one set at the end of the previous turn), so most of its value lies outside one turn and part outside three; the tower's own HP, the knights killed and the gold are not priced;
+- ArenaProbe's split counts each source alone (kd with the enemy towers silenced, td with the enemy knights removed): a tower hit that needs the knights' push falls in neither (section 1 lists every such turn; the whole-loss rows of section 2 include them).
