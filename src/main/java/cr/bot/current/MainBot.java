@@ -234,17 +234,27 @@ public final class MainBot implements Bot {
      * TRAIN: own idle knight barracks in id order while the gold lasts, each wave kept within the live cap
      * of {@link Const#CREEP_LIMIT} creeps alive plus requested (the referee refuses the whole line
      * otherwise). With TRAIN_SYNC=1 nothing is trained while any own barracks trains or the gold
-     * does not cover every own barracks, so that all of them start together.
+     * does not cover every own barracks, so that all of them start together. With TRAIN_NEAR, once two or more own knight
+     * barracks stand, only the one nearest the enemy queen, on its own gold.
      */
     int[] train(GameState s) {
-        int gold = s.gold[0], units = 0, idle = 0, cost = 0;
+        int gold = s.gold[0], units = 0, idle = 0, cost = 0, own = 0, nearest = -1;
         for (int i = 0; i < s.nCreeps; i++) if (s.cOwner[i] == 0) units++;
         int[] train = new int[s.nSites];
         int n = 0;
+        double near = Double.MAX_VALUE;
         for (int i = 0; i < s.nSites; i++) {
             if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrType[i] != Const.KNIGHT) continue;
+            own++;
+            double d = Physics.distSq(s.sx[i], s.sy[i], s.qx[1], s.qy[1]);
+            if (d < near) { near = d; nearest = i; }
             if (s.barrTraining[i]) idle = Integer.MIN_VALUE;
             else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; }
+        }
+        if (p.TRAIN_NEAR == 1 && own >= 2) {
+            // TRAIN_NEAR: only the barracks nearest the enemy queen trains, as soon as it is idle and its gold is there.
+            int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
+            return s.barrTraining[nearest] || gold < c || units + u > Const.CREEP_LIMIT ? new int[0] : new int[] {nearest};
         }
         if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return new int[0];
         for (int i = 0; i < s.nSites; i++) {

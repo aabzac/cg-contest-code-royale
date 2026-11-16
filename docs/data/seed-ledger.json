@@ -9,7 +9,7 @@
   "evaluation": "closed 2026-11-05 by PV3 (as the screen pool); was block k = seeds 400000 + 2000 k .. + 1999; its verdicts stand"
  },
  "next": {
-  "screen-pv3": 12,
+  "screen-pv3": 13,
   "evaluation-pv3": 6,
   "screen": null,
   "evaluation": null
@@ -410,6 +410,17 @@
    "control": "v17 (the local champion and the selected version)",
    "series": "direct and mirror on 2000 maps; candidate and v17 against field and rival1 (R1, G5) on 2000 maps (G4, G5); candidate and v17 against boss on the first 500 maps (3 threads, 200 ms); G6 by cgCounter on v17's Gold games (not a block)",
    "verdict": "pass: S 0.5627 (CI 0.5487-0.5768) against v17, 1581 of 2000 maps changed; G2 boss delta 0.0000 (0.9990 against 0.9990); G4 field delta +0.0004 (CI -0.0025..+0.0033); G5 rival1 delta +0.0276 (CI +0.0139..+0.0413); G6 on v17's 269 Gold scripts: the HP to knights on turns 0-49 -2.34 (CI -2.97..-1.71) against the limit +0.5, the cover 99.93 % against 99.92 %, the opponent diverged by turn 50 in 13.4 % of the scripts (read below 20 %); G0: no error, timeout or extra line in 13000 games, the slow turns at 8 threads (direct 2, field 10, rival1 23) repeated at 2 threads with the same 12000 games and none; G3 skipped (no old). One arm on the block: the screen is the evaluation. The block was reserved before the run. The local champion by P2; the default and the freeze await the user's decision"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 12,
+   "seeds": "1012000000 + 397 i, i < 2000",
+   "date": "2026-11-16",
+   "experiment": "docs/data/exp-2026-11-16-train-near",
+   "candidate": "current?TRAIN_NEAR=1,THREAT_RADIUS=700 (once two own knight barracks stand, only the one nearest the enemy queen trains, on its own 80 gold; the defence rule's radius 700 instead of 500)",
+   "control": "v18 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v18 against field and rival1 (R1, G5) on 2000 maps (G4, G5); candidate and v18 against boss on the first 500 maps (3 threads, 200 ms); G6 by cgCounter on v18's Gold games (not a block)",
+   "verdict": "pass: S 0.6000 (CI 0.5877-0.6123) against v18, 1876 of 2000 maps changed; G2 boss delta 0.0000 (1.0000 against 1.0000); G4 field delta +0.0005 (CI -0.0016..+0.0026); G5 rival1 delta +0.0892 (CI +0.0769..+0.1016); G6 on v18's 284 Gold scripts: the HP to knights on turns 0-49 +0.15 (CI -0.03..+0.32) against the limit +0.5, the cover 99.97 % against 99.94 %, the opponent diverged by turn 50 in no script; G0: no error, timeout or extra line in 13000 games, the slow turns at 8 threads (direct 4, field 7, rival1 16) repeated at 2 threads with the same 12000 games and none; G3 skipped (no old). One arm on the block: the screen is the evaluation. The block's number was read from this ledger before the run and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
   }
  ]
 }

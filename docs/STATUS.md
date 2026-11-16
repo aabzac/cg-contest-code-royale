@@ -23,8 +23,24 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **the choice of the next candidate**, screened against v18 by P2 with G6 (PV7; G6 now reads v18's Gold
-  games, 284 scripts). **v18 = v17 + the second tower before the first wave is on the arena and selected** (below): three
+- Next step: **the user's upload of v19**, frozen 2026-11-16 (the local champion, below;
+  `docs/data/exp-2026-11-16-train-near/`, chosen by `docs/data/study-2026-11-16-next-candidate/`): the nearest barracks
+  trains alone — once two own knight barracks stand, only the one nearest the enemy queen trains, as soon as it is idle
+  and has its 80 gold — and the defence rule's radius is 700 instead of 500. **P2 recommends the upload, for the first
+  time in Gold**: S 0.6000 against v18 (0.5877..0.6123) on PV3 screen block 12 (one arm, so the screen is the
+  evaluation), `rival1` +8.92 pp (+7.69..+10.16), `field` +0.05 pp, `boss` 0, G6 +0.15 HP on turns 0-49 (−0.03..+0.32,
+  limit +0.5), G0 by quiet repeats at 2 threads. `python -B -I tools/arena.py follow v19 --selected v18` from the main
+  checkout before the paste, two placements under P1 (the first below 18.74 is an early rollback), then the proxy's
+  forward check on v19's own games (about 0 expected on turns 0-49: the rule acts once the second barracks stands,
+  turn 92 on the arena) and the arena-side measures: the enemy queen's HP to our knights from turn 100 on (v18 7.7 a
+  game), our knight releases from turn 100 on (4.3), the lost races (30.4 %), our queen's deaths (9.1 %). Against
+  `rival1` the rule is +2.5 HP dealt and −2.85 taken a game, deaths 5.0 % against 9.2 %. Expected on the arena
+  (inferred): +0.5..+1.5 points, below M. Not shown locally: Gold's lines against groups of four knights from the
+  centre every 25 turns, the enemy queen's raids on the forward barracks (20 barracks lost in v18's 286 games). v18
+  stays on the arena and selected until then. The study
+  also found `MINES_FIRST=1` (the second mine after two towers: −2.5 HP on turns 0-49 on the proxy, 0.587 in the
+  mirror, but a sixth of the gold and half the kills against `rival1`), the candidate after this one. Candidates are
+  screened against v18 by P2 with G6 (PV7; G6 reads v18's Gold games, 284 scripts). **v18 = v17 + the second tower before the first wave is on the arena and selected** (below): three
   Gold placements on 2026-11-16, 23.45, 24.05 (rank 6/350, the best so far) and 23.50, mean 23.67 against v17's 23.06; P1
   "not clearly worse" (+0.61 against −M −2.46; performance +0.44 ± 0.61). **The proxy's forward check agrees**
   (`docs/data/exp-2026-11-15-wave-lead/forward.json`): on v18's own games −1.95 HP to knights on turns 0-49 (−2.56..−1.35)
@@ -36,7 +52,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   rated 22 or more) and beat the Gold boss once in five games. Candidates on record: the ranked backlog of
   `docs/data/study-2026-11-15-next-candidate/` (`TRAIN_END`, the end-of-game single release, about +0.15 points;
   `KITE_SIM` over more headings; late mines off the knights' line; the defence rule's site; a giants' answer); v18's own
-  losses are not studied yet (87 lost races, 52 of them within 10 HP; 26 deaths). The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
+  losses are studied in `docs/data/study-2026-11-16-next-candidate/` (87 lost races, 52 of them within 10 HP; 26 deaths,
+  17 with enemy giants; from turn 100 the field trains nearly twice our knights, 8.1 releases against 4.3, and ours come
+  from 1,100 and more). The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
   (`docs/data/pv7-2026-11-15/`). **The proxy's first forward check** (2026-11-15,
   `docs/data/study-2026-11-14-v17-kiting/`): on local games whose true step is known
   every estimate the proxy makes reproduces it to 0.02 HP on turns 0-49 (third-party scripts near and far, both half-real
@@ -47,7 +65,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v18; the next screen block is 12, the next
+  upload (+1.2, an inference). The next P2 candidates are screened against v18; the next screen block is 13, the next
   evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the
@@ -59,7 +77,19 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   the hold at her tower against the first wave (`docs/data/exp-2026-11-14-first-wave-hold/`, on the development seeds;
   the one variant not run then, `WAVE_TOWER_HP` triggered by the wave's distance, is v18's rule). The off flags left `current` and the
   artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v18's artifact has 89,680 of 100,000 characters.
-- Local champion and `current` defaults: **v18** = v17 with the second tower before the first wave (while one own
+- Local champion and `current` defaults: **v19** = v18 with the nearest barracks training alone (once two own knight
+  barracks stand, only the one nearest the enemy queen trains, as soon as it is idle and has its 80 gold; the defence
+  rule's radius is 700 instead of 500) (TRAIN_NEAR=1, THREAT_RADIUS=700), frozen 2026-11-16 by the user's decision
+  (`cr.bot.v19.GreedyBot`, `versions/v19.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV19`). P2: S 0.6000 (CI
+  0.5877-0.6123) against v18 on PV3 screen block 12, one arm on the block, so the screen is the evaluation; field
+  +0.05 pp, rival1 +8.92 pp (+7.69..+10.16), boss 0; G6 on v18's 284 Gold scripts +0.15 HP to knights on turns 0-49
+  (-0.03..+0.32, limit +0.5); G0 by repeats at 2 threads; at the 0.60 upload recommendation
+  (docs/data/exp-2026-11-16-train-near). Artifact `1653f9f9…` (90189 chars of 100000, build `08ba037d`, config
+  `8dbd2b6f`; the kept copy `artifacts/1653f9f9/Player.java`); procCheck against v01 on 30 maps: 60/60 identical to
+  current, 60 wins, 0 timeouts, max first turn 172.8 ms, later 10.2 ms; playsAs v19: 6 of 6 games the same, told from
+  19 other versions. Frozen by `tools/freeze.py`; BOTS' version row and the architecture page follow the selection by
+  P1. The next P2 candidates are screened against v19.
+- Previous local champion: v18 (2026-11-15 to 2026-11-16) = v17 with the second tower before the first wave (while one own
   tower stands, its top-ups end from 400 HP when the visible knight wave's straight-line ETA to the next tower site is
   below the walk and the build plus 2 turns; the ladder's third mine waits for turn 30 and two own towers)
   (WAVE_LEAD=2, WAVE_TOWER_HP=400, MINE_WAIT=30), frozen 2026-11-15 by the user's decision (`cr.bot.v18.GreedyBot`,
@@ -633,10 +663,12 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - Waiting on the user:
   - nothing P1 requires: v18 is the selected version (three placements, mean 23.67 against v17's 23.06: not clearly
     worse, +0.61 below M);
-  - the choice of the next candidate, judged by P2 with G6 on v18's Gold games (PV7). The study of 2026-11-15 left a
-    ranked backlog (`TRAIN_END`, a single release when the synchronous 160 gold cannot arrive before the end, about +0.15
-    points, not built; `KITE_SIM` over more headings; late mines off the knights' line; the defence rule's site; a giants'
-    answer), and v18's own 286 Gold games are not studied yet. Done since 2026-11-13: the rival with the
+  - the upload of v19 (frozen 2026-11-16 by the user's "Да, v19"; Next step above), which P2 recommends for the first
+    time in Gold (S 0.6000 with G0-G6 passed), with the proxy's forward check and the arena-side measures after the
+    placements. On record
+    after it: `MINES_FIRST=1` with a rule that keeps the second mine, an answer to giants read on the proxy's giant
+    scripts, and the backlog of 2026-11-15 (`TRAIN_END`, `KITE_SIM` over more headings, late mines off the knights' line,
+    the defence rule's site). Done since 2026-11-13: the rival with the
     forward barracks (R1, gate G5), the economy with the dead turns (v16), the kiting rollout (v17), the replay proxy as
     gate G6 (PV7) and the second tower before the first wave (v18). Older candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of

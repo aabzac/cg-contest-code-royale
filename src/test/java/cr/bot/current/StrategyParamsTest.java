@@ -347,12 +347,12 @@ class StrategyParamsTest {
         return m;
     }
 
-    /** Two own knight barracks: TRAIN_SYNC=1 trains both or neither; 0 trains whatever the gold allows, in id order. */
+    /** Two own knight barracks under v18's rule (TRAIN_NEAR=0): TRAIN_SYNC=1 trains both or neither; 0 trains whatever the gold allows, in id order. */
     @Test
     void trainSyncReleasesBothBarracksTogether() {
         GameState s = position();
         for (int i = 0; i < 2; i++) { s.stType[i] = Const.BARRACKS; s.stOwner[i] = 0; s.barrType[i] = Const.KNIGHT; }
-        MainBot greedy = new MainBot(new Params().apply("TRAIN_SYNC=0")), sync = new MainBot(new Params().apply("TRAIN_SYNC=1"));
+        MainBot greedy = new MainBot(new Params().apply("TRAIN_SYNC=0,TRAIN_NEAR=0")), sync = new MainBot(new Params().apply("TRAIN_SYNC=1,TRAIN_NEAR=0"));
         s.gold[0] = 100;
         assertArrayEquals(new int[]{0}, greedy.train(s));
         assertArrayEquals(new int[0], sync.train(s), "100 gold covers one barracks: wait");
@@ -367,6 +367,35 @@ class StrategyParamsTest {
         s.stOwner[1] = 1;
         s.gold[0] = 100;
         assertArrayEquals(new int[]{0}, sync.train(s), "one own barracks: as greedy");
+    }
+
+    /** TRAIN_NEAR: with two own knight barracks only the one nearest the enemy queen trains, on its own gold; with one, v18's rule. */
+    @Test
+    void trainNearTrainsOnlyTheBarracksNearestTheEnemyQueen() {
+        GameState s = position();
+        for (int i = 0; i < 2; i++) { s.stType[i] = Const.BARRACKS; s.stOwner[i] = 0; s.barrType[i] = Const.KNIGHT; }
+        MainBot near = new MainBot(new Params().apply("TRAIN_NEAR=1")), v18 = new MainBot(new Params().apply("TRAIN_NEAR=0"));
+        s.gold[0] = 100;
+        assertArrayEquals(new int[0], v18.train(s), "v18 waits for the gold of both");
+        assertArrayEquals(new int[]{1}, near.train(s), "site 1 is the nearer to the enemy queen at 1800,900: it trains on its 80 gold");
+        s.gold[0] = 200;
+        assertArrayEquals(new int[]{1}, near.train(s), "the gold for both: still the nearest alone");
+        s.gold[0] = 79;
+        assertArrayEquals(new int[0], near.train(s));
+        s.gold[0] = 200;
+        s.barrTraining[1] = true;
+        assertArrayEquals(new int[0], near.train(s), "the nearest trains: the other waits");
+        s.barrTraining[1] = false;
+        s.qx[1] = 300; s.qy[1] = 500;
+        assertArrayEquals(new int[]{0}, near.train(s), "the enemy queen by site 0: site 0 trains");
+        s.qx[1] = 1800; s.qy[1] = 900;
+        s.nCreeps = 27;
+        for (int i = 0; i < 27; i++) { s.cOwner[i] = 0; s.cType[i] = Const.KNIGHT; s.cHp[i] = 25; s.cx[i] = 1500; s.cy[i] = 900; }
+        assertArrayEquals(new int[0], near.train(s), "27 alive + 4 > 30");
+        s.nCreeps = 0;
+        s.stOwner[1] = 1;
+        s.gold[0] = 100;
+        assertArrayEquals(new int[]{0}, near.train(s), "one own barracks: v18's rule");
     }
 
     /** The live cap: a wave is skipped when the creeps alive plus the wave would exceed 30 (the referee refuses the whole line). */

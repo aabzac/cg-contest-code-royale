@@ -1,0 +1,188 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index 82207de..368a062 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -234,17 +234,45 @@ public final class MainBot implements Bot {
+      * TRAIN: own idle knight barracks in id order while the gold lasts, each wave kept within the live cap
+      * of {@link Const#CREEP_LIMIT} creeps alive plus requested (the referee refuses the whole line
+      * otherwise). With TRAIN_SYNC=1 nothing is trained while any own barracks trains or the gold
+-     * does not cover every own barracks, so that all of them start together.
++     * does not cover every own barracks, so that all of them start together. With TRAIN_NEAR, once two or more own knight
++     * barracks stand, only the one nearest the enemy queen, on its own gold. With TRAIN_STAGGER, a release of two or more
++     * starts the farthest from the enemy queen at once and each nearer one later by the difference of the straight walks.
+      */
+     int[] train(GameState s) {
+-        int gold = s.gold[0], units = 0, idle = 0, cost = 0;
++        int gold = s.gold[0], units = 0, idle = 0, cost = 0, own = 0, nearest = -1;
+         for (int i = 0; i < s.nCreeps; i++) if (s.cOwner[i] == 0) units++;
+         int[] train = new int[s.nSites];
+         int n = 0;
++        boolean stagger = p.TRAIN_STAGGER == 1 && p.TRAIN_SYNC == 1 && p.TRAIN_NEAR != 1;
++        if (stagger && trainAt != null) {
++            // TRAIN_STAGGER: the delayed barracks of a release, each on its turn; nothing else trains while one waits.
++            boolean waiting = false;
++            for (int i = 0; i < s.nSites; i++) {
++                if (trainAt[i] == 0) continue;
++                if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrType[i] != Const.KNIGHT || s.barrTraining[i]) { trainAt[i] = 0; continue; }
++                if (s.turn + 1 < trainAt[i]) { waiting = true; continue; }
++                trainAt[i] = 0;
++                int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
++                if (gold < c || units + u > Const.CREEP_LIMIT) continue;
++                gold -= c;
++                units += u;
++                train[n++] = i;
++            }
++            if (n > 0 || waiting) return java.util.Arrays.copyOf(train, n);
++        }
++        double far = 0, near = Double.MAX_VALUE;
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrType[i] != Const.KNIGHT) continue;
++            own++;
++            double d = Math.sqrt(Physics.distSq(s.sx[i], s.sy[i], s.qx[1], s.qy[1]));
++            if (d < near) { near = d; nearest = i; }
+             if (s.barrTraining[i]) idle = Integer.MIN_VALUE;
+-            else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; }
++            else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; far = Math.max(far, d); }
++        }
++        if (p.TRAIN_NEAR == 1 && own >= 2) {
++            // TRAIN_NEAR: only the barracks nearest the enemy queen trains, as soon as it is idle and its gold is there.
++            int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
++            return s.barrTraining[nearest] || gold < c || units + u > Const.CREEP_LIMIT ? new int[0] : new int[] {nearest};
+         }
+         if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return new int[0];
+         for (int i = 0; i < s.nSites; i++) {
+@@ -253,11 +281,19 @@ public final class MainBot implements Bot {
+             if (gold < c || units + u > Const.CREEP_LIMIT) continue;
+             gold -= c;
+             units += u;
+-            train[n++] = i;
++            // TRAIN_STAGGER: a barracks nearer the enemy queen than the farthest starts later by the difference of the walks.
++            int delay = stagger && idle >= 2 ? (int) Math.round((far - Math.sqrt(Physics.distSq(s.sx[i], s.sy[i], s.qx[1], s.qy[1]))) / Const.CREEP_SPEED[Const.KNIGHT]) : 0;
++            if (delay > 0) {
++                if (trainAt == null) trainAt = new int[s.nSites];
++                trainAt[i] = s.turn + 1 + delay;
++            } else train[n++] = i;
+         }
+         return java.util.Arrays.copyOf(train, n);
+     }
+ 
++    /** TRAIN_STAGGER: for each site, the turn its barracks' delayed training is due plus 1 (0: none). */
++    private int[] trainAt;
++
+     /**
+      * The kiting bound to the towers (v08): with enemy knights within KITE_RANGE, the MOVE (200 ahead on the heading, kept on
+      * the board) whose predicted step leaves the queen farthest from the nearest of them less KITE_PULL percent of the
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 22dce3e..ba0117c 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -124,6 +124,19 @@ public final class Params {
+      * below INCOME_TARGET) waits while the turn is below T or fewer than two own towers stand. 0: off.
+      */
+     public int MINE_WAIT = 30;
++    /**
++     * 1 (experiment 2026-11-16, docs/data/exp-2026-11-16-train-near/): once two or more own knight barracks stand, only the
++     * one nearest the enemy queen is trained, as soon as it is idle and its gold is there; the others are not trained (the
++     * knights of a barracks far from her arrive with half their life). With one own knight barracks, v18's rule. 0: off.
++     */
++    public int TRAIN_NEAR = 0;
++    /**
++     * 1 (same experiment, the alternative form, with TRAIN_SYNC): when two or more own knight barracks are released
++     * together, the one farthest from the enemy queen starts at once and each nearer one later by the difference of the
++     * straight distances at the knights' speed, so that their knights reach her together; while one waits no other
++     * training starts. TRAIN_NEAR comes first. 0: all at once (v18).
++     */
++    public int TRAIN_STAGGER = 0;
+ 
+     public Params copy() {
+         Params p = new Params();
+diff --git a/src/test/java/cr/bot/BotFactoryTest.java b/src/test/java/cr/bot/BotFactoryTest.java
+index 6b2c7f2..3be42dd 100644
+--- a/src/test/java/cr/bot/BotFactoryTest.java
++++ b/src/test/java/cr/bot/BotFactoryTest.java
+@@ -50,7 +50,8 @@ class BotFactoryTest {
+         assertEquals(restricted(BotFactory.params("v16"), BotFactory.params("v17"), java.util.Map.of("KITE_SIM", "0", "KITE_SIM_W", "100", "KITE_SIM_PLAN", "0", "KITE_SIM_TOP", "8")).replace("KITE_SIM=0", "KITE_SIM=3"), BotFactory.params("v17"));
+         // WAVE_TOWER_HP, WAVE_LEAD and MINE_WAIT (experiment 2026-11-15, off) came after v17's snapshot: restricted's map gives their values
+         assertEquals(restricted(BotFactory.params("v17"), BotFactory.params("v18"), java.util.Map.of("WAVE_LEAD", "0", "WAVE_TOWER_HP", "0", "MINE_WAIT", "0")).replace("WAVE_LEAD=0", "WAVE_LEAD=2").replace("WAVE_TOWER_HP=0", "WAVE_TOWER_HP=400").replace("MINE_WAIT=0", "MINE_WAIT=30"), BotFactory.params("v18"));
+-        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v18"), "the live defaults are v18's until the next champion");
++        // TRAIN_NEAR and TRAIN_STAGGER (experiment 2026-11-16, off) came after v18's snapshot: the live defaults are v18's with both at 0
++        assertEquals(BotFactory.params("v18") + ",TRAIN_NEAR=0,TRAIN_STAGGER=0", new cr.bot.current.Params().toString(), "the live defaults are v18's until the next champion");
+         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
+         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
+             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
+diff --git a/src/test/java/cr/bot/current/StrategyParamsTest.java b/src/test/java/cr/bot/current/StrategyParamsTest.java
+index f093aa6..1e40f4b 100644
+--- a/src/test/java/cr/bot/current/StrategyParamsTest.java
++++ b/src/test/java/cr/bot/current/StrategyParamsTest.java
+@@ -369,6 +369,71 @@ class StrategyParamsTest {
+         assertArrayEquals(new int[]{0}, sync.train(s), "one own barracks: as greedy");
+     }
+ 
++    /** TRAIN_NEAR: with two own knight barracks only the one nearest the enemy queen trains, on its own gold; with one, v18's rule. */
++    @Test
++    void trainNearTrainsOnlyTheBarracksNearestTheEnemyQueen() {
++        GameState s = position();
++        for (int i = 0; i < 2; i++) { s.stType[i] = Const.BARRACKS; s.stOwner[i] = 0; s.barrType[i] = Const.KNIGHT; }
++        MainBot near = new MainBot(new Params().apply("TRAIN_NEAR=1")), v18 = new MainBot(new Params());
++        s.gold[0] = 100;
++        assertArrayEquals(new int[0], v18.train(s), "v18 waits for the gold of both");
++        assertArrayEquals(new int[]{1}, near.train(s), "site 1 is the nearer to the enemy queen at 1800,900: it trains on its 80 gold");
++        s.gold[0] = 200;
++        assertArrayEquals(new int[]{1}, near.train(s), "the gold for both: still the nearest alone");
++        s.gold[0] = 79;
++        assertArrayEquals(new int[0], near.train(s));
++        s.gold[0] = 200;
++        s.barrTraining[1] = true;
++        assertArrayEquals(new int[0], near.train(s), "the nearest trains: the other waits");
++        s.barrTraining[1] = false;
++        s.qx[1] = 300; s.qy[1] = 500;
++        assertArrayEquals(new int[]{0}, near.train(s), "the enemy queen by site 0: site 0 trains");
++        s.qx[1] = 1800; s.qy[1] = 900;
++        s.nCreeps = 27;
++        for (int i = 0; i < 27; i++) { s.cOwner[i] = 0; s.cType[i] = Const.KNIGHT; s.cHp[i] = 25; s.cx[i] = 1500; s.cy[i] = 900; }
++        assertArrayEquals(new int[0], near.train(s), "27 alive + 4 > 30");
++        s.nCreeps = 0;
++        s.stOwner[1] = 1;
++        s.gold[0] = 100;
++        assertArrayEquals(new int[]{0}, near.train(s), "one own barracks: v18's rule");
++    }
++
++    /** TRAIN_STAGGER: a release of two barracks starts the farthest from the enemy queen at once and the nearer one later by the difference of the walks. */
++    @Test
++    void trainStaggerStartsTheNearerBarracksLater() {
++        GameState s = position();
++        for (int i = 0; i < 2; i++) { s.stType[i] = Const.BARRACKS; s.stOwner[i] = 0; s.barrType[i] = Const.KNIGHT; }
++        MainBot bot = new MainBot(new Params().apply("TRAIN_STAGGER=1"));
++        s.turn = 10;
++        s.gold[0] = 100;
++        assertArrayEquals(new int[0], bot.train(s), "the gold for one: v18's wait");
++        s.gold[0] = 160;
++        // Site 0 is 1551 from the enemy queen at 1800,900 and site 1 1342: the nearer one starts 2 turns later.
++        assertArrayEquals(new int[]{0}, bot.train(s));
++        s.barrTraining[0] = true; s.gold[0] = 80;
++        s.turn = 11;
++        assertArrayEquals(new int[0], bot.train(s), "the nearer barracks waits for its turn");
++        s.turn = 12;
++        assertArrayEquals(new int[]{1}, bot.train(s));
++        s.barrTraining[1] = true; s.gold[0] = 0;
++        s.turn = 13;
++        assertArrayEquals(new int[0], bot.train(s));
++        // A waiting barracks that is lost is dropped, and the rule goes on as v18's.
++        MainBot other = new MainBot(new Params().apply("TRAIN_STAGGER=1"));
++        s.barrTraining[0] = s.barrTraining[1] = false; s.gold[0] = 160; s.turn = 20;
++        assertArrayEquals(new int[]{0}, other.train(s));
++        s.stOwner[1] = 1; s.gold[0] = 80; s.turn = 21;
++        assertArrayEquals(new int[]{0}, other.train(s), "one own barracks left, idle: it trains");
++        // At the same distance from her both start at once.
++        GameState e = position();
++        for (int i = 0; i < 2; i++) { e.stType[i] = Const.BARRACKS; e.stOwner[i] = 0; e.barrType[i] = Const.KNIGHT; }
++        e.qx[1] = 515; e.qy[1] = 255; e.gold[0] = 160;
++        assertArrayEquals(new int[]{0, 1}, new MainBot(new Params().apply("TRAIN_STAGGER=1")).train(e));
++        // TRAIN_NEAR comes first when both are set.
++        s.stOwner[1] = 0; s.gold[0] = 160; s.turn = 30;
++        assertArrayEquals(new int[]{1}, new MainBot(new Params().apply("TRAIN_STAGGER=1,TRAIN_NEAR=1")).train(s));
++    }
++
+     /** The live cap: a wave is skipped when the creeps alive plus the wave would exceed 30 (the referee refuses the whole line). */
+     @Test
+     void trainKeepsWithinTheCreepLimit() {

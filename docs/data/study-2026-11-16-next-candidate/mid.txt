@@ -1,0 +1,67 @@
+v18's midgame in Gold: 286 games (docs/data/study-2026-11-16-next-candidate/mid.py).
+
+== 1. own towers standing / covering the queen / summed tower HP at a turn, by class (games still running)
+  kill       t50 2.85/2.62/1738  t75 3.59/3.00/2221  t100 3.88/2.61/2160  t125 3.92/3.08/2270  t150 4.15/3.20/2389  t175 4.44/3.06/2485  t200 4.88/2.38/2304  t225 3.00/2.00/1336
+  won race   t50 2.72/2.48/1653  t75 3.54/3.01/2242  t100 4.04/3.13/2481  t125 4.41/3.31/2612  t150 4.78/3.48/2725  t175 4.97/3.64/2697  t200 5.10/3.61/2660  t225 4.96/3.43/2545
+  lost race  t50 2.62/2.34/1579  t75 3.41/2.92/2133  t100 3.79/2.93/2289  t125 4.07/3.00/2417  t150 4.28/3.05/2443  t175 4.57/3.33/2560  t200 4.60/3.21/2439  t225 4.52/3.18/2330
+  death      t50 2.81/2.50/1634  t75 3.71/2.92/2177  t100 3.46/2.46/2019  t125 2.83/2.08/1553  t150 2.88/2.24/1434  t175 2.50/1.67/1185  t200 2.67/1.50/1231  t225 1.50/1.00/316
+  all        t50 2.72/2.46/1640  t75 3.52/2.97/2199  t100 3.89/2.94/2338  t125 4.10/3.07/2417  t150 4.43/3.22/2512  t175 4.67/3.39/2557  t200 4.84/3.35/2525  t225 4.74/3.30/2432
+  the opponent's, the same (towers / covering their queen / summed HP):
+  kill       t50 2.98/1.90/1179  t75 3.05/2.00/1290  t100 3.30/1.85/1398  t125 3.12/1.85/1480  t150 3.85/1.90/1753  t175 4.25/1.62/1743  t200 4.88/1.62/1933  t225 7.00/3.00/2552
+  won race   t50 2.59/1.98/1296  t75 3.11/2.37/1712  t100 3.64/2.58/1986  t125 4.02/2.71/2181  t150 4.22/2.80/2257  t175 4.45/2.74/2345  t200 4.78/2.92/2492  t225 4.98/2.92/2553
+  lost race  t50 2.70/2.08/1373  t75 3.38/2.69/1921  t100 3.72/2.72/2150  t125 4.06/2.82/2298  t150 4.34/2.89/2443  t175 4.67/3.07/2605  t200 5.00/3.20/2736  t225 5.06/3.14/2741
+  death      t50 2.50/1.62/968  t75 2.83/1.92/1174  t100 2.88/1.62/1167  t125 2.92/1.29/1214  t150 3.00/1.59/1254  t175 3.08/1.83/1454  t200 2.83/0.67/1257  t225 5.00/1.50/2196
+  all        t50 2.67/1.97/1273  t75 3.16/2.38/1674  t100 3.56/2.45/1894  t125 3.84/2.53/2062  t150 4.15/2.67/2213  t175 4.45/2.74/2355  t200 4.81/2.92/2533  t225 5.02/3.00/2626
+
+== 2. our queen's turns a game by kind and phase (all games); HP to knights on them after the slash
+  turns  50-100: top-up 10.5/0.13, dead top-up 4.7/0.13, build tower 1.3/0.02, walk: new tower 5.1/0.15, walk: own tower 2.7/0.18, build mine 0.6/0.00, upgrade mine 0.8/0.00, walk: mine 2.8/0.00, build barracks 0.4/0.01, walk: barracks 2.5/0.00, move 16.4/1.48
+                 hold turns 9.3, contact turns 11.8, free turns 26.7; income below 3 on 8.0, below 3 with fewer than 6 towers on 8.0
+  turns 100-150: top-up 7.8/0.30, dead top-up 6.2/0.06, build tower 0.8/0.33, walk: new tower 3.7/0.54, walk: own tower 3.9/0.22, build mine 0.8/0.00, upgrade mine 1.3/0.00, walk: mine 3.9/0.00, build barracks 0.2/0.02, walk: barracks 1.4/0.00, move 15.4/2.43
+                 hold turns 9.0, contact turns 11.0, free turns 25.6; income below 3 on 19.4, below 3 with fewer than 6 towers on 17.4
+  turns 150-200: top-up 6.6/0.20, dead top-up 9.7/0.16, build tower 0.6/0.22, walk: new tower 2.5/0.57, walk: own tower 4.6/0.24, build mine 0.6/0.00, upgrade mine 0.9/0.00, walk: mine 3.0/0.00, build barracks 0.1/0.00, walk: barracks 0.7/0.00, move 12.5/2.61
+                 hold turns 8.1, contact turns 9.9, free turns 23.7; income below 3 on 17.3, below 3 with fewer than 6 towers on 13.6
+  turns 200-250: top-up 5.3/0.21, dead top-up 12.3/0.04, build tower 0.2/0.19, walk: new tower 0.7/0.31, walk: own tower 4.6/0.21, build mine 0.5/0.00, upgrade mine 0.8/0.00, walk: mine 2.9/0.00, build barracks 0.0/0.00, walk: barracks 0.1/0.00, move 10.6/2.26
+                 hold turns 6.7, contact turns 8.0, free turns 23.5; income below 3 on 23.2, below 3 with fewer than 6 towers on 15.6
+  lost race turns  50-100: hold 10.0, contact 13.5; top-up 10.1, dead top-up 5.3, build tower 1.2, walk: new tower 5.1, walk: own tower 2.9, build mine 0.6, upgrade mine 0.9, walk: mine 3.0, build barracks 0.3, walk: barracks 2.4, move 18.2
+  lost race turns 100-150: hold 11.1, contact 12.6; top-up 7.9, dead top-up 6.0, build tower 0.6, walk: new tower 3.5, walk: own tower 4.4, build mine 1.0, upgrade mine 1.6, walk: mine 4.7, build barracks 0.2, walk: barracks 1.4, move 18.7
+  lost race turns 150-200: hold 10.1, contact 13.9; top-up 7.8, dead top-up 10.5, build tower 0.7, walk: new tower 2.7, walk: own tower 5.4, build mine 0.7, upgrade mine 1.2, walk: mine 3.9, build barracks 0.2, walk: barracks 0.9, move 16.3
+  lost race turns 200-250: hold 8.4, contact 13.1; top-up 7.7, dead top-up 9.8, build tower 0.5, walk: new tower 2.1, walk: own tower 4.7, build mine 0.9, upgrade mine 1.4, walk: mine 6.6, build barracks 0.0, walk: barracks 0.3, move 16.2
+  won race  turns  50-100: hold 9.6, contact 11.0; top-up 11.4, dead top-up 4.9, build tower 1.4, walk: new tower 5.7, walk: own tower 2.8, build mine 0.6, upgrade mine 0.9, walk: mine 3.0, build barracks 0.4, walk: barracks 2.4, move 15.7
+  won race  turns 100-150: hold 8.8, contact 8.5; top-up 9.1, dead top-up 7.5, build tower 0.9, walk: new tower 4.6, walk: own tower 4.1, build mine 0.8, upgrade mine 1.5, walk: mine 4.3, build barracks 0.3, walk: barracks 1.7, move 14.3
+  won race  turns 150-200: hold 9.9, contact 8.3; top-up 8.0, dead top-up 13.3, build tower 0.6, walk: new tower 2.9, walk: own tower 5.6, build mine 0.7, upgrade mine 1.1, walk: mine 3.5, build barracks 0.1, walk: barracks 0.7, move 12.7
+  won race  turns 200-250: hold 9.1, contact 7.9; top-up 6.3, dead top-up 20.7, build tower 0.1, walk: new tower 0.1, walk: own tower 6.8, build mine 0.6, upgrade mine 0.8, walk: mine 2.0, move 11.9
+
+== 3. between the fourth tower and the fifth (games with both): what the turns went to
+  209 games; the gap 45.2 turns (median 35); in it: hold 7.8, contact 9.5, HP to knights 2.78; mines built 0.72, the second barracks 0.89, towers lost 0.28
+  turns by kind: top-up 8.8, dead top-up 2.9, build tower 0.0, walk: new tower 4.1, walk: own tower 2.6, build mine 0.8, upgrade mine 1.2, walk: mine 2.8, build barracks 0.9, walk: barracks 4.7, move 15.5
+  with the barracks in the gap: 183 games, the gap 44.0 (median 35), hold 7.1, mines 0.67, HP 2.34
+  without: 26 games, the gap 53.3 (median 44), hold 12.7, mines 1.04, HP 5.92
+  games that built exactly four towers: 49 (kill 8, won race 17, lost race 18, death 6); their length 225, their second barracks built in 24
+
+== 4. our knight releases by the distance to the enemy queen at the release (one barracks; both)
+  barracks 1, distance    0- 700:   38 releases, damage 11.03, contact turns 8.9, enemy towers 4.2; against 3 towers or more 6.67 (30), against fewer 27.38 (8)
+  barracks 1, distance  700- 900:  117 releases, damage 10.75, contact turns 9.4, enemy towers 2.7; against 3 towers or more 4.66 (62), against fewer 17.62 (55)
+  barracks 1, distance  900-1100:  375 releases, damage 8.96, contact turns 9.7, enemy towers 2.2; against 3 towers or more 3.00 (162), against fewer 13.50 (213)
+  barracks 1, distance 1100-1300:  697 releases, damage 5.16, contact turns 7.6, enemy towers 2.1; against 3 towers or more 1.57 (304), against fewer 7.94 (393)
+  barracks 1, distance 1300-9999:  552 releases, damage 2.34, contact turns 5.2, enemy towers 2.4; against 3 towers or more 1.01 (267), against fewer 3.58 (285)
+  barracks 2, distance    0- 700:  264 releases, damage 4.02, contact turns 6.6, enemy towers 4.6; against 3 towers or more 3.35 (242), against fewer 11.36 (22)
+  barracks 2, distance  700- 900:  121 releases, damage 3.08, contact turns 4.9, enemy towers 4.5; against 3 towers or more 2.15 (110), against fewer 12.45 (11)
+  barracks 2, distance  900-1100:   55 releases, damage 1.16, contact turns 3.2, enemy towers 4.7; against 3 towers or more 1.19 (54), against fewer 0.00 (1)
+  theirs, one barracks:
+  distance    0- 700:  454 releases, damage 8.59, contact turns 13.3, our towers 3.8; against 4 or more 3.64 (292), against fewer 17.53 (162)
+  distance  700- 900:  884 releases, damage 5.37, contact turns 12.3, our towers 3.5; against 4 or more 2.77 (496), against fewer 8.69 (388)
+  distance  900-1100: 1098 releases, damage 4.32, contact turns 11.2, our towers 3.2; against 4 or more 1.88 (489), against fewer 6.28 (609)
+  distance 1100-1300:  676 releases, damage 3.10, contact turns 10.2, our towers 3.0; against 4 or more 0.82 (247), against fewer 4.41 (429)
+  distance 1300-9999:  310 releases, damage 3.09, contact turns 8.6, our towers 2.9; against 4 or more 0.09 (92), against fewer 4.36 (218)
+
+== 5. our first release: its turn, the enemy's towers then, its damage; the first barracks' forward share
+  284 games: the turn median 9 (quartiles 8 / 11), distance 1211, enemy towers at the release: 0: 244 (damage 12.2), 1: 39 (damage 7.2), 2: 1 (damage 21.0), 3: 0 (damage nan); damage 11.51
+  theirs: the turn median 13 (quartiles 10 / 17), distance 1031, our towers at the release: 0: 119 (damage 3.0), 1: 149 (damage 6.0), 2: 10 (damage 13.9), 3: 3 (damage 0.3); damage 4.91
+  our first barracks: turn median 8, forward share 0.22, home distance 529; theirs: turn median 12, forward share 0.32, home distance 726
+
+== 6. dead top-ups (the touched own tower at 700 HP or more) a game by phase, and what else was there
+  turns   0- 50: 2.0 a game; a knight within 500 on 100 %; another own tower below 600 HP on 73 % (within 300 of her: 23 %); a free gold site under cover on 100 %; towers standing 2.1, fewer than 6 on 100 %
+  turns  50-100: 4.7 a game; a knight within 500 on 94 %; another own tower below 600 HP on 86 % (within 300 of her: 35 %); a free gold site under cover on 93 %; towers standing 3.1, fewer than 6 on 98 %
+  turns 100-150: 6.2 a game; a knight within 500 on 62 %; another own tower below 600 HP on 94 % (within 300 of her: 56 %); a free gold site under cover on 69 %; towers standing 4.4, fewer than 6 on 68 %
+  turns 150-200: 9.7 a game; a knight within 500 on 42 %; another own tower below 600 HP on 99 % (within 300 of her: 71 %); a free gold site under cover on 58 %; towers standing 5.0, fewer than 6 on 43 %
+  turns 200-250: 12.3 a game; a knight within 500 on 26 %; another own tower below 600 HP on 99 % (within 300 of her: 70 %); a free gold site under cover on 61 %; towers standing 5.1, fewer than 6 on 46 %

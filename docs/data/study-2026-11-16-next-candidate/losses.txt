@@ -1,0 +1,140 @@
+Where v18 loses in Gold: 286 games (docs/data/study-2026-11-16-next-candidate/losses.py).
+
+== 1. outcomes
+  kill 46 (16.1 %), won race 127 (44.4 %), lost race 87 (30.4 %), death 26 (9.1 %)
+  rating  0-20:  65 games, won  75.4 %: kill 10, won race 39, lost race 14, death 2; giants in 12.3 %, length 226.9
+  rating 20-22:  49 games, won  81.6 %: kill 15, won race 25, lost race 6, death 3; giants in 20.4 %, length 203.2
+  rating 22-24: 105 games, won  54.3 %: kill 16, won race 41, lost race 38, death 10; giants in 25.7 %, length 225.7
+  rating 24-99:  66 games, won  39.4 %: kill 5, won race 21, lost race 29, death 11; giants in 33.3 %, length 230.5
+  games that reach turn 250: 212; ended before: 74 (kills 46, deaths 26, median death turn 166, median kill turn 134)
+
+== 2. HP by phase and outcome: ours lost to knights / the enemy queen's lost to our knights (means per game)
+  class      games        0-50            50-100          100-150          150-200          200-250           game ours    game theirs
+  kill          46    3.35 / 24.22     1.61 /  7.80     3.89 /  5.35     1.59 /  3.39     0.24 /  2.43            10.67          43.20
+  won race     127    3.22 / 11.35     1.47 /  2.50     1.03 /  2.91     1.29 /  3.05     1.26 /  2.80             8.28          22.61
+  lost race     87    6.62 /  5.34     2.85 /  1.84     2.99 /  1.56     5.17 /  1.44     6.26 /  1.40            23.90          11.59
+  death         26    6.08 / 12.42     3.58 /  8.31    20.85 /  6.46    17.62 /  1.04     7.92 /  0.00            56.04          28.23
+  all          286    4.53 / 11.69     2.10 /  3.68     3.89 /  3.21     4.00 /  2.43     3.22 /  2.06            17.76          23.08
+  HP to enemy towers (ours / theirs), the game: kill 0.02 / 1.87, won race 0.08 / 0.76, lost race 0.47 / 0.17, death 0.54 / 0.19
+
+== 3. races (both queens alive at the end): the margin, our final HP less theirs
+  won race  127: margin median 12, mean 15.0; within 3 HP 34, within 5 39, within 10 58, within 20 90
+  lost race  87: margin median 8, mean 12.6; within 3 HP 24, within 5 35, within 10 52, within 20 68
+  races: our HP lost 8.4 (won) and 24.4 (lost); theirs 23.4 (won) and 11.7 (lost); start HP 64.1 / 70.5
+  one HP either way: a lost race turns with our loss cut by (margin + 1) or their loss raised by it. Lost races by the cut needed:
+    <=  1 HP:  3 of 87
+    <=  2 HP: 11 of 87
+    <=  3 HP: 14 of 87
+    <=  5 HP: 28 of 87
+    <=  8 HP: 43 of 87
+    <= 10 HP: 49 of 87
+    <= 15 HP: 58 of 87
+    <= 20 HP: 67 of 87
+
+== 4. the lead (our HP less theirs) at a turn and the result, all games
+  turn  25: ahead  99 (won  67.7 %), level 167 (won  58.1 %), behind  18 (won  38.9 %); mean lead +1.60; lost races behind already: 11 of 87
+  turn  50: ahead 168 (won  74.4 %), level  42 (won  64.3 %), behind  68 (won  19.1 %); mean lead +6.65; lost races behind already: 49 of 87
+  turn  75: ahead 177 (won  74.6 %), level  30 (won  70.0 %), behind  66 (won  13.6 %); mean lead +7.97; lost races behind already: 53 of 87
+  turn 100: ahead 172 (won  75.6 %), level  28 (won  71.4 %), behind  69 (won  11.6 %); mean lead +7.83; lost races behind already: 57 of 87
+  turn 150: ahead 152 (won  84.2 %), level  15 (won  66.7 %), behind  82 (won   8.5 %); mean lead +6.94; lost races behind already: 66 of 87
+  turn 200: ahead 131 (won  90.8 %), level  14 (won  50.0 %), behind  81 (won   8.6 %); mean lead +5.55; lost races behind already: 72 of 87
+  lost races: the turn the lead was last ours or level (0: never behind before the end), median 44; quartiles 29 / 44 / 179
+  lost races by the phase where the final margin was made (our kd less theirs by phase, mean): 0-50 +1.28, 50-100 +1.01, 100-150 +1.43, 150-200 +3.74, 200-250 +4.86
+  won races, the same: 0-50 -8.13, 50-100 -1.03, 100-150 -1.87, 150-200 -1.76, 200-250 -1.54
+
+== 5. economy: income at a turn, ours / theirs; mines standing; gold mined by the turn
+  class      t25  inc   mines    gold   t50  inc   mines    gold   t75  inc   mines    gold   t100 inc   mines    gold   t150 inc   mines    gold   t200 inc   mines    gold 
+  kill       4.1/4.4 2.0/2.1  88/ 88  4.4/4.7 2.1/2.5 190/195  4.0/5.5 2.1/2.8 302/338  3.6/5.7 2.0/3.2 384/463  2.8/6.0 1.6/3.1 561/720  4.4/5.0 2.0/2.8 734/942
+  won race   4.1/4.0 2.0/2.0  88/ 84  4.4/4.2 2.1/2.1 193/179  4.2/4.5 2.1/2.3 306/290  3.5/4.6 1.9/2.4 392/395  3.0/4.8 1.6/2.5 545/636  2.8/5.1 1.6/2.6 696/892
+  lost race  3.9/4.1 2.0/2.1  84/ 83  4.1/4.4 2.1/2.3 183/185  3.9/5.1 2.0/2.5 288/307  3.2/5.2 1.9/2.7 370/429  2.9/6.2 1.6/2.8 509/712  2.7/5.3 1.6/2.6 657/1009
+  death      3.6/4.0 2.0/2.2  77/ 79  3.6/5.6 2.0/2.9 168/189  3.3/7.5 1.9/4.0 254/356  2.7/9.6 1.8/4.8 322/571  1.4/13.3 1.2/6.1 432/1059  1.5/14.7 1.3/6.5 528/1591
+  all        4.0/4.1 2.0/2.0  86/ 84  4.2/4.5 2.1/2.3 187/184  4.0/5.1 2.1/2.6 295/308  3.3/5.4 1.9/2.8 378/430  2.8/6.0 1.6/2.9 526/698  2.8/5.4 1.6/2.7 678/958
+  gold mined in the game, ours / theirs: kill 511 / 668, won race 787 / 1109, lost race 790 / 1262, death 434 / 1386; all 711 / 1110
+  turns with income 0 / <= 1 / >= 5 a game: ours 18.7 / 47.2 / 52.4, theirs 14.7 / 29.8 / 110.4
+  gold unspent at the end (the last turn's gold), ours / theirs: 68 / 59; at turn 100: 65 / 56
+
+== 6. mines: built and lost a game, ours / theirs
+  ours   built 4.45; lost to creeps 1.06, exhausted 2.33, to the queen 0.01, rebuilt over 0.00
+    turns   0- 50: built 2.11, to creeps 0.01, exhausted 0.00
+    turns  50-100: built 0.57, to creeps 0.13, exhausted 0.63
+    turns 100-150: built 0.75, to creeps 0.35, exhausted 0.72
+    turns 150-200: built 0.55, to creeps 0.33, exhausted 0.24
+    turns 200-250: built 0.48, to creeps 0.24, exhausted 0.73
+  theirs built 7.71; lost to creeps 1.74, exhausted 3.00, to the queen 0.00, rebuilt over 0.51
+    turns   0- 50: built 2.60, to creeps 0.22, exhausted 0.00
+    turns  50-100: built 1.56, to creeps 0.32, exhausted 0.54
+    turns 100-150: built 1.66, to creeps 0.50, exhausted 0.85
+    turns 150-200: built 1.08, to creeps 0.41, exhausted 0.67
+    turns 200-250: built 0.81, to creeps 0.30, exhausted 0.94
+  our mines at the build: maxMine mean 2.39, site gold 236, home distance 635, covered by an own tower 52.2 %; theirs: 2.50, 236, 722, 55.2 %
+
+== 7. production: knight releases a game by phase (a release of two barracks counts 2), ours / theirs; giants
+  kill       0-50 3.13/2.61  50-100 1.67/2.41  100-150 1.33/1.78  150-200 0.65/0.78  200-250 0.20/0.15; game 7.0 / 7.7; giant releases theirs 0.65
+  won race   0-50 3.26/2.91  50-100 2.02/2.50  100-150 1.87/2.71  150-200 1.77/2.92  200-250 1.35/2.73; game 10.3 / 13.8; giant releases theirs 0.43
+  lost race  0-50 3.15/3.09  50-100 2.01/2.86  100-150 1.77/3.43  150-200 1.76/3.63  200-250 1.71/3.05; game 10.4 / 16.1; giant releases theirs 0.24
+  death      0-50 2.96/2.65  50-100 1.58/3.54  100-150 0.88/5.04  150-200 0.31/3.35  200-250 0.08/1.00; game 5.8 / 15.6; giant releases theirs 1.27
+  all        0-50 3.18/2.90  50-100 1.92/2.69  100-150 1.66/2.99  150-200 1.45/2.83  200-250 1.16/2.26; game 9.4 / 13.7; giant releases theirs 0.49
+  barracks standing at turn 100 / 150 (B), ours / theirs: 1.40 / 1.31, 1.64 / 1.51
+  our second barracks: built in 217 of 286 games, median turn 92; our barracks lost to the enemy queen: 20
+
+== 8. a knight release's damage to the enemy queen and its contact turns, by the enemy's towers at the release
+  ours: 2230 releases, damage a release 5.13, per barracks 4.27, contact turns 7.1, the distance at the release 1089
+    enemy towers 0-0:  336 releases, damage 14.17, contact turns 12.5
+    enemy towers 1-1:  265 releases, damage 8.04, contact turns 10.6
+    enemy towers 2-2:  387 releases, damage 4.39, contact turns 7.3
+    enemy towers 3-3:  552 releases, damage 2.46, contact turns 5.2
+    enemy towers 4-5:  499 releases, damage 2.10, contact turns 4.5
+    enemy towers 6-98:  191 releases, damage 2.33, contact turns 4.6
+    turns   0- 50:  909 releases, damage 8.86 (two-barracks releases nan, single 8.86), enemy towers 1.2, distance 1209
+    turns  50-100:  533 releases, damage 2.13 (two-barracks releases 5.12, single 2.04), enemy towers 3.1, distance 1207
+    turns 100-150:  343 releases, damage 3.12 (two-barracks releases 4.78, single 2.06), enemy towers 3.8, distance 944
+    turns 150-200:  253 releases, damage 3.03 (two-barracks releases 3.33, single 2.49), enemy towers 4.5, distance 830
+    turns 200-250:  192 releases, damage 2.16 (two-barracks releases 1.84, single 3.00), enemy towers 4.9, distance 788
+  theirs: 3659 releases, damage a release 4.82, per barracks 4.51, contact turns 11.2, the distance at the release 955
+    enemy towers 0-0:  121 releases, damage 3.00, contact turns 9.3
+    enemy towers 1-1:  341 releases, damage 7.99, contact turns 14.1
+    enemy towers 2-2:  758 releases, damage 7.89, contact turns 14.9
+    enemy towers 3-3:  627 releases, damage 6.85, contact turns 12.4
+    enemy towers 4-5: 1350 releases, damage 2.95, contact turns 10.2
+    enemy towers 6-98:  462 releases, damage 0.60, contact turns 5.1
+    turns   0- 50:  827 releases, damage 4.73 (two-barracks releases 1.00, single 4.74), enemy towers 1.4, distance 1033
+    turns  50-100:  749 releases, damage 2.88 (two-barracks releases 6.80, single 2.77), enemy towers 3.4, distance 920
+    turns 100-150:  785 releases, damage 5.97 (two-barracks releases 5.45, single 6.02), enemy towers 3.9, distance 907
+    turns 150-200:  718 releases, damage 5.80 (two-barracks releases 6.61, single 5.68), enemy towers 4.3, distance 940
+    turns 200-250:  580 releases, damage 4.67 (two-barracks releases 1.74, single 5.02), enemy towers 4.3, distance 975
+
+== 9. towers standing and their summed HP at a turn, ours / theirs; ours lost a game by cause
+  t25 1.8/1.4 902/569  t50 2.7/2.7 1640/1273  t75 3.5/3.2 2199/1674  t100 3.9/3.6 2338/1894  t150 4.4/4.2 2512/2213  t200 4.8/4.8 2525/2533
+  our towers lost a game: to giants 0.90 (in the 67 games with enemy giants 3.82), melted 0.51; theirs melted 0.73
+
+== 10. enemy giants
+  giants     67 games: won  61.2 % (kill 19, won race 22, lost race 9, death 17), opponent's rating 22.63, our HP to knights 28.8, theirs 31.6, our income at 100 2.9, theirs 7.0, first giant release median turn 99
+  no giants 219 games: won  60.3 % (kill 27, won race 105, lost race 78, death 9), opponent's rating 21.76, our HP to knights 14.4, theirs 20.5, our income at 100 3.5, theirs 4.8, first giant release median turn nan
+
+== 11. what our queen does: the share of her turns by command and state, by phase
+  turns   0- 50: MOVE 30.3 %, WAIT  0.0 %, BUILD 69.7 % (a top-up of the touched own tower 30.9 %, of one at 700+ HP  4.1 %; MINE 11.3 %); a knight within 250 22.9 %, within 500 35.7 %; own knights out  3.0, enemy's  2.4
+  turns  50-100: MOVE 34.4 %, WAIT  0.0 %, BUILD 65.6 % (a top-up of the touched own tower 31.9 %, of one at 700+ HP  9.9 %; MINE  8.7 %); a knight within 250 24.6 %, within 500 44.2 %; own knights out  2.4, enemy's  2.2
+  turns 100-150: MOVE 33.9 %, WAIT  0.0 %, BUILD 66.1 % (a top-up of the touched own tower 30.7 %, of one at 700+ HP 13.7 %; MINE 13.1 %); a knight within 250 24.1 %, within 500 43.8 %; own knights out  1.6, enemy's  2.6
+  turns 150-200: MOVE 29.9 %, WAIT  0.0 %, BUILD 70.1 % (a top-up of the touched own tower 39.1 %, of one at 700+ HP 23.2 %; MINE 10.9 %); a knight within 250 23.7 %, within 500 43.2 %; own knights out  1.5, enemy's  2.7
+  turns 200-250: MOVE 27.9 %, WAIT  0.0 %, BUILD 72.1 % (a top-up of the touched own tower 46.1 %, of one at 700+ HP 32.2 %; MINE 11.0 %); a knight within 250 21.0 %, within 500 38.4 %; own knights out  1.4, enemy's  2.6
+
+== 12. opponents met 4 times or more: games, won, races lost, deaths, their rating, giants
+  Miek93             18 games, won  6, lost races 12, deaths  0, rating 26.58, giants in 0, their releases 18.7 (ours 9.5), their income at 100 4.7 (ours 3.3)
+  NitMpez            17 games, won  7, lost races 10, deaths  0, rating 23.64, giants in 0, their releases 10.8 (ours 10.4), their income at 100 4.5 (ours 4.2)
+  40R15T3            16 games, won  6, lost races  9, deaths  1, rating 23.23, giants in 0, their releases 12.6 (ours 10.9), their income at 100 3.5 (ours 2.7)
+  Aiwa               15 games, won  8, lost races  7, deaths  0, rating 23.24, giants in 0, their releases 11.7 (ours 11.5), their income at 100 4.6 (ours 3.3)
+  Yizhi1026          14 games, won 12, lost races  2, deaths  0, rating 23.01, giants in 0, their releases 16.4 (ours 10.6), their income at 100 4.2 (ours 3.4)
+  sayelr             13 games, won  5, lost races  4, deaths  4, rating 24.85, giants in 0, their releases 26.2 (ours 7.4), their income at 100 6.8 (ours 2.8)
+  ChuOkupai          13 games, won  6, lost races  4, deaths  3, rating 24.48, giants in 9, their releases 14.9 (ours 8.5), their income at 100 7.9 (ours 3.0)
+  TetraktysPhi       12 games, won  4, lost races  8, deaths  0, rating 22.96, giants in 0, their releases 16.2 (ours 9.2), their income at 100 4.8 (ours 4.0)
+  yoyo_305           10 games, won  7, lost races  0, deaths  3, rating 22.88, giants in 10, their releases 11.1 (ours 7.4), their income at 100 7.1 (ours 2.6)
+  YALOKGAR           10 games, won  4, lost races  5, deaths  1, rating 24.24, giants in 7, their releases 11.0 (ours 10.7), their income at 100 4.6 (ours 4.2)
+  Temba               8 games, won  4, lost races  0, deaths  4, rating 22.21, giants in 8, their releases 10.5 (ours 5.2), their income at 100 14.5 (ours 2.7)
+  Donrico79           7 games, won  7, lost races  0, deaths  0, rating 22.02, giants in 1, their releases 15.0 (ours 11.9), their income at 100 2.0 (ours 4.7)
+  Nagatsuka_Akiya     7 games, won  4, lost races  0, deaths  3, rating 25.28, giants in 6, their releases 10.9 (ours 7.9), their income at 100 6.3 (ours 3.3)
+  Cadmiom             6 games, won  5, lost races  1, deaths  0, rating 22.05, giants in 5, their releases 11.5 (ours 11.8), their income at 100 4.8 (ours 2.0)
+  accorp              5 games, won  2, lost races  1, deaths  2, rating 21.57, giants in 0, their releases 13.6 (ours 5.6), their income at 100 9.0 (ours 2.2)
+  IFleeXyZz           5 games, won  4, lost races  1, deaths  0, rating 21.85, giants in 3, their releases 6.0 (ours 5.8), their income at 100 6.0 (ours 4.5)
+  (boss)              5 games, won  1, lost races  4, deaths  0, rating 27.39, giants in 0, their releases 13.4 (ours 12.0), their income at 100 3.6 (ours 3.4)
+  Petras              4 games, won  3, lost races  1, deaths  0, rating 21.81, giants in 0, their releases 9.2 (ours 12.0), their income at 100 1.5 (ours 2.0)
+  cdurbin             4 games, won  3, lost races  1, deaths  0, rating 21.94, giants in 4, their releases 6.8 (ours 11.8), their income at 100 3.0 (ours 2.8)

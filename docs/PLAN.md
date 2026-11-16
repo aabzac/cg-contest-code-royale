@@ -324,9 +324,24 @@
   turns 0-49 against G6's −2.34); first contacts with one own tower 38.9 % → 9.8 % of the games, the HP to knights on turns
   0-49 7.09 → 4.54; the points at a third of the proxy's slope (`docs/arena-uploads.md`, `docs/data/exp-2026-11-15-wave-lead/`);
   BOTS' version row and the architecture page written for v18
-- [ ] The next candidate after v18, by the user's choice: v18's own 286 Gold games are not studied (87 lost races, 52 within
-  10 HP; 26 deaths; a field 1.6 rating points stronger); the proxy's points per HP need a lever-specific reading (0.67 held
-  for v12-v17, a third of it for v18's tempo-for-tower-HP rule)
+- [x] The next candidate after v18 (2026-11-16, the user's "Потом следующий канд"; `docs/data/study-2026-11-16-next-candidate/`):
+  v18's 286 Gold games read, 53 pilot arms on v18's base, a proxy scan of 25 arms; chosen: the nearest barracks trains alone
+  (pilot 0.5955 against v18, `rival1` +6.45 pp; with `THREAT_RADIUS=700` 0.609 and +7.65 pp)
+- [x] The experiment on it (2026-11-16, the user's "Да, начинай"; `docs/data/exp-2026-11-16-train-near/`): `TRAIN_NEAR` and
+  `TRAIN_STAGGER` with tests; on 2,000 development maps the nearest barracks alone 0.5984 and `rival1` +6.30 pp, with
+  `THREAT_RADIUS=700` 0.6100 and +7.71 pp (the arrival together 0.6015 and +2.72 pp, not selected); PV3 screen block 12:
+  **S 0.6000 (0.5877..0.6123) against v18**, `rival1` +8.92 pp, `field` +0.05 pp, `boss` 0, G6 +0.15 HP (limit +0.5), G0 by
+  quiet repeats: the local champion by P2, at the 0.60 upload recommendation
+- [x] `TRAIN_NEAR=1,THREAT_RADIUS=700` the `current` default and frozen as v19 (2026-11-16, the user's "Да, v19";
+  `tools/freeze.py`; `TRAIN_STAGGER` left the code first, the candidate after the cut played the experiment's games; two
+  tests that assumed v18's training rule pin it)
+- [ ] v19 on the arena, if the user decides (P2 recommends it: S 0.6000 with G0-G6): `tools/arena.py follow v19 --selected
+  v18`, two placements and P1 against v18, then the proxy's forward check (about 0 expected) and the arena-side measures
+  (the enemy queen's HP to our knights from turn 100 on, v18 7.7; the lost races, 30.4 %); BOTS' version row and the
+  architecture page when P1 selects it
+- [ ] After it: `MINES_FIRST=1` with a rule that keeps the second mine (the proxy −2.5 HP on turns 0-49; a sixth of the gold
+  and half the kills against `rival1` as it is); an answer to giants read on the proxy's giant scripts (22 of v18's 113
+  losses lose three or more towers to giants); the proxy's points per HP need a lever-specific reading
 - [ ] Riders and the backlog from the same study: `TRAIN_END` (the end-of-game single release, about +0.15 points),
   `KITE_SIM` over more headings on a work budget, late mines off the knights' line, the defence rule's site, a giants'
   answer with an opponent calibrated on v17's giant games (`synth.ranked_backlog`)

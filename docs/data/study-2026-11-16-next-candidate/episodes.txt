@@ -1,0 +1,49 @@
+v18's contact episodes from turn 50 in Gold: 286 games, 2147 episodes (docs/data/study-2026-11-16-next-candidate/episodes.py).
+  7.51 episodes a game, 5.7 turns each, 1.70 HP each; 12.77 HP a game of the 13.22 lost to knights from turn 50 on
+
+== 1. by the cover on the episode's first turn: episodes a game, HP an episode, HP a game
+  cover 0 : 0.02 a game, 21.67 HP each (18.3 turns, 3.8 knights within 500, their HP 71), 0.45 HP a game; towers standing 1.5
+  cover 1 : 0.22 a game, 9.61 HP each (11.4 turns, 3.9 knights within 500, their HP 65), 2.15 HP a game; towers standing 2.8
+  cover 2 : 1.54 a game, 3.52 HP each (8.0 turns, 3.6 knights within 500, their HP 53), 5.42 HP a game; towers standing 2.8
+  cover 3 : 2.59 a game, 1.16 HP each (5.3 turns, 3.4 knights within 500, their HP 52), 3.00 HP a game; towers standing 3.7
+  cover 4+: 3.13 a game, 0.56 HP each (4.3 turns, 3.3 knights within 500, their HP 49), 1.75 HP a game; towers standing 4.8
+
+== 2. by the towers standing on the first turn
+  T 2: 0.93 a game, 3.11 HP each, 2.89 HP a game; cover 1.89; cover 2 or less in 100 %
+  T 3: 1.72 a game, 2.02 HP each, 3.48 HP a game; cover 2.74; cover 2 or less in 22 %
+  T 4: 2.60 a game, 1.62 HP each, 4.22 HP a game; cover 3.41; cover 2 or less in 13 %
+  T 5: 1.13 a game, 1.02 HP each, 1.15 HP a game; cover 3.82; cover 2 or less in 7 %
+  T 6: 1.09 a game, 0.40 HP each, 0.44 HP a game; cover 4.53; cover 2 or less in 3 %
+
+== 3. the cover 5 turns before against the best within 300 of her then (what a 5-turn walk reaches), episodes with 3 or more towers standing
+  1871 episodes (6.54 a game), 9.29 HP a game
+  begun under cover 0   best 3: 1 (40.00 HP)
+  begun under cover 1   best 2: 10 (6.50 HP), best 3: 10 (11.60 HP), best 4+: 13 (14.69 HP)
+  begun under cover 2   best 2: 27 (3.89 HP), best 3: 105 (4.42 HP), best 4+: 68 (4.65 HP)
+  begun under cover 3   best 2: 42 (0.79 HP), best 3: 435 (1.09 HP), best 4+: 265 (1.33 HP)
+  begun under cover 4+  best 3: 29 (0.38 HP), best 4+: 866 (0.56 HP)
+  begun under less than the best reachable: 636 episodes (2.22 a game), 2.54 HP each, 5.64 HP a game; under the best: 1235, 0.84 HP each
+  priced at the mean cost of the episodes begun under that best cover (0 40.00, 1 11.27, 2 4.42, 3 1.16, 4+ 0.56): 4.02 HP a game less
+
+== 4. what she was doing: the turn before the episode and 5 turns before (episodes a game, HP each)
+  the turn before: dead top-up 3.29 (1.31 HP), top-up 1.74 (1.61 HP), walk: own tower 1.17 (1.84 HP), move 0.91 (1.62 HP), upgrade mine 0.23 (3.22 HP), walk: mine 0.06 (2.53 HP), build mine 0.03 (7.56 HP), walk: new tower 0.03 (16.00 HP), build tower 0.01 (22.75 HP), build barracks 0.01 (9.33 HP), walk: barracks 0.01 (2.67 HP)
+  5 turns before: move 2.15 (1.94 HP), top-up 1.44 (1.79 HP), dead top-up 0.98 (1.18 HP), walk: mine 0.85 (1.65 HP), walk: new tower 0.75 (1.63 HP), walk: own tower 0.53 (0.90 HP), walk: barracks 0.31 (1.84 HP), upgrade mine 0.16 (1.19 HP), build tower 0.15 (2.76 HP), build mine 0.13 (3.00 HP), build barracks 0.04 (4.17 HP)
+
+== 5. the warning: turns from the first knight within 500 / within 800 to the contact
+  within 500: median 3 (quartiles 2 / 4); within 800: median 6 (quartiles 4 / 12)
+  a warning of 0-1 turns at 500: 0.33 a game, 6.12 HP each, cover 2.91
+  a warning of 2-3 turns at 500: 4.74 a game, 1.29 HP each, cover 3.23
+  a warning of 4-6 turns at 500: 1.69 a game, 0.76 HP each, cover 3.56
+  a warning of 7-98 turns at 500: 0.75 a game, 4.52 HP each, cover 3.15
+
+== 6. by class: episodes a game, HP each, the share begun under cover 2 or less, under less than the best reachable
+  kill       3.63 a game, 1.93 HP each, 7.02 HP a game; cover 2 or less 26 % (5.33 HP each; cover 3 or more 0.76); below the best reachable 30 %; knights within 500 3.3
+  won race   8.06 a game, 0.60 HP each, 4.85 HP a game; cover 2 or less 16 % (2.05 HP each; cover 3 or more 0.32); below the best reachable 29 %; knights within 500 3.3
+  lost race  9.34 a game, 1.78 HP each, 16.62 HP a game; cover 2 or less 31 % (3.62 HP each; cover 3 or more 0.94); below the best reachable 33 %; knights within 500 3.5
+  death      5.54 a game, 8.81 HP each, 48.77 HP a game; cover 2 or less 34 % (16.49 HP each; cover 3 or more 4.84); below the best reachable 36 %; knights within 500 3.5
+
+== 7. by phase: episodes a game, HP each; cover at the start; the wave's size
+  turns  50-100: 2.45 a game, 1.30 HP each, 3.17 HP a game; cover 2.95 (2 or less in 30 %); towers standing 3.3; knights within 500 3.3 (HP 51)
+  turns 100-150: 2.00 a game, 1.98 HP each, 3.95 HP a game; cover 3.32 (2 or less in 24 %); towers standing 4.0; knights within 500 3.4 (HP 51)
+  turns 150-200: 1.70 a game, 2.26 HP each, 3.85 HP a game; cover 3.53 (2 or less in 20 %); towers standing 4.4; knights within 500 3.5 (HP 52)
+  turns 200-250: 1.36 a game, 1.32 HP each, 1.80 HP a game; cover 3.52 (2 or less in 18 %); towers standing 4.5; knights within 500 3.5 (HP 51)

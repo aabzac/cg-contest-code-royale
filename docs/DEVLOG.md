@@ -5712,3 +5712,102 @@ placement files and v17 upload 3's re-fetched manifest into the worktree, and wr
   candidate on the forward csv the gate fails as it should (+1.95 HP on turns 0-49, 163 scripts with other lines).
 - **Checks**: the tools' tests 91 OK; the visualizer's 18 pass; `cr.tools.ServeTest`, `CgViewReplayTest` and
   `LocalGamesTest` 13 tests, 0 failures. The full Java suite was not run: no source file changed since the freeze.
+
+## 2026-11-16 — The next candidate after v18: the nearest barracks trains alone (`docs/data/study-2026-11-16-next-candidate/`)
+
+The user's "Довай коммит и мерж в мастер. Потом следующий канд". First the commit of v18's upload records (35985df) and
+the fast-forward of master in the main checkout: the tool's eight files there were compared with the commit's blobs
+(`git hash-object`, identical), backed up to the scratchpad and dropped, with `tools/__pycache__`; the merge left the
+main checkout clean at 35985df. Then the study, with no workflow (ultracode off): the README has the method, the
+findings and the choice.
+- **v18's 286 Gold games** (`losses.py`, `late.py`, `mid.py`, `episodes.py` and their `.txt`): 87 lost races and 26
+  deaths; the lead built by turn 50 (+6.65) shrinks after; the field releases 13.7 knight trainings a game against 9.4
+  and from nearer; a release's damage falls three to four times from 700-900 to 1,100 and more, where 1,249 of our
+  1,779 one-barracks releases start; from turn 50 the HP goes to the contact episodes begun under two towers or fewer
+  (8.0 of 12.8 HP a game) and to the games with enemy giants (23.85 HP against 9.38).
+- **The pilot sweep** (`dev-sweep.sh`, four runs, 53 arms, 500 development maps each against v18 and `rival1`;
+  `sweep.txt`, `runs.txt`): of 28 one-parameter changes only `THREAT_RADIUS` 600-900 gains off zero on both
+  (0.519 and +3.35 pp at 700). The pilot flag `TRAIN_STAGGER` (`pilot.patch`, applied for the runs and removed; the
+  defaults play as v18, `MainBotTest` 11 of 11): 2, the nearest barracks alone, 0.5955 (0.5723..0.6187) and +6.45 pp
+  (+4.22..+8.68); 1, the arrival together, 0.5930 and +2.10 pp; with `THREAT_RADIUS=700` 0.6090 and +7.65 pp; with
+  `MINES_FIRST=1` 0.6680 and +7.20 pp.
+- **The proxy scan** (`cgCounter`, 22 arms and 3 combined on the 1,659 Gold scripts of v11-v17, 5 min 51 s and 1 min
+  9 s; `scan.py`, `proxy-scan.txt`, `proxy-combo.txt`): `BARRACKS_AFTER_TOWERS=6` −0.25 ± 0.12 on turns 50-99 and the
+  queen's HP at turn 200 +1.85 ± 0.44; `MINES_FIRST=1` −2.53 ± 0.29 on turns 0-49 with 64 % of the scripts off the record
+  by turn 50 (−2.20 ± 0.41 on the 551 still on it); the training arms 0.00 before turn 100.
+- **The mechanism** (`local.sh`, `local.py`; 400 probe games an arm and opponent): against `rival1` the nearest barracks
+  alone is +2.43 ± 1.23 HP dealt, −1.70 ± 0.94 taken, deaths −3.0 pp; `MINES_FIRST=1` is −2.11 HP on turns 0-49, −5.87
+  dealt, gold −122, kills 9.8 % against 18.2 %.
+- **The choice**: the nearest barracks trains alone, with `THREAT_RADIUS=700`, the arrival-synchronized release and
+  `BARRACKS_AFTER_TOWERS=5` as the experiment's arms; `MINES_FIRST=1` left for the candidate after it. Expected
+  (inferred): screen S 0.57-0.61, `rival1` +5..+8 pp, G6 0, the arena +0.5..+1.5 points.
+- Raw files: `replays/bench/study-2026-11-16-next-candidate/` (395 MB, 172 files) and
+  `replays/study/next-candidate-2026-11-16/`, copied to the main checkout. The sources are v18's again
+  (`git checkout` of the two files; `./gradlew compileJava`). Records: `docs/STATUS.md`, `docs/SUMMARY.md`,
+  `docs/PLAN.md`. Nothing of the study is committed.
+
+## 2026-11-16 — The nearest barracks trains alone passes the P2 screen with S 0.6000 (`docs/data/exp-2026-11-16-train-near/`)
+
+The user's "Да, начинай". The README was written before any run (the flags, the hypothesis, four arms, seven bars, R's
+own bar, the selection rule); `BARRACKS_AFTER_TOWERS=5` was left out there on the pilot's numbers.
+- **The flags** (`cr.bot.current.Params`, `MainBot.train`, off: `current` plays as v18): `TRAIN_NEAR=1`, once two own
+  knight barracks stand only the one nearest the enemy queen trains, on its own 80 gold; `TRAIN_STAGGER=1`, a release of
+  two starts the farthest at once and the nearer one later by the difference of the walks. Tests:
+  `StrategyParamsTest.trainNearTrainsOnlyTheBarracksNearestTheEnemyQueen`, `trainStaggerStartsTheNearerBarracksLater`;
+  `BotFactoryTest.frozenSnapshotIsIndependentOfLiveDefaults` failed on the two new live parameters and now reads the live
+  defaults as v18's snapshot with both at 0 (the freeze tool's pattern still matches the line). `./gradlew test` 173
+  tests, 0 failures, 1 skipped; the tools' tests 91 OK; the visualizer's 18 pass.
+- **The development sweep** (`sweep.sh`, sets 1-4 of 500 maps, `sweep.txt`, `pool.txt` by `pooled.sh` and the wave-lead
+  experiment's `pool.py`): set 1 repeats the pilot's wins, draws and losses in every series. On the 1,500 fresh maps N
+  0.5993 (0.5861..0.6126) and `rival1` +6.25 pp, S 0.6043 and +2.93 pp, R 0.5155 and +1.25 pp, N+R 0.6103 (0.5963..0.6244)
+  and +7.73 pp (+6.32..+9.15); N+R less N +1.10 pp and +1.48 pp; S less N +0.50 pp and −3.32 pp.
+- **Guards, proxy, mechanism for N+R**: `field` −0.20 pp, `boss` 0.0000, R0 +3.65 pp; the proxy on the 1,659 development
+  scripts +0.03 ± 0.10 on turns 0-49 (N alone 0.00 ± 0.00); against `rival1` (400 probe games) +2.51 ± 1.34 HP dealt,
+  −2.85 ± 1.30 taken, deaths 5.0 % against 9.2 %; the artifact 91,530 characters. Every bar passed; the selection rule
+  took N+R.
+- **The screen** (`screen.sh`, PV3 block 12, 1012000000 + 397 i, `current?TRAIN_NEAR=1,THREAT_RADIUS=700` against v18):
+  G1 S 0.6000 (0.5877..0.6123), 1,876 of 2,000 maps changed; G2 `boss` 1.0000 against 1.0000; G4 `field` +0.0005
+  (−0.0016..+0.0026); G5 `rival1` +0.0892 (+0.0769..+0.1016), 0.7867 against 0.6975; G6 on v18's 284 scripts +0.15 HP on
+  turns 0-49 (−0.03..+0.32) against the limit +0.5, the cover 99.97 % against 99.94 %, no divergence by turn 50; G0: the
+  slow turns at 8 threads (4, 7 and 16) repeated at 2 threads by the wave-lead experiment's `quiet.sh`, the same 12,000
+  games, none. `g1.json`-`g6.json`; the block's entry in `docs/data/seed-ledger.json` (written after the run; next 13).
+- **Informational**: `procCheck -Pparams=TRAIN_NEAR=1,THREAT_RADIUS=700` against v01 and `boss`, 30 maps each: 60/60 and
+  60/60, `sameAsCurrent` 120/120, later turns at most 12.1 and 14.9 ms.
+- Raw files: `replays/bench/exp-2026-11-16-train-near/` (209 MB, 103 files), copied to the main checkout. Records:
+  `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's README. Nothing is committed; the defaults, the
+  freeze and the upload are the user's decisions.
+
+## 2026-11-16 — Before the v19 freeze: `TRAIN_STAGGER` leaves the code, the tests that assumed v18's training rule
+
+The user's "Да, v19" on the candidate that passed P2 (the entry above). Before the freeze command, with nothing running:
+- **`TRAIN_STAGGER` retired** (the arm S, as good in the mirror and 3.3 pp behind against `rival1`): its field, its part
+  of `MainBot.train` and its test left `current`; `docs/data/exp-2026-11-16-train-near/flags.patch` is the screened code
+  with it. `train` now compares squared distances to find the nearest barracks. `./gradlew test`: 172 tests, 0 failures,
+  1 skipped. The candidate after the cut plays the experiment's games: `current?TRAIN_NEAR=1,THREAT_RADIUS=700` on
+  development set 1 against v18 and against `rival1`, 2,000 games, 0 differ (`same_games.py`).
+- **A trial run of the whole suite with v19's defaults** (`TRAIN_NEAR=1`, `THREAT_RADIUS=700` set by hand in
+  `cr.bot.current.Params`, then restored from a copy): beside the version-chain tests the freeze rewrites (`MainBotTest`,
+  `BotFactoryTest`), two tests assumed v18's training rule and now spell it out with `TRAIN_NEAR=0`:
+  `StrategyParamsTest.trainSyncReleasesBothBarracksTogether` and the v18 bot of
+  `trainNearTrainsOnlyTheBarracksNearestTheEnemyQueen`. `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker` passed
+  on its two games and adds `TRAIN_NEAR=0,THREAT_RADIUS=500` to its v16 parameters to keep its meaning. The audit specs
+  of `RoutePlannerTest`, `LegScanTest` and `StallScanTest` have one barracks and no defence rule, so neither default
+  reaches them. With v19's defaults only the twelve version-chain tests fail; with v18's all 172 pass.
+- The records of the frozen state (`docs/STATUS.md`'s next step, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's
+  README) were written before the command, so that they are in the freeze commit with the study and the experiment.
+
+## 2026-11-16 — Freeze v19: the nearest barracks training alone (once two own knight barracks stand, only the one nearest the enemy queen trains, as soon as it is idle and has its 80 gold; the defence rule's radius is 700 instead of 500) (TRAIN_NEAR=1, THREAT_RADIUS=700); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v19 "TRAIN_NEAR=1,THREAT_RADIUS=700" --block 12` (experiment
+  docs/data/exp-2026-11-16-train-near): the defaults in `cr.bot.current.Params`, the copy `cr.bot.v19` (GreedyBot,
+  RoutePlanner, Params, the diff against `current` that every frozen copy has), `versions/v19.properties` (the fields
+  of the new Params with their defaults; v18's chain through restricted()), `BotFactory`, `LocalGames` with the
+  visualizer's fallback and docs, the version ranges of `.ai/project.md` (`AGENTS.md` regenerated from
+  `.ai/project.md` by the kit's synchronizer), the version-chain tests (`withDefaultsCurrentPlaysAsV19`, v18's test
+  renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`).
+  the targeted tests pass. current at its defaults repeats v19's mirror game for game on the 100 development maps 1 +
+  397 k (0 of 200 games differ). `./gradlew submit`: 90189 characters of 100000, build `08ba037d`, config `8dbd2b6f`,
+  sha256 `1653f9f96482a14e6302cf0bd0c575535be27a13c482e27483032634494ba1ef`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 172.8 ms, later 10.2 ms; playsAs v19: 6 of 6 games the
+  same, told from 19 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/1653f9f9/Player.java`.

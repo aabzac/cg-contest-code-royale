@@ -1,0 +1,96 @@
+==== fresh sets 2 3 4 (1,500 maps)
+### current?TRAIN_NEAR=1, sets 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 1500 maps, candidate 0.5993, control 0.5000, delta +0.0993 (95 % CI +0.0861..+0.1126, SD 0.262)
+  our queen's deaths: candidate 0.0077, control 0.0083 of the games, difference -0.0007 (-0.0023..+0.0009)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 3, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 1500 maps, candidate 0.7865, control 0.7240, delta +0.0625 (95 % CI +0.0502..+0.0748, SD 0.242)
+  our queen's deaths: candidate 0.0803, control 0.1043 of the games, difference -0.0240 (-0.0320..-0.0160)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0}
+### current?TRAIN_STAGGER=1, sets 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 1500 maps, candidate 0.6043, control 0.5000, delta +0.1043 (95 % CI +0.0921..+0.1166, SD 0.242)
+  our queen's deaths: candidate 0.0090, control 0.0083 of the games, difference +0.0007 (-0.0009..+0.0023)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 4, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 1500 maps, candidate 0.7533, control 0.7240, delta +0.0293 (95 % CI +0.0194..+0.0393, SD 0.196)
+  our queen's deaths: candidate 0.1053, control 0.1043 of the games, difference +0.0010 (-0.0054..+0.0074)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 15, 'extraLines': 0}
+### current?THREAT_RADIUS=700, sets 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 1500 maps, candidate 0.5155, control 0.5000, delta +0.0155 (95 % CI +0.0084..+0.0226, SD 0.140)
+  our queen's deaths: candidate 0.0073, control 0.0083 of the games, difference -0.0010 (-0.0041..+0.0021)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 9, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 1500 maps, candidate 0.7365, control 0.7240, delta +0.0125 (95 % CI +0.0022..+0.0228, SD 0.204)
+  our queen's deaths: candidate 0.0890, control 0.1043 of the games, difference -0.0153 (-0.0241..-0.0065)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 18, 'extraLines': 0}
+### current?TRAIN_NEAR=1,THREAT_RADIUS=700, sets 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 1500 maps, candidate 0.6103, control 0.5000, delta +0.1103 (95 % CI +0.0963..+0.1244, SD 0.277)
+  our queen's deaths: candidate 0.0057, control 0.0083 of the games, difference -0.0027 (-0.0057..+0.0004)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 1, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 1500 maps, candidate 0.8013, control 0.7240, delta +0.0773 (95 % CI +0.0632..+0.0915, SD 0.280)
+  our queen's deaths: candidate 0.0713, control 0.1043 of the games, difference -0.0330 (-0.0428..-0.0232)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 4, 'extraLines': 0}
+less current?TRAIN_NEAR=1 on the same maps, against v18:
+  pooled: 1500 maps, candidate 0.6103, control 0.5993, delta +0.0110 (95 % CI +0.0026..+0.0194, SD 0.167)
+less current?TRAIN_NEAR=1 on the same maps, against rival1:
+  pooled: 1500 maps, candidate 0.8013, control 0.7865, delta +0.0148 (95 % CI +0.0054..+0.0243, SD 0.186)
+### current?TRAIN_STAGGER=1, sets 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 1500 maps, candidate 0.6043, control 0.5000, delta +0.1043 (95 % CI +0.0921..+0.1166, SD 0.242)
+  our queen's deaths: candidate 0.0090, control 0.0083 of the games, difference +0.0007 (-0.0009..+0.0023)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 4, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 1500 maps, candidate 0.7533, control 0.7240, delta +0.0293 (95 % CI +0.0194..+0.0393, SD 0.196)
+  our queen's deaths: candidate 0.1053, control 0.1043 of the games, difference +0.0010 (-0.0054..+0.0074)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 15, 'extraLines': 0}
+less current?TRAIN_NEAR=1 on the same maps, against v18:
+  pooled: 1500 maps, candidate 0.6043, control 0.5993, delta +0.0050 (95 % CI -0.0118..+0.0218, SD 0.333)
+less current?TRAIN_NEAR=1 on the same maps, against rival1:
+  pooled: 1500 maps, candidate 0.7533, control 0.7865, delta -0.0332 (95 % CI -0.0453..-0.0210, SD 0.241)
+
+==== all sets 1 2 3 4 (2,000 maps)
+### current?TRAIN_NEAR=1, sets 1 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5984, control 0.5000, delta +0.0984 (95 % CI +0.0869..+0.1099, SD 0.262)
+  our queen's deaths: candidate 0.0075, control 0.0085 of the games, difference -0.0010 (-0.0025..+0.0005)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 11, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 2000 maps, candidate 0.7811, control 0.7181, delta +0.0630 (95 % CI +0.0522..+0.0738, SD 0.245)
+  our queen's deaths: candidate 0.0803, control 0.1052 of the games, difference -0.0250 (-0.0320..-0.0180)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 26, 'extraLines': 0}
+### current?TRAIN_STAGGER=1, sets 1 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.6015, control 0.5000, delta +0.1015 (95 % CI +0.0911..+0.1119, SD 0.238)
+  our queen's deaths: candidate 0.0090, control 0.0085 of the games, difference +0.0005 (-0.0010..+0.0020)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 2000 maps, candidate 0.7454, control 0.7181, delta +0.0272 (95 % CI +0.0189..+0.0356, SD 0.192)
+  our queen's deaths: candidate 0.1062, control 0.1052 of the games, difference +0.0010 (-0.0045..+0.0065)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 23, 'extraLines': 0}
+### current?THREAT_RADIUS=700, sets 1 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5164, control 0.5000, delta +0.0164 (95 % CI +0.0102..+0.0225, SD 0.141)
+  our queen's deaths: candidate 0.0070, control 0.0085 of the games, difference -0.0015 (-0.0043..+0.0013)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 13, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 2000 maps, candidate 0.7359, control 0.7181, delta +0.0177 (95 % CI +0.0088..+0.0267, SD 0.205)
+  our queen's deaths: candidate 0.0887, control 0.1052 of the games, difference -0.0165 (-0.0243..-0.0087)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 24, 'extraLines': 0}
+### current?TRAIN_NEAR=1,THREAT_RADIUS=700, sets 1 2 3 4
+direct against v18 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.6100, control 0.5000, delta +0.1100 (95 % CI +0.0979..+0.1221, SD 0.275)
+  our queen's deaths: candidate 0.0055, control 0.0085 of the games, difference -0.0030 (-0.0058..-0.0002)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+against rival1, less v18's series:
+  pooled: 2000 maps, candidate 0.7953, control 0.7181, delta +0.0771 (95 % CI +0.0647..+0.0896, SD 0.284)
+  our queen's deaths: candidate 0.0715, control 0.1052 of the games, difference -0.0338 (-0.0425..-0.0250)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 12, 'extraLines': 0}
+less current?TRAIN_NEAR=1 on the same maps, against v18:
+  pooled: 2000 maps, candidate 0.6100, control 0.5984, delta +0.0116 (95 % CI +0.0043..+0.0190, SD 0.168)
+less current?TRAIN_NEAR=1 on the same maps, against rival1:
+  pooled: 2000 maps, candidate 0.7953, control 0.7811, delta +0.0141 (95 % CI +0.0058..+0.0225, SD 0.191)

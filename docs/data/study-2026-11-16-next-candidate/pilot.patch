@@ -1,0 +1,88 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index 82207de..df4166c 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -237,27 +237,61 @@ public final class MainBot implements Bot {
+      * does not cover every own barracks, so that all of them start together.
+      */
+     int[] train(GameState s) {
+-        int gold = s.gold[0], units = 0, idle = 0, cost = 0;
++        int gold = s.gold[0], units = 0, idle = 0, cost = 0, own = 0, nearest = -1;
+         for (int i = 0; i < s.nCreeps; i++) if (s.cOwner[i] == 0) units++;
+         int[] train = new int[s.nSites];
+         int n = 0;
++        if (p.TRAIN_STAGGER == 1 && trainAt != null) {
++            // The delayed barracks of a staggered release: each trains on its turn; nothing else trains while one waits.
++            boolean waiting = false;
++            for (int i = 0; i < s.nSites; i++) {
++                if (trainAt[i] == 0) continue;
++                if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrType[i] != Const.KNIGHT || s.barrTraining[i]) { trainAt[i] = 0; continue; }
++                if (s.turn + 1 < trainAt[i]) { waiting = true; continue; }
++                trainAt[i] = 0;
++                int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
++                if (gold < c || units + u > Const.CREEP_LIMIT) continue;
++                gold -= c;
++                units += u;
++                train[n++] = i;
++            }
++            if (n > 0 || waiting) return java.util.Arrays.copyOf(train, n);
++        }
++        double far = 0, near = Double.MAX_VALUE;
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrType[i] != Const.KNIGHT) continue;
++            own++;
++            double d = Math.sqrt(Physics.distSq(s.sx[i], s.sy[i], s.qx[1], s.qy[1]));
++            if (d < near) { near = d; nearest = i; }
+             if (s.barrTraining[i]) idle = Integer.MIN_VALUE;
+-            else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; }
++            else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; far = Math.max(far, d); }
++        }
++        if (p.TRAIN_STAGGER == 2 && own >= 2) {
++            // Only the barracks nearest the enemy queen trains, as soon as it is idle and the gold for it is there.
++            int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
++            return s.barrTraining[nearest] || gold < c || units + u > Const.CREEP_LIMIT ? new int[0] : new int[] {nearest};
+         }
+         if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return new int[0];
++        boolean stagger = p.TRAIN_STAGGER == 1 && p.TRAIN_SYNC == 1 && idle >= 2;
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrTraining[i] || s.barrType[i] != Const.KNIGHT) continue;
+             int c = Const.CREEP_COST[s.barrType[i]], u = Const.CREEP_COUNT[s.barrType[i]];
+             if (gold < c || units + u > Const.CREEP_LIMIT) continue;
+             gold -= c;
+             units += u;
+-            train[n++] = i;
++            // TRAIN_STAGGER: a barracks nearer the enemy queen than the farthest starts later by the difference of the walks.
++            int delay = stagger ? (int) Math.round((far - Math.sqrt(Physics.distSq(s.sx[i], s.sy[i], s.qx[1], s.qy[1]))) / Const.CREEP_SPEED[Const.KNIGHT]) : 0;
++            if (delay > 0) {
++                if (trainAt == null) trainAt = new int[s.nSites];
++                trainAt[i] = s.turn + 1 + delay;
++            } else train[n++] = i;
+         }
+         return java.util.Arrays.copyOf(train, n);
+     }
+ 
++    /** TRAIN_STAGGER: for each site, the turn its barracks' delayed training is due plus 1 (0: none). */
++    private int[] trainAt;
++
+     /**
+      * The kiting bound to the towers (v08): with enemy knights within KITE_RANGE, the MOVE (200 ahead on the heading, kept on
+      * the board) whose predicted step leaves the queen farthest from the nearest of them less KITE_PULL percent of the
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 22dce3e..77b0204 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -124,6 +124,14 @@ public final class Params {
+      * below INCOME_TARGET) waits while the turn is below T or fewer than two own towers stand. 0: off.
+      */
+     public int MINE_WAIT = 30;
++    /**
++     * A pilot of the study of 2026-11-16 (docs/data/study-2026-11-16-next-candidate/), with TRAIN_SYNC and two or more own
++     * knight barracks. 1: a ready release starts the barracks farthest from the enemy queen at once and each nearer one
++     * later by the difference of the straight walks at the knights' speed, so that all its knights reach her together
++     * (the gold of the waiting barracks is kept: nothing else trains meanwhile). 2: only the barracks nearest the enemy
++     * queen trains, as soon as it is idle and its gold is there. 0: all at once (v18).
++     */
++    public int TRAIN_STAGGER = 0;
+ 
+     public Params copy() {
+         Params p = new Params();

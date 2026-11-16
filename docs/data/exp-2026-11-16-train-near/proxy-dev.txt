@@ -1,0 +1,10 @@
+Arms of v18's parameters on the replay proxy: each arm less the control v18, paired by script (docs/data/study-2026-11-16-next-candidate/scan.py).
+Scripts: 1659 (v11,v12,v13,v14,v15,v16,v17). kd = HP our queen loses to knights; negative = the arm loses less. Each phase: all scripts | on the record (share kept).
+
+arm                                      n  kd 0-49 all       div50  kd 50-99: all | on the record (kept)         kd 100-149: all | on the record (kept)       kd 150-199: all | on the record (kept)       dealt 0-99       kd 200-249 all  
+current?TRAIN_NEAR=1                  1659   +0.00 +- 0.00    15.6%   -0.01 +- 0.02  |  -0.00 +- 0.01  (55.5%)      -0.35 +- 0.18  |  -0.04 +- 0.11  (29.5%)      -0.44 +- 0.18  |  -0.12 +- 0.25  (20.9%)      +1.51 +- 0.23    -0.32 +- 0.14  
+current?TRAIN_STAGGER=1               1659   +0.00 +- 0.00    15.6%   -0.00 +- 0.00  |  -0.00 +- 0.00  (60.9%)      +0.04 +- 0.06  |  +0.01 +- 0.02  (34.3%)      -0.10 +- 0.09  |  -0.00 +- 0.06  (23.6%)      -0.08 +- 0.05    -0.15 +- 0.11  
+current?THREAT_RADIUS=700             1659   +0.03 +- 0.10    15.6%   +0.03 +- 0.08  |  -0.03 +- 0.10  (60.2%)      -0.15 +- 0.15  |  -0.24 +- 0.18  (36.7%)      -0.21 +- 0.17  |  -0.20 +- 0.27  (27.7%)      +0.02 +- 0.07    -0.02 +- 0.10  
+current?TRAIN_NEAR=1;THREAT_RADIUS=700  1659   +0.03 +- 0.10    15.6%   +0.01 +- 0.09  |  -0.03 +- 0.11  (54.9%)      -0.52 +- 0.23  |  -0.28 +- 0.24  (28.9%)      -0.59 +- 0.23  |  -0.29 +- 0.43  (20.0%)      +1.48 +- 0.24    -0.28 +- 0.16  
+
+control v18 on these scripts: kd 0-49 4.27, 50-99 1.70, 100-149 2.57, 150-199 2.04, 200-249 0.87; its opponent diverged before turn 50 / 100 / 150 / 200 in 15.6 / 38.9 / 61.8 / 70.5 %

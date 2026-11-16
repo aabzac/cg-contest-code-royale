@@ -38,7 +38,7 @@ public final class Params {
      */
     public int THREAT_TOWERS_NEAR = 2;
     /** The radius around the queen for THREAT_TOWERS_NEAR: own towers counted and free sites considered (500 since v06). */
-    public int THREAT_RADIUS = 500;
+    public int THREAT_RADIUS = 700;
     /** Knights closer than this start the kiting (the step that leaves her farthest from the nearest knight, under cover). */
     public int KITE_RANGE = 250;
     /**
@@ -124,6 +124,12 @@ public final class Params {
      * below INCOME_TARGET) waits while the turn is below T or fewer than two own towers stand. 0: off.
      */
     public int MINE_WAIT = 30;
+    /**
+     * 1 (experiment 2026-11-16, docs/data/exp-2026-11-16-train-near/): once two or more own knight barracks stand, only the
+     * one nearest the enemy queen is trained, as soon as it is idle and its gold is there; the others are not trained (the
+     * knights of a barracks far from her arrive with half their life). With one own knight barracks, v18's rule. 0: off.
+     */
+    public int TRAIN_NEAR = 1;
 
     public Params copy() {
         Params p = new Params();

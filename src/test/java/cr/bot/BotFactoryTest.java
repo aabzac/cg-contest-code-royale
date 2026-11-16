@@ -50,7 +50,9 @@ class BotFactoryTest {
         assertEquals(restricted(BotFactory.params("v16"), BotFactory.params("v17"), java.util.Map.of("KITE_SIM", "0", "KITE_SIM_W", "100", "KITE_SIM_PLAN", "0", "KITE_SIM_TOP", "8")).replace("KITE_SIM=0", "KITE_SIM=3"), BotFactory.params("v17"));
         // WAVE_TOWER_HP, WAVE_LEAD and MINE_WAIT (experiment 2026-11-15, off) came after v17's snapshot: restricted's map gives their values
         assertEquals(restricted(BotFactory.params("v17"), BotFactory.params("v18"), java.util.Map.of("WAVE_LEAD", "0", "WAVE_TOWER_HP", "0", "MINE_WAIT", "0")).replace("WAVE_LEAD=0", "WAVE_LEAD=2").replace("WAVE_TOWER_HP=0", "WAVE_TOWER_HP=400").replace("MINE_WAIT=0", "MINE_WAIT=30"), BotFactory.params("v18"));
-        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v18"), "the live defaults are v18's until the next champion");
+        // TRAIN_NEAR (experiment 2026-11-16, off) came after v18's snapshot: the live defaults are v18's with it at 0
+        assertEquals(restricted(BotFactory.params("v18"), BotFactory.params("v19"), java.util.Map.of("TRAIN_NEAR", "0")).replace("TRAIN_NEAR=0", "TRAIN_NEAR=1").replace("THREAT_RADIUS=500", "THREAT_RADIUS=700"), BotFactory.params("v19"));
+        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v19"), "the live defaults are v19's until the next champion");
         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
@@ -60,7 +62,7 @@ class BotFactoryTest {
     }
 
     /** The versions with their own Params class (tools/freeze.py appends each freeze). */
-    static final String[] OWN_PARAMS = new String[]{"v17", "v18"};
+    static final String[] OWN_PARAMS = new String[]{"v17", "v18", "v19"};
 
     static java.util.Set<String> keysOf(String params) {
         java.util.Set<String> keys = new java.util.TreeSet<>();
