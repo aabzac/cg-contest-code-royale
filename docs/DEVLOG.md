@@ -5643,3 +5643,72 @@ The user's decision. `tools/freeze.py v18 "WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WA
   identical to current, 60 wins, 0 timeouts, max first turn 135.7 ms, later 9.4 ms; playsAs v18: 6 of 6 games the
   same, told from 18 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/fed75a5a/Player.java`.
+
+## 2026-11-15 — After the v18 freeze: the checks in the main checkout
+
+- `tools/freeze.py` ran in 80 s: the synchronizer 0.9 s, the targeted tests 22.0 s, the identity 14.5 s, the artifact with
+  `procCheck` and `playsAs` 26.0 s, the commit with the clean export 14.6 s, the fast-forward 2.2 s. Commit 57dd76e; master
+  in the main checkout fast-forwarded to it; `AGENTS.md` and the kit's lock are in the commit.
+- The full suite in the main checkout after the merge (`./gradlew -p <main checkout> test`): 171 tests, 0 failures, 0
+  skipped, 3 min 36 s. The two tests that failed there after v17's freeze were pinned before this one. `./gradlew submit`
+  in the main checkout rebuilds the artifact byte for byte (`fed75a5a…f111`, 89,680 characters, build `5d5644b7`), so its
+  `build/submit/Player.java` is v18's. The visualizer's tests: 18 pass; the tools' tests: 91 OK.
+- The worktree holds gitignored copies made for this work: `refs/referee-csj/config/level4/Boss.java`, four arena replays
+  for `CgAttributeTest` (`replays/arena/v01/bronze/upload-01/games`, `replays/arena/v16/gold/upload-01/games`) and the
+  experiment's raw results, whose copy in the main checkout's `replays/bench/exp-2026-11-15-wave-lead/` is complete (the
+  same file list).
+- Next: the user's upload of v18, `python -B -I tools/arena.py follow v18 --selected v17` from the main checkout before
+  the paste of `artifacts/fed75a5a/Player.java`.
+
+## 2026-11-16 — v18's three Gold uploads: 23.45, 24.05 and 23.50; P1 against v17: not clearly worse, v18 selected; the forward check agrees
+
+The user's "Я прогнал 3 загрузки". `tools/arena.py follow v18 --selected v17` had run in the main checkout before each
+paste (00:21, 00:49 and 02:07 local); this session read its logs and files, copied the registry, the three manifests and
+placement files and v17 upload 3's re-fetched manifest into the worktree, and wrote the records there.
+- **The uploads** (`docs/arena-uploads.md`, the sixteenth candidate; `docs/BOTS.md`): agents 6885898, 6885932 and 6886131,
+  placements 23.45 (rank 8/349), 24.05 (rank 6/350, the best Gold placement so far) and 23.50 (rank 9/350), about 25
+  minutes each from the paste to the first complete snapshot; 90, 106 and 90 games (upload 2 stayed the arena entry for
+  52 minutes after its placement), 58, 61 and 54 won; the marker `5d5644b7` in all 286; `cgAttribute` SAME 90/90, 98/98
+  and 90/90 at the tool's reports and SAME 106/106 on upload 2's full set (24,713 turns;
+  `./gradlew cgAttribute ... -Pbot=file:../../../artifacts/fed75a5a/Player.java`, this session): 63,621 turns in all.
+  Uploads 1 and 3 both total 19,454 compared turns: recounted from the per-game lines, a coincidence. The three
+  placements span 0.60, the tightest three-upload set in Gold (1.13 to 2.71 before); v18's field is the strongest any
+  Gold version met (the opponents' mean rating 21.96, 59.8 % of the games at 22 or more; v17 20.73 and 38.4 % on its 292
+  games).
+- **P1** (`python -B -I tools/arena_compare.py --candidate v18 --selected v17`, exit 0; the same figures as upload 3's
+  `checks/arena-compare.json`): Gold's scale refitted at 3.31 on twenty-one uploads; v18 mean 23.67 (SD 0.33), performance
+  23.77 ± 0.43 on 286 games; v17 mean 23.06, performance 23.33 ± 0.44 on 292 games (its upload 3 has 112 now); mean +0.61
+  against −M −2.46, performance +0.44 ± 0.61 against −2 SE −1.22: not clearly worse, **v18 selected**. Gold's own M 1.74 on
+  13 df. The early-rollback line for the next candidate: 18.74.
+- **The forward check** (`docs/data/exp-2026-11-15-wave-lead/arena.sh`, `forward.json`): `cgCounter` with v17 and v18 on
+  v18's 284 scripts, `tools/proxy_pair.py forward`, exit 0: −1.95 HP (−2.56..−1.35) on turns 0-49 against G6's −2.34
+  (−2.97..−1.71): agrees. PV7 stands.
+- **What the rule did on the arena** (`arena.py` → `arena.txt`; the probe on v18's 286 games beside the v17 study's probe
+  of v17's 270; `cgAttribute -Pbot=v17` on v18's games): v17 would command otherwise in 163 games, on 527 turns between
+  turns 5 and 23; first contacts with one own tower 38.9 % → 9.8 %; the second tower before the contact in 90 % of the
+  games (60 %); the HP to knights on turns 0-49 7.09 → 4.54 (−2.56, −3.81..−1.35), every v18 placement below every v17
+  placement; turns 50-249 +0.85 (−2.51..+4.33); the tower HP at turn 100 −4 %, the gold by turn 100 −2.6 %; deaths
+  13.3 → 9.1 %; lost races 20.7 → 30.4 % and wins 65.9 → 60.5 % against a field 1.63 rating points stronger (171 of 286
+  games against players rated 22 or more; v17's rating expects 165.0 wins from it, v18 won 173).
+- **The proxy's scale**: +1.53 expected at 0.67 points per HP saved on turns 0-99, +0.44 ± 0.61 and +0.61 observed: the HP
+  reading held; the points per HP came out at about a third for a lever that buys tempo with tower HP and a postponed mine
+  (the lower route, +0.6..+0.8, and the study's skeptics, +0.3..+0.45, were nearer). One point: the interval of the
+  performance difference reaches +1.7. Recorded in `docs/local-screen.md` (v18's row).
+- **Other facts**: nine equal scores at turn 250, all ranked for player 0 (six wins of ours, three losses;
+  `docs/rules/inferred.md`, now thirty-seven; both players at position 0 in every saved battle list); the referee removed
+  the opponent in 922188395 and 922195308; the Gold boss met five times, won once (922194146, 84:69, the first win),
+  lost four by 5 to 8 HP.
+- **Records**: `docs/BOTS.md` (v18's version row, the `current` row, three upload rows, the artifact row),
+  `docs/arena-uploads.md`, `docs/local-screen.md`, `docs/rules/inferred.md`, `docs/STATUS.md`, `docs/SUMMARY.md`,
+  `docs/PLAN.md`, the experiment's README (the section "On the arena"), and `docs/bot-architecture.html` rewritten for
+  v18, the selected version (37 replacements, the tags balance). Raw files: `replays/study/gold-v18-2026-11-16/`, copied
+  to the main checkout. The main checkout holds the tool's uncommitted files (the registry, six new manifests and
+  placement files, v17 upload 3's manifest): the same content as the copies here (sha256 of the text with CR removed,
+  eight files).
+- **G6 on v18's games**, the next candidate's gate (`docs/local-screen.md`, Commands, rewritten for v18 as the control):
+  `./gradlew cgCounter -Pbots=v18,current` on every Gold corpus v11-v18, 1,962 files, 1,943 games, 19 skipped for the
+  referee's removals, 60 s at 8 threads; `tools/proxy_pair.py gate --candidate current --control v18 --measure v18`: 284
+  scripts, v18 repeats its record on each, `current` differs on no line, the step exactly 0, pass. With v17 as the
+  candidate on the forward csv the gate fails as it should (+1.95 HP on turns 0-49, 163 scripts with other lines).
+- **Checks**: the tools' tests 91 OK; the visualizer's 18 pass; `cr.tools.ServeTest`, `CgViewReplayTest` and
+  `LocalGamesTest` 13 tests, 0 failures. The full Java suite was not run: no source file changed since the freeze.

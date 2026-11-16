@@ -5,7 +5,7 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-15. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+- Date: 2026-11-16. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
   1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
@@ -23,18 +23,20 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **the user's upload of v18**, frozen 2026-11-15 (the local champion, below; `docs/data/exp-2026-11-15-wave-lead/`,
-  chosen by `docs/data/study-2026-11-15-next-candidate/`): the second tower before the first wave — while one own tower
-  stands, its top-ups end from 400 HP when the visible knight wave's ETA to the next tower site is below the walk and the
-  build plus 2 turns, and the ladder's third mine waits for turn 30 and two towers. An upload is an exception (S 0.5627
-  below 0.60, as v12-v17 were): `python -B -I tools/arena.py follow v18 --selected v17` from the main checkout before the
-  paste, two placements under P1 (the first below 18.13 is an early rollback), then the proxy's forward check on v18's own
-  games (G6 read −2.34 HP, −2.97..−1.71, on turns 0-49; its interval must meet that). The class: the first contact with
-  one own tower, 105 of v17's 270 Gold games, 11.5 HP by turn 50 and 53 % won against 4.4 and 73 % with two; the
-  arena-side measures are that share (38.9 %) and the HP by phase. Expected (inferred): +0.6..+1.5 points, below M. Not
-  shown locally: the price of the thinner first tower and of the postponed mine against the strong field after turn ~75.
-  v17 stays on the arena and selected until then. G6 is PV7's (adopted 2026-11-15) and reads the selected version's Gold
-  games. The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
+- Next step: **the choice of the next candidate**, screened against v18 by P2 with G6 (PV7; G6 now reads v18's Gold
+  games, 284 scripts). **v18 = v17 + the second tower before the first wave is on the arena and selected** (below): three
+  Gold placements on 2026-11-16, 23.45, 24.05 (rank 6/350, the best so far) and 23.50, mean 23.67 against v17's 23.06; P1
+  "not clearly worse" (+0.61 against −M −2.46; performance +0.44 ± 0.61). **The proxy's forward check agrees**
+  (`docs/data/exp-2026-11-15-wave-lead/forward.json`): on v18's own games −1.95 HP to knights on turns 0-49 (−2.56..−1.35)
+  against G6's −2.34 (−2.97..−1.71). What the rule did on the arena (`docs/data/exp-2026-11-15-wave-lead/arena.txt`): the
+  first contact comes with one own tower in 9.8 % of the games against 38.9 %, the HP to knights on turns 0-49 falls from
+  7.09 to 4.54 (−2.56, −3.81..−1.35), the deaths from 13.3 to 9.1 %; the points came at a third of the proxy's expected
+  +1.53 and at the lower route's size (+0.6..+0.8): the Gold steps' 0.67 points per HP does not carry over to a lever
+  that buys tempo with tower HP. v18 met a field 1.6 rating points stronger than v17's (60 % of its games against players
+  rated 22 or more) and beat the Gold boss once in five games. Candidates on record: the ranked backlog of
+  `docs/data/study-2026-11-15-next-candidate/` (`TRAIN_END`, the end-of-game single release, about +0.15 points;
+  `KITE_SIM` over more headings; late mines off the knights' line; the defence rule's site; a giants' answer); v18's own
+  losses are not studied yet (87 lost races, 52 of them within 10 HP; 26 deaths). The retro check of the rule passes all six Gold steps v12-v17, and the forward check agrees with each
   (`docs/data/pv7-2026-11-15/`). **The proxy's first forward check** (2026-11-15,
   `docs/data/study-2026-11-14-v17-kiting/`): on local games whose true step is known
   every estimate the proxy makes reproduces it to 0.02 HP on turns 0-49 (third-party scripts near and far, both half-real
@@ -42,10 +44,10 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   resolved at the placement level; the proxy's step on v16's scripts matches the prediction (−1.35) and on v17's own is
   larger (−2.02: v17's opponents or a players' home-script bias, not told apart); the rating moved about as predicted
   (+1.00 ± 0.59 and +1.39 against +1.2). Untested: players' reactions, the deaths,
-  candidates that change the opponents' early game. **v17 = v16 + `KITE_SIM=3` is on the arena and selected** (below): three
+  candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v17; the next screen block is 11, the next
+  upload (+1.2, an inference). The next P2 candidates are screened against v18; the next screen block is 12, the next
   evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the
@@ -55,8 +57,8 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   measurement of v16's games, `docs/data/study-2026-11-14-v16-mines/`). Refuted on 2026-11-14: the forward first barracks
   (`docs/data/study-2026-11-14-next-step/`: the arena association is the site's lateral offset, not its forwardness) and
   the hold at her tower against the first wave (`docs/data/exp-2026-11-14-first-wave-hold/`, on the development seeds;
-  the one variant not run is `WAVE_TOWER_HP` triggered by the knights' distance). The off flags left `current` and the
-  artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v17's artifact has 87,385 of 100,000 characters.
+  the one variant not run then, `WAVE_TOWER_HP` triggered by the wave's distance, is v18's rule). The off flags left `current` and the
+  artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v18's artifact has 89,680 of 100,000 characters.
 - Local champion and `current` defaults: **v18** = v17 with the second tower before the first wave (while one own
   tower stands, its top-ups end from 400 HP when the visible knight wave's straight-line ETA to the next tower site is
   below the walk and the build plus 2 turns; the ladder's third mine waits for turn 30 and two own towers)
@@ -66,8 +68,11 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   knights on turns 0-49 on v17's 269 Gold scripts (docs/data/exp-2026-11-15-wave-lead). Artifact `fed75a5a…` (89680
   chars of 100000, build `5d5644b7`, config `51d6d491`; the kept copy `artifacts/fed75a5a/Player.java`); procCheck
   against v01 on 30 maps: 60/60 identical to current, 60 wins, 0 timeouts, max first turn 135.7 ms, later 9.4 ms;
-  playsAs v18: 6 of 6 games the same, told from 18 other versions. Frozen by `tools/freeze.py`; BOTS' version row and
-  the architecture page follow the selection by P1. The next P2 candidates are screened against v18.
+  playsAs v18: 6 of 6 games the same, told from 18 other versions. Frozen by `tools/freeze.py` (commit 57dd76e, master
+  fast-forwarded; the full suite in the main checkout 171 tests, 0 failures). **Uploaded three times on 2026-11-16, as an
+  exception (agents 6885898, 6885932 and 6886131, placements 23.45, 24.05 and 23.50, every game with the marker `5d5644b7`
+  and identical to the artifact; `docs/arena-uploads.md`), and the selected version since 2026-11-16 (below).** BOTS'
+  version row and the architecture page are written for it. The next P2 candidates are screened against v18.
 - Previous local champion: v17 (2026-11-14 to 2026-11-15) = v16 with the kiting step chosen by a 3-turn rollout
   through Rules (the 8 headings best by v08's static score and standing still played out with the knights moving and
   the towers firing; v08's binding kept) (KITE_SIM=3), frozen 2026-11-14 by the user's decision
@@ -171,7 +176,26 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   upload"; `cr.bot.v09.GreedyBot`, `versions/v09.properties`; `MainBotTest.withV09ParamsCurrentPlaysAsV09`). P2
   screen on PV3 block 0: S 0.5269 against v08, +1.46 pp against `field` (`docs/data/exp-2026-11-05-late-hold/`).
   Not uploaded, no final evaluation, no artifact checked.
-- Selected version (the arena's): **v17** since 2026-11-14, by P1 on three Gold placements, 22.49, 22.84 and 23.84 (mean
+- Selected version (the arena's): **v18** since 2026-11-16, by P1 on three Gold placements, 23.45, 24.05 and 23.50 (mean
+  23.67, SD 0.33; ranks 8, 6 and 9 of 349-350), against v17's Gold 22.49, 22.84 and 23.84 (mean 23.06): "not clearly
+  worse" (+0.61 against −M −2.46; performance 23.77 ± 0.43 against 23.33 ± 0.44 at Gold's scale refitted at 3.31 on
+  twenty-one uploads, +0.44 against −2 SE −1.22; `docs/arena-uploads.md`). The second placement already gave the verdict
+  (mean 23.75, +0.69; performance +0.51 against −1.36); the third confirmed it. The gain is not established by P1's rules
+  (a quarter of M, 0.7 SE). v18 won 173 of its 286 games (60.5 %) against a field 1.6 rating points stronger than v17's
+  (171 games against players rated 22 or more, 49 % won; v17 90, 54 %): v17's rating expects 165 wins from it. 26 deaths
+  (9.1 %; v17 36 of 270, 13.3 %) and 87 lost races (52 within 10 HP; v17 56); nine equal scores at turn 250, six ranked
+  wins as player 0 and three losses as player 1. Uploaded as an exception (S 0.5627 against v17 on screen block 11).
+  Artifact `fed75a5a…` (89,680 chars, build `5d5644b7`, config `51d6d491`; commit 57dd76e; kept copy
+  `artifacts/fed75a5a/Player.java`). The rollback artifact. The live agent is 6886131 (upload 3; the arena entry, below).
+  Its code was identical to the artifact in all 286 games (`cgAttribute` SAME 90/90, 106/106 and 90/90). Gold's own M is
+  1.74 on 13 df; the verdicts keep Bronze's 2.46. The next candidate's first placement rolls back early below 18.74
+  (23.67 − 2M). The proxy's forward check agrees (−1.95 HP on turns 0-49, −2.56..−1.35, against G6's −2.34). What the rule
+  did on the arena (`docs/data/exp-2026-11-15-wave-lead/arena.txt`, 2026-11-16): v17 would command otherwise in 163 of the
+  286 games, on 527 turns between turns 5 and 23; first contacts with one own tower 38.9 % → 9.8 %; the second tower before
+  the contact in 90 % of the games (60 %); the HP to knights on turns 0-49 7.09 → 4.54 (−2.56, −3.81..−1.35), on turns
+  50-249 +0.85 (−2.51..+4.33); the summed tower HP at turn 100 −4 %; the enemy queen's HP to our knights 29.8 → 23.1 against
+  the stronger field.
+- Previous selected version: v17 (2026-11-14 to 2026-11-16), by P1 on three Gold placements, 22.49, 22.84 and 23.84 (mean
   23.06, SD 0.70; ranks 13, 11 and 5 of 349), against v16's Gold 20.94, 22.07 and 21.98 (mean 21.66): "not clearly
   worse" (+1.39 against −M −2.46; performance 22.89 ± 0.43 against 21.89 ± 0.41 at Gold's scale refitted at 3.14 on
   eighteen uploads, +1.00 against −2 SE −1.18; `docs/arena-uploads.md`). The second placement already gave the verdict
@@ -180,10 +204,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   the upload (+1.2, an inference). v17 won 178 of its 270 games (65.9 %; v16 161, 59.6 %), 54 % of 90 against players
   rated 22 or more (v16 36 % of 59), with 36 deaths (13 %; v16 52, 19 %) and 56 lost races (v16 57). Uploaded as an
   exception (S 0.5551 against v16 on screen block 10). Artifact `80e4081d…` (87,385 chars, build `d2f5c0b0`, config
-  `a55918b1`; commit f415b14; kept copy `artifacts/80e4081d/Player.java`). The rollback artifact. The live agent is
-  6882887 (upload 3; the arena entry, below). Its code was identical to the artifact in all 270 games (`cgAttribute` SAME
-  90/90 three times). Gold's own M is 1.87 on 11 df; the verdicts keep Bronze's 2.46. The next candidate's first
-  placement rolls back early below 18.13 (23.06 − 2M). What the rule did on the arena is measured
+  `a55918b1`; commit f415b14; kept copy `artifacts/80e4081d/Player.java`). The rollback artifact until v18's selection; kept. Agent
+  6882887 (upload 3) was the arena entry until 2026-11-16 00:21 (112 games by then, 73 won). Its code was identical to the artifact in all 270 placement games (`cgAttribute` SAME
+  90/90 three times). Gold's own M was 1.87 on 11 df then. What the rule did on the arena is measured
   (`docs/data/study-2026-11-14-v17-kiting/`, 2026-11-15): v16 would command otherwise on 10,626 turns of 265 games, all
   contact turns; the HP to knights −0.99 (−2.43..+0.42) on turns 0-49 and −1.85 (−3.67..−0.08) on 0-99, consistent with
   the proxy, not resolved at the placement level (p 0.20 and 0.15); deaths 52 → 36 and wins 161 → 178, each v17 placement
@@ -281,19 +304,19 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   `docs/arena-uploads.md`); artifact `13b3ec0c…` (commit 496bcc5, kept in `artifacts/13b3ec0c/`;
   `docs/BOTS.md`, Artifacts). The rollback artifact for the next candidate is `13b3ec0c`. Previous: v04 (the
   `route` configuration, artifact `da914c4c…`), selected 2026-11-02 to 2026-11-03; v03, 2026-10-30 to 2026-11-02.
-- Arena entry: `aabzac`, agent 6882887 = **v17 upload 3**, **Gold**, pasted 2026-11-14 21:11 local (the artifact `80e4081d`
-  a third time, named by `tools/arena.py follow v17 --selected v16` before the paste; submission 41715414, registered at
-  21:11:33 at 0 %): **the placement completed at 21:37:40: score 23.84, local rank 5/349 (global 128)**, the best Gold
-  placement so far, `eligibleForPromotion` false; 90 games, 60 wins (seat 0 36 of 52, seat 1 24 of 38), opponents' median
-  21.31, 11 deaths and 19 lost races (one an equal score, 50:50 as player 1, ranked a loss), the Gold boss met once and
-  lost to by 3 HP; every game identical to the artifact (`cgAttribute` SAME 90/90, marker `d2f5c0b0` in all); performance
-  23.55 ± 0.75 at Gold's scale 3.14. The selected version's agent (above).
-- Previous arena entries: agent 6882862 = **v17 upload 2** (pasted 20:45:57; complete 21:09:15: **22.84**, rank 11/349,
-  90 games, 56 wins, opponents' median 22.00, SAME 90/90; the arena entry 20:45-21:11) and agent 6882833 = **v17 upload 1**
-  (pasted 20:18:08; complete 20:42:45: **22.49**, rank 13/349, 90 games, 62 wins, opponents' median 20.45, SAME 90/90;
-  the arena entry 20:18-20:45). Before them agent 6882053 = **v16 upload 3** (pasted 11:30; **21.98**, rank 16/348; the
-  arena entry until 20:18; the tool saved its games again, the same 90), 6881967 = v16 upload 2 (22.07) and 6881398 =
-  v16 upload 1 (20.94).
+- Arena entry: `aabzac`, agent 6886131 = **v18 upload 3**, **Gold**, pasted 2026-11-16 02:06:58 local (the artifact `fed75a5a`
+  a third time, named by `tools/arena.py follow v18 --selected v17` before the paste; submission 41722608, registered at
+  02:07:32 at 10 %): **the placement completed at 02:31:35: score 23.50, local rank 9/350 (global 133)**,
+  `eligibleForPromotion` false; 90 games, 54 wins (seat 0 28 of 41, seat 1 26 of 49), opponents' median 22.25, 12 deaths
+  and 24 lost races, two equal scores (one ranked a win, one a loss), the Gold boss met twice and lost to by 5 HP each
+  time; every game identical to the artifact (`cgAttribute` SAME 90/90, marker `5d5644b7` in all); performance
+  23.67 ± 0.76 at Gold's scale 3.31. The selected version's agent (above).
+- Previous arena entries: agent 6885932 = **v18 upload 2** (pasted 00:48:58; complete 01:14:32: **24.05**, rank 6/350, the
+  best Gold placement so far; 106 games with the 8 after its report, 61 wins, opponents' median 23.23, SAME 106/106; the
+  arena entry 00:48-02:06) and agent 6885898 = **v18 upload 1** (pasted 00:21:11; complete 00:47:04: **23.45**, rank 8/349,
+  90 games, 58 wins, opponents' median 21.82, the first win against the Gold boss, SAME 90/90; the arena entry
+  00:21-00:48). Before them agent 6882887 = **v17 upload 3** (pasted 2026-11-14 21:11; **23.84**, rank 5/349; the arena
+  entry until 2026-11-16 00:21, 112 games by then), 6882862 = v17 upload 2 (22.84) and 6882833 = v17 upload 1 (22.49).
 - v11 in Gold (the study of 2026-11-07, `docs/data/study-2026-11-07-gold/`; its README has the numbers):
   - 44 of the 69 losses in 180 games are HP races at turn 250, 25 are deaths (towers 0.4 HP of a death's last 30
     turns);
@@ -304,14 +327,17 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
     limit in 91 % (Gold 59 %); `field` 60 %; `rival`'s giants 85 % of its games.
 - Noise margins: **M = 2.46, borrowed from Bronze** (11 df) in Silver (the user's decision of 2026-11-04) and in
   **Gold** (2026-11-07), until they decide otherwise. The leagues' own M are printed as context: Silver 1.59 on 4 df
-  (v08's, v10's and v11's Silver placements), Gold 1.87 on 11 df (v11's pair, the threes of v12, v15, v16 and v17, the pairs of v13 and v14). See `noiseMargins` in the registry and
-  `docs/arena-uploads.md` (Silver and Gold noise margins). A Gold candidate rolls back early below 18.13 (v17's Gold
-  mean 23.06 less 2M = 4.93).
+  (v08's, v10's and v11's Silver placements), Gold 1.74 on 13 df (v11's pair, the threes of v12, v15, v16, v17 and v18, the pairs of v13 and v14). See `noiseMargins` in the registry and
+  `docs/arena-uploads.md` (Silver and Gold noise margins). A Gold candidate rolls back early below 18.74 (v18's Gold
+  mean 23.67 less 2M = 4.93).
 - Gold boss: agent 1886843, "Empress Boss" in the replay's `arenaboss` record (the manifests carry it without a
-  pseudo), score **27.37** on 2026-11-11 20:31, rated 26.96 at the fetch of 2026-11-14 21:37. Met twice: in v15 upload 3
-  (920054964), lost 29:55 at turn 250 as player 1 (24 of our 26 HP went in the first wave before turn 50, the boss's
-  queen lost none); in v17 upload 3 (921624976), lost 83:86 at turn 250 as player 0. v17's mean is 4.3 below the score of
-  2026-11-11 and 3.9 below the rating of 2026-11-14, its best placement 3.5 and 3.1 (v16: 5.7 and 5.3 below 27.37).
+  pseudo), score **27.37** on 2026-11-11 20:31, rated 26.96 at the fetch of 2026-11-14 21:37 and 26.87 to 27.95 at those
+  of 2026-11-16. Met seven times: in v15 upload 3 (920054964), lost 29:55 at turn 250 as player 1 (24 of our 26 HP went
+  in the first wave before turn 50, the boss's queen lost none); in v17 upload 3 (921624976), lost 83:86 as player 0; in
+  v18's uploads five times (2026-11-16), **won 84:69** as player 0 (922194146, the first win against it), then lost 73:80
+  and 41:49 as player 0 (922198037, 922199854) and 86:91 and 84:89 as player 1 (922240214, 922242654). v18's mean is 3.7
+  below the score of 2026-11-11 and 3.2 to 4.3 below the ratings of 2026-11-16, its best placement 3.3 and 2.8 to 3.9
+  (v17: 4.3 and 3.5 below 27.37).
 - Silver boss: agent 1876720 (no pseudo), rating **21.87-21.99** during the fetches of 2026-11-04 00:05-23:24
   (the games manifests of v08 uploads 3-5), 21.84 falling to 21.54 during v10's second placement (2026-11-07
   01:05-01:22), 21.96 when the user looked on 2026-11-07. v08 won 6 of its 16 games against it, v10 all 4 (and
@@ -333,6 +359,12 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - v09's screen (P2, 2026-11-05, `current?LATE_HOLD=200` before the freeze): S 0.5269 (CI 0.5208-0.5329)
   against v08, Δ 0.0000 against `boss`, Δ +0.0146 against `field`, G0 by quiet repeats (`-Pthreads=2` for the
   in-process repeats on this laptop's hybrid cores), G3 skipped. S < 0.60, so no upload recommendation.
+- Candidate judged under P1 (2026-11-16): v18. Placements 23.45, 24.05 and 23.50 (mean 23.67, SD 0.33) against v17's 23.06
+  (three placements); performance 23.77 ± 0.43 against 23.33 ± 0.44 (scale 3.31, twenty-one Gold uploads); M 2.46
+  (borrowed). Neither rollback condition holds (+0.61 against −2.46; +0.44 against −1.22), so v18 is the selected version.
+  The first placement alone was +0.39 against the mean, far above the early-rollback line 18.13; the second already gave
+  the verdict (+0.69; +0.51 against −1.36). The arena moved +0.6 points where the proxy's slope had put +1.5 and its lower
+  route +0.6..+0.8; the proxy's forward check agrees with G6 (`docs/arena-uploads.md`).
 - Candidate judged under P1 (2026-11-14, the evening): v17. Placements 22.49, 22.84 and 23.84 (mean 23.06, SD 0.70) against
   v16's 21.66 (three placements); performance 22.89 ± 0.43 against 21.89 ± 0.41 (scale 3.14, eighteen Gold uploads); M 2.46
   (borrowed). Neither rollback condition holds (+1.39 against −2.46; +1.00 against −1.18), so v17 is the selected version.
@@ -599,26 +631,27 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   - `SITE_COVER` left `current` with the retirement of 2026-11-14 (its record stays in `cr.bot.Params`). The next screen block is 10, the
     next evaluation block 6 (`docs/data/seed-ledger.json`).
 - Waiting on the user:
-  - nothing P1 requires: v17 is the selected version (three placements, mean 23.06 against v16's 21.66: not clearly
-    worse, +1.39 below M);
-  - the upload of v18 (frozen 2026-11-15 by the user's "Да, v18"; Next step above), an exception (S 0.5627 below 0.60),
-    with the proxy's forward check after the placements; `TRAIN_END` (a single release when the synchronous 160 gold
-    cannot arrive before the end; about +0.15 points) was not built and is not in v18's artifact. Done since 2026-11-13: the rival with the
-    forward barracks (R1, gate G5), the economy with the dead turns (v16), the kiting rollout (v17) and the replay proxy as
-    gate G6 (PV7). Candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
+  - nothing P1 requires: v18 is the selected version (three placements, mean 23.67 against v17's 23.06: not clearly
+    worse, +0.61 below M);
+  - the choice of the next candidate, judged by P2 with G6 on v18's Gold games (PV7). The study of 2026-11-15 left a
+    ranked backlog (`TRAIN_END`, a single release when the synchronous 160 gold cannot arrive before the end, about +0.15
+    points, not built; `KITE_SIM` over more headings; late mines off the knights' line; the defence rule's site; a giants'
+    answer), and v18's own 286 Gold games are not studied yet. Done since 2026-11-13: the rival with the
+    forward barracks (R1, gate G5), the economy with the dead turns (v16), the kiting rollout (v17), the replay proxy as
+    gate G6 (PV7) and the second tower before the first wave (v18). Older candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh
     block, the same measure for the defence rule's and the touch rule's towers); the first 50 turns, which hold 8.0 of
     the 19.5 HP a game the queen loses to knights, and the turns with two own towers or fewer standing (5.1), while the
     class the sites act on holds 1.0 (the measurement of v15's games) — explored on 2026-11-14 (`docs/data/study-2026-11-14-first-wave/`,
     `docs/data/exp-2026-11-14-first-wave-hold/`): the hold at her tower inside the first-wave window or with one tower loses 0.28-0.40
-    against v16, the kiting from 350-400 0.36-0.41, the hold from the second tower is level; what remains of the line is the first
-    tower's pump capped by the knights' distance (the `WAVE_TOWER_HP` family, level on 2026-11-09 with the whole-window trigger); the cover after an errand (the measurement of
+    against v16, the kiting from 350-400 0.36-0.41, the hold from the second tower is level; what remained of the line, the first
+    tower's pump capped by the wave's distance, is v18's rule (the `WAVE_TOWER_HP` family was level on 2026-11-09 over v12 with the whole-window trigger); the cover after an errand (the measurement of
     v16's games, `docs/data/study-2026-11-14-v16-mines/`: the contact turns under four towers or more fell 5.4 points as the
     mirror alone predicted, the HP and the deaths rose inside their intervals; a candidate would return the queen to
     the spot she held, judged on the mirror). The two narrow follow-ups of the measurement of v14's games are tested and not adopted (the
     open-ground and gate-touch experiments above). The off flags left the artifact on 2026-11-14 (82,190 characters of 100,000;
     `docs/data/exp-2026-11-14-retire-flags/`). The Gold ladder on 2026-11-08: 347 agents, none
     eligible, top 26.54 (`docs/data/leaderboard-gold-2026-11-08.json`); the boss's own score was 27.37 on 2026-11-11
-    (Gold boss, above): v17's mean is 4.3 below it, v16's 5.7, v15's 5.1, v14's 4.8;
+    (Gold boss, above): v18's mean is 3.7 below it, v17's 4.3, v16's 5.7, v15's 5.1, v14's 4.8;
   - the code of 3315948 in `refs/old-3315948/Player.java` (opponent `old`, gate G3 of P2).
 - Policies: P2 locally with gates G0-G6 (`docs/local-screen.md`; PV7 since 2026-11-15, G6 by `tools/proxy_pair.py`), then `submit` and both `procCheck`, then P1 on the arena
   (`docs/arena-uploads.md`, `tools/arena_compare.py`, registry `docs/data/arena-uploads.json`), then the proxy's forward

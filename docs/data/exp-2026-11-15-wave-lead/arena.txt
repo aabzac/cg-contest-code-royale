@@ -1,0 +1,134 @@
+v18's Gold games beside v17's (docs/data/exp-2026-11-15-wave-lead/arena.py).
+v17: 270 games; by upload: 1: 90 games, 62 won, 12 deaths, 16 lost races, 2: 90 games, 56 won, 13 deaths, 21 lost races, 3: 90 games, 60 won, 11 deaths, 19 lost races; removed players 1, equal scores 1
+v18: 286 games; by upload: 1: 90 games, 58 won, 8 deaths, 24 lost races, 2: 106 games, 61 won, 6 deaths, 39 lost races, 3: 90 games, 54 won, 12 deaths, 24 lost races; removed players 2, equal scores 9
+
+== all games: v17 270 games, v18 286 games
+measure                                                     v17        v18    v18-v17   95 % (bootstrap)
+won, share of games                                       0.659      0.605     -0.054   -0.137..+0.027
+our queen's deaths, share                                 0.133      0.091     -0.042   -0.097..+0.011
+lost races, share                                         0.207      0.304     +0.097   +0.024..+0.171
+kills of the enemy queen, share                           0.167      0.161     -0.006   -0.071..+0.057
+game length, turns                                      219.152    222.451     +3.299   -6.487..+13.017
+opponent's rating                                        20.332     21.962     +1.630   +1.070..+2.143
+enemy giants in the game, share                           0.241      0.224     -0.017   -0.087..+0.054
+first contact with one own tower or none, share           0.389      0.098     -0.291   -0.361..-0.222
+first contact, turn                                      27.766     27.113     -0.653   -2.204..+0.874
+towers at the first contact                               1.713      1.950     +0.237   +0.129..+0.346
+first tower, turn                                        13.286     12.680     -0.607   -0.954..-0.262
+second tower, turn                                       23.929     22.511     -1.419   -1.840..-0.984
+second tower's lead over the contact, turns               3.845      4.610     +0.765   -0.742..+2.280
+second tower before the contact (lead >= 1), share        0.604      0.901     +0.297   +0.227..+0.367
+second tower 3+ turns late, share                         0.117      0.007     -0.110   -0.154..-0.071
+top-ups of the first tower before the second              5.744      4.731     -1.014   -1.204..-0.818
+games with fewer than 6 such top-ups, share               0.081      0.528     +0.446   +0.380..+0.510
+third mine before the first tower, share                  0.082      0.000     -0.082   -0.115..-0.049
+HP to knights, turns 0-24                                 0.852      0.245     -0.607   -0.942..-0.307
+HP to knights, turns 25-49                                6.241      4.290     -1.951   -3.141..-0.767
+HP to knights, turns 0-49                                 7.093      4.535     -2.558   -3.810..-1.354
+HP to knights, turns 50-99                                1.781      2.105     +0.323   -0.279..+0.908
+HP to knights, turns 100-149                              3.756      3.888     +0.133   -1.560..+1.813
+HP to knights, turns 150-199                              4.289      4.003     -0.285   -2.103..+1.524
+HP to knights, turns 200-249                              2.544      3.224     +0.679   -0.853..+2.273
+HP to knights, turns 50-249                              12.370     13.220     +0.850   -2.512..+4.328
+HP to knights, the game                                  19.463     17.755     -1.708   -5.379..+2.149
+HP to enemy towers, the game                              0.219      0.231     +0.012   -0.227..+0.244
+the enemy queen's HP to our knights, turns 0-49          14.833     11.689     -3.145   -5.322..-0.902
+the enemy queen's HP to our knights, the game            29.752     23.077     -6.675   -10.048..-3.272
+summed own tower HP at turn 50                         1693.470   1640.331    -53.139   -123.001..+21.757
+summed own tower HP at turn 100                        2436.273   2338.126    -98.147   -201.856..+9.551
+own towers at turn 50                                     2.777      2.716     -0.061   -0.174..+0.057
+own towers at turn 100                                    3.976      3.888     -0.087   -0.267..+0.097
+first tower lost before turn 100, share                   0.026      0.021     -0.005   -0.030..+0.020
+income at turn 50                                         4.386      4.212     -0.174   -0.361..+0.013
+income at turn 100                                        3.361      3.342     -0.019   -0.292..+0.265
+the opponent's income at turn 100                         4.811      5.353     +0.542   -0.028..+1.103
+gold mined by turn 100                                  377.459    367.815     -9.645   -23.742..+4.211
+gold mined by turn 150                                  514.830    499.385    -15.445   -37.349..+6.980
+knight trainings by turn 100                              5.170      5.042     -0.128   -0.334..+0.078
+knight trainings by turn 150                              6.374      6.241     -0.133   -0.403..+0.137
+
+== v18's first 90 games of each upload: v17 270 games, v18 270 games
+measure                                                     v17        v18    v18-v17   95 % (bootstrap)
+won, share of games                                       0.659      0.622     -0.037   -0.115..+0.048
+our queen's deaths, share                                 0.133      0.096     -0.037   -0.089..+0.019
+lost races, share                                         0.207      0.281     +0.074   +0.004..+0.148
+kills of the enemy queen, share                           0.167      0.170     +0.004   -0.063..+0.067
+game length, turns                                      219.152    220.819     +1.667   -8.344..+11.770
+opponent's rating                                        20.332     21.744     +1.412   +0.885..+1.979
+enemy giants in the game, share                           0.241      0.233     -0.007   -0.078..+0.067
+first contact with one own tower or none, share           0.389      0.104     -0.285   -0.359..-0.215
+first contact, turn                                      27.766     27.030     -0.736   -2.328..+0.893
+towers at the first contact                               1.713      1.947     +0.234   +0.123..+0.346
+first tower, turn                                        13.286     12.675     -0.611   -0.963..-0.240
+second tower, turn                                       23.929     22.448     -1.482   -1.896..-1.062
+second tower's lead over the contact, turns               3.845      4.590     +0.745   -0.836..+2.366
+second tower before the contact (lead >= 1), share        0.604      0.895     +0.291   +0.218..+0.364
+second tower 3+ turns late, share                         0.117      0.008     -0.109   -0.152..-0.070
+top-ups of the first tower before the second              5.744      4.685     -1.059   -1.248..-0.852
+games with fewer than 6 such top-ups, share               0.081      0.544     +0.463   +0.393..+0.530
+third mine before the first tower, share                  0.082      0.000     -0.082   -0.116..-0.052
+HP to knights, turns 0-24                                 0.852      0.259     -0.593   -0.915..-0.285
+HP to knights, turns 25-49                                6.241      4.278     -1.963   -3.148..-0.726
+HP to knights, turns 0-49                                 7.093      4.537     -2.556   -3.785..-1.285
+HP to knights, turns 50-99                                1.781      2.144     +0.363   -0.267..+0.970
+HP to knights, turns 100-149                              3.756      4.019     +0.263   -1.444..+2.089
+HP to knights, turns 150-199                              4.289      4.178     -0.111   -1.889..+1.711
+HP to knights, turns 200-249                              2.544      3.311     +0.767   -0.793..+2.311
+HP to knights, turns 50-249                              12.370     13.652     +1.281   -2.193..+4.722
+HP to knights, the game                                  19.463     18.189     -1.274   -5.104..+2.633
+HP to enemy towers, the game                              0.219      0.204     -0.015   -0.267..+0.215
+the enemy queen's HP to our knights, turns 0-49          14.833     12.056     -2.778   -4.896..-0.604
+the enemy queen's HP to our knights, the game            29.752     24.007     -5.744   -9.226..-2.248
+summed own tower HP at turn 50                         1693.470   1641.191    -52.279   -120.476..+23.009
+summed own tower HP at turn 100                        2436.273   2332.443   -103.830   -202.405..-0.928
+own towers at turn 50                                     2.777      2.729     -0.048   -0.163..+0.068
+own towers at turn 100                                    3.976      3.877     -0.098   -0.264..+0.081
+first tower lost before turn 100, share                   0.026      0.022     -0.004   -0.030..+0.022
+income at turn 50                                         4.386      4.218     -0.169   -0.364..+0.021
+income at turn 100                                        3.361      3.316     -0.045   -0.328..+0.250
+the opponent's income at turn 100                         4.811      5.391     +0.580   -0.039..+1.168
+gold mined by turn 100                                  377.459    367.715     -9.744   -24.926..+4.900
+gold mined by turn 150                                  514.830    497.678    -17.152   -40.881..+6.307
+knight trainings by turn 100                              5.170      5.037     -0.133   -0.359..+0.078
+knight trainings by turn 150                              6.374      6.222     -0.152   -0.444..+0.137
+
+== v17 by the first contact's class
+  one own tower or none    105 games (38.9 %): HP to knights by turn 50 11.48 +- 0.82 (SE), won  53.3 %, deaths 14.3 %, contact turn 23.0, opponent's rating 20.51
+  two own towers or more   160 games (59.3 %): HP to knights by turn 50  4.44 +- 0.50 (SE), won  73.1 %, deaths 13.1 %, contact turn 30.9, opponent's rating 20.39
+  no contact                 5 games ( 1.9 %): HP to knights by turn 50  0.00 +- 0.00 (SE), won 100.0 %, deaths  0.0 %, contact turn -, opponent's rating 14.89
+
+== v17 by the opponent's rating
+   0-17:  33 games, won  90.9 %, deaths  1, lost races  2, HP to knights by turn 50 5.82, one-tower first contacts 33.3 %
+  17-20:  60 games, won  73.3 %, deaths  2, lost races 14, HP to knights by turn 50 7.13, one-tower first contacts 41.7 %
+  20-22:  86 games, won  62.8 %, deaths 11, lost races 21, HP to knights by turn 50 8.27, one-tower first contacts 37.2 %
+  22-99:  90 games, won  54.4 %, deaths 22, lost races 19, HP to knights by turn 50 6.49, one-tower first contacts 41.1 %
+
+== v18 by the first contact's class
+  one own tower or none     28 games ( 9.8 %): HP to knights by turn 50  9.61 +- 1.74 (SE), won  50.0 %, deaths  3.6 %, contact turn 21.9, opponent's rating 21.55
+  two own towers or more   254 games (88.8 %): HP to knights by turn 50  4.05 +- 0.37 (SE), won  61.0 %, deaths  9.8 %, contact turn 27.7, opponent's rating 22.20
+  no contact                 4 games ( 1.4 %): HP to knights by turn 50  0.00 +- 0.00 (SE), won 100.0 %, deaths  0.0 %, contact turn -, opponent's rating 9.61
+
+== v18 by the opponent's rating
+   0-17:  15 games, won  80.0 %, deaths  0, lost races  3, HP to knights by turn 50 3.60, one-tower first contacts  6.7 %
+  17-20:  50 games, won  74.0 %, deaths  2, lost races 11, HP to knights by turn 50 5.78, one-tower first contacts 14.0 %
+  20-22:  49 games, won  81.6 %, deaths  3, lost races  6, HP to knights by turn 50 4.49, one-tower first contacts  6.1 %
+  22-99: 171 games, won  48.5 %, deaths 21, lost races 67, HP to knights by turn 50 4.29, one-tower first contacts  9.9 %
+
+== per upload: one-tower first contacts, HP to knights on turns 0-49 and 50-249, deaths, won
+  v17 upload 1:  36.7 %,  7.24, 12.53, 13.3 %, 68.9 %
+  v17 upload 2:  36.7 %,  7.04, 12.98, 14.4 %, 62.2 %
+  v17 upload 3:  43.3 %,  6.99, 11.60, 12.2 %, 66.7 %
+  v18 upload 1:  12.2 %,  5.10, 13.04,  8.9 %, 64.4 %
+  v18 upload 2:   9.4 %,  4.38, 11.34,  5.7 %, 57.5 %
+  v18 upload 3:   7.8 %,  4.16, 15.61, 13.3 %, 60.0 %
+
+== v18's games with equal scores (CG's ranks; docs/rules/inferred.md)
+  922191891 upload 1 seat 1 vs TetraktysPhi: scores [50.0, 50.0], ranks [0, 1], lost, 250 turns
+  922193079 upload 1 seat 0 vs 40R15T3: scores [65.0, 65.0], ranks [0, 1], won, 250 turns
+  922193886 upload 1 seat 0 vs 40R15T3: scores [58.0, 58.0], ranks [0, 1], won, 250 turns
+  922195780 upload 2 seat 0 vs kiwijam: scores [65.0, 65.0], ranks [0, 1], won, 250 turns
+  922197140 upload 2 seat 0 vs NitMpez: scores [95.0, 95.0], ranks [0, 1], won, 250 turns
+  922198129 upload 2 seat 1 vs 40R15T3: scores [100.0, 100.0], ranks [0, 1], lost, 250 turns
+  922198588 upload 2 seat 0 vs YALOKGAR: scores [28.0, 28.0], ranks [0, 1], won, 250 turns
+  922241870 upload 3 seat 0 vs NitMpez: scores [75.0, 75.0], ranks [0, 1], won, 250 turns
+  922241927 upload 3 seat 1 vs Aiwa: scores [95.0, 95.0], ranks [0, 1], lost, 250 turns

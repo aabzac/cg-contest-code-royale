@@ -328,3 +328,71 @@ that price is small (the tower HP 3-4 % lower in the mirror, level against `riva
 The user's "Да, v18" (2026-11-15): the arm is the `current` default and frozen as v18 by `tools/freeze.py` (the freeze's
 entry in `docs/DEVLOG.md`; `docs/STATUS.md`, the local champion). The tests that assumed v17's ladder and pump pin
 `MINE_WAIT=0` and `WAVE_TOWER_HP=0` (the DEVLOG entry before the freeze). The upload is the user's decision.
+
+## On the arena (2026-11-16): v18's three Gold uploads, the forward check and what the rule did
+
+The user pasted v18's artifact `fed75a5a` three times in the night of 2026-11-16 ("Я прогнал 3 загрузки"); the uploads,
+the P1 verdict and the per-upload facts are in `docs/arena-uploads.md` (the sixteenth candidate) and `docs/BOTS.md`.
+Placements 23.45, 24.05 and 23.50, mean 23.67 against v17's 23.06: P1 "not clearly worse" (+0.61 against −M −2.46;
+performance 23.77 ± 0.43 against 23.33 ± 0.44, +0.44 ± 0.61), **v18 selected**; every one of the 286 games is the
+artifact's code.
+
+**Data** (`arena.sh`, 08:52-08:53, nothing else running; `replays/study/gold-v18-2026-11-16/` in the worktree, copied to
+the main checkout):
+
+| file | sha256 |
+| --- | --- |
+| `forward.csv` (568 rows: v17 and v18 on v18's 284 scripts, the two referee removals skipped) | `461dc417697c0b7550a45922736708bc2f8d3798cf91db85f1cf0afc741e5279` |
+| `probe-v18/turns.csv`, `events.csv`, `waves.csv` (the v13 study's `ArenaProbe`, unchanged, on the 286 games) | `3d04edc2…92ca`, `0cb76b8f…011d`, `e3fef1e3…4a6c` |
+| `as-v17-upload-0{1,2,3}.txt` (`cgAttribute -Pbot=v17`: v17's answers on v18's recorded positions) | `8156d6e6…b728`, `7f87c198…108a`, `667ab998…70ad` |
+| `attribute-upload-02-all.txt` (upload 2's 106 games against the kept copy: SAME 106/106, 24,713 turns) | not hashed |
+
+v17's side is the v17 study's probe of its 270 placement games (`docs/data/study-2026-11-14-v17-kiting/`, its sha256
+table). `arena.py` → `arena.txt` (definitions in its docstring; differences v18 less v17 between two sets of games, a
+bootstrap over games within each version, 2000 resamples, seed 1).
+
+**The forward check (PV7)**: `tools/proxy_pair.py forward` → `forward.json`. On v18's own scripts the recorded v18 less
+the proxy's v17 loses **−1.95 HP (−2.56..−1.35)** to knights on turns 0-49; G6 had read −2.34 (−2.97..−1.71). The
+intervals overlap: **the check agrees**. Turns 0-99 −1.68 (−2.36..−1.00), turns 50-99 +0.28 (−0.06..+0.61), contact turns
++0.59 (+0.02..+1.15), the covered share 99.94 % in both; v17 in the seat sees the opponent diverge by turn 50 in 15.8 %
+of the scripts.
+
+**What the rule did** (`arena.txt`; all 286 games of v18, the first 90 of each upload give the same picture):
+
+| measure | v17 (270) | v18 (286) | v18 − v17 (95 %) |
+| --- | --- | --- | --- |
+| games where v17 would command otherwise on v18's positions | | 163 (57 %), 527 turns, first at turns 5-23 (median 17) | |
+| first contact with one own tower or none | 38.9 % | 9.8 % | −29.1 points (−36.1..−22.2) |
+| the second tower, turn | 23.9 | 22.5 | −1.42 (−1.84..−0.98) |
+| the second tower before the first contact | 60 % | 90 % | +30 points (+23..+37) |
+| top-ups of the first tower before the second | 5.74 | 4.73 | −1.01 (−1.20..−0.82) |
+| third mine before the first tower | 8.2 % | 0 % | −8.2 points |
+| HP to knights, turns 0-49 | 7.09 | 4.54 | **−2.56 (−3.81..−1.35)** |
+| by placement | 7.24, 7.04, 6.99 | 5.10, 4.38, 4.16 | each of v18's below each of v17's |
+| HP to knights, turns 50-99 | 1.78 | 2.11 | +0.32 (−0.28..+0.91) |
+| turns 50-249 | 12.37 | 13.22 | +0.85 (−2.51..+4.33) |
+| the game | 19.46 | 17.76 | −1.71 (−5.38..+2.15) |
+| summed own tower HP at turn 50 / 100 | 1,693 / 2,436 | 1,640 / 2,338 | −53 (−123..+22) / −98 (−202..+10) |
+| gold mined by turn 100 | 377.5 | 367.8 | −9.6 (−23.7..+4.2) |
+| our queen's deaths | 13.3 % | 9.1 % | −4.2 points (−9.7..+1.1) |
+| lost races | 20.7 % | 30.4 % | +9.7 points (+2.4..+17.1) |
+| won | 65.9 % | 60.5 % | −5.4 points (−13.7..+2.7) |
+| the opponent's rating | 20.33 | 21.96 | +1.63 (+1.07..+2.14) |
+| the enemy queen's HP to our knights, the game | 29.8 | 23.1 | −6.7 (−10.0..−3.3) |
+
+- **The mechanism and the HP are as predicted.** The class the rule was built for shrank from 39 % of the games to 10 %
+  (against `rival1` 35 % → 5 %), and what is left of it is the rush (contact at turn 21.9). The raw HP step, −2.56, holds
+  G6's −2.34 and the forward check's −1.95 in its interval and lies below zero, which v17's step did not reach on its own
+  uploads.
+- **The results are of another field.** v18's opponents are 1.63 rating points stronger (171 of its 286 games against
+  players rated 22 or more, v17's 90 of 270), because its own score puts it among the top ten and the three placements
+  ran in two hours of one night against the same few players (Miek93 18 games, NitMpez 17, 40R15T3 16, Aiwa 15). The
+  rating model takes that out: at v17's rating v18's field gives 165.0 expected wins, v18 won 173; the performance step is
+  +0.44 ± 0.61. Against that field our knights take 6.7 HP less off the enemy queen with the same trainings (5.04 against
+  5.17 by turn 100); on the same scripts the proxy had read no change of our offence (+0.19 ± 0.31 on turns 0-99).
+- **The price is visible and small**: the tower HP 3-4 % lower, the gold 2.6 % lower by turn 100, the HP after turn 50
+  up 0.9 inside a wide interval. The deaths fell with it (13.3 → 9.1 %), as they did not locally.
+- **The proxy's scale for this lever.** The expected +1.53 points (0.67 a HP saved on turns 0-99) met +0.44 ± 0.61 on
+  performance and +0.61 on the placement means: about a third, and the size of the lower route (+0.6..+0.8) and of the
+  study's skeptics (+0.3..+0.45). One point with an interval that reaches +1.7; the HP reading itself was right, the
+  points per HP were not, for a lever that buys its tempo with tower HP and a postponed mine.

@@ -319,9 +319,14 @@
   skipped, G6 −2.34 HP on v17's Gold games): the local champion by P2
 - [x] `WAVE_LEAD=2,WAVE_TOWER_HP=400,MINE_WAIT=30` the `current` default and frozen as v18 (2026-11-15, the user's "Да, v18";
   `tools/freeze.py`, which now resynchronizes `AGENTS.md`; the tests that assumed v17's ladder and pump pin them)
-- [ ] v18 on the arena, if the user decides (an exception, S 0.5627 below 0.60): `tools/arena.py follow v18 --selected v17`,
-  two placements and P1 against v17, then the proxy's forward check on its own games and the class share (first contacts
-  with one own tower, v17 38.9 %); BOTS' version row and the architecture page when P1 selects it
+- [x] v18 in Gold, three uploads (2026-11-16, an exception; the user's "Я прогнал 3 загрузки"): placements 23.45, 24.05 and
+  23.50, mean 23.67 against v17's 23.06, P1 not clearly worse, **v18 selected**; the proxy's forward check agrees (−1.95 HP on
+  turns 0-49 against G6's −2.34); first contacts with one own tower 38.9 % → 9.8 % of the games, the HP to knights on turns
+  0-49 7.09 → 4.54; the points at a third of the proxy's slope (`docs/arena-uploads.md`, `docs/data/exp-2026-11-15-wave-lead/`);
+  BOTS' version row and the architecture page written for v18
+- [ ] The next candidate after v18, by the user's choice: v18's own 286 Gold games are not studied (87 lost races, 52 within
+  10 HP; 26 deaths; a field 1.6 rating points stronger); the proxy's points per HP need a lever-specific reading (0.67 held
+  for v12-v17, a third of it for v18's tempo-for-tower-HP rule)
 - [ ] Riders and the backlog from the same study: `TRAIN_END` (the end-of-game single release, about +0.15 points),
   `KITE_SIM` over more headings on a work budget, late mines off the knights' line, the defence rule's site, a giants'
   answer with an opponent calibrated on v17's giant games (`synth.ranked_backlog`)
