@@ -40,7 +40,8 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   stays on the arena and selected until then. The study
   also found `MINES_FIRST=1` (the second mine after two towers: −2.5 HP on turns 0-49 on the proxy, 0.587 in the
   mirror, but a sixth of the gold and half the kills against `rival1`), the candidate after this one. Candidates are
-  screened against v18 by P2 with G6 (PV7; G6 reads v18's Gold games, 284 scripts). **v18 = v17 + the second tower before the first wave is on the arena and selected** (below): three
+  screened against v19, the local champion, by P2 with G6 (PV7; G6 reads the selected version's Gold games, v18's 284
+  scripts, until v19 is selected). **v18 = v17 + the second tower before the first wave is on the arena and selected** (below): three
   Gold placements on 2026-11-16, 23.45, 24.05 (rank 6/350, the best so far) and 23.50, mean 23.67 against v17's 23.06; P1
   "not clearly worse" (+0.61 against −M −2.46; performance +0.44 ± 0.61). **The proxy's forward check agrees**
   (`docs/data/exp-2026-11-15-wave-lead/forward.json`): on v18's own games −1.95 HP to knights on turns 0-49 (−2.56..−1.35)
@@ -65,7 +66,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v18; the next screen block is 13, the next
+  upload (+1.2, an inference). The next P2 candidates are screened against v19; the next screen block is 13, the next
   evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the

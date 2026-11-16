@@ -5811,3 +5811,21 @@ The user's decision. `tools/freeze.py v19 "TRAIN_NEAR=1,THREAT_RADIUS=700" --blo
   identical to current, 60 wins, 0 timeouts, max first turn 172.8 ms, later 10.2 ms; playsAs v19: 6 of 6 games the
   same, told from 19 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/1653f9f9/Player.java`.
+
+## 2026-11-16 — After the v19 freeze: the checks in the main checkout
+
+- `tools/freeze.py` ran in 78 s: the synchronizer 1.1 s, the targeted tests 21.8 s, the identity 13.9 s, the artifact with
+  `procCheck` and `playsAs` 28.9 s, the commit with the clean export 10.8 s, the fast-forward 1.6 s. Commit 77736c1 (the
+  study, the experiment, the freeze and their records in one commit, 64 files); master in the main checkout
+  fast-forwarded to it and clean.
+- The full suite in the main checkout after the merge (`./gradlew -p <main checkout> test`): 173 tests, 0 failures, 0
+  skipped, 2 min 21 s. `./gradlew submit` there rebuilds the artifact byte for byte (`1653f9f9…a1ef`, 90,189 characters,
+  build `08ba037d`, config `8dbd2b6f`), so its `build/submit/Player.java` is v19's. The tools' tests: 91 OK; the
+  visualizer's: 18 pass.
+- `docs/STATUS.md`: the next candidates are screened against v19; G6 goes on reading the selected version's Gold games
+  (v18's 284 scripts) until v19 is selected.
+- The worktree holds the gitignored raw results of the study and of the experiment; their copies in the main checkout's
+  `replays/bench/study-2026-11-16-next-candidate/`, `replays/bench/exp-2026-11-16-train-near/` and
+  `replays/study/next-candidate-2026-11-16/` are complete (the same file counts).
+- Next: the user's upload of v19, `python -B -I tools/arena.py follow v19 --selected v18` from the main checkout before
+  the paste of `artifacts/1653f9f9/Player.java`.
