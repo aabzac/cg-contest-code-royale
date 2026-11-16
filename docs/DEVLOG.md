@@ -5829,3 +5829,64 @@ The user's decision. `tools/freeze.py v19 "TRAIN_NEAR=1,THREAT_RADIUS=700" --blo
   `replays/study/next-candidate-2026-11-16/` are complete (the same file counts).
 - Next: the user's upload of v19, `python -B -I tools/arena.py follow v19 --selected v18` from the main checkout before
   the paste of `artifacts/1653f9f9/Player.java`.
+
+## 2026-11-16 — v19's three Gold uploads (24.86, 25.55, 24.86; P1: v19 selected), the forward check and what the nearest barracks did on the arena
+
+The user's "загрузил 19 и прогнал 3 раза" (they ran `python -B -I tools/arena.py follow v19 --selected v18` in the main
+checkout before each paste). What the tool recorded, what was measured afterwards and where it is written.
+
+- **Uploads** (`docs/BOTS.md`, Uploads; `docs/data/arena-uploads.json`; `checks/arena.log` of each upload). The artifact
+  `1653f9f9…a1ef` (build `08ba037d`, config `8dbd2b6f`) three times:
+  - upload 1, agent 6888458 (submission 41728716): the file found by its play at 21:04:19, v18 upload 3 saved first (92
+    games), pasted 21:09:14, registered 21:10:04 on game 922648941; complete 21:46:02: **24.86**, rank 3/348; 90 games,
+    53 won; `cgAttribute` SAME 90/90 (20,388 turns);
+  - upload 2, agent 6888575 (submission 41729037): pasted 21:55:13, registered 21:56:03 on game 922700763; complete
+    22:22:09: **25.55**, rank 3/348; 57 won; SAME 90/90 (19,015 turns);
+  - upload 3, agent 6888767 (submission 41729264; the live entry): pasted 22:27:31, registered 22:27:43 on game
+    922719258; complete 22:52:48: **24.86**, rank 3/348; 59 won; SAME 90/90 (19,521 turns).
+
+  The placements took 36, 26 and 25 minutes. v18 upload 3's two later games came with the save (92 games; `cgAttribute`
+  against `artifacts/fed75a5a/Player.java` SAME 92/92, 19,954 turns).
+- **P1** (`python -B -I tools/arena_compare.py --candidate v19 --selected v18`, exit 0; `docs/arena-uploads.md`,
+  Seventeenth candidate): Gold's scale refitted at 3.22 on 24 uploads; v19 mean 25.09 (SD 0.40), performance 25.12 ± 0.43
+  (270 games); v18 23.67, 23.72 ± 0.42 (288 games); +1.42 against −M −2.46, +1.39 against −2 SE −1.20: not clearly worse,
+  **v19 selected**. After the first placement: upload again (+1.19); after the second: the verdict already (25.21, +1.54;
+  +1.54 against −1.32). Gold's own M 1.64 on 15 df (pooled SD 0.82); the next candidate's early rollback below 20.16.
+- **The proxy's forward check** (PV7; `docs/data/exp-2026-11-16-train-near/arena.sh`, step 1; `forward.json`):
+  `cgCounter` with v18 and v19 on v19's own games, 266 scripts: the recorded v19 less the proxy's v18 on turns 0-49 is
+  −0.008 HP (−0.213..+0.198) against G6's +0.148 (−0.027..+0.323): the intervals overlap, the check agrees; turns 0-99
+  +0.015 (−0.312..+0.343); the cover 99.97 % against 99.93 %.
+- **The arena-side measures** (`arena.sh` steps 2 and 3, `arena.py` → `arena.txt`, `arena_more.py` → `arena-more.txt`;
+  the v13 study's probe unchanged on v19's 270 games and v18's 288; `cgAttribute -Pbot=v18` on v19's games):
+  - v18 would command otherwise in 203 of the 270 games, on 1,426 turns; the first difference at turn 102 (median;
+    quartiles 78 and 131), a TRAIN line in 157 games and the queen's command in 46; 23 first differences before turn 50,
+    68 on turns 50-99, 112 from turn 100 on;
+  - from turn 100 on our barracks train 4.44 times a game against 4.27; a training takes 2.51 HP off the enemy queen
+    against 1.83, from 826 against 869 (17 % of the releases from 1,100 or more against 29 %); the enemy queen's HP to
+    our knights from turn 100 on 7.66 → 8.17 (+0.51, −1.44..+2.44), the game 22.92 → 23.26;
+  - won 62.6 % against 60.1 %; the opponent's rating 22.87 against 22.01 (+0.86, +0.20..+1.46); at v18's performance
+    the field expects 144.1 wins, v19 won 169;
+  - lost races 30.9 % → 21.9 % of the games (−9.1 points, −16.2..−1.6), 59 (34 within 10 HP) against 89 (54); won races
+    128 against 127;
+  - our queen's deaths 9.0 % → 15.6 % (+6.5 points, +1.1..+12.2), 42 against 26: 19 with enemy giants (26.4 % of the 72
+    giant games; v18 17 of 67) and 23 without (11.6 % of 198; v18 9 of 221, 4.1 %); 22 of the 42 against sayelr (12 of
+    22 games) and Nagatsuka_Akiya (10 of 22), met 44 times against v18's 20; against the twelve opponents both versions
+    met five times or more, at v19's mix, v18's rates are 14.8 % deaths, 36.8 % lost races and 48.4 % won against v19's
+    17.7 %, 27.1 % and 55.2 %;
+  - the field trains 6.89 times from turn 100 on against 8.12 (−1.24, −2.18..−0.26) and mines 1,007 gold against 1,113;
+    the second barracks is built in 67.8 % of the games against 76.0 % (−8.3 points, −15.9..−0.9); the defence rule
+    builds 1.00 towers a game against 1.35.
+- **The Gold boss** (agent 1886843, rated 27.43-27.91 at the evening's fetches): 15 games, three won (74:58 as player 1,
+  84:72 and 70:31 as player 0), eleven races lost at turn 250, eight of them by 5 HP or less (40:40 and 7:7 as player 1
+  among them), one death at turn 52. In all 22 games against it, four won.
+- **Equal scores** (`docs/rules/inferred.md`): six more games, three ranked wins as player 0 and three losses as player
+  1; player 0 is ranked first in all 43 known games.
+- **Records**: `docs/BOTS.md` (v19's version row, the upload rows, the artifact row), `docs/arena-uploads.md`,
+  `docs/local-screen.md` (v19's row), `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's README (On
+  the arena), `docs/bot-architecture.html` (v19 is the selected version). The follow tool wrote its `docs/data` files in
+  the main checkout; their copies are in this worktree, and the main checkout's are left for the user's go-ahead before
+  a merge. The raw probe outputs are in `replays/study/gold-v19-2026-11-16/` (gitignored; copied to the main checkout).
+- **Checks**: `python -B -I -m unittest discover -s tools/tests`, 91 OK; the visualizer's tests, 18 pass. The
+  architecture page served by `./gradlew serve -Pport=8767` (8765 was held by another visualizer server): both diagrams
+  render, no console error, the tags balance. No Java source changed.
+- Next: the choice of the next candidate, screened against v19; G6 reads v19's 266 Gold scripts.

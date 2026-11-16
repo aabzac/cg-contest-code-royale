@@ -1,0 +1,147 @@
+v19's Gold games beside v18's (docs/data/exp-2026-11-16-train-near/arena.py).
+v18: 288 games; by upload: 1: 90 games, 58 won, 18 kills, 8 deaths, 24 lost races, 2: 106 games, 61 won, 10 kills, 6 deaths, 39 lost races, 3: 92 games, 54 won, 18 kills, 12 deaths, 26 lost races; removed players 2, equal scores 9
+v19: 270 games; by upload: 1: 90 games, 53 won, 8 kills, 16 deaths, 21 lost races, 2: 90 games, 57 won, 16 kills, 14 deaths, 19 lost races, 3: 90 games, 59 won, 17 kills, 12 deaths, 19 lost races; removed players 4, equal scores 6
+
+== all games: v18 288 games, v19 270 games
+measure                                                     v18        v19    v19-v18   95 % (bootstrap)
+won, share of games                                       0.601      0.626     +0.025   -0.057..+0.105
+kills of the enemy queen, share                           0.160      0.152     -0.008   -0.066..+0.051
+won races, share                                          0.441      0.474     +0.033   -0.050..+0.117
+lost races, share                                         0.309      0.219     -0.091   -0.162..-0.016
+our queen's deaths, share                                 0.090      0.156     +0.065   +0.011..+0.122
+game length, turns                                      222.642    218.237     -4.405   -14.582..+5.383
+opponent's rating                                        22.014     22.871     +0.856   +0.195..+1.462
+enemy giants in the game, share                           0.233      0.267     +0.034   -0.034..+0.104
+the enemy queen's HP to our knights, turns 0-49          11.608     11.004     -0.604   -2.598..+1.390
+the same, turns 50-99                                     3.656      4.081     +0.425   -0.562..+1.462
+the same, turns 100-149                                   3.194      3.196     +0.002   -1.005..+1.061
+the same, turns 150-199                                   2.413      2.881     +0.468   -0.444..+1.386
+the same, turns 200-249                                   2.049      2.093     +0.044   -0.799..+0.957
+the same, turns 100-249                                   7.656      8.170     +0.514   -1.441..+2.444
+the same, the game                                       22.920     23.256     +0.335   -3.088..+3.480
+HP to knights, turns 0-49                                 4.517      4.989     +0.472   -0.653..+1.488
+HP to knights, turns 50-99                                2.104      1.522     -0.582   -1.223..+0.069
+HP to knights, turns 100-249                             11.038     12.011     +0.973   -2.275..+4.436
+HP to knights, the game                                  17.660     18.522     +0.863   -2.886..+4.763
+the final margin, our HP less theirs                      5.747      4.826     -0.921   -5.243..+3.665
+our knight releases, turns 0-99                           5.104      5.267     +0.162   -0.055..+0.372
+our knight releases, turns 100-249                        4.271      4.444     +0.174   -0.284..+0.632
+their knight releases, turns 100-249                      8.122      6.885     -1.236   -2.175..-0.259
+the second barracks built, share                          0.760      0.678     -0.083   -0.159..-0.009
+its turn (games that built it)                          105.160    107.585     +2.425   -5.137..+10.398
+our barracks lost to the enemy queen, a game              0.069      0.085     +0.016   -0.035..+0.069
+their mines lost to our knights, a game                   1.760      1.474     -0.286   -0.573..+0.006
+our mines lost to their knights, a game                   1.069      0.981     -0.088   -0.309..+0.131
+gold mined, ours                                        711.552    711.719     +0.166   -43.836..+45.236
+gold mined, theirs                                     1112.979   1007.430   -105.550   -195.454..-13.857
+the opponent's income at turn 150                         6.000      5.435     -0.565   -1.330..+0.307
+own towers at turn 100                                    3.882      3.855     -0.027   -0.204..+0.148
+own towers at turn 150                                    4.430      4.246     -0.185   -0.426..+0.051
+own towers lost to giants, a game                         0.889      1.096     +0.207   -0.170..+0.575
+first contact with one own tower or none, share           0.097      0.096     -0.001   -0.051..+0.049
+
+== our releases from turn 100 on, pooled over the releases (damage: the HP a release takes off the enemy queen)
+  v18: 2.75 releases a game (4.27 barracks-trainings); damage a release 2.84, a barracks-training 1.83; distance 869; enemy towers 4.32; one barracks 354 releases at 2.31 from 1130, two 438 at 3.27 from 659
+     distance    0- 700:  283 releases (36 %), damage 4.17, against 3 towers or more 3.22
+     distance  700- 900:  161 releases (20 %), damage 3.27, against 3 towers or more 2.37
+     distance  900-1100:  122 releases (15 %), damage 2.17, against 3 towers or more 2.01
+     distance 1100-9999:  226 releases (29 %), damage 1.23, against 3 towers or more 1.03
+  v19: 4.44 releases a game (4.44 barracks-trainings); damage a release 2.51, a barracks-training 2.51; distance 826; enemy towers 4.21; one barracks 1200 releases at 2.51 from 826, two 0 at nan from nan
+     distance    0- 700:  407 releases (34 %), damage 4.05, against 3 towers or more 3.70
+     distance  700- 900:  357 releases (30 %), damage 2.40, against 3 towers or more 1.61
+     distance  900-1100:  232 releases (19 %), damage 1.19, against 3 towers or more 1.10
+     distance 1100-9999:  204 releases (17 %), damage 1.12, against 3 towers or more 0.60
+
+== v18 by the opponent's rating
+   0-20:  65 games, won  75.4 %, kills 10, deaths  2, lost races 14; dealt 29.0 (from turn 100 10.1), taken 18.0 (from turn 100 9.7)
+  20-22:  49 games, won  81.6 %, kills 15, deaths  3, lost races  6; dealt 31.1 (from turn 100 6.4), taken 13.9 (from turn 100 6.7)
+  22-24: 105 games, won  54.3 %, kills 16, deaths 10, lost races 38; dealt 20.0 (from turn 100 7.0), taken 18.2 (from turn 100 11.8)
+  24-26:  46 games, won  43.5 %, kills  5, deaths 11, lost races 15; dealt 20.6 (from turn 100 9.8), taken 24.3 (from turn 100 19.7)
+  26-99:  22 games, won  27.3 %, kills  0, deaths  0, lost races 16; dealt 6.6 (from turn 100 2.2), taken 9.6 (from turn 100 3.5)
+
+== v19 by the opponent's rating
+   0-20:  40 games, won  85.0 %, kills 10, deaths  1, lost races  5; dealt 37.6 (from turn 100 13.2), taken 11.3 (from turn 100 4.7)
+  20-22:  22 games, won  90.9 %, kills  6, deaths  0, lost races  2; dealt 23.8 (from turn 100 10.8), taken 9.7 (from turn 100 5.5)
+  22-24: 107 games, won  68.2 %, kills 16, deaths 11, lost races 23; dealt 21.5 (from turn 100 6.1), taken 15.6 (from turn 100 9.7)
+  24-26:  77 games, won  45.5 %, kills  9, deaths 26, lost races 16; dealt 22.5 (from turn 100 9.3), taken 28.5 (from turn 100 20.7)
+  26-99:  22 games, won  22.7 %, kills  0, deaths  4, lost races 13; dealt 9.7 (from turn 100 3.2), taken 21.3 (from turn 100 13.6)
+
+== expected wins by the opponents' ratings (Gold's scale 3.22)
+  v18: 288 games, 173 won; at v18's performance 23.72 expected 172.9, at v19's 25.12 expected 197.9
+  v19: 270 games, 169 won; at v18's performance 23.72 expected 144.1, at v19's 25.12 expected 169.1
+
+== per upload: won, kills, deaths, lost races (shares); dealt and taken from turn 100 on; the opponent's rating
+  v18 upload 1:  64.4 %, 20.0 %,  8.9 %, 26.7 %;  7.93 and 10.51; 21.20
+  v18 upload 2:  57.5 %,  9.4 %,  5.7 %, 36.8 %;  7.44 and  9.12; 22.54
+  v18 upload 3:  58.7 %, 19.6 %, 13.0 %, 28.3 %;  7.63 and 13.76; 22.20
+  v19 upload 1:  58.9 %,  8.9 %, 17.8 %, 23.3 %;  8.81 and 13.94; 23.27
+  v19 upload 2:  63.3 %, 17.8 %, 15.6 %, 21.1 %;  6.59 and 11.21; 23.36
+  v19 upload 3:  65.6 %, 18.9 %, 13.3 %, 21.1 %;  9.11 and 10.88; 21.97
+
+== v18: races, the margin (our final HP less theirs)
+  won races 127: margin mean 15.0, within 3 HP 34, within 5 39; lost races 89: margin mean 12.4, within 3 HP 25, within 5 37, within 10 54
+
+== v19: races, the margin (our final HP less theirs)
+  won races 128: margin mean 16.2, within 3 HP 33, within 5 44; lost races 59: margin mean 11.6, within 3 HP 16, within 5 26, within 10 34
+
+== v18: opponents met 6 times or more, and the Gold boss (no pseudo)
+  Miek93             20 games, won  6, lost races 14, deaths  0, rating 26.87; dealt 6.5, taken 9.6
+  NitMpez            17 games, won  7, lost races 10, deaths  0, rating 23.64; dealt 4.5, taken 4.5
+  40R15T3            16 games, won  6, lost races  9, deaths  1, rating 23.23; dealt 11.4, taken 14.0
+  Aiwa               15 games, won  8, lost races  7, deaths  0, rating 23.24; dealt 4.5, taken 2.7
+  Yizhi1026          14 games, won 12, lost races  2, deaths  0, rating 23.01; dealt 15.3, taken 7.6
+  sayelr             13 games, won  5, lost races  4, deaths  4, rating 24.85; dealt 29.5, taken 36.4
+  ChuOkupai          13 games, won  6, lost races  4, deaths  3, rating 24.48; dealt 11.1, taken 18.8
+  TetraktysPhi       12 games, won  4, lost races  8, deaths  0, rating 22.96; dealt 20.5, taken 32.1
+  yoyo_305           10 games, won  7, lost races  0, deaths  3, rating 22.88; dealt 44.1, taken 33.6
+  YALOKGAR           10 games, won  4, lost races  5, deaths  1, rating 24.24; dealt 16.6, taken 21.1
+  Temba               8 games, won  4, lost races  0, deaths  4, rating 22.21; dealt 40.1, taken 40.1
+  Donrico79           7 games, won  7, lost races  0, deaths  0, rating 22.02; dealt 36.0, taken 3.9
+  Nagatsuka_Akiya     7 games, won  4, lost races  0, deaths  3, rating 25.28; dealt 34.3, taken 24.0
+  Cadmiom             6 games, won  5, lost races  1, deaths  0, rating 22.05; dealt 59.2, taken 45.2
+  (boss)              5 games, won  1, lost races  4, deaths  0, rating 27.39; dealt 6.0, taken 8.4
+    boss game 922194146 upload 1 seat 0: scores [84.0, 69.0], won, 250 turns
+    boss game 922198037 upload 2 seat 0: scores [73.0, 80.0], lost, 250 turns
+    boss game 922199854 upload 2 seat 0: scores [41.0, 49.0], lost, 250 turns
+    boss game 922240214 upload 3 seat 1: scores [91.0, 86.0], lost, 250 turns
+    boss game 922242654 upload 3 seat 1: scores [89.0, 84.0], lost, 250 turns
+
+== v19: opponents met 6 times or more, and the Gold boss (no pseudo)
+  ChuOkupai          28 games, won 13, lost races  8, deaths  7, rating 24.38; dealt 14.7, taken 25.3
+  NitMpez            23 games, won 15, lost races  8, deaths  0, rating 23.76; dealt 4.3, taken 2.4
+  sayelr             22 games, won  9, lost races  1, deaths 12, rating 25.71; dealt 33.1, taken 36.8
+  Nagatsuka_Akiya    22 games, won  9, lost races  3, deaths 10, rating 25.83; dealt 20.5, taken 35.2
+  YALOKGAR           20 games, won 14, lost races  6, deaths  0, rating 23.66; dealt 21.4, taken 12.8
+  40R15T3            19 games, won 13, lost races  6, deaths  0, rating 24.04; dealt 19.1, taken 14.4
+  Yizhi1026          19 games, won 13, lost races  6, deaths  0, rating 23.77; dealt 10.4, taken 6.8
+  (boss)             15 games, won  3, lost races 11, deaths  1, rating 27.73; dealt 8.3, taken 10.9
+  PACO_SponQy        14 games, won  8, lost races  0, deaths  6, rating 23.47; dealt 41.5, taken 32.4
+  TetraktysPhi        8 games, won  6, lost races  2, deaths  0, rating 23.07; dealt 23.6, taken 16.6
+  Donrico79           6 games, won  5, lost races  1, deaths  0, rating 21.98; dealt 12.5, taken 4.2
+    boss game 922661189 upload 1 seat 1: scores [29.0, 25.0], lost, 250 turns
+    boss game 922676671 upload 1 seat 1: scores [40.0, 40.0], lost, 250 turns
+    boss game 922681017 upload 1 seat 0: scores [96.0, 98.0], lost, 250 turns
+    boss game 922684523 upload 1 seat 0: scores [80.0, 100.0], lost, 250 turns
+    boss game 922687043 upload 1 seat 1: scores [51.0, 46.0], lost, 250 turns
+    boss game 922687584 upload 1 seat 1: scores [70.0, 67.0], lost, 250 turns
+    boss game 922689281 upload 1 seat 1: scores [87.0, 65.0], lost, 250 turns
+    boss game 922691173 upload 1 seat 0: scores [59.0, 63.0], lost, 250 turns
+    boss game 922701342 upload 2 seat 1: scores [35.0, 23.0], lost, 250 turns
+    boss game 922705819 upload 2 seat 1: scores [58.0, 74.0], won, 250 turns
+    boss game 922710212 upload 2 seat 0: scores [84.0, 72.0], won, 250 turns
+    boss game 922710367 upload 2 seat 0: scores [0.0, 22.0], lost, 52 turns
+    boss game 922710437 upload 2 seat 1: scores [23.0, 19.0], lost, 250 turns
+    boss game 922726197 upload 3 seat 0: scores [70.0, 31.0], won, 250 turns
+    boss game 922731591 upload 3 seat 1: scores [7.0, 7.0], lost, 250 turns
+
+== v19's games with equal scores (CG's ranks; docs/rules/inferred.md) and with a removed player
+  922648959 upload 1 seat 1 vs Maurhess: scores [-1.0, 80.0], ranks [1, 0], won, 1 turns
+  922650289 upload 1 seat 1 vs gpoussel_: scores [74.0, 74.0], ranks [0, 1], lost, 250 turns
+  922651457 upload 1 seat 0 vs Neumann: scores [83.0, -1.0], ranks [0, 1], won, 240 turns
+  922675135 upload 1 seat 0 vs TetraktysPhi: scores [24.0, 24.0], ranks [0, 1], won, 250 turns
+  922676671 upload 1 seat 1 vs None: scores [40.0, 40.0], ranks [0, 1], lost, 250 turns
+  922690751 upload 1 seat 0 vs Yizhi1026: scores [58.0, 58.0], ranks [0, 1], won, 250 turns
+  922707506 upload 2 seat 0 vs NitMpez: scores [69.0, 69.0], ranks [0, 1], won, 250 turns
+  922719249 upload 3 seat 0 vs Neumann: scores [90.0, -1.0], ranks [0, 1], won, 70 turns
+  922719258 upload 3 seat 0 vs R4N4R4M4: scores [75.0, -1.0], ranks [0, 1], won, 1 turns
+  922731591 upload 3 seat 1 vs None: scores [7.0, 7.0], ranks [0, 1], lost, 250 turns

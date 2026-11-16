@@ -1,0 +1,28 @@
+More of v19's Gold games beside v18's (docs/data/exp-2026-11-16-train-near/arena_more.py).
+
+== v18's answers on v19's recorded positions (cgAttribute -Pbot=v18)
+  67 games the same, 203 differ, 0 not compared; in the games that differ 1426 turns in all (median 6 a game); the first difference at turn: median 102, quartiles 78 / 131; its kind: TRAIN only 157, the queen's command 46
+  first differences before turn 50: 23; on turns 50-99: 68; from turn 100 on: 112
+
+== our queen's deaths
+  v18: 26 deaths of 288 games (9.0 %): with enemy giants 17 (games with giants 67, 25.4 % of them end in a death), without 9 (4.1 % of 221); the death's turn median 166; opponent's rating 23.22
+  v19: 42 deaths of 270 games (15.6 %): with enemy giants 19 (games with giants 72, 26.4 % of them end in a death), without 23 (11.6 % of 198); the death's turn median 191; opponent's rating 24.66
+  opponents met 5 times or more by both versions: games, deaths, lost races, won (v18 | v19)
+    ChuOkupai          13 games,  3 deaths,  4 lost races,  6 won | 28 games,  7 deaths,  8 lost races, 13 won
+    NitMpez            17 games,  0 deaths, 10 lost races,  7 won | 23 games,  0 deaths,  8 lost races, 15 won
+    Nagatsuka_Akiya     7 games,  3 deaths,  0 lost races,  4 won | 22 games, 10 deaths,  3 lost races,  9 won
+    sayelr             13 games,  4 deaths,  4 lost races,  5 won | 22 games, 12 deaths,  1 lost races,  9 won
+    YALOKGAR           10 games,  1 deaths,  5 lost races,  4 won | 20 games,  0 deaths,  6 lost races, 14 won
+    Yizhi1026          14 games,  0 deaths,  2 lost races, 12 won | 19 games,  0 deaths,  6 lost races, 13 won
+    40R15T3            16 games,  1 deaths,  9 lost races,  6 won | 19 games,  0 deaths,  6 lost races, 13 won
+    (boss)              5 games,  0 deaths,  4 lost races,  1 won | 15 games,  1 deaths, 11 lost races,  3 won
+    TetraktysPhi       12 games,  0 deaths,  8 lost races,  4 won |  8 games,  0 deaths,  2 lost races,  6 won
+    Donrico79           7 games,  0 deaths,  0 lost races,  7 won |  6 games,  0 deaths,  1 lost races,  5 won
+    IFleeXyZz           5 games,  0 deaths,  1 lost races,  4 won |  5 games,  2 deaths,  0 lost races,  3 won
+    Temba               8 games,  4 deaths,  0 lost races,  4 won |  5 games,  2 deaths,  0 lost races,  3 won
+    together: v18 127 games, 12.6 % deaths, 37.0 % lost races, 50.4 % won | v19 192 games, 17.7 % deaths, 27.1 % lost races, 55.2 % won
+    v18's rates against these opponents weighted by v19's games with each: 14.8 % deaths, 36.8 % lost races, 48.4 % won (v19's own above)
+
+== the defence rule (THREAT_RADIUS 700 against 500): BUILD TOWER on a free site with a knight within 250, a game
+  v18: 1.35 a game (0.95 from turn 50 on); contact turns 52.0 a game
+  v19: 1.00 a game (0.75 from turn 50 on); contact turns 50.8 a game

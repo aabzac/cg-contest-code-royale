@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-16T02:31:35+0200",
+ "fetched": "2026-11-16T21:04:23+0200",
  "agentId": 6886131,
  "offline": false,
  "services": [
@@ -10,8 +10,8 @@
  "rawDirectory": "replays/arena/v18/gold/upload-03/games",
  "snapshotDirectory": "replays/arena/v18/gold/upload-03/snapshots",
  "battleRows": {
-  "live": 90,
-  "merged": 90,
+  "live": 92,
+  "merged": 92,
   "savedLists": [
    "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-020727-135328600.json",
    "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-020732-239775400.json",
@@ -46,16 +46,18 @@
    "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-022946-353795700.json",
    "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-023032-386398800.json",
    "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-023052-350074200.json",
-   "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-023132-386595100.json"
+   "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-023132-386595100.json",
+   "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-023135-383009300.json",
+   "replays/arena/v18/gold/upload-03/snapshots/battles-20261116-210420-205288600.json"
   ],
   "notDone": 0
  },
  "summary": {
-  "games": 90,
+  "games": 92,
   "wins": 54,
   "scoreTies": 2,
   "markers": {
-   "5d5644b7": 90
+   "5d5644b7": 92
   },
   "failures": 0,
   "filesNotInLists": []
@@ -2040,6 +2042,50 @@
    "marker": "5d5644b7",
    "sha256": "32d78437a2de87b37e2e9a33755756f14c122efc9b35a86baba6228a0b194980",
    "bytes": 545625
+  },
+  {
+   "gameId": 922287659,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "Miek93",
+    "agentId": 6886339,
+    "ratingAtFetch": 29.520678358682456
+   },
+   "ranks": [
+    0,
+    1
+   ],
+   "scores": [
+    69.0,
+    67.0
+   ],
+   "seed": "593613320",
+   "frames": 501,
+   "marker": "5d5644b7",
+   "sha256": "b202ce2b4aff5110da2494e8abb3c2b655d0a842f59d966443e1fef5597508e8",
+   "bytes": 677806
+  },
+  {
+   "gameId": 922287802,
+   "seat": 0,
+   "opponent": {
+    "pseudo": "Miek93",
+    "agentId": 6886339,
+    "ratingAtFetch": 29.520678358682456
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    30.0,
+    35.0
+   ],
+   "seed": "132368199",
+   "frames": 501,
+   "marker": "5d5644b7",
+   "sha256": "bf4b0a63f9c62377f57f12098fd9260fdb74826cc6ee05508a1df31b3ebe93a2",
+   "bytes": 663426
   }
  ],
  "failures": []

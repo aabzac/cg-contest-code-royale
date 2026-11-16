@@ -1,0 +1,90 @@
+{
+ "mode": "forward",
+ "policy": "P2",
+ "gate": "G6 forward check",
+ "inputs": [
+  {
+   "path": "replays/study/gold-v19-2026-11-16/forward.csv",
+   "sha256": "b21a9788928586b5312a56e31db6205f358416344490c9c0dc0075d48b3acafa",
+   "rows": 532
+  }
+ ],
+ "candidate": "v19",
+ "control": "v18",
+ "measure": {
+  "version": "v19",
+  "league": "gold",
+  "scripts": 266
+ },
+ "delta049": {
+  "n": 266,
+  "mean": -0.007518796992481203,
+  "sd": 1.7067954773587057,
+  "lower": -0.2126334735107154,
+  "upper": 0.197595879525753
+ },
+ "delta099": {
+  "n": 266,
+  "mean": 0.015037593984962405,
+  "sd": 2.7251033213052502,
+  "lower": -0.3124525439039016,
+  "upper": 0.3425277318738264
+ },
+ "delta5099": {
+  "n": 266,
+  "mean": 0.022556390977443608,
+  "sd": 1.7632138984040022,
+  "lower": -0.18933838681003215,
+  "upper": 0.23445116876491937
+ },
+ "contact099": {
+  "n": 266,
+  "mean": 0.17293233082706766,
+  "sd": 1.6368920306275259,
+  "lower": -0.02378167727249683,
+  "upper": 0.3696463389266321
+ },
+ "level": {
+  "control kd 0-49": 5.045112781954887,
+  "control kd 0-99": 6.567669172932331
+ },
+ "cover": {
+  "control": 99.93438320209974,
+  "candidate": 99.9674373168349,
+  "drop": -0.033054114735165285
+ },
+ "diverge": {
+  "candidate": {
+   "by50": 0.0,
+   "by75": 0.0
+  },
+  "control": {
+   "by50": 0.0,
+   "by75": 0.0037593984962406013
+  }
+ },
+ "linesDiffer": {
+  "candidate": 0,
+  "control": 202
+ },
+ "context": {},
+ "g6": {
+  "path": "docs/data/exp-2026-11-16-train-near/g6.json",
+  "sha256": "47f8e83b1f526f091fbd9697f6b9dd47f9b5ed43aa6ac4388259fbafdc888670",
+  "candidate": "current?TRAIN_NEAR=1;THREAT_RADIUS=700",
+  "measure": {
+   "version": "v18",
+   "league": "gold",
+   "scripts": 284
+  },
+  "delta049": {
+   "n": 284,
+   "mean": 0.14788732394366197,
+   "sd": 1.5035749300577321,
+   "lower": -0.02698536063017501,
+   "upper": 0.322760008517499
+  }
+ },
+ "agrees": true,
+ "verdict": "agrees"
+}

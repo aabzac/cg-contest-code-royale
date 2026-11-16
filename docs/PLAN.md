@@ -335,13 +335,17 @@
 - [x] `TRAIN_NEAR=1,THREAT_RADIUS=700` the `current` default and frozen as v19 (2026-11-16, the user's "Да, v19";
   `tools/freeze.py`; `TRAIN_STAGGER` left the code first, the candidate after the cut played the experiment's games; two
   tests that assumed v18's training rule pin it)
-- [ ] v19 on the arena, if the user decides (P2 recommends it: S 0.6000 with G0-G6): `tools/arena.py follow v19 --selected
-  v18`, two placements and P1 against v18, then the proxy's forward check (about 0 expected) and the arena-side measures
-  (the enemy queen's HP to our knights from turn 100 on, v18 7.7; the lost races, 30.4 %); BOTS' version row and the
-  architecture page when P1 selects it
-- [ ] After it: `MINES_FIRST=1` with a rule that keeps the second mine (the proxy −2.5 HP on turns 0-49; a sixth of the gold
-  and half the kills against `rival1` as it is); an answer to giants read on the proxy's giant scripts (22 of v18's 113
-  losses lose three or more towers to giants); the proxy's points per HP need a lever-specific reading
+- [x] v19 in Gold, three uploads (2026-11-16, on P2's recommendation; the user's "загрузил 19 и прогнал 3 раза"): placements
+  24.86, 25.55 and 24.86, each rank 3 of 348, mean 25.09 against v18's 23.67, P1 not clearly worse, **v19 selected**; the
+  proxy's forward check agrees (−0.01 HP on turns 0-49 against G6's +0.15); the lost races 30.9 % → 21.9 % of the games, a
+  barracks-training from turn 100 on 1.83 → 2.51 HP off the enemy queen, our queen's deaths 9.0 % → 15.6 %; three wins in
+  fifteen games against the Gold boss (`docs/arena-uploads.md`, `docs/data/exp-2026-11-16-train-near/`); BOTS' version row
+  and the architecture page written for v19
+- [ ] The next candidate, screened against v19: the deaths (42 in v19's 270 Gold games; 23 of them without enemy giants,
+  11.6 % of those games against v18's 4.1 %; 22 against two players); `MINES_FIRST=1` with a rule that keeps the second
+  mine (the proxy −2.5 HP on turns 0-49; a sixth of the gold and half the kills against `rival1` as it is); an answer to
+  giants read on the proxy's giant scripts (22 of v18's 113 losses lose three or more towers to giants); the proxy's
+  points per HP need a lever-specific reading
 - [ ] Riders and the backlog from the same study: `TRAIN_END` (the end-of-game single release, about +0.15 points),
   `KITE_SIM` over more headings on a work budget, late mines off the knights' line, the defence rule's site, a giants'
   answer with an opponent calibrated on v17's giant games (`synth.ranked_backlog`)

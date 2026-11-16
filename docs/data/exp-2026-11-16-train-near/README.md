@@ -224,3 +224,52 @@ The user's "Да, v19" (2026-11-16). Before the freeze:
   rules adds `TRAIN_NEAR=0,THREAT_RADIUS=500` to keep its meaning. With v18's defaults all 172 tests pass (1 skipped).
 - The arm is the `current` default and frozen as v19 by `tools/freeze.py` (the freeze's entry in `docs/DEVLOG.md`;
   `docs/STATUS.md`, the local champion). The upload is the user's decision; P2 recommends it (S 0.6000, G0-G6).
+
+## On the arena (2026-11-16)
+
+The user uploaded v19 three times in Gold (agents 6888458, 6888575, 6888767): **24.86, 25.55 and 24.86**, each rank 3 of
+348, mean 25.09 against v18's 23.67; performance 25.12 ± 0.43 against 23.72 ± 0.42 (+1.39 ± 0.60). P1: not clearly
+worse, v19 selected (`docs/arena-uploads.md`, Seventeenth candidate). The expectation written above was +0.5..+1.5
+points.
+
+`arena.sh` (cgCounter for the forward check, the v13 study's probe on v19's 270 games and v18's 288, `cgAttribute
+-Pbot=v18` on v19's games), `arena.py` → `arena.txt`, `arena_more.py` → `arena-more.txt`, `forward.json`.
+
+- **The forward check (PV7) agrees**: on v19's own 266 scripts the recorded v19 less the proxy's v18 is −0.008 HP to
+  knights on turns 0-49 (−0.213..+0.198) against G6's +0.148 (−0.027..+0.323). As written before the upload, the proxy
+  reads about 0: the rule acts after its horizon.
+- **The measures named before the upload**, v18 → v19:
+
+  | measure | v18 (288 games) | v19 (270 games) | difference (95 %, bootstrap over the games) |
+  | --- | --- | --- | --- |
+  | the enemy queen's HP to our knights from turn 100 on, a game | 7.66 | 8.17 | +0.51 (−1.44..+2.44) |
+  | our barracks-trainings from turn 100 on, a game | 4.27 | 4.44 | +0.17 (−0.28..+0.63) |
+  | the HP one of them takes off the enemy queen | 1.83 | 2.51 | pooled over the releases |
+  | a release's distance to the enemy queen | 869 | 826 | pooled |
+  | lost races, share of the games | 30.9 % | 21.9 % | −9.1 points (−16.2..−1.6) |
+  | our queen's deaths, share of the games | 9.0 % | 15.6 % | +6.5 points (+1.1..+12.2) |
+  | won, share of the games | 60.1 % | 62.6 % | +2.5 points (−5.7..+10.5) |
+  | the opponent's rating | 22.01 | 22.87 | +0.86 (+0.20..+1.46) |
+
+  v18's figures differ a little from those quoted above (7.7, 4.3, 30.4 %, 9.1 %): its upload 3 has two more games.
+  v19's releases all come from one barracks, 2.51 HP from 826; v18's from one barracks took 2.31 from 1,130 and its
+  double releases 3.27 from 659.
+- **What the rule changes**: v18 would command otherwise in 203 of the 270 games, on 1,426 turns, the first time at turn
+  102 (median); the first difference is a TRAIN line in 157 games.
+- **The damage came and the HP races followed**: a barracks-training from turn 100 on takes 2.51 HP against 1.83; a game's
+  HP dealt from turn 100 on is +0.51 against a field 0.86 rating points stronger, and the lost races fall by 9.1 points.
+  At v18's performance v19's field expects 144.1 wins; v19 won 169.
+- **The deaths rose**, which no local opponent showed (against `rival1` they fell from 9.2 % to 5.0 %): 42 against 26;
+  19 with enemy giants (26.4 % of the 72 giant games; v18 25.4 % of 67) and 23 without (11.6 % of 198; v18 4.1 % of 221).
+  22 of the 42 are against two players (sayelr, Nagatsuka_Akiya) met 44 times against v18's 20; against the twelve
+  opponents both versions met five times or more, at v19's mix, v18's deaths are 14.8 % against v19's 17.7 %. Open:
+  whether the rule itself costs HP late (the nearest barracks spends each 80 gold where v18 saved 160; the HP taken
+  from turn 100 on 11.04 → 12.01, +0.97, −2.28..+4.44) or the field does.
+- **What the screen could not show, now measured**: the enemy queen's raids on the forward barracks, 0.085 barracks lost
+  a game against 0.069 (+0.016, −0.035..+0.069); Gold's lines against the groups of four: v19's release from below 700
+  against three or more towers takes 3.70 HP and one from 700-900 1.61 (v18's releases there, a part of them from both
+  barracks, 3.22 and 2.37).
+- sha256 with CR removed: `arena.txt` `7af2736a…afe00`, `arena-more.txt` `cca47d4e…5438`, `forward.json`
+  `1c11468c…1e71`, `arena.sh` `c717f106…f243`, `arena.py` `602b217f…2ef3`, `arena_more.py` `49caa5d4…e26d`. Raw outputs
+  (gitignored, `replays/study/gold-v19-2026-11-16/`, copied to the main checkout): `forward.csv` `b21a9788…acafa` (532
+  rows), the probes' csv of both versions and the three `as-v18-upload-0N.txt`.
