@@ -1,0 +1,94 @@
+The pilot sweep on v19's base (docs/data/study-2026-11-17-next-candidate/dev-sweep.sh, flood-sweep.sh): each arm of `current` against v19 (direct,
+with v19's mirror) and against rival1, the rival R0 and the flood opponent (`rival1?GIANTS=0,TOWERS=2,INCOME=15`) beside v19's own series; 500
+development maps 1 + 397 k, both seats, 8 threads, 50 ms. S: the arm's score against v19 with its 95 % interval by maps; changed: maps whose
+pair of games differs from the mirror's; the other columns: the arm's score less v19's on the same maps, percentage points, with the 95 %
+interval; "-": not run. v19 scores 0.777 against rival1, 0.965 against R0 and 0.745 against the flood opponent on these maps. A pilot: the slow
+turns of runs beside other work are not judged.
+
+arm                                                            S against v19 (95 % CI)    changed  rival1, pp               flood, pp                R0, pp
+current?THREAT_TOWERS_NEAR=3                                   0.2945 (0.2650..0.3240)       497   -5.50 (-8.78..-2.22)     -1.05 (-4.01..+1.91)    -
+current?THREAT_TOWERS_NEAR=3,THREAT_RADIUS=500                 0.2620 (0.2336..0.2904)       497  -12.65 (-16.17..-9.13)   -                        -
+current?THREAT_TOWERS_NEAR=3,THREAT_RADIUS=400                 0.2010 (0.1752..0.2268)       499  -19.70 (-23.47..-15.93)  -                        -
+current?MINES_FIRST=1                                          0.5275 (0.4935..0.5615)       500   +0.30 (-3.53..+4.13)    -16.50 (-21.02..-11.98)  -
+current?INCOME_TARGET=4                                        0.4840 (0.4648..0.5032)       252   -0.70 (-2.58..+1.18)     -3.10 (-4.92..-1.28)    -
+current?DEAD_CLEAR=0                                           0.4585 (0.4324..0.4846)       483   -1.55 (-4.06..+0.96)    -                        -
+current?DEAD_CLEAR=300                                         0.4935 (0.4676..0.5194)       476   -0.95 (-3.52..+1.62)     -1.40 (-3.70..+0.90)    -
+current?LADDER_CLEAR=400                                       0.4810 (0.4551..0.5069)       489   -0.20 (-2.79..+2.39)     +2.05 (-0.36..+4.46)    -
+current?BARRACKS_AFTER_TOWERS=3                                0.5205 (0.4926..0.5484)       496   -3.45 (-6.42..-0.48)     -2.35 (-4.65..-0.05)    -
+current?BARRACKS_AFTER_TOWERS=5                                0.4785 (0.4530..0.5040)       489   -1.80 (-4.25..+0.65)     -0.15 (-1.91..+1.61)    -
+current?THREAT_RADIUS=900                                      0.4985 (0.4963..0.5007)         8   +0.10 (-0.24..+0.44)    -                        -
+current?MAX_TOWERS=8                                           0.4485 (0.4308..0.4662)       345   -0.55 (-1.55..+0.45)     -0.05 (-0.27..+0.17)    -
+current?PRESS_TOWER=220                                        0.4490 (0.4220..0.4760)       477   +0.00 (-2.88..+2.88)     +4.70 (+2.33..+7.07)    -
+current?PRESS_TOWER=300                                        0.3955 (0.3678..0.4232)       491   -5.40 (-8.65..-2.15)     +1.10 (-1.48..+3.68)    -
+current?PRESS_TOWER=400                                        0.3620 (0.3333..0.3907)       497   -7.60 (-10.80..-4.40)   -                        -
+current?PRESS_TOWER=300,PRESS_BEST=1                           0.3930 (0.3655..0.4205)       491   -4.45 (-7.64..-1.26)    -                        -
+current?PRESS_TOWER=300,PRESS_COVER=3                          0.4285 (0.4017..0.4553)       457   -1.30 (-4.01..+1.41)     +2.35 (-0.28..+4.98)    -
+current?PRESS_TOWER=300,PRESS_MODE=3,PRESS_COVER=3             0.2805 (0.2541..0.3069)       480  -11.65 (-15.01..-8.29)    -2.10 (-5.35..+1.15)    -
+current?PRESS_TOWER=300,PRESS_MODE=5                           0.3910 (0.3631..0.4189)       496   -3.90 (-7.08..-0.72)    -                        -
+current?PRESS_TOWER=300,PRESS_MODE=4                           0.4775 (0.4533..0.5017)       441   +1.80 (-0.67..+4.27)     +3.50 (+1.51..+5.49)    -
+current?LADDER_ETA=1                                           0.4890 (0.4736..0.5044)       221   -1.00 (-2.12..+0.12)     +1.50 (+0.45..+2.55)    -
+current?LADDER_ETA=2                                           0.4930 (0.4831..0.5029)        77   -0.35 (-0.90..+0.20)    -                        -
+current?LADDER_ETA=1,PRESS_TOWER=300                           0.3910 (0.3633..0.4187)       492   -5.35 (-8.60..-2.10)    -                        -
+current?MINES_FIRST=1,MINES_MIN=2                              0.5175 (0.4840..0.5510)       500   -1.25 (-5.19..+2.69)    -                        -
+current?MINES_FIRST=1,MINE_WAIT=20                             0.5480 (0.5140..0.5820)       499   +0.10 (-3.71..+3.91)    -                        -
+current?MINE_TOWERS=3                                          0.5025 (0.4921..0.5129)        47   +0.85 (-0.08..+1.78)    -                        -
+current?MINE_TOWERS=3,MINES_FIRST=1                            0.5525 (0.5196..0.5854)       500   +2.55 (-1.32..+6.42)     -8.45 (-12.87..-4.03)   -
+current?MINES_MIN=2                                            0.5000 (0.5000..0.5000)         4   +0.00 (+0.00..+0.00)    -                        -
+current?WAVE_TOWERS=3                                          0.4545 (0.4288..0.4802)       405   -0.25 (-2.63..+2.13)     -1.30 (-3.50..+0.90)    -
+current?WAVE_TOWERS=4                                          0.4415 (0.4139..0.4691)       469   -2.80 (-5.54..-0.06)     -1.35 (-3.69..+0.99)    -
+current?WAVE_TOWERS=6                                          0.4410 (0.4127..0.4693)       489   -2.75 (-5.50..+0.00)    -                        -
+current?WAVE_TOWERS=3,WAVE_TOWER_HP=500                        0.4895 (0.4630..0.5160)       418   -0.60 (-2.93..+1.73)    -                        -
+current?WAVE_TOWERS=4,WAVE_TOWER_HP=500                        0.4705 (0.4423..0.4987)       466   -2.40 (-4.98..+0.18)    -                        -
+current?PRESS_TOWER=200,PRESS_MODE=4                           0.5025 (0.4820..0.5230)       332   -0.50 (-2.42..+1.42)     +2.30 (+0.90..+3.70)    -
+current?PRESS_TOWER=400,PRESS_MODE=4                           0.4685 (0.4419..0.4951)       481   +0.90 (-1.80..+3.60)    -                        -
+current?PRESS_TOWER=300,PRESS_MODE=4,PRESS_BEST=1              0.4915 (0.4671..0.5159)       455   +2.40 (-0.08..+4.88)     +2.70 (+0.70..+4.70)    -
+current?PRESS_TOWER=300,PRESS_MODE=4,PRESS_NOGOLD=1            0.4975 (0.4891..0.5059)       122   +0.35 (-0.76..+1.46)    -                        -
+current?PRESS_TOWER=400,PRESS_MODE=4,PRESS_NOGOLD=1            0.4940 (0.4849..0.5031)       135   +0.50 (-0.76..+1.76)    -                        -
+current?WAVE_TOWERS=3,PRESS_TOWER=300,PRESS_MODE=4             0.4350 (0.4070..0.4630)       488   +1.20 (-1.58..+3.98)    -                        -
+current?WAVE_TOWERS=4,PRESS_TOWER=300,PRESS_MODE=4             0.4325 (0.4036..0.4614)       493   -1.60 (-4.42..+1.22)    -                        -
+current?ARCHERS=1                                              0.5000 (0.5000..0.5000)         0   +2.45 (+0.22..+4.68)    -                        -
+current?ARCHERS=2                                              0.5000 (0.5000..0.5000)         0   +2.00 (-0.43..+4.43)    -                         +0.25 (-0.90..+1.40)
+current?ARCHERS=2,ARCHER_RANGE=1000                            0.5000 (0.5000..0.5000)         0   +2.15 (-0.32..+4.62)    -                        -
+current?ARCHERS=2,ARCHER_RANGE=700                             0.5000 (0.5000..0.5000)         0   +1.05 (-1.46..+3.56)    -                        -
+current?ARCHERS=2,ARCHER_SAVE=0                                0.5000 (0.5000..0.5000)         0   -3.85 (-6.31..-1.39)    -                        -
+current?ARCHERS=2,ARCHER_WALK=0                                0.5000 (0.5000..0.5000)         0   +2.80 (+0.37..+5.23)    -                         +0.55 (-0.57..+1.67)
+current?ARCHERS=2,ARCHER_SITE=0                                0.5000 (0.5000..0.5000)         0   +1.55 (-0.91..+4.01)    -                        -
+current?ARCHERS=1,ARCHER_RANGE=1000,ARCHER_SITE=0              0.5000 (0.5000..0.5000)         0   -0.25 (-2.61..+2.11)    -                        -
+current?ARCHERS=2,ARCHER_EARLY=1                               0.5000 (0.5000..0.5000)         0   +2.80 (+0.40..+5.20)     +0.00 (+0.00..+0.00)     +0.75 (-0.47..+1.97)
+current?ARCHERS=2,ARCHER_EARLY=1,ARCHER_WALK=0                 0.5000 (0.5000..0.5000)         0   +3.55 (+1.16..+5.94)    -                         +1.10 (-0.06..+2.26)
+current?ARCHERS=2,ARCHER_PER_GIANT=4                           0.5000 (0.5000..0.5000)         0   +1.10 (-1.34..+3.54)    -                         +0.15 (-1.01..+1.31)
+current?ARCHERS=2,ARCHER_WALK=0,ARCHER_RANGE=1000              0.5000 (0.5000..0.5000)         0   +2.85 (+0.40..+5.30)    -                         +0.55 (-0.57..+1.67)
+current?ARCHERS=1,ARCHER_WALK=0                                0.5000 (0.5000..0.5000)         0   +3.00 (+0.80..+5.20)    -                         -0.40 (-1.63..+0.83)
+current?SITE_NEAR=75                                           0.5225 (0.5001..0.5449)       324   +0.65 (-1.47..+2.77)    -                        -
+current?SITE_NEAR=100                                          0.5405 (0.5159..0.5651)       386   +2.30 (-0.01..+4.61)     +0.85 (-1.49..+3.19)     +0.05 (-1.22..+1.32)
+current?SITE_NEAR=150                                          0.5215 (0.4937..0.5493)       442   +3.15 (+0.55..+5.75)     +1.10 (-1.56..+3.76)    -
+current?SITE_NEAR=200                                          0.5180 (0.4895..0.5465)       465   +1.95 (-0.65..+4.55)    -                        -
+current?SITE_NEAR=30                                           0.4500 (0.4263..0.4737)       348   -1.55 (-3.82..+0.72)    -                        -
+current?SITE_NEAR=100,ARCHERS=2,ARCHER_EARLY=1                 0.5405 (0.5159..0.5651)       386   +4.55 (+1.95..+7.15)     +0.85 (-1.49..+3.19)     +0.30 (-1.17..+1.77)
+current?SITE_NEAR=100,ARCHERS=2,ARCHER_EARLY=1,ARCHER_WALK=0   0.5405 (0.5159..0.5651)       386   +4.55 (+1.93..+7.17)    -                         +0.35 (-1.13..+1.83)
+current?KITE_SIM_TOP=24                                        0.4945 (0.4647..0.5243)       499   +1.20 (-1.48..+3.88)     +3.55 (+0.96..+6.14)    -
+current?KITE_SIM_TOP=16                                        0.4995 (0.4702..0.5288)       497   +2.40 (-0.29..+5.09)     +4.40 (+1.88..+6.92)    -
+current?SITE_NEAR=100,PRESS_TOWER=300,PRESS_MODE=4             0.5130 (0.4861..0.5399)       478   +1.40 (-1.30..+4.10)     +4.15 (+1.57..+6.73)    -
+current?SITE_NEAR=100,PRESS_TOWER=300,PRESS_MODE=4,PRESS_BEST=1 0.5185 (0.4915..0.5455)       483   +1.50 (-1.18..+4.18)     +4.40 (+1.92..+6.88)    -
+current?SITE_NEAR=100,PRESS_TOWER=200,PRESS_MODE=4             0.5300 (0.5041..0.5559)       447   +2.35 (-0.25..+4.95)     +2.60 (+0.23..+4.97)    -
+current?SITE_NEAR=100,KITE_SIM_TOP=24                          0.5195 (0.4898..0.5492)       500   +2.15 (-0.72..+5.02)     +4.85 (+2.20..+7.50)    -
+current?SITE_NEAR=100,PRESS_TOWER=300,PRESS_MODE=4,KITE_SIM_TOP=24 0.4960 (0.4660..0.5260)       499   +2.40 (-0.46..+5.26)     +6.75 (+4.05..+9.45)    -
+current?PRESS_TOWER=220,PRESS_MODE=5                           0.4620 (0.4342..0.4898)       486   +1.00 (-1.89..+3.89)     +6.00 (+3.53..+8.47)    -
+current?SITE_NEAR=100,PRESS_TOWER=220                          0.4985 (0.4685..0.5285)       494   +2.45 (-0.44..+5.34)     +6.30 (+3.45..+9.15)    -
+current?PRESS_TOWER=220,PRESS_MINES=4                          0.5025 (0.4959..0.5091)        34   +0.25 (-0.86..+1.36)     +3.30 (+1.20..+5.40)    -
+current?PRESS_TOWER=220,PRESS_MINES=3                          0.4915 (0.4748..0.5082)       226   -0.15 (-2.74..+2.44)     +3.40 (+0.97..+5.83)    -
+current?PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4             0.5015 (0.4946..0.5084)        34   +0.60 (-0.70..+1.90)     +3.40 (+1.22..+5.58)    -
+current?PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=3             0.4975 (0.4805..0.5145)       235   +0.00 (-2.68..+2.68)     +4.15 (+1.67..+6.63)    -
+current?PRESS_TOWER=300,PRESS_MODE=4,PRESS_MINES=4             0.5025 (0.4999..0.5051)        11   +1.40 (+0.29..+2.51)     +1.30 (+0.30..+2.30)    -
+current?PRESS_TOWER=300,PRESS_MODE=5,PRESS_MINES=4             0.4950 (0.4877..0.5023)        50   +0.45 (-1.08..+1.98)     +3.25 (+0.84..+5.66)    -
+current?KITE_SIM_TOP=12                                        0.4920 (0.4641..0.5199)       490   +0.55 (-2.19..+3.29)     +2.45 (+0.02..+4.88)    -
+current?SITE_NEAR=100,PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4,ARCHERS=2,ARCHER_EARLY=1 0.5435 (0.5185..0.5685)       390   +3.80 (+1.09..+6.51)     +5.30 (+2.65..+7.95)    -
+current?SITE_NEAR=100,PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4,ARCHERS=2,ARCHER_EARLY=1,KITE_SIM_TOP=16 0.5410 (0.5110..0.5710)       500   +4.25 (+1.29..+7.21)     +7.95 (+5.07..+10.83)   -
+current?SITE_NEAR=100,PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4 0.5435 (0.5185..0.5685)       390   +2.75 (+0.44..+5.06)     +5.30 (+2.65..+7.95)    -
+current?PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4,ARCHERS=2,ARCHER_EARLY=1 0.5015 (0.4946..0.5084)        34   +2.25 (-0.19..+4.69)     +3.40 (+1.22..+5.58)    -
+current?TRAIN_NEAR=0,THREAT_RADIUS=500                         -                                -  -                         -1.00 (-2.56..+0.56)    -
+current?THREAT_RADIUS=500                                      -                                -  -                         -0.60 (-2.03..+0.83)    -
+current?LADDER_CLEAR=700                                       -                                -  -                         -5.35 (-7.98..-2.72)    -
+current?HOLD_OVERLAP=420                                       -                                -  -                         +0.50 (-1.31..+2.31)    -
+current?LATE_HOLD=150                                          -                                -  -                         +0.10 (-0.79..+0.99)    -
+current?TOWER_HP=600                                           -                                -  -                         +0.35 (-2.09..+2.79)    -

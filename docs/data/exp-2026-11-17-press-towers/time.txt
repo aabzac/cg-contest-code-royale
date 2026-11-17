@@ -1,0 +1,12 @@
+The worst turn (legScan against the flood opponent, 60 maps 110000.., both seats, 2 threads; max play() after turn 0, ms):
+v19: bot: max play() 12.58 ms (after turn 0); queenStep calls per turn: not counted
+current?SITE_NEAR=100,PRESS_TOWER=220: bot: max play() 19.20 ms (after turn 0); queenStep calls per turn: mean 90.0, max 1178
+current?SITE_NEAR=100,PRESS_TOWER=220,ARCHERS=1: bot: max play() 12.32 ms (after turn 0); queenStep calls per turn: mean 90.0, max 1178
+
+Repeats of the same command (probe/leg2, probe/leg3; the first line of each summary, all 120 games):
+run 2 v19: bot: max play() 17.49 ms (after turn 0); queenStep calls per turn: not counted
+run 2 current_SITE_NEAR_100_PRESS_TOWER_220: bot: max play() 20.34 ms (after turn 0); queenStep calls per turn: mean 90.0, max 1178
+run 3 v19: bot: max play() 12.89 ms (after turn 0); queenStep calls per turn: not counted
+run 3 current_SITE_NEAR_100_PRESS_TOWER_220: bot: max play() 13.64 ms (after turn 0); queenStep calls per turn: mean 90.0, max 1178
+current at v19's defaults (probe/leg3/current), for the planner's count: bot: max play() 9.32 ms (after turn 0); queenStep calls per turn: mean 92.8, max 1178
+The arm with the archers plays the same games as SITE_NEAR=100,PRESS_TOWER=220 against this opponent (no giants): the first block's 19.20 and 12.32 ms are one computation.

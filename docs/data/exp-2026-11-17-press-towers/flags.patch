@@ -1,0 +1,170 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index 6e25463..dfa9762 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -136,7 +136,9 @@ public final class MainBot implements Bot {
+         // walk to a new site; her nearest own tower outside the enemy towers' ranges instead (a top-up when she touches it).
+         // HOLD_OVERLAP: the hold stands on the best-covered spot within reach rather than at her nearest tower.
+         if (p.LADDER_CLEAR > 0 && cmd == null && !clearOfKnights(s, qx, qy, p.LADDER_CLEAR) && threat == 0 && towers >= 2 && !firstWaveWindow(s, p)) {
+-            int tw = nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
++            // PRESS_TOWER (PRESS_MODE & 1): against an opponent that booms, the covered free site near her instead of the hold.
++            if ((p.PRESS_MODE & 1) != 0) cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
++            int tw = cmd != null ? -1 : nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
+             if (tw >= 0) {
+                 cmd = Command.build(tw, "TOWER");
+                 if (p.HOLD_OVERLAP > 0) {
+@@ -145,6 +147,9 @@ public final class MainBot implements Bot {
+                 }
+             }
+         }
++        // PRESS_TOWER (PRESS_MODE & 4): with no knight near either, the ladder's tower phase takes the covered free site near her first.
++        if (cmd == null && (p.PRESS_MODE & 4) != 0 && towers >= 2 && !firstWaveWindow(s, p) && !wantsBarracks(p, barracks, towers) && income >= p.INCOME_TARGET)
++            cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
+         if (cmd == null) {
+             int target = hold ? -1 : nextSite(s, qx, qy, hx, hy, p, mines, barracks, income, towers, -1, -1);
+             if (target >= 0) {
+@@ -177,6 +182,23 @@ public final class MainBot implements Bot {
+         return cmd.train(train(s));
+     }
+ 
++    /**
++     * PRESS_TOWER: BUILD TOWER on the free site nearest the queen within PRESS_TOWER of her whose centre an own tower's
++     * range covers, outside the enemy towers' ranges, while the opponent holds PRESS_MINES mines or more and fewer than
++     * MAX_TOWERS own towers stand (the walk is {@link #walkTo}'s). Null when the rule is off, when there is no such site,
++     * and in LATE_HOLD's hold unless she touches the site.
++     */
++    private Command pressTower(GameState s, double qx, double qy, int touched, int towers, boolean hold, double hx, double hy, int barracks, int income) {
++        if (p.PRESS_TOWER <= 0 || towers >= p.MAX_TOWERS) return null;
++        int enemyMines = 0;
++        for (int i = 0; i < s.nSites; i++) if (s.stOwner[i] == 1 && s.stType[i] == Const.MINE) enemyMines++;
++        if (enemyMines < p.PRESS_MINES) return null;
++        double r2 = (double) p.PRESS_TOWER * p.PRESS_TOWER;
++        int site = nearest(s, qx, qy, i -> free(s, i) && !underEnemyTower(s, i) && Physics.distSq(s.sx[i], s.sy[i], qx, qy) < r2 && coveredByOwnTower(s, s.sx[i], s.sy[i]));
++        if (site < 0 || hold && site != touched) return null;
++        return walkTo(s, Command.build(site, "TOWER"), site == touched, hx, hy, barracks, income, towers);
++    }
++
+     /**
+      * WAVE_TOWER_HP: whether the top-ups of the own tower t she touches end now. Fewer than two own towers stand, the tower
+      * has WAVE_TOWER_HP or more, and the wave condition holds: with WAVE_LEAD = 0 a knight wave is coming; with WAVE_LEAD
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 1f3500f..7e1588d 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -130,6 +130,19 @@ public final class Params {
+      * knights of a barracks far from her arrive with half their life). With one own knight barracks, v18's rule. 0: off.
+      */
+     public int TRAIN_NEAR = 1;
++    /**
++     * PRESS_TOWER = D &gt; 0 (experiment 2026-11-17, docs/data/exp-2026-11-17-press-towers/): towers in the gaps against an
++     * opponent that booms. After the first-wave window, with two or more own towers and fewer than MAX_TOWERS, while the
++     * opponent holds PRESS_MINES mines or more, the queen takes the free site nearest her within D of her (centre to
++     * centre) whose centre an own tower's range covers, outside the enemy towers' ranges: with PRESS_MODE &amp; 1 where
++     * LADDER_CLEAR would hold her (an enemy knight within LADDER_CLEAR, none within THREAT_RANGE); with PRESS_MODE &amp; 4,
++     * with no knight that near, in the ladder's tower phase before the ladder's own target. On the site the touch rule
++     * builds what the ladder wants there (a tower, or a mine while the income is below its target and the site has gold).
++     * In LATE_HOLD's hold only the site she touches. 0: off (v19).
++     */
++    public int PRESS_TOWER = 0;
++    public int PRESS_MODE = 5;
++    public int PRESS_MINES = 4;
+ 
+     public Params copy() {
+         Params p = new Params();
+diff --git a/src/test/java/cr/bot/BotFactoryTest.java b/src/test/java/cr/bot/BotFactoryTest.java
+index c976133..fb5a319 100644
+--- a/src/test/java/cr/bot/BotFactoryTest.java
++++ b/src/test/java/cr/bot/BotFactoryTest.java
+@@ -52,7 +52,8 @@ class BotFactoryTest {
+         assertEquals(restricted(BotFactory.params("v17"), BotFactory.params("v18"), java.util.Map.of("WAVE_LEAD", "0", "WAVE_TOWER_HP", "0", "MINE_WAIT", "0")).replace("WAVE_LEAD=0", "WAVE_LEAD=2").replace("WAVE_TOWER_HP=0", "WAVE_TOWER_HP=400").replace("MINE_WAIT=0", "MINE_WAIT=30"), BotFactory.params("v18"));
+         // TRAIN_NEAR (experiment 2026-11-16, off) came after v18's snapshot: the live defaults are v18's with it at 0
+         assertEquals(restricted(BotFactory.params("v18"), BotFactory.params("v19"), java.util.Map.of("TRAIN_NEAR", "0")).replace("TRAIN_NEAR=0", "TRAIN_NEAR=1").replace("THREAT_RADIUS=500", "THREAT_RADIUS=700"), BotFactory.params("v19"));
+-        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v19"), "the live defaults are v19's until the next champion");
++        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v19") + ",PRESS_TOWER=0,PRESS_MODE=5,PRESS_MINES=4",
++            "the live defaults are v19's until the next champion (the flags of the experiment of 2026-11-17 off)");
+         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
+         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
+             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
+diff --git a/src/test/java/cr/bot/current/StrategyParamsTest.java b/src/test/java/cr/bot/current/StrategyParamsTest.java
+index 8e6141f..fcd2b9f 100644
+--- a/src/test/java/cr/bot/current/StrategyParamsTest.java
++++ b/src/test/java/cr/bot/current/StrategyParamsTest.java
+@@ -890,4 +890,78 @@ class StrategyParamsTest {
+         assertTrue(wait.startsWith("MMBTT"), "two towers first: " + wait);
+         assertEquals(3, wait.chars().filter(c -> c == 'M').count(), "the third mine follows: " + wait);
+     }
++    /**
++     * The position of the experiment of 2026-11-17 (docs/data/exp-2026-11-17-press-towers): {@link #position()} at turn 60 with
++     * own towers at A and B (700 HP, range 400); D, a free site without gold at 600,450 (141 from the queen at 500,350 and
++     * 269 from A, so under A's cover); E, a free site without gold at 200,250 (316 from her), which the ladder takes for
++     * its next tower; and four enemy mines far away (sites 5-8).
++     */
++    private static GameState pressPosition() {
++        GameState s = position();
++        s.turn = 60;
++        for (int i : new int[]{0, 1}) { s.stType[i] = Const.TOWER; s.stOwner[i] = 0; s.towerHp[i] = 700; s.towerRange[i] = 400; }
++        site(s, 3, 600, 450, 0, 0);
++        site(s, 4, 200, 250, 0, 0);
++        int[][] at = {{1300, 700}, {1500, 700}, {1700, 700}, {1500, 900}};
++        for (int i = 0; i < 4; i++) { site(s, 5 + i, at[i][0], at[i][1], 100, 2); s.stType[5 + i] = Const.MINE; s.stOwner[5 + i] = 1; s.mineRate[5 + i] = 1; }
++        return s;
++    }
++
++    private static final String PRESS_BASE = "ROUTE=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,MINES_FIRST=0,INCOME_TARGET=0,BARRACKS=0,DEAD_MINE=0";
++
++    /**
++     * PRESS_TOWER: against an opponent that holds PRESS_MINES mines, the covered free site within PRESS_TOWER of her instead
++     * of LADDER_CLEAR's hold (PRESS_MODE &amp; 1) and before the ladder's own tower site (PRESS_MODE &amp; 4); v19 holds at her
++     * nearest tower and walks to the ladder's site.
++     */
++    @Test
++    void pressTowerTakesTheCoveredSiteNearHerAgainstABoomingOpponent() {
++        String base = PRESS_BASE;
++        for (int side = 0; side < 2; side++) {
++            GameState held = pressPosition();
++            knight(held, 900, 350);   // 400 from her: within LADDER_CLEAR, no threat
++            GameState s = side == 0 ? held : mirrored(held);
++            assertEquals(-1, Protocol.touchedSite(s, 0));
++            assertEquals("BUILD 0 TOWER", queen(s, base), "v19: the hold at her nearest tower A");
++            assertEquals("BUILD 3 TOWER", queen(s, base + ",PRESS_TOWER=220"), "four enemy mines: D, the covered free site 141 from her");
++            assertEquals("BUILD 0 TOWER", queen(s, base + ",PRESS_TOWER=120"), "D is beyond 120");
++            assertEquals("BUILD 0 TOWER", queen(s, base + ",PRESS_TOWER=220,PRESS_MINES=5"), "four mines are below a gate of five");
++            assertEquals("BUILD 3 TOWER", queen(s, base + ",PRESS_TOWER=220,PRESS_MINES=0"), "no gate");
++            assertEquals("BUILD 0 TOWER", queen(s, base + ",PRESS_TOWER=220,PRESS_MODE=4"), "the hold's part is off");
++            assertEquals("BUILD 0 TOWER", queen(s, base + ",PRESS_TOWER=220,MAX_TOWERS=2"), "the tower cap is reached");
++            assertEquals("BUILD 3 TOWER", queen(s, base + ",PRESS_TOWER=220,INCOME_TARGET=3"), "the hold's part does not ask for the income");
++            GameState clear = s.copy();
++            clear.nCreeps = 0;
++            assertEquals("BUILD 4 TOWER", queen(clear, base), "v19 with no knight near: the ladder's tower site E");
++            assertEquals("BUILD 3 TOWER", queen(clear, base + ",PRESS_TOWER=220"), "D before the ladder's own site");
++            assertEquals("BUILD 4 TOWER", queen(clear, base + ",PRESS_TOWER=220,PRESS_MODE=1"), "the ladder's part is off");
++            assertEquals("BUILD 2 MINE", queen(clear, base + ",PRESS_TOWER=220,INCOME_TARGET=3"), "the ladder's mine phase keeps its site C");
++        }
++        GameState s = pressPosition();
++        knight(s, 900, 350);
++        GameState few = s.copy();
++        few.clearStructure(8);
++        assertEquals("BUILD 0 TOWER", queen(few, base + ",PRESS_TOWER=220"), "three enemy mines: the hold");
++        GameState bare = s.copy();
++        bare.towerRange[0] = bare.towerRange[1] = 250;
++        assertEquals("BUILD 0 TOWER", queen(bare, base + ",PRESS_TOWER=220"), "D lies under no own tower's range");
++        GameState shot = s.copy();
++        site(shot, 9, 760, 560, 0, 0);
++        shot.stType[9] = Const.TOWER; shot.stOwner[9] = 1; shot.towerHp[9] = 300; shot.towerRange[9] = 250;   // 194 from D, 334 from her
++        assertEquals("BUILD 0 TOWER", queen(shot, base + ",PRESS_TOWER=220"), "D lies under an enemy tower");
++        GameState early = s.copy();
++        early.turn = 20;
++        assertEquals(queen(early, base), queen(early, base + ",PRESS_TOWER=220"), "the first-wave window is the anchor's");
++        assertEquals("BUILD 4 TOWER", queen(early, base + ",PRESS_TOWER=220"));
++        GameState late = s.copy();
++        late.turn = 210; late.hp[0] = 50; late.hp[1] = 40;
++        assertEquals("BUILD 0 TOWER", queen(late, base + ",PRESS_TOWER=220"), "LATE_HOLD's hold: no walk to D");
++        // On the site the touch rule builds what the ladder wants there: a mine while the income is below its target and the site has gold.
++        GameState on = s.copy();
++        on.qx[0] = 600 - 70 - Const.QUEEN_RADIUS - 2; on.qy[0] = 450;   // touching D from the west, 418 from the knight
++        assertEquals(3, Protocol.touchedSite(on, 0));
++        assertEquals("BUILD 3 TOWER", queen(on, base + ",PRESS_TOWER=220"));
++        on.sGold[3] = 200; on.sMaxMine[3] = 2;
++        assertEquals("BUILD 3 MINE", queen(on, base + ",PRESS_TOWER=220,INCOME_TARGET=3"), "the touch rule's mine on a gold site");
++    }
+ }

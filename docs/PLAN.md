@@ -341,11 +341,31 @@
   barracks-training from turn 100 on 1.83 → 2.51 HP off the enemy queen, our queen's deaths 9.0 % → 15.6 %; three wins in
   fifteen games against the Gold boss (`docs/arena-uploads.md`, `docs/data/exp-2026-11-16-train-near/`); BOTS' version row
   and the architecture page written for v19
-- [ ] The next candidate, screened against v19: the deaths (42 in v19's 270 Gold games; 23 of them without enemy giants,
-  11.6 % of those games against v18's 4.1 %; 22 against two players); `MINES_FIRST=1` with a rule that keeps the second
-  mine (the proxy −2.5 HP on turns 0-49; a sixth of the gold and half the kills against `rival1` as it is); an answer to
-  giants read on the proxy's giant scripts (22 of v18's 113 losses lose three or more towers to giants); the proxy's
-  points per HP need a lever-specific reading
+- [x] The next candidate after v19 (2026-11-17, the user's "Да, выбирай"; `docs/data/study-2026-11-17-next-candidate/`):
+  v19's 270 Gold games read (the 37 games where giants take four towers or more hold 25 of the 101 losses, the 66 with
+  three towers or fewer at turn 100 hold 37; the opponent at four mines before turn 120 marks 35 of the 42 deaths), a
+  flood opponent set by parameters (`rival1?GIANTS=0,TOWERS=2,INCOME=15`), 86 pilot arms, a proxy scan of 38 arms read
+  to the script's end; chosen: towers in the gaps against a booming opponent on tighter sites (0.530 against v19,
+  `rival1` +1.8 pp, the flood opponent +5.3 pp over two development sets; 25 deaths against 52 on the proxy);
+  `MINES_FIRST=1` closed (−16.5 pp against the flood opponent)
+- [x] The experiment on it (2026-11-17, the user's "Да, начинай"; `docs/data/exp-2026-11-17-press-towers/`): the flags
+  `PRESS_TOWER`, `PRESS_MODE`, `PRESS_MINES` with a test; nine arms on six development sets, the predictions held on the
+  fresh maps; `SITE_NEAR=100,PRESS_TOWER=220` passes the P2 screen on PV3 block 13 (G0-G6), with the flood opponent
+  reported beside the gates; the archers and the gate at three enemy mines left out by the bars written before the runs
+- [x] `SITE_NEAR=100,PRESS_TOWER=220` the `current` default and frozen as v20 (2026-11-17, the user's "Да, v20";
+  `tools/freeze.py`, which now keeps an older version's own value of a field that changes again; three tests that
+  assumed v19's defaults pin them; the bot's code is the screened one)
+- [ ] v20 on the arena, if the user decides (P2 passes it; S 0.5299 is below the 0.60 recommendation): `tools/arena.py
+  follow v20 --selected v19`, two placements and P1 against v19 (the first below 20.16 is an early rollback), then the
+  proxy's forward check (about 0 expected) and the arena-side measures (our queen's deaths, v19 15.6 %; the own towers
+  at turn 100 where the opponent reaches four mines, 3.6); BOTS' version row and the architecture page when P1 selects
+  it
+- [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence
+- [ ] After it: the gate at three enemy mines (`PRESS_MINES=3`, on fresh sets over v20); the archer answer
+  to giants (`docs/data/exp-2026-11-17-press-towers/archers.patch`; the question is its new deaths on the proxy's giant
+  scripts); the wider kiting rollout (`KITE_SIM_TOP=16`: −0.37 HP on turns 0-49 on the proxy,
+  +4.4 pp against the flood opponent) once its worst turn is cut from 28.6 ms; the 31 races lost with four towers or
+  more (the boss's games) have no lever yet; the proxy's points per HP need a lever-specific reading
 - [ ] Riders and the backlog from the same study: `TRAIN_END` (the end-of-game single release, about +0.15 points),
   `KITE_SIM` over more headings on a work budget, late mines off the knights' line, the defence rule's site, a giants'
   answer with an opponent calibrated on v17's giant games (`synth.ranked_backlog`)

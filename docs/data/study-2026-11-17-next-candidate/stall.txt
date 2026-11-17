@@ -1,0 +1,107 @@
+Where v19's queen dies in Gold and the towers standing: 270 games of v19 beside 288 of v18 (docs/data/study-2026-11-17-next-candidate/stall.py).
+
+== 1. the result by the own towers standing at turn 100 (games that reach it)
+  v19:
+    T = 2:  29 games, won  27.6 %, deaths 12 (41.4 %), lost races  9; the opponent's rating 23.45, its knight releases by turn 100 7.6, its income at 100 6.4; a knight within 500 on 71 % of turns 30-99, within 250 on 48 %
+    T = 3:  49 games, won  51.0 %, deaths 13 (26.5 %), lost races 11; the opponent's rating 23.64, its knight releases by turn 100 6.2, its income at 100 5.6; a knight within 500 on 56 % of turns 30-99, within 250 on 33 %
+    T = 4: 117 games, won  65.0 %, deaths 11 ( 9.4 %), lost races 30; the opponent's rating 23.19, its knight releases by turn 100 5.5, its income at 100 4.6; a knight within 500 on 47 % of turns 30-99, within 250 on 27 %
+    T = 5:  35 games, won  77.1 %, deaths  3 ( 8.6 %), lost races  5; the opponent's rating 22.66, its knight releases by turn 100 4.1, its income at 100 5.1; a knight within 500 on 32 % of turns 30-99, within 250 on 19 %
+    T = 6:  18 games, won  77.8 %, deaths  0 ( 0.0 %), lost races  4; the opponent's rating 22.38, its knight releases by turn 100 3.5, its income at 100 3.4; a knight within 500 on 20 % of turns 30-99, within 250 on 10 %
+    three towers or fewer at turn 100: 78 games, won 42.3 % (33), 25 deaths, 20 lost races; four or more: 170 games, won 68.8 % (117), 14 deaths, 39 lost races; over before turn 100: 22 games (16 kills, 3 deaths)
+  v18:
+    T = 2:  25 games, won  52.0 %, deaths  2 ( 8.0 %), lost races 10; the opponent's rating 22.65, its knight releases by turn 100 8.0, its income at 100 6.1; a knight within 500 on 72 % of turns 30-99, within 250 on 47 %
+    T = 3:  61 games, won  42.6 %, deaths 12 (19.7 %), lost races 23; the opponent's rating 22.15, its knight releases by turn 100 6.5, its income at 100 5.6; a knight within 500 on 58 % of turns 30-99, within 250 on 37 %
+    T = 4: 122 games, won  61.5 %, deaths  8 ( 6.6 %), lost races 39; the opponent's rating 22.27, its knight releases by turn 100 5.5, its income at 100 5.0; a knight within 500 on 46 % of turns 30-99, within 250 on 27 %
+    T = 5:  47 games, won  74.5 %, deaths  1 ( 2.1 %), lost races 11; the opponent's rating 21.94, its knight releases by turn 100 4.5, its income at 100 5.1; a knight within 500 on 34 % of turns 30-99, within 250 on 20 %
+    T = 6:  16 games, won  56.2 %, deaths  1 ( 6.2 %), lost races  6; the opponent's rating 22.00, its knight releases by turn 100 3.8, its income at 100 6.4; a knight within 500 on 27 % of turns 30-99, within 250 on 13 %
+    three towers or fewer at turn 100: 86 games, won 45.3 % (39), 14 deaths, 33 lost races; four or more: 185 games, won 64.3 % (119), 10 deaths, 56 lost races; over before turn 100: 17 games (13 kills, 2 deaths)
+
+== 2. v19: the own towers standing at a turn by the result (mean; the games with 2 / 3 / 4 / 5 / 6 towers)
+  turn  50: kill 2.67 (15 / 14 / 4 / 0 / 0); won race 2.78 (48 / 58 / 20 / 0 / 0); lost race 2.66 (26 / 27 / 6 / 0 / 0); death 2.49 (24 / 14 / 3 / 0 / 0)
+  turn  75: kill 3.70 (2 / 8 / 17 / 3 / 0); won race 3.61 (11 / 35 / 72 / 6 / 1); lost race 3.42 (10 / 19 / 25 / 5 / 0); death 3.05 (13 / 12 / 15 / 0 / 0)
+  turn 100: kill 4.04 (2 / 4 / 12 / 5 / 2); won race 4.10 (6 / 21 / 64 / 22 / 12); lost race 3.73 (9 / 11 / 30 / 5 / 4); death 3.13 (12 / 13 / 11 / 3 / 0)
+  turn 150: kill 4.69 (0 / 4 / 3 / 3 / 6); won race 4.70 (4 / 15 / 33 / 30 / 42); lost race 4.05 (7 / 5 / 26 / 10 / 9); death 2.59 (18 / 9 / 5 / 0 / 0)
+  the turn the n-th own tower first stands (quartiles) and the games where it never does:
+    tower 1: 12 / 14 / 15, never in 2 games
+    tower 2: 22 / 23 / 25, never in 2 games
+    tower 3: 41 / 47 / 57, never in 29 games
+    tower 4: 57 / 67 / 88, never in 46 games
+    tower 5: 92 / 116 / 146, never in 108 games
+    tower 6: 113 / 144 / 171, never in 147 games
+
+== 3. v19: HP to knights a game by the own towers standing that turn (rows) and the phase (columns); in brackets the threat turns a game
+                  0-25         25-50         50-75        75-100       100-150       150-200       200-250    the game
+  T = 0    0.00 [ 0.0]   0.00 [ 0.0]   0.00 [ 0.0]   0.00 [ 0.0]   0.00 [ 0.0]   0.07 [ 0.0]   0.16 [ 0.1]    0.23 [ 0.1]
+  T = 1    0.21 [ 0.2]   0.04 [ 0.0]   0.00 [ 0.0]   0.00 [ 0.0]   0.69 [ 0.3]   0.82 [ 0.4]   0.39 [ 0.4]    2.16 [ 1.3]
+  T = 2    0.18 [ 0.8]   4.43 [10.1]   0.50 [ 2.1]   0.27 [ 1.1]   1.69 [ 3.3]   2.25 [ 3.0]   1.06 [ 2.0]   10.37 [22.4]
+  T = 3    0.00 [ 0.0]   0.12 [ 0.6]   0.15 [ 2.2]   0.29 [ 1.3]   0.55 [ 2.2]   1.09 [ 1.8]   0.56 [ 1.1]    2.75 [ 9.2]
+  T = 4    0.00 [ 0.0]   0.00 [ 0.0]   0.04 [ 1.1]   0.28 [ 2.7]   0.60 [ 3.7]   0.80 [ 2.7]   0.57 [ 2.0]    2.29 [12.2]
+  T = 5+   0.00 [ 0.0]   0.00 [ 0.0]   0.00 [ 0.0]   0.01 [ 0.4]   0.34 [ 2.0]   0.20 [ 1.9]   0.18 [ 1.3]    0.73 [ 5.5]
+  all      0.39 [ 1.0]   4.60 [10.7]   0.69 [ 5.5]   0.84 [ 5.5]   3.87 [11.4]   5.23 [ 9.8]   2.91 [ 6.8]   18.52 [50.8]
+
+== 4. v19: HP to knights on a threat turn (turns 30-249) by the own towers standing (rows) and covering her (columns): turns, HP a turn
+  T = 1 : cover 0:    43 turns, 2.09   cover 1:   244 turns, 1.74
+  T = 2 : cover 1:  1317 turns, 0.80   cover 2:  3836 turns, 0.40
+  T = 3 : cover 1:   197 turns, 0.96   cover 2:   758 turns, 0.42   cover 3+:  1526 turns, 0.15
+  T = 4+: cover 1:   188 turns, 0.46   cover 2:   711 turns, 0.31   cover 3+:  3869 turns, 0.13
+
+== 5. v19: the deaths
+  42 deaths, the turn (quartiles) 152 / 191 / 219; with enemy giants 19; by the towers at turn 100: 1: 0, 2: 12, 3: 13, 4: 11, 5: 3, 6: 0; before turn 100: 3
+  by opponent (deaths of games met): sayelr 12 of 22, Nagatsuka_Akiya 10 of 22, ChuOkupai 7 of 28, PACO_SponQy 6 of 14, Temba 2 of 5, IFleeXyZz 2 of 5, depthzer0 1 of 1, yoyo_305 1 of 4
+  deaths     income at turn 100 / 150 ours 2.5 / 1.1, theirs 8.1 / 12.5; knight releases on turns 100-199 ours 1.2, theirs 9.7; own mines lost to creeps 0.6; the towers standing at 100 / 150 ours 3.1 / 2.5, theirs 2.6 / 2.5
+  lost races income at turn 100 / 150 ours 3.0 / 3.1, theirs 4.4 / 5.1; knight releases on turns 100-199 ours 3.7, theirs 5.2; own mines lost to creeps 1.3; the towers standing at 100 / 150 ours 3.7 / 4.1, theirs 3.5 / 4.3
+  won races  income at turn 100 / 150 ours 3.5 / 3.3, theirs 4.0 / 3.6; knight releases on turns 100-199 ours 4.2, theirs 4.0; own mines lost to creeps 1.1; the towers standing at 100 / 150 ours 4.0 / 4.6, theirs 3.4 / 4.1
+  a death's last 40 turns: HP to knights 41.1, by the cover that turn: none 2.6, one 21.6, two 12.9, three or more 4.0; by the towers standing: 0-1 9.2, 2 20.0, 3 7.5, 4+ 4.3
+
+== 6. v19: turns 30-199 with fewer than 6 own towers, a game, by the towers at turn 100 and by the result
+  all                270 games: threat 38.6; hold 24.8; clear 66.1; dead top-up 12.8; dead top-up, no threat, a covered free site within 300 4.4; threat, a covered free site within 220 8.8; within 300 18.4; hold, a covered free site within 220 7.3; hold within 300 13.8; threat, she touches a free site 0.6
+  T = 2 at turn 100   29 games: threat 71.9; hold 30.9; clear 46.6; dead top-up 25.7; dead top-up, no threat, a covered free site within 300 7.9; threat, a covered free site within 220 12.1; within 300 29.4; hold, a covered free site within 220 9.4; hold within 300 17.2; threat, she touches a free site 0.7
+  T = 3 at turn 100   49 games: threat 50.0; hold 33.6; clear 72.5; dead top-up 19.4; dead top-up, no threat, a covered free site within 300 7.8; threat, a covered free site within 220 13.8; within 300 25.9; hold, a covered free site within 220 10.4; hold within 300 20.0; threat, she touches a free site 1.0
+  T = 4 at turn 100  117 games: threat 38.6; hold 27.7; clear 78.9; dead top-up 11.4; dead top-up, no threat, a covered free site within 300 3.7; threat, a covered free site within 220 9.0; within 300 19.0; hold, a covered free site within 220 8.0; hold within 300 15.3; threat, she touches a free site 0.6
+  T = 5 at turn 100   35 games: threat 26.9; hold 19.5; clear 68.9; dead top-up 9.1; dead top-up, no threat, a covered free site within 300 2.7; threat, a covered free site within 220 5.9; within 300 12.0; hold, a covered free site within 220 5.1; hold within 300 9.4; threat, she touches a free site 0.4
+  kill                41 games: threat 23.9; hold 16.3; clear 41.4; dead top-up 7.3; dead top-up, no threat, a covered free site within 300 2.3; threat, a covered free site within 220 5.0; within 300 11.3; hold, a covered free site within 220 4.9; hold within 300 9.2; threat, she touches a free site 0.1
+  won race           128 games: threat 30.1; hold 24.5; clear 76.9; dead top-up 12.3; dead top-up, no threat, a covered free site within 300 3.8; threat, a covered free site within 220 6.9; within 300 14.2; hold, a covered free site within 220 6.7; hold within 300 12.7; threat, she touches a free site 0.4
+  lost race           59 games: threat 43.7; hold 27.1; clear 79.2; dead top-up 14.3; dead top-up, no threat, a covered free site within 300 5.8; threat, a covered free site within 220 10.1; within 300 22.1; hold, a covered free site within 220 8.9; hold within 300 17.1; threat, she touches a free site 0.5
+  death               42 games: threat 71.4; hold 30.7; clear 39.1; dead top-up 17.6; dead top-up, no threat, a covered free site within 300 5.9; threat, a covered free site within 220 16.7; within 300 33.0; hold, a covered free site within 220 9.1; hold within 300 17.0; threat, she touches a free site 2.0
+
+== 7. v19: walks to a free site dropped when a knight comes within 500 (none within 250), from turn 30
+  543 dropped walks, 2.01 a game: MINE 254, TOWER 184, BARRACKS-KNIGHT 105; the target's centre then 258 / 331 / 430 away (quartiles), within 260 in 26 %; the nearest knight 400 / 432 / 471 away
+    T = 2 at turn 100: 2.41 a game before turn 150
+    T = 3 at turn 100: 2.14 a game before turn 150
+    T = 4 at turn 100: 1.47 a game before turn 150
+    T = 5 at turn 100: 1.03 a game before turn 150
+    T = 6 at turn 100: 0.83 a game before turn 150
+
+== 8. v19: HP to knights, ours / the enemy queen's, by phase (0-25, 25-50, 50-75, 75-100, 100-150, 150-200, 200-250) against the opponents met most
+  all                  270 games, won  63 %: 0.39 / 1.05  4.60 / 9.95  0.69 / 1.83  0.84 / 2.25  3.87 / 3.20  5.23 / 2.88  2.91 / 2.09; towers at 100 ours 3.7, theirs 3.2; deaths 42
+  the Gold boss         15 games, won  20 %: 0.00 / 0.40  4.60 / 5.67  0.33 / 0.07  0.33 / 0.00  1.53 / 0.13  2.33 / 1.20  1.80 / 0.87; towers at 100 ours 3.5, theirs 3.7; deaths 1
+  rated 26 or more      22 games, won  23 %: 0.00 / 0.32  6.05 / 5.59  0.64 / 0.05  1.00 / 0.50  7.50 / 1.05  2.18 / 1.23  3.95 / 0.95; towers at 100 ours 3.5, theirs 3.3; deaths 4
+  lost races            59 games, won   0 %: 1.03 / 0.63  6.10 / 4.25  1.10 / 0.54  0.64 / 0.46  3.36 / 0.51  3.41 / 1.00  4.34 / 1.17; towers at 100 ours 3.7, theirs 3.5; deaths 0
+  lost by 5 HP or less  26 games, won   0 %: 1.12 / 0.62  4.35 / 2.85  0.73 / 0.23  0.38 / 0.35  0.62 / 0.38  1.35 / 1.23  0.81 / 0.96; towers at 100 ours 3.9, theirs 3.7; deaths 0
+  won races            128 games, won 100 %: 0.28 / 0.85  3.04 / 10.42  0.32 / 1.34  0.54 / 2.17  1.39 / 3.27  0.86 / 2.58  1.44 / 3.00; towers at 100 ours 4.0, theirs 3.4; deaths 0
+  deaths                42 games, won   0 %: 0.19 / 0.55  8.12 / 10.14  1.60 / 3.33  2.31 / 3.45  14.71 / 4.10  25.02 / 2.79  8.17 / 0.14; towers at 100 ours 3.1, theirs 2.6; deaths 42
+  ChuOkupai             28 games, won  46 %: 0.32 / 0.18  6.75 / 6.36  1.82 / 2.00  1.79 / 1.86  5.07 / 2.46  4.71 / 0.39  4.86 / 1.43; towers at 100 ours 3.5, theirs 2.8; deaths 7
+  NitMpez               23 games, won  65 %: 1.43 / 0.00  0.74 / 0.96  0.00 / 0.17  0.04 / 0.35  0.00 / 0.78  0.04 / 1.35  0.13 / 0.70; towers at 100 ours 5.0, theirs 4.8; deaths 0
+  sayelr                22 games, won  41 %: 0.05 / 0.91  2.32 / 4.95  0.64 / 4.64  0.68 / 2.14  3.59 / 8.14  20.91 / 8.27  8.59 / 4.09; towers at 100 ours 3.4, theirs 1.7; deaths 12
+  Nagatsuka_Akiya       22 games, won  41 %: 0.00 / 0.50  6.27 / 9.27  0.55 / 0.82  1.27 / 2.09  10.55 / 3.09  10.23 / 2.18  6.36 / 2.50; towers at 100 ours 3.3, theirs 2.5; deaths 10
+  YALOKGAR              20 games, won  70 %: 0.00 / 0.10  4.85 / 11.35  0.50 / 1.20  0.20 / 1.80  1.20 / 2.25  3.35 / 2.20  2.75 / 2.45; towers at 100 ours 4.0, theirs 3.2; deaths 0
+  40R15T3               19 games, won  68 %: 0.00 / 2.42  7.21 / 14.00  1.58 / 0.74  0.68 / 0.89  2.26 / 0.79  1.11 / 0.05  1.58 / 0.16; towers at 100 ours 3.6, theirs 2.9; deaths 0
+  Yizhi1026             19 games, won  68 %: 0.21 / 0.05  4.79 / 3.68  0.32 / 0.74  0.53 / 1.11  0.58 / 1.05  0.37 / 1.53  0.00 / 2.26; towers at 100 ours 3.6, theirs 3.7; deaths 0
+  (boss)                15 games, won  20 %: 0.00 / 0.40  4.60 / 5.67  0.33 / 0.07  0.33 / 0.00  1.53 / 0.13  2.33 / 1.20  1.80 / 0.87; towers at 100 ours 3.5, theirs 3.7; deaths 1
+  PACO_SponQy           14 games, won  57 %: 0.00 / 3.07  7.36 / 22.64  0.57 / 2.86  0.00 / 5.21  9.71 / 4.14  11.71 / 3.07  3.07 / 0.50; towers at 100 ours 3.7, theirs 3.1; deaths 6
+
+== 9. v19: the opponent's mines standing and the result (the opponent's M column: its own mines on the state before the turn)
+  the opponent holds 3 mines or more at some turn in 214 games (79 %), first at turn 38 / 52 / 80 (quartiles): kill 31 of 41, won race 94 of 128, lost race 48 of 59, death 41 of 42
+  the opponent holds 4 mines or more at some turn in 137 games (51 %), first at turn 55 / 76 / 108 (quartiles): kill 19 of 41, won race 46 of 128, lost race 33 of 59, death 39 of 42
+  the opponent holds 5 mines or more at some turn in 89 games (33 %), first at turn 65 / 99 / 134 (quartiles): kill 14 of 41, won race 23 of 128, lost race 16 of 59, death 36 of 42
+  the opponent at 4 mines or more before turn 120  109 games, won 47.7 %, deaths 35 (32.1 %), lost races 22, kills 17; the opponent's rating 23.63; own towers at turn 100 3.6
+  the other games                                  161 games, won 72.7 %, deaths  7 ( 4.3 %), lost races 37, kills 24; the opponent's rating 22.35; own towers at turn 100 4.0
+  turns from 30 on with the opponent at 4 mines or more and fewer than 6 own towers: in 132 games, 76.6 a game there: threat 33.7, clear 23.1, hold 19.8, clear with a covered free site within 220 7.3, hold with a covered free site within 220 4.4
+
+== 10. v19: the second tower's distance from the first and the first waves (the centres' distance at the second tower's build)
+  quartiles 248 / 260 / 285
+  0-250 apart:  82 games, HP to knights on turns 25-49 3.56, won 68 %
+  250-300 apart: 136 games, HP to knights on turns 25-49 4.15, won 64 %
+  300-350 apart:  18 games, HP to knights on turns 25-49 5.39, won 56 %
+  350-420 apart:  15 games, HP to knights on turns 25-49 7.33, won 53 %
+  420 or more apart:  17 games, HP to knights on turns 25-49 10.47, won 35 %

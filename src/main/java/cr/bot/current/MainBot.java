@@ -136,7 +136,9 @@ public final class MainBot implements Bot {
         // walk to a new site; her nearest own tower outside the enemy towers' ranges instead (a top-up when she touches it).
         // HOLD_OVERLAP: the hold stands on the best-covered spot within reach rather than at her nearest tower.
         if (p.LADDER_CLEAR > 0 && cmd == null && !clearOfKnights(s, qx, qy, p.LADDER_CLEAR) && threat == 0 && towers >= 2 && !firstWaveWindow(s, p)) {
-            int tw = nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
+            // PRESS_TOWER (PRESS_MODE & 1): against an opponent that booms, the covered free site near her instead of the hold.
+            if ((p.PRESS_MODE & 1) != 0) cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
+            int tw = cmd != null ? -1 : nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
             if (tw >= 0) {
                 cmd = Command.build(tw, "TOWER");
                 if (p.HOLD_OVERLAP > 0) {
@@ -145,6 +147,9 @@ public final class MainBot implements Bot {
                 }
             }
         }
+        // PRESS_TOWER (PRESS_MODE & 4): with no knight near either, the ladder's tower phase takes the covered free site near her first.
+        if (cmd == null && (p.PRESS_MODE & 4) != 0 && towers >= 2 && !firstWaveWindow(s, p) && !wantsBarracks(p, barracks, towers) && income >= p.INCOME_TARGET)
+            cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
         if (cmd == null) {
             int target = hold ? -1 : nextSite(s, qx, qy, hx, hy, p, mines, barracks, income, towers, -1, -1);
             if (target >= 0) {
@@ -175,6 +180,23 @@ public final class MainBot implements Bot {
         }
 
         return cmd.train(train(s));
+    }
+
+    /**
+     * PRESS_TOWER: BUILD TOWER on the free site nearest the queen within PRESS_TOWER of her whose centre an own tower's
+     * range covers, outside the enemy towers' ranges, while the opponent holds PRESS_MINES mines or more and fewer than
+     * MAX_TOWERS own towers stand (the walk is {@link #walkTo}'s). Null when the rule is off, when there is no such site,
+     * and in LATE_HOLD's hold unless she touches the site.
+     */
+    private Command pressTower(GameState s, double qx, double qy, int touched, int towers, boolean hold, double hx, double hy, int barracks, int income) {
+        if (p.PRESS_TOWER <= 0 || towers >= p.MAX_TOWERS) return null;
+        int enemyMines = 0;
+        for (int i = 0; i < s.nSites; i++) if (s.stOwner[i] == 1 && s.stType[i] == Const.MINE) enemyMines++;
+        if (enemyMines < p.PRESS_MINES) return null;
+        double r2 = (double) p.PRESS_TOWER * p.PRESS_TOWER;
+        int site = nearest(s, qx, qy, i -> free(s, i) && !underEnemyTower(s, i) && Physics.distSq(s.sx[i], s.sy[i], qx, qy) < r2 && coveredByOwnTower(s, s.sx[i], s.sy[i]));
+        if (site < 0 || hold && site != touched) return null;
+        return walkTo(s, Command.build(site, "TOWER"), site == touched, hx, hy, barracks, income, towers);
     }
 
     /**

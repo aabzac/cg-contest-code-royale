@@ -1,0 +1,32 @@
+The guard series of the arm that goes on (sweep.sh with TXT=guards.txt): each arm's score less v19's on the same maps, paired by map.
+field and rival (R0): development set 3 (seeds 3 + 397 k, k < 500), in process, 8 threads, 50 ms; boss: set 1 (seeds 1 + 397 k), a process, 3 threads, 200 ms.
+The guard's bar is a delta at -0.01 or above; G0's line counts the slow turns of the 8-thread runs, which the screen judges by quiet repeats.
+
+### current?SITE_NEAR=100,PRESS_TOWER=220 (set 3)
+vs field: delta     -0.0050 (95 % CI -0.0094..-0.0006, SD 0.050)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0} [797, 1194, 1591, 1988, 2385, 2782]
+vs field: gate G0               FAIL
+vs field: gate delta >= -0.01   pass
+vs rival: delta     0.0040 (95 % CI -0.0120..0.0200, SD 0.182)
+vs rival: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 9, 'extraLines': 0} [46849, 149275, 150466, 151260, 151657, 152054, 152451, 152848, 153245]
+vs rival: gate G0               FAIL
+vs rival: gate delta >= -0.01   pass
+### current?SITE_NEAR=100,PRESS_TOWER=220,ARCHERS=1 (set 3)
+vs field: delta     -0.0050 (95 % CI -0.0094..-0.0006, SD 0.050)
+vs field: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs field: gate G0               pass
+vs field: gate delta >= -0.01   pass
+vs rival: delta     0.0250 (95 % CI 0.0102..0.0398, SD 0.169)
+vs rival: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0} [3, 400, 797, 1591, 1988, 2385]
+vs rival: gate G0               FAIL
+vs rival: gate delta >= -0.01   pass
+### current?SITE_NEAR=100,PRESS_TOWER=220 (set 1)
+vs boss: delta     0.0000 (95 % CI 0.0000..0.0000, SD 0.000)
+vs boss: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs boss: gate G0               pass
+vs boss: gate delta >= -0.01   pass
+### current?SITE_NEAR=100,PRESS_TOWER=220,ARCHERS=1 (set 1)
+vs boss: delta     0.0000 (95 % CI 0.0000..0.0000, SD 0.000)
+vs boss: candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 0, 'extraLines': 0} []
+vs boss: gate G0               pass
+vs boss: gate delta >= -0.01   pass

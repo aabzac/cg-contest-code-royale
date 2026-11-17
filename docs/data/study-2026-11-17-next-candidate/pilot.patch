@@ -1,0 +1,269 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index 6e25463..0b3ef12 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -61,16 +61,22 @@ public final class MainBot implements Bot {
+ 
+     @Override
+     public Command play(GameState s, int touched, long deadlineNanos) {
+-        int inc = 0, bar = 0, tow = 0, min = 0;
++        int inc = 0, bar = 0, tow = 0, min = 0, abar = 0;
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stOwner[i] != 0) continue;
+             if (s.stType[i] == Const.MINE) { inc += s.mineRate[i]; min++; }
+             if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) bar++;
++            if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.ARCHER) abar++;
+             if (s.stType[i] == Const.TOWER) tow++;
+         }
++        // ARCHERS (pilot): an archer barracks is wanted: none stands, and an enemy giant is within ARCHER_RANGE of an own tower
++        // (1) or an enemy giant barracks stands or a giant is on the board (2).
++        final boolean wantArcher = p.ARCHERS > 0 && abar == 0 && (p.ARCHERS == 2 ? giantSeen(s) : giantsNear(s, p.ARCHER_RANGE) > 0);
+         final int barracks = bar, towers = tow, mines = min;
+         // MINE_WAIT: with the first mines up, the ladder sees the income target as met until the turn and two own towers.
+-        final int income = p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
++        // MINES_MIN (pilot): after the wait, while fewer than MINES_MIN own mines stand, the ladder sees the income as below its target.
++        final int income = p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < p.MINE_TOWERS) ? Math.max(inc, p.INCOME_TARGET)
++            : p.MINES_MIN > 0 && min < p.MINES_MIN ? Math.min(inc, p.INCOME_TARGET - 1) : inc;
+         double qx = s.qx[0], qy = s.qy[0];
+         // Home corner: the side we started on (queen 0 starts top-left or bottom-right).
+         boolean left = homeLeft(s);
+@@ -94,6 +100,10 @@ public final class MainBot implements Bot {
+                 if (d >= 0 && (!hold || d == touched)) cmd = Command.build(d, "TOWER");
+             }
+         }
++        // PRESS_TOWER (pilot), mode 2: under threat after the first-wave window, a tower on a covered free site near her
++        // comes before the kiting.
++        if (cmd == null && threat > 0 && (p.PRESS_MODE & 2) != 0 && towers >= 2 && !firstWaveWindow(s, p))
++            cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
+         if (cmd == null) cmd = p.KITE_SIM > 0 ? kiteSim(s, qx, qy, deadlineNanos) : kite(s, qx, qy);
+         // DEAD_MINE: she reaches the mine site chosen instead of a dead top-up: its mine before the touch rule's other builds.
+         if (cmd == null && p.DEAD_MINE > 0 && deadSite >= 0 && touched == deadSite && threat == 0 && free(s, touched) && s.sGold[touched] > 0
+@@ -109,6 +119,7 @@ public final class MainBot implements Bot {
+             } else if (free(s, t)) {
+                 if (mines < p.MINES_FIRST && s.sGold[t] > 0 && threat == 0) cmd = Command.build(t, "MINE");
+                 else if (wantsBarracks(p, barracks, towers)) cmd = Command.build(t, "BARRACKS-KNIGHT");
++                else if (wantArcher) cmd = Command.build(t, "BARRACKS-ARCHER");
+                 else if (income < p.INCOME_TARGET && s.sGold[t] > 0 && threat == 0) cmd = Command.build(t, "MINE");
+                 else if (towers < p.MAX_TOWERS) cmd = Command.build(t, "TOWER");
+             }
+@@ -132,11 +143,20 @@ public final class MainBot implements Bot {
+                 if (o != null) cmd = o;
+             }
+         }
++        // ARCHERS (pilot): the archer barracks before the ladder's next site (a knight barracks the ladder wants comes first);
++        // with ARCHER_WALK = 0 only with no enemy knight within LADDER_CLEAR.
++        if (cmd == null && wantArcher && !hold && !wantsBarracks(p, barracks, towers) && (p.ARCHER_WALK == 1 || clearOfKnights(s, qx, qy, p.LADDER_CLEAR))) {
++            int a = archerSite(s, qx, qy, hx, hy);
++            if (a >= 0) cmd = walkTo(s, Command.build(a, "BARRACKS-ARCHER"), false, hx, hy, barracks, income, towers);
++        }
+         // LADDER_CLEAR: an enemy knight within reach but not yet a threat, after the first wave and with two towers up: no
+         // walk to a new site; her nearest own tower outside the enemy towers' ranges instead (a top-up when she touches it).
+         // HOLD_OVERLAP: the hold stands on the best-covered spot within reach rather than at her nearest tower.
+-        if (p.LADDER_CLEAR > 0 && cmd == null && !clearOfKnights(s, qx, qy, p.LADDER_CLEAR) && threat == 0 && towers >= 2 && !firstWaveWindow(s, p)) {
+-            int tw = nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
++        if (p.LADDER_CLEAR > 0 && cmd == null && !clearOfKnights(s, qx, qy, p.LADDER_CLEAR) && threat == 0 && towers >= 2 && !firstWaveWindow(s, p)
++            && !etaAllows(s, qx, qy, hx, hy, hold, mines, barracks, income, towers)) {
++            // PRESS_TOWER (pilot), mode 1: a tower on a covered free site near her instead of the hold.
++            if ((p.PRESS_MODE & 1) != 0) cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
++            int tw = cmd != null ? -1 : nearest(s, qx, qy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && !underEnemyTower(s, i));
+             if (tw >= 0) {
+                 cmd = Command.build(tw, "TOWER");
+                 if (p.HOLD_OVERLAP > 0) {
+@@ -145,6 +165,9 @@ public final class MainBot implements Bot {
+                 }
+             }
+         }
++        // PRESS_TOWER (pilot), mode 4: with no knight near either, the tower phase takes the covered free site near her first.
++        if (cmd == null && (p.PRESS_MODE & 4) != 0 && towers >= 2 && !firstWaveWindow(s, p) && !wantsBarracks(p, barracks, towers) && income >= p.INCOME_TARGET)
++            cmd = pressTower(s, qx, qy, touched, towers, hold, hx, hy, barracks, income);
+         if (cmd == null) {
+             int target = hold ? -1 : nextSite(s, qx, qy, hx, hy, p, mines, barracks, income, towers, -1, -1);
+             if (target >= 0) {
+@@ -177,6 +200,83 @@ public final class MainBot implements Bot {
+         return cmd.train(train(s));
+     }
+ 
++    /** ARCHERS (pilot): an enemy giant is on the board or an enemy giant barracks stands. */
++    static boolean giantSeen(GameState s) {
++        for (int c = 0; c < s.nCreeps; c++) if (s.cOwner[c] == 1 && s.cType[c] == Const.GIANT) return true;
++        for (int i = 0; i < s.nSites; i++) if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.GIANT) return true;
++        return false;
++    }
++
++    /** ARCHERS (pilot): the enemy giants within r of an own tower's centre; r = 0: those on the board. */
++    static int giantsNear(GameState s, int r) {
++        int n = 0;
++        for (int c = 0; c < s.nCreeps; c++) {
++            if (s.cOwner[c] != 1 || s.cType[c] != Const.GIANT) continue;
++            boolean near = r <= 0;
++            for (int i = 0; i < s.nSites && !near; i++)
++                near = s.stType[i] == Const.TOWER && s.stOwner[i] == 0 && Physics.distSq(s.cx[c], s.cy[c], s.sx[i], s.sy[i]) < (double) r * r;
++            if (near) n++;
++        }
++        return n;
++    }
++
++    /**
++     * ARCHERS (pilot): the archer barracks' site: with ARCHER_SITE = 1 the free site nearest the queen whose centre an own
++     * tower covers, else (and when there is none) the free site nearest the midpoint of the queen and home; none under an
++     * enemy tower.
++     */
++    private int archerSite(GameState s, double qx, double qy, double hx, double hy) {
++        if (p.ARCHER_SITE == 1) {
++            int a = nearest(s, qx, qy, i -> free(s, i) && !underEnemyTower(s, i) && coveredByOwnTower(s, s.sx[i], s.sy[i]));
++            if (a >= 0) return a;
++        }
++        return nearest(s, (qx + hx) / 2, (qy + hy) / 2, i -> free(s, i) && !underEnemyTower(s, i));
++    }
++
++    /**
++     * PRESS_TOWER (pilot of the study of 2026-11-17): BUILD TOWER on the free site nearest the queen within PRESS_TOWER of
++     * her whose centre an own tower covers, outside the enemy towers' ranges; with PRESS_BEST the site with the most own
++     * towers covering its centre among them (a tie: the nearest). Null when the flag is off, at the tower cap, in the late
++     * hold (but for the site she touches), or when PRESS_COVER &gt; 0 and that many own towers cover her already.
++     */
++    private Command pressTower(GameState s, double qx, double qy, int touched, int towers, boolean hold, double hx, double hy, int barracks, int income) {
++        if (p.PRESS_TOWER <= 0 || towers >= p.MAX_TOWERS) return null;
++        if (p.PRESS_MINES > 0) {
++            // PRESS_MINES: only against an opponent that holds that many mines (an economy that will flood).
++            int mines = 0;
++            for (int i = 0; i < s.nSites; i++) if (s.stOwner[i] == 1 && s.stType[i] == Const.MINE) mines++;
++            if (mines < p.PRESS_MINES) return null;
++        }
++        if (p.PRESS_COVER > 0 && cover(s, qx, qy) >= p.PRESS_COVER) return null;
++        double r2 = (double) p.PRESS_TOWER * p.PRESS_TOWER;
++        int best = -1, bc = -1;
++        double bd = Double.MAX_VALUE;
++        for (int i = 0; i < s.nSites; i++) {
++            if (!free(s, i) || underEnemyTower(s, i) || p.PRESS_NOGOLD == 1 && s.sGold[i] > 0) continue;
++            double d = Physics.distSq(s.sx[i], s.sy[i], qx, qy);
++            if (d >= r2) continue;
++            int c = cover(s, s.sx[i], s.sy[i]);
++            if (c == 0) continue;
++            if (p.PRESS_BEST == 0) c = 1;
++            if (c > bc || c == bc && d < bd) { bc = c; bd = d; best = i; }
++        }
++        if (best < 0 || hold && best != touched) return null;
++        return walkTo(s, Command.build(best, "TOWER"), best == touched, hx, hy, barracks, income, towers);
++    }
++
++    /**
++     * LADDER_ETA (pilot): whether LADDER_CLEAR's hold gives way to the ladder: its next target can be reached and built
++     * (the straight walk and the build) LADDER_ETA - 1 turns before the knights' ETA to it ({@link #waveEta}).
++     */
++    private boolean etaAllows(GameState s, double qx, double qy, double hx, double hy, boolean hold, int mines, int barracks, int income, int towers) {
++        if (p.LADDER_ETA <= 0 || hold) return false;
++        int x = nextSite(s, qx, qy, hx, hy, p, mines, barracks, income, towers, -1, -1);
++        if (x < 0) return false;
++        double d = Math.sqrt(Physics.distSq(qx, qy, s.sx[x], s.sy[x])) - (s.sr[x] + Const.QUEEN_RADIUS + Const.TOUCHING_DELTA);
++        int need = (d <= 0 ? 0 : (int) (d / Const.QUEEN_SPEED) + 1) + 1 + p.LADDER_ETA - 1;
++        return waveEta(s, s.sx[x], s.sy[x]) >= need;
++    }
++
+     /**
+      * WAVE_TOWER_HP: whether the top-ups of the own tower t she touches end now. Fewer than two own towers stand, the tower
+      * has WAVE_TOWER_HP or more, and the wave condition holds: with WAVE_LEAD = 0 a knight wave is coming; with WAVE_LEAD
+@@ -184,7 +284,7 @@ public final class MainBot implements Bot {
+      * tower needs (the straight walk, floor((d - (r + 35)) / 60) + 1, and the build) plus WAVE_LEAD.
+      */
+     private boolean waveLeave(GameState s, int t, boolean hold, double qx, double qy, double hx, double hy, int mines, int barracks, int income, int towers) {
+-        if (p.WAVE_TOWER_HP <= 0 || towers >= 2 || s.towerHp[t] < p.WAVE_TOWER_HP) return false;
++        if (p.WAVE_TOWER_HP <= 0 || towers >= p.WAVE_TOWERS || s.towerHp[t] < p.WAVE_TOWER_HP) return false;   // WAVE_TOWERS (pilot): 2 as v18
+         if (p.WAVE_LEAD <= 0) return knightWaveComing(s);
+         int x = hold ? -1 : nextSite(s, qx, qy, hx, hy, p, mines, barracks, income, towers, -1, -1);
+         if (x < 0 || !free(s, x) || mines < p.MINES_FIRST && s.sGold[x] > 0 || wantsBarracks(p, barracks, towers) || income < p.INCOME_TARGET) return false;
+@@ -251,12 +351,38 @@ public final class MainBot implements Bot {
+             if (s.barrTraining[i]) idle = Integer.MIN_VALUE;
+             else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; }
+         }
++        // ARCHERS (pilot): the archer barracks first while enemy giants are within ARCHER_RANGE of an own tower (0: on the
++        // board) and fewer than two own archers a giant are alive or in training; with ARCHER_SAVE = 1, while it is idle and
++        // short of its gold, nothing else trains.
++        int archer = -1;
++        if (p.ARCHERS > 0) {
++            int g = giantsNear(s, p.ARCHER_RANGE), archers = 0, ab = -1;
++            // ARCHER_EARLY: an enemy giant barracks in training counts as its giant.
++            if (p.ARCHER_EARLY == 1)
++                for (int i = 0; i < s.nSites; i++)
++                    if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.GIANT && s.barrTraining[i]) g++;
++            for (int i = 0; i < s.nCreeps; i++) if (s.cOwner[i] == 0 && s.cType[i] == Const.ARCHER) archers++;
++            for (int i = 0; i < s.nSites; i++) {
++                if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrType[i] != Const.ARCHER) continue;
++                if (s.barrTraining[i]) archers += Const.CREEP_COUNT[Const.ARCHER];
++                else if (ab < 0) ab = i;
++            }
++            if (ab >= 0 && g > 0 && archers < p.ARCHER_PER_GIANT * g && units + Const.CREEP_COUNT[Const.ARCHER] <= Const.CREEP_LIMIT) {
++                if (gold >= Const.CREEP_COST[Const.ARCHER]) {
++                    archer = ab;
++                    gold -= Const.CREEP_COST[Const.ARCHER];
++                    units += Const.CREEP_COUNT[Const.ARCHER];
++                } else if (p.ARCHER_SAVE == 1) return new int[0];
++            }
++        }
+         if (p.TRAIN_NEAR == 1 && own >= 2) {
+             // TRAIN_NEAR: only the barracks nearest the enemy queen trains, as soon as it is idle and its gold is there.
+             int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
+-            return s.barrTraining[nearest] || gold < c || units + u > Const.CREEP_LIMIT ? new int[0] : new int[] {nearest};
++            boolean knights = !(s.barrTraining[nearest] || gold < c || units + u > Const.CREEP_LIMIT);
++            return knights ? (archer >= 0 ? new int[] {archer, nearest} : new int[] {nearest}) : archer >= 0 ? new int[] {archer} : new int[0];
+         }
+-        if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return new int[0];
++        if (archer >= 0) train[n++] = archer;
++        if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return java.util.Arrays.copyOf(train, n);
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrTraining[i] || s.barrType[i] != Const.KNIGHT) continue;
+             int c = Const.CREEP_COST[s.barrType[i]], u = Const.CREEP_COUNT[s.barrType[i]];
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 1f3500f..252bd44 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -130,6 +130,49 @@ public final class Params {
+      * knights of a barracks far from her arrive with half their life). With one own knight barracks, v18's rule. 0: off.
+      */
+     public int TRAIN_NEAR = 1;
++    /**
++     * Pilot flags of the study of 2026-11-17 (docs/data/study-2026-11-17-next-candidate/pilot.patch), all off by default.
++     * PRESS_TOWER = D: under knight pressure after the first-wave window, with two or more own towers and fewer than
++     * MAX_TOWERS, a tower on the free site nearest the queen within D of her whose centre an own tower covers. PRESS_MODE:
++     * a sum of 1 (in LADDER_CLEAR's state instead of the hold), 2 (under threat before the kiting) and 4 (with no knight near, in
++     * the ladder's tower phase before its own target). PRESS_COVER = K: only while
++     * fewer than K own towers cover her (0: always). PRESS_BEST = 1: the best-covered such site instead of the nearest.
++     * LADDER_ETA = N: LADDER_CLEAR's hold gives way to the ladder's walk when its target can be reached and built N - 1
++     * turns before the knights' straight-line ETA to it.
++     */
++    public int PRESS_TOWER = 0;
++    public int PRESS_MODE = 1;
++    public int PRESS_COVER = 0;
++    public int PRESS_BEST = 0;
++    /** PRESS_NOGOLD = 1 (pilot): PRESS_TOWER leaves the free sites with gold left to the mines. */
++    public int PRESS_NOGOLD = 0;
++    /** PRESS_MINES = K (pilot): PRESS_TOWER acts only while the opponent holds K mines or more (0: always). */
++    public int PRESS_MINES = 0;
++    public int LADDER_ETA = 0;
++    /** MINES_MIN = N (pilot): after MINE_WAIT's wait, while fewer than N own mines stand, the ladder sees the income as below its target (0: off). */
++    public int MINES_MIN = 0;
++    /** MINE_TOWERS = N (pilot): the own towers MINE_WAIT's wait asks for (2 as v18). */
++    public int MINE_TOWERS = 2;
++    /** WAVE_TOWERS = N (pilot): WAVE_TOWER_HP's early end of the top-ups applies while fewer than N own towers stand (2 as v18: the first tower only). */
++    public int WAVE_TOWERS = 2;
++    /**
++     * ARCHERS (pilot): an answer to the enemy's giants. 1: an archer barracks once an enemy giant is within ARCHER_RANGE of
++     * an own tower (0: on the board); 2: as soon as an enemy giant barracks stands or a giant is on the board. Archers
++     * are trained before knights while enemy giants are within ARCHER_RANGE of an own tower and fewer than two own archers
++     * a giant are alive or in training. ARCHER_SITE = 1: the barracks on the free site nearest the queen under an own
++     * tower's cover (0: nearest the midpoint of the queen and home, as the experiment of 2026-11-06). ARCHER_SAVE = 1:
++     * while the archers are wanted and their gold is short, nothing else trains. ARCHER_WALK = 1: the walk to the barracks'
++     * site also with a knight within LADDER_CLEAR (as the experiment of 2026-11-06); 0: with none only.
++     */
++    public int ARCHERS = 0;
++    public int ARCHER_RANGE = 0;
++    public int ARCHER_SITE = 1;
++    public int ARCHER_SAVE = 1;
++    public int ARCHER_WALK = 1;
++    /** ARCHER_EARLY = 1 (pilot): an enemy giant barracks in training counts as its giant for the archers' training. */
++    public int ARCHER_EARLY = 0;
++    /** ARCHER_PER_GIANT (pilot): the own archers wanted alive or in training for each enemy giant (2: one release). */
++    public int ARCHER_PER_GIANT = 2;
+ 
+     public Params copy() {
+         Params p = new Params();

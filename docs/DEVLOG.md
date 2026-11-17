@@ -5890,3 +5890,138 @@ checkout before each paste). What the tool recorded, what was measured afterward
   architecture page served by `./gradlew serve -Pport=8767` (8765 was held by another visualizer server): both diagrams
   render, no console error, the tags balance. No Java source changed.
 - Next: the choice of the next candidate, screened against v19; G6 reads v19's 266 Gold scripts.
+
+## 2026-11-17 — The next candidate after v19: towers in the gaps against a booming opponent, on tighter sites (`docs/data/study-2026-11-17-next-candidate/`)
+
+The user's "Да, выбирай". A study, no P2 block; the bot's code in the commit is unchanged (the pilot's flags are in the
+study's `pilot.patch`). Its README has the method, the tables and the limits; here the course of the work.
+
+- **v19's 270 Gold games** (`losses.py`, `stall.py`, `giants.py` on the probe of the train-near experiment's `arena.sh`):
+  101 losses, 59 races and 42 deaths. By class: giants take four towers or more, 37 games, 12 won; three towers or
+  fewer at turn 100 without such giants, 66 games, 29 won; four or more, 145 games, 109 won. 10.37 of the 18.52 HP a
+  game to knights go while two own towers stand; a threat turn costs 0.40 HP under two towers and 0.15 under three.
+  The opponent at four mines or more before turn 120: 109 games, 35 of the 42 deaths.
+- **The first hypothesis failed locally**: a tower on a covered free site while knights are near (`PRESS_TOWER` in the
+  hold or under threat), thinner towers sooner (`WAVE_TOWERS`), a third tower by the defence rule
+  (`THREAT_TOWERS_NEAR=3`) all lose to v19 and to `rival1`; `MINES_FIRST=1` trades 2.4 HP of the opening for 16 % of
+  the gold. The existing parameters are level or below.
+- **Why the panel could not show it**: `rival1` releases knights 11.5 times a game, the players who kill v19's queen
+  22. `rival1?GIANTS=0,TOWERS=2,INCOME=15` releases 21.5 times (`flood_profile.py`); against it the same arms turn:
+  the towers in the gaps +3.3..+6.0 pp, a wider kiting rollout +4.4 pp, `MINES_FIRST=1` −16.5 pp. The towers in the
+  gaps cost the mirror when they act against every opponent; behind a gate of four enemy mines (`PRESS_MINES=4`) they
+  change 34 of the mirror's 500 maps.
+- **The sweep** (`dev-sweep.sh`, `flood-sweep.sh` → `sweep.txt`): 86 arms on development set 1, the main ones on set 2
+  (`set2.txt`); 244 bench reports, a 500-map series in 12-17 s. `SITE_NEAR=100,PRESS_TOWER=220,PRESS_MODE=5,
+  PRESS_MINES=4`: 0.5435 and 0.5165 against v19, `rival1` +2.75 and +0.85 pp, the flood opponent +5.30 and +5.35 pp.
+- **The proxy** (`scan.py`; `cgCounter` seven times, merged into `proxy-all.csv`, 39 bots on the 1,945 scripts of
+  v11-v18): the script's end added to the scan (hpEnd, deaths). The pair: 25 deaths against v19's 52, hpEnd
+  +0.88 ± 0.47, turns 0-49 unchanged; on the scripts on the record to the end +0.38 ± 0.68 and 9 deaths against 15.
+- **The home-script check** (`home.py`): on v19's own scripts the proxy's v18 dies in 28 against the recorded 42, on
+  v18's own the proxy's v19 in 16 against the recorded 26: deaths cannot be read on own scripts. `THREAT_RADIUS=500` on
+  v19's base is level on the third-party scripts, so the radius did not raise v19's deaths.
+- **Riders measured**: the archers (`ARCHERS=2,ARCHER_EARLY=1`: `rival1` +2.8 and +1.55 pp, own towers lost to giants
+  2.48 → 1.21 a game, 10 deaths against 25 on the 492 giant scripts, the mirror untouched); `KITE_SIM_TOP` 16 / 24
+  (−0.37 / −0.48 HP on turns 0-49 on the proxy; worst turn 28.6 / 32.5 ms against 10.0, `legScan` on 60 maps at 2
+  threads).
+- **Checks**: `MainBotTest` with the patch applied (the defaults play as v19); after the runs the patch was removed
+  (`git apply --check` passes on the clean tree) and `compileJava` rebuilt v19's classes. The raw reports, probes and
+  the proxy csv are copied to the main checkout's `replays/bench/study-2026-11-17-next-candidate/` and
+  `replays/study/next-candidate-2026-11-17/` (345 files, the csv identical).
+- **Records**: `docs/STATUS.md` (Next step, Waiting on the user), `docs/SUMMARY.md`, `docs/PLAN.md`.
+- Next, the user's decisions: the experiment on the candidate; the flood opponent in P2's panel (a PV8).
+
+## 2026-11-17 — Towers in the gaps on tighter sites pass the P2 screen with S 0.5299; the archers stay out (`docs/data/exp-2026-11-17-press-towers/`)
+
+The user's "Да, начинай". The README was written before any run on the fresh maps (the flags, the hypothesis and the
+predictions, nine arms, eight bars, the parts' bars, the rule for T's form, the archers' bar, the selection).
+- **The flags** (`cr.bot.current.Params`, `MainBot`, off: `current` plays as v19): `PRESS_TOWER=D` with `PRESS_MODE` (5)
+  and `PRESS_MINES` (4): after the first-wave window, with two or more own towers and fewer than `MAX_TOWERS`, while the
+  opponent holds four mines or more, the covered free site nearest the queen within D of her, where `LADDER_CLEAR` would
+  hold her (mode & 1) and before the ladder's own tower site (mode & 4); `ARCHERS=1`, an archer barracks once an enemy
+  giant barracks stands or a giant is out, archers before knights, one release a giant. Tests:
+  `StrategyParamsTest.pressTowerTakesTheCoveredSiteNearHerAgainstABoomingOpponent` and `archersAnswerTheEnemysGiants`;
+  `BotFactoryTest` reads the live defaults as v19's with the new flags at their off values.
+- **Identity**: S, T and S+T on development set 1 repeat the study's pilot series game for game (12 series of 1,000
+  games, 0 differ; the late-hold experiment's `same_games.py`).
+- **The development sweep** (`dev.sh`, `sweep.sh`; sets 1-2 the pilot's, sets 3-6 fresh: 2,000 maps; `sweep.txt`,
+  `pool.txt`): on the fresh maps S (`SITE_NEAR=100`) 0.5250 (0.5123..0.5377) against v19, `rival1` +1.65 pp, flood
+  +1.92 pp; T (`PRESS_TOWER=220`) 0.5000, −0.04 pp, +3.95 pp (+2.90..+5.00); S+T 0.5272 (0.5145..0.5400), +1.31 pp
+  (+0.08..+2.55), +5.09 pp (+3.80..+6.37); every prediction inside its range. T's other forms less S+T against flood:
+  reach 300 −0.94 pp, the hold's part alone +0.06 pp, the ladder's part alone −3.14 pp, the gate at five mines −1.47 pp,
+  at three +1.44 pp (+0.55..+2.32; `rival1` +1.25 pp), 0.06 pp short of the 1.5 pp margin written before the runs, so
+  the study's form stays. The archers on top: `rival1` +2.44 pp (+1.30..+3.57), the same games against v19 and flood.
+- **Guards, proxy, mechanism for S+T**: `field` −0.50 pp (−0.94..−0.06), R0 +0.40 pp, `boss` 0.00; the proxy on the 1,945
+  development scripts −0.00 ± 0.14 HP on turns 0-49, hpEnd +0.88 ± 0.47, 25 deaths against v19's 52 (the pilot's numbers:
+  the same games); against flood (400 probe games) own towers at turn 100 3.20 against 2.93, deaths 7.7 % against 11.3 %,
+  HP to knights −1.78 ± 1.57, the second barracks built in 38.8 % of the games against 17.5 %; the artifact 91,526
+  characters. The worst-turn tripwire could not be read as written: `legScan`'s maximum of `play()` on the same games
+  gave 12.3 to 20.3 ms (v19 12.6 to 17.5 ms), while the planner's steps a turn are level (90.0 on average and 1,178 at
+  most against 92.8 and 1,178 at v19's defaults).
+- **The archers fail their bar**: on the proxy's 492 giant scripts S+T+A has 11 deaths against S+T's 9 (v19 25), 9 of
+  them where v19's queen lives (S+T 3); over all scripts 27 for 25. That condition was not a test: the code plays the
+  pilot's games, and the study's `proxy-giants.txt` already held 11 and 9 when the bar was written, a difference of two
+  deaths with no margin stated; it says the proxy sees no gain from the archers on top of the pair, not that they hurt.
+  By the rule written before the runs they stay out:
+  their code left `current` with its test before the screen (`archers.patch` restores it on top of the screened code),
+  and S+T repeated its three series on set 3 game for game after the cut (3,000 games, 0 differ).
+- **The screen** (`screen.sh`, PV3 block 13, 1013000000 + 397 i, `current?SITE_NEAR=100,PRESS_TOWER=220` against v19):
+  G1 S 0.5299 (0.5168..0.5430), 1,666 of 2,000 maps changed; G2 `boss` 1.0000 against 1.0000; G4 `field` 0.0000
+  (−0.0022..+0.0022); G5 `rival1` +0.0190 (+0.0067..+0.0313), 0.8165 against 0.7975; G6 on v19's 266 scripts −0.23 HP on
+  turns 0-49 (−0.50..+0.04) against the limit +0.5, the cover 99.97 % against 99.97 %, the opponent off the record by
+  turn 50 in 3.8 % of the scripts; G0: the slow turns at 8 threads (11, 15 and 10) repeated at 2 threads by the
+  wave-lead experiment's `quiet.sh`, the same 12,000 games, none. Beside the gates the flood opponent: +0.0459
+  (+0.0331..+0.0586), 0.8160 against 0.7701, our deaths 9.20 % against 13.65 %. `g1.json`-`g6.json`, `flood.json`; the
+  block's entry in `docs/data/seed-ledger.json` (written after the run; next 14).
+- **Informational**: `procCheck -Pparams=SITE_NEAR=100,PRESS_TOWER=220` against v01 and `boss`, 30 maps each: 60/60 and
+  60/60, `sameAsCurrent` 120/120, later turns at most 14.5 and 12.0 ms. `./gradlew test` 174 tests, 0 failures, 1
+  skipped; the tools' tests 91 OK; the visualizer's 18 pass.
+- Raw files: `replays/bench/exp-2026-11-17-press-towers/` (243 MB, 247 files), copied to the main checkout. Records:
+  `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's README. Nothing is committed; the defaults, the
+  freeze (v20), the upload and the flood opponent's place in P2's panel (a PV8) are the user's decisions.
+
+## 2026-11-17 — Before the v20 freeze: the tests that assumed v19's defaults; `tools/freeze.py` and a field that changes a second time
+
+The user's "Да, v20" on the candidate that passed P2 (the entry above). Before the freeze command, with nothing running:
+- **The code is the screened one.** `git diff -- src` was `docs/data/exp-2026-11-17-press-towers/flags.patch` byte for
+  byte when the preparation began (the archers' arm had left `current` before the screen), and the bot's sources were
+  not touched after it. `PRESS_MODE` and `PRESS_MINES` stay parameters at 5 and 4.
+- **A trial run of the whole suite with v20's defaults** (`SITE_NEAR=100`, `PRESS_TOWER=220` set by hand in
+  `cr.bot.current.Params`, then restored from a copy, byte for byte): 14 failures, 11 of them the version-chain tests the
+  freeze rewrites (`MainBotTest`'s ten, `BotFactoryTest.frozenSnapshotIsIndependentOfLiveDefaults`). The other three
+  assumed v19's defaults and now spell them out: `StrategyParamsTest.siteNearChoosesTheTowersSites` (its "default since
+  v15" assertion is `SITE_NEAR=50`, and v20's choice on that position, the site Y at 427 + 255 before Z at 292 + 500, is
+  asserted beside it), the v19 bot of `pressTowerTakesTheCoveredSiteNearHerAgainstABoomingOpponent` (`PRESS_TOWER=0`) and
+  `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker` (`SITE_NEAR=50,PRESS_TOWER=0` added to its v16
+  parameters). `BotFactoryTest`'s live-defaults assertion took the form the tool's pattern reads (the note about the
+  experiment's flags moved from its message into a comment). With v19's defaults all 174 tests pass (1 skipped).
+- **`tools/freeze.py`: a field that changes a second time.** `main_bot_test` appended the previous version's values to
+  every older version's parameter string. `SITE_NEAR` is the first field to change twice (0 until v14, 50 in v15-v19,
+  100 in v20), and `Params.apply` takes the last value of a repeated key: the strings of v08-v14, which carry
+  `SITE_NEAR=0`, would have ended in `SITE_NEAR=50`, and `withV10ParamsCurrentPlaysAsV10` to `withV14ParamsCurrentPlaysAsV14`
+  would have stopped the freeze after its files were written. The tool now leaves out a field the string carries already
+  (`tools/tests/test_freeze.py`, a case in `test_main_bot_test_chain`; the tools' 91 tests pass).
+- **A rehearsal of the freeze** with `--no-commit --no-merge`, after a snapshot of the working tree (an archive of its
+  1,497 files and the tree id of a temporary index): every step passed in 72 s (the targeted tests, the identity on 100
+  maps, `submit`, `procCheck` against v01 on 30 maps with 60/60 identical, `playsAs v20` 6 of 6), the artifact
+  `d5f381f5…` (91,500 characters, build `727da56d`, config `243622dc`); then `./gradlew test` in the frozen state: 175
+  tests, 0 failures, 1 skipped; the constants of v08-v14 keep `SITE_NEAR=0`, those of v15-v19 get `SITE_NEAR=50`, all
+  get `PRESS_TOWER=0`. The tree was then returned to the snapshot (the four new files removed, the thirteen changed ones
+  taken from the archive; the same tree id, status and file list), and the freeze run for the record.
+- The records of the frozen state (`docs/STATUS.md`'s next step, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's
+  README) were written before the command, so that they are in the freeze commit with the study and the experiment.
+
+## 2026-11-17 — Freeze v20: the towers in the gaps on tighter sites (against an opponent holding four mines or more the queen takes the free site within 220 of her under an own tower's cover, where LADDER_CLEAR would hold her at her towers and before the ladder's own tower site; the tower-site choice weighs the distance to the second-nearest own tower at 100 instead of 50) (SITE_NEAR=100, PRESS_TOWER=220); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v20 "SITE_NEAR=100,PRESS_TOWER=220" --block 13` (experiment
+  docs/data/exp-2026-11-17-press-towers): the defaults in `cr.bot.current.Params`, the copy `cr.bot.v20` (GreedyBot,
+  RoutePlanner, Params, the diff against `current` that every frozen copy has), `versions/v20.properties` (the fields
+  of the new Params with their defaults; v19's chain through restricted()), `BotFactory`, `LocalGames` with the
+  visualizer's fallback and docs, the version ranges of `.ai/project.md` (`AGENTS.md` regenerated from
+  `.ai/project.md` by the kit's synchronizer), the version-chain tests (`withDefaultsCurrentPlaysAsV20`, v19's test
+  renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`).
+  the targeted tests pass. current at its defaults repeats v20's mirror game for game on the 100 development maps 1 +
+  397 k (0 of 200 games differ). `./gradlew submit`: 91500 characters of 100000, build `727da56d`, config `243622dc`,
+  sha256 `d5f381f5cc715e2d42d7b7e7f707d542d2dfe02fa3138ec362daf3c6c9227ac2`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 168.2 ms, later 15.1 ms; playsAs v20: 6 of 6 games the
+  same, told from 20 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/d5f381f5/Player.java`.

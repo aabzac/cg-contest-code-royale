@@ -201,8 +201,8 @@ class CgAttributeTest {
     }
 
     /**
-     * An artifact of today's sources with explicit parameters (KITE_SIM=0, WAVE_TOWER_HP=0, MINE_WAIT=0, TRAIN_NEAR=0, THREAT_RADIUS=500: v16's rules spelled out
-     * since v17 made the rollout the default, v18 the wave rule and the mine's wait and v19 the nearest barracks and the defence radius; another config id, v16's play) prints its own marker on turn 0, where the recorded v16 build printed its
+     * An artifact of today's sources with explicit parameters (KITE_SIM=0, WAVE_TOWER_HP=0, MINE_WAIT=0, TRAIN_NEAR=0, THREAT_RADIUS=500, SITE_NEAR=50, PRESS_TOWER=0: v16's rules spelled out
+     * since v17 made the rollout the default, v18 the wave rule and the mine's wait, v19 the nearest barracks and the defence radius and v20 the tighter tower sites and the towers in the gaps; another config id, v16's play) prints its own marker on turn 0, where the recorded v16 build printed its
      * marker `0e8c725c`: it differs
      * from two of v16's placement games at turn 0 only, matches once the replay carries the new marker and the referee's
      * warning about it, and on another seed validates nothing and still reports the marker. Gitignored replays of
@@ -214,7 +214,7 @@ class CgAttributeTest {
         assumeTrue(Files.exists(games.resolve("921353520.json")) && Files.exists(games.resolve("921353522.json")), "no local replays");
         Path two = Files.createDirectories(tmp.resolve("two"));
         for (String id : List.of("921353520", "921353522")) Files.copy(games.resolve(id + ".json"), two.resolve(id + ".json"));
-        String artifact = cr.submit.FileMerger.run(new String[]{"KITE_SIM=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500"}, tmp.resolve("submit"));
+        String artifact = cr.submit.FileMerger.run(new String[]{"KITE_SIM=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0"}, tmp.resolve("submit"));
         assertTrue(artifact.contains("sha256="), artifact);
         String id = cr.submit.Build.of(Files.readString(tmp.resolve("submit/Player.java"), StandardCharsets.US_ASCII));
         assertNotEquals("0e8c725c", id, "today's sources are not v16's artifact");

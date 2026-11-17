@@ -86,7 +86,7 @@ public final class Params {
      * P &gt; 0: the ladder's tower target, once a tower stands or is planned, is the free site with the smallest distance to
      * the ladder's point plus P % of the distance to the second-nearest own tower (the nearest while one stands; 50 since v15).
      */
-    public int SITE_NEAR = 50;
+    public int SITE_NEAR = 100;
     /**
      * R &gt; 0: when the rule in force tops up the own tower she touches at DEAD_HP or more, with no knight within THREAT_RANGE
      * and none above DEAD_CLEAR_HP within DEAD_CLEAR, she walks instead to the nearest free gold site or own mine below its
@@ -130,6 +130,19 @@ public final class Params {
      * knights of a barracks far from her arrive with half their life). With one own knight barracks, v18's rule. 0: off.
      */
     public int TRAIN_NEAR = 1;
+    /**
+     * PRESS_TOWER = D &gt; 0 (experiment 2026-11-17, docs/data/exp-2026-11-17-press-towers/): towers in the gaps against an
+     * opponent that booms. After the first-wave window, with two or more own towers and fewer than MAX_TOWERS, while the
+     * opponent holds PRESS_MINES mines or more, the queen takes the free site nearest her within D of her (centre to
+     * centre) whose centre an own tower's range covers, outside the enemy towers' ranges: with PRESS_MODE &amp; 1 where
+     * LADDER_CLEAR would hold her (an enemy knight within LADDER_CLEAR, none within THREAT_RANGE); with PRESS_MODE &amp; 4,
+     * with no knight that near, in the ladder's tower phase before the ladder's own target. On the site the touch rule
+     * builds what the ladder wants there (a tower, or a mine while the income is below its target and the site has gold).
+     * In LATE_HOLD's hold only the site she touches. 0: off (v19).
+     */
+    public int PRESS_TOWER = 220;
+    public int PRESS_MODE = 5;
+    public int PRESS_MINES = 4;
 
     public Params copy() {
         Params p = new Params();

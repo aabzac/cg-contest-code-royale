@@ -13,7 +13,8 @@ What it does, each step timed and printed:
      class, v01-v16 share cr.bot.Params); versions/vNN.properties = the fields of the new Params.java with their defaults;
      BotFactory (create and describe on the version's own class); LocalGames (the choice, the default opponent, the snapshot list), the
      visualizer's fallback and docs, the version ranges of .ai/project.md; MainBotTest (the old values appended to every
-     older parameter string, a constant for the previous version, its test renamed to withVPREVParams..., a new
+     older parameter string that does not carry the field already: a field that changes a second time keeps the older
+     versions' own values; a constant for the previous version, its test renamed to withVPREVParams..., a new
      withDefaultsCurrentPlaysAsVNN on the fixture seeds and the screen block's first maps), BotFactoryTest (the chain through
      restricted(), the live defaults, the version list), LocalGamesTest (the count and the default opponent); then the kit's
      synchronizer (.ai/sync.py sync . --source <kit>), so that AGENTS.md follows .ai/project.md (since 2026-11-15);
@@ -245,7 +246,13 @@ def main_bot_test(text, version, prev, old_values, description, block):
     pat = re.compile(r'^(\s*(?:private )?static final String V\d\d = .*),";(\r?)$', re.M)
     consts = pat.findall(text)
     check(len(consts) >= 1, "MainBotTest: no version constants")
-    text = pat.sub(lambda m: m.group(1) + "," + added + '";' + m.group(2), text)
+
+    def extended(m):
+        # A constant that carries a field already keeps its own value: the field changed before (SITE_NEAR at v15 and at
+        # v20), and Params.apply takes the last value of a repeated key.
+        have = set(re.findall(r'[",]([A-Z][A-Z0-9_]*)=', m.group(1)))
+        return m.group(1) + "," + "".join("%s=%s," % (k, v) for k, v in old_values.items() if k not in have) + '";' + m.group(2)
+    text = pat.sub(extended, text)
     last = list(re.finditer(r'^(\s*)(?:private )?static final String (V\d\d) = .*";\r?\n', text, re.M))[-1]
     const_name = "V" + prev[1:]
     check(const_name not in [c for c in re.findall(r"static final String (V\d\d) =", text)], "MainBotTest: %s exists" % const_name)

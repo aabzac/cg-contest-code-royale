@@ -245,6 +245,16 @@ class TransformTest(unittest.TestCase):
             self.assertLess(out.index("withV16ParamsCurrentPlaysAsV16"), out.index("withDefaultsCurrentPlaysAsV17"))
             self.assertLess(out.index("withDefaultsCurrentPlaysAsV17"), out.index("private static void assertSamePlay"))
             self.assertEndings(text, out)
+            # a field that changes a second time (SITE_NEAR: 0 until v14, 50 since v15, now another value): the constants
+            # that carry their own value keep it, the others get the previous version's
+            again = freeze.main_bot_test(text, "v17", "v16", {"SITE_NEAR": "50", "PRESS_TOWER": "0"}, "tighter sites", 10)
+            self.assertIn('"INCOME_TARGET=10,MAX_TOWERS=4," + "BARRACKS=1,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,PRESS_TOWER=0,";', again)
+            self.assertIn('static final String V14 = "SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,PRESS_TOWER=0,";', again)
+            self.assertIn('static final String V15 = "DEAD_MINE=0,DEAD_CLEAR_HP=0,SITE_NEAR=50,PRESS_TOWER=0,";', again)
+            self.assertIn('static final String V16 = "SITE_NEAR=50,PRESS_TOWER=0,";', again)
+            self.assertEqual(2, again.count("SITE_NEAR=0,"), "the older versions' own values stay")
+            self.assertEqual(3, again.count("SITE_NEAR=50"), "V15, V16 and the renamed test's javadoc")
+            self.assertEndings(text, again)
 
     def test_factory_test_chain(self):
         prev = "INCOME_TARGET=3,DEAD_MINE=400,DEAD_HP=700,SEED=1"

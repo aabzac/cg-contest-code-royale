@@ -1,0 +1,38 @@
+The enemy's giants in v19's Gold games: 270 games (docs/data/study-2026-11-17-next-candidate/giants.py).
+
+== 1. giant games and their result by the own towers lost to giants
+  v19: 72 giant games of 270 (26.7 %), won 55.6 %, 19 deaths, 13 lost races; the others won 65.2 %, 23 deaths, 46 lost races; the opponent's rating 23.72 against 22.56
+    towers lost to giants 0-1: 13 games, won 100 % (13),  0 deaths,  0 lost races; own towers standing at turn 150 4.4; HP to knights from turn 100 on 2.8
+    towers lost to giants 2-3: 22 games, won  68 % (15),  3 deaths,  4 lost races; own towers standing at turn 150 3.9; HP to knights from turn 100 on 8.7
+    towers lost to giants 4-5: 18 games, won  44 % (8),  5 deaths,  5 lost races; own towers standing at turn 150 3.6; HP to knights from turn 100 on 21.1
+    towers lost to giants 6 or more: 19 games, won  21 % (4), 11 deaths,  4 lost races; own towers standing at turn 150 2.5; HP to knights from turn 100 on 54.3
+    four towers or more lost to giants: 37 games, won 12, 16 deaths, 9 lost races: 25 of the version's 101 losses
+  v18: 67 giant games of 288 (23.3 %), won 61.2 %, 17 deaths, 9 lost races; the others won 59.7 %, 9 deaths, 80 lost races; the opponent's rating 22.63 against 21.83
+    towers lost to giants 0-1: 14 games, won 100 % (14),  0 deaths,  0 lost races; own towers standing at turn 150 3.9; HP to knights from turn 100 on 2.8
+    towers lost to giants 2-3: 22 games, won  68 % (15),  4 deaths,  3 lost races; own towers standing at turn 150 4.1; HP to knights from turn 100 on 14.4
+    towers lost to giants 4-5: 13 games, won  62 % (8),  4 deaths,  1 lost races; own towers standing at turn 150 3.5; HP to knights from turn 100 on 24.4
+    towers lost to giants 6 or more: 18 games, won  22 % (4),  9 deaths,  5 lost races; own towers standing at turn 150 3.3; HP to knights from turn 100 on 44.7
+    four towers or more lost to giants: 31 games, won 12, 13 deaths, 6 lost races: 19 of the version's 115 losses
+
+== 2. v19: what a giant does
+  146 giants released in 72 games (2.03 a giant game); a giant is on the board 42.5 turns; own towers lost to giants 296, 2.03 a giant, 4.11 a giant game
+  the turns (quartiles): the enemy's giant barracks first built 52 / 67 / 80; its first giant released 67 / 79 / 107 (9 / 15 / 20 turns after the barracks); our first tower lost to a giant 99 / 110 / 140 (68 games)
+  at the first giant's release: own towers 3.7, own knight barracks 1.19 (two in 21 % of the games), our gold 44, our income 3.8; the opponent's income 6.9, its towers 2.8
+  the 79.2 turns a giant game with a giant on the board: enemy knights on the board 3.5, a knight within 500 of our queen on 56 % of them, own towers 3.6, our gold 41
+  after a tower is lost to a giant the next own tower is built 2 / 7 / 26 turns later (quartiles; 244 of 296), never in 52
+  who trains them (giant games of the games met): ChuOkupai 21 of 28, Nagatsuka_Akiya 14 of 22, PACO_SponQy 10 of 14, YALOKGAR 9 of 20, Temba 5 of 5, yoyo_305 4 of 4, IFleeXyZz 4 of 5, Kaunas 1 of 1
+    opponents rated 0-22: giants in 8 % of 62 games
+    opponents rated 22-24: giants in 30 % of 107 games
+    opponents rated 24-99: giants in 35 % of 99 games
+
+== 3. v19: HP to knights from turn 100 on with two own towers or fewer standing, by how the game got there
+  7.12 HP a game of the 12.01 lost to knights from turn 100 on
+    four towers or more stood, giants took towers        4.83 HP a game, in 41 games (31.8 HP each)
+    never more than three towers                         2.29 HP a game, in 30 games (20.6 HP each)
+    four towers or more stood, no tower lost to giants   0.00 HP a game, in 1 games (0.0 HP each)
+
+== 4. v19: the 101 losses by class
+  giants take four towers or more                       37 games, won  12 (32 %), deaths 16, lost races  9
+  three towers or fewer at turn 100, no such giants     66 games, won  29 (44 %), deaths 18, lost races 19
+  four towers or more at turn 100, no such giants      145 games, won 109 (75 %), deaths  5, lost races 31
+  over before turn 100                                  22 games, won  19 (86 %), deaths  3, lost races  0
