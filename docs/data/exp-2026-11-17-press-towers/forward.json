@@ -1,0 +1,90 @@
+{
+ "mode": "forward",
+ "policy": "P2",
+ "gate": "G6 forward check",
+ "inputs": [
+  {
+   "path": "replays/study/gold-v20-2026-11-17/forward.csv",
+   "sha256": "1463fc35fb41f42dcdb400ea36e0c6d07212f3587542454cf9eda2912d3afbe0",
+   "rows": 586
+  }
+ ],
+ "candidate": "v20",
+ "control": "v19",
+ "measure": {
+  "version": "v20",
+  "league": "gold",
+  "scripts": 293
+ },
+ "delta049": {
+  "n": 293,
+  "mean": 0.2832764505119454,
+  "sd": 2.6634821518668725,
+  "lower": -0.021704035435723246,
+  "upper": 0.588256936459614
+ },
+ "delta099": {
+  "n": 293,
+  "mean": 0.36860068259385664,
+  "sd": 5.277307041526718,
+  "lower": -0.23567431316377124,
+  "upper": 0.9728756783514845
+ },
+ "delta5099": {
+  "n": 293,
+  "mean": 0.08532423208191127,
+  "sd": 3.6381101588702864,
+  "lower": -0.3312554710731141,
+  "upper": 0.5019039352369367
+ },
+ "contact099": {
+  "n": 293,
+  "mean": 0.5017064846416383,
+  "sd": 3.7723076885529023,
+  "lower": 0.06976057083380482,
+  "upper": 0.9336523984494717
+ },
+ "level": {
+  "control kd 0-49": 4.638225255972697,
+  "control kd 0-99": 6.648464163822526
+ },
+ "cover": {
+  "control": 99.9556803072832,
+  "candidate": 100.0,
+  "drop": -0.044319692716797476
+ },
+ "diverge": {
+  "candidate": {
+   "by50": 0.0,
+   "by75": 0.0
+  },
+  "control": {
+   "by50": 0.040955631399317405,
+   "by75": 0.08873720136518772
+  }
+ },
+ "linesDiffer": {
+  "candidate": 0,
+  "control": 232
+ },
+ "context": {},
+ "g6": {
+  "path": "docs/data/exp-2026-11-17-press-towers/g6.json",
+  "sha256": "6afd246cb5bdcfb9af3c2e05214ef52272c9b80b2898870a7822f89c7088a241",
+  "candidate": "current?SITE_NEAR=100;PRESS_TOWER=220",
+  "measure": {
+   "version": "v19",
+   "league": "gold",
+   "scripts": 266
+  },
+  "delta049": {
+   "n": 266,
+   "mean": -0.22932330827067668,
+   "sd": 2.27290129461825,
+   "lower": -0.5024699271760411,
+   "upper": 0.04382331063468778
+  }
+ },
+ "agrees": true,
+ "verdict": "agrees"
+}

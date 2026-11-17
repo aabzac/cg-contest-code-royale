@@ -2048,3 +2048,166 @@ they move v18's pooled rating from 23.77 ± 0.43 to 23.72 ± 0.42.
   files for 6888575 and 6888767, the registry's entries; v18 upload 3's manifest re-fetched at 21:04 (92 games); the
   probes, the proxy's csv and v18's answers in `replays/study/gold-v19-2026-11-16/` (`arena.sh`, sha256 in the
   experiment's README).
+
+## Eighteenth candidate: v20 (towers in the gaps on tighter sites), three Gold uploads and the P1 verdict (2026-11-17): v20 selected, no gain shown
+
+The user pasted the artifact `d5f381f5` (v20, frozen on 2026-11-17 and merged into master) three times on 2026-11-17 and
+reported "загрузил 3 загрузки новой версии". P2 had passed the version without recommending the upload (S 0.5299, below
+0.60): an exception, as v10 to v18 were. `python -B -I tools/arena.py follow v20 --selected v19` ran in the main checkout
+before each paste (logs `replays/arena/v20/gold/upload-0{1,2,3}/checks/arena.log`; the first run's lines before the
+registration are in v19 upload 3's log).
+- **Upload 1.** The main checkout's `build/submit/Player.java` still held v19's artifact (the folder could not be
+  replaced after the freeze); the tool said so at 11:46:43 ("is v19's artifact: not v20's file"), found the kept copy
+  `artifacts/d5f381f5/Player.java` by its play at 11:46:52 (it plays as v20 in 6 of 6 games, on maps that tell v20 from
+  each of the 20 other versions), saved v19 upload 3 (124 games by then, 79 won) and named the copy at 11:47:42. The
+  paste at 11:50:03 (agent 6891034's creation time, submission 41733741); the agent on the leaderboard at 11:50:39 (6 %
+  played), registered at 11:50:44 once game 923082642 showed build `727da56d`. Complete at 12:30:54 (the leaderboard's
+  update 12:29:35); the report at 12:31:29.
+- **Upload 2.** The tool saved upload 1 (98 games by then, 64 won) and named the kept copy at 12:50:35; the paste at
+  13:14:01, after 23 minutes of waiting (agent 6891820, submission 41734545); on the leaderboard at 13:14:43 (6 %),
+  registered at 13:14:48 on game 923172622's marker. Complete at 13:56:04 (update 13:55:47); the report at 13:56:35.
+- **Upload 3.** Saved upload 2 (107 games by then, 63 won; its score 25.08, still local rank 1) and named the copy at
+  20:59:18; the paste at 21:00:04 (agent 6894506, submission 41738830); the old agent's battle list empty at 21:00:25;
+  on the leaderboard at 21:00:47 (10 %), registered at 21:00:52 on game 923577515's marker. Complete at 21:36:07 (update
+  21:34:35); the report at 21:37:06.
+
+| upload | agent | placement score | games | win % | seat 0 | seat 1 | opp. median | performance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v20/upload-1 (Gold) | 6891034 | 23.67, rank 7/348 | 98 | 65.3 ± 4.8 | 29 of 46 | 35 of 52 | 20.95 | 23.67 ± 0.82 |
+| v20/upload-2 (Gold) | 6891820 | 25.59, rank 1/348 | 107 | 58.9 ± 4.8 | 30 of 42 | 33 of 65 | 24.17 | 25.45 ± 0.77 |
+| v20/upload-3 (Gold) | 6894506 | 24.38, rank 4/347 | 90 | 61.1 ± 5.1 | 34 of 49 | 21 of 41 | 23.41 | 24.44 ± 0.85 |
+| v20 in Gold, three uploads | | mean 24.55, SD 0.97 | 295 | | | | | 24.57 ± 0.47 |
+| v19 in Gold, three uploads | | mean 25.09, SD 0.40 | 304 | | | | 23.77-23.87 | 25.59 ± 0.45 |
+
+The figures come from `arena_compare.py` on the registry after the three uploads (it repeats upload 3's
+`checks/arena-compare.json`). The games counted are every game of each manifest: the placements' own (91, 93 and 90; 61,
+60 and 55 won) and the 7 and 14 that uploads 1 and 2 played afterwards as the arena entry. Gold's logistic scale is
+refitted at 3.59 on the twenty-seven Gold uploads (3.22 on twenty-four). v19's upload 3 has 124 games (79 won) with
+the 34 it played as the arena entry until 11:50 on 2026-11-17; with them and the new scale v19's pooled rating is
+25.59 ± 0.45 (25.12 ± 0.43 on its 270 placement games at the old scale).
+- **Same code:** `cgAttribute` against the kept copy `artifacts/d5f381f5/Player.java`: SAME 91/91, 93/93 and 90/90 at the
+  placements' ends (the tool; 20,300, 20,450 and 19,512 turns) and SAME 98/98 and 107/107 on the whole manifests of
+  uploads 1 and 2 (21,902 and 23,882 turns); v19 upload 3's 124 games against `artifacts/1653f9f9/Player.java`: SAME
+  124/124 (27,523 turns). The marker `727da56d` (`TRAIN 7 2 7 13 10 5 6 13`) is in all 295 games of v20.
+- **The placements:** rank 7 of 348, **rank 1 of 348** and rank 4 of 347 (global 133, 127 and 131),
+  `eligibleForPromotion` false in each. 25.59 is the best Gold placement so far (v19's 25.55 before it), and upload 2 is
+  the first entry of ours to finish a placement first among the league's players; the boss was rated 27.7 to 28.4 at
+  that upload's fetches. 23.67 is below each of v19's three placements and 24.38 below them too.
+- **The fields** differ more than before: the opponents' mean rating is 22.35 over the 295 games (58 % of them at 22 or
+  more and 37 % at 24 or more) against v19's 23.28 over its 304 (79 % and 43 %): −0.94 (−1.61..−0.30). The medians are
+  20.95, 24.17 and 23.41 (64, 34 and 42 distinct players): upload 1 climbed through the weakest field since v17's first
+  upload (a median of 20.45 there) and upload 2 through the strongest a Gold upload has met. Upload 1 met 33 games against players rated 22 or more (20
+  won), 20 of them at 24 or more (12 won), and 33 below 20 (26 won); upload 2 80 (40), 56 (27) and 15 (13); upload 3 58
+  (30), 32 (14) and 22 (18). 72, 80 and 62 games reached turn 250 (23, 33 and 26 lost races, 13, 23 and 16 of them
+  within 10 HP); 26, 27 and 28 ended before it (14, 16 and 18 kills; 11, 11 and 9 deaths: 11, 10 and 10 % of the
+  games; two referee removals).
+- **The referee removed the opponent** in two games, on turn 0, ordinary wins: 923082661 (tomreddle; we were player 1) of
+  upload 1 and 923577532 (Darkris; we were player 0) of upload 3.
+- **Equal scores:** eleven games of v20, all at turn 250 and all ranked for player 0: four wins as player 0 (923095279
+  against Apofils, 48:48; 923193823 and 923304932 against Yizhi1026, 56:56 and 40:40; 923207574 against 40R15T3, 70:70)
+  and seven losses as player 1 (923082651 against Galrauch, 65:65; 923189995 and 923194757 against NitMpez, 90:90 and
+  70:70; 923278653 against Yizhi1026, 40:40; 923577515 against Neumann, 70:70; 923584990 against yanonymous, 31:31;
+  923601994 against 40R15T3, 55:55). With 922929846 of v19 upload 3's later games (Yizhi1026, 21:21, a win as player 0)
+  they are the forty-fourth to fifty-fifth in `docs/rules/inferred.md`; every saved battle list that holds one of them
+  finished gives both players position 0 (2, 61, 47, 37, 32, 31, 13, 2, 2, 51, 41 and 25 lists).
+- **The Gold boss** (agent 1886843, rated 27.34 to 28.84 at the fetches): met 24 times, **twelve wins** (v19: three in
+  fifteen). Upload 1: lost 62:85 as player 1, won 80:59 as player 0. Upload 2, seven of nine: won 62:50, 65:64, 23:14,
+  88:77 and 71:63 as player 1 and 61:54 as player 0, killed its queen at turn 34 as player 0 (923199219, 40:0), lost
+  56:63, and our queen died at turn 147 (923207296). Upload 3, four of thirteen: won 57:56 and 80:25 as player 1 and
+  74:73 and 63:54 as player 0; nine lost at turn 250 by 1, 4, 4, 10, 15, 18, 19, 31 and 38 HP. In all 46 games against
+  it, 16 won.
+- **By the opponents' rating** (every game P1 counts; the rating at the fetch):
+
+  | opponents rated | v19, three uploads: games, won | v20, three uploads: games, won |
+  | --- | --- | --- |
+  | below 17 | 19, 89 % | 28, 89 % |
+  | 17-20 | 23, 83 % | 42, 76 % |
+  | 20-22 | 22, 91 % | 54, 65 % |
+  | 22-24 | 108, 69 % | 63, 59 % |
+  | 24 and up | 132, 45 % | 108, 49 % |
+  | all | 304: 189 won, 45 deaths, 70 lost races | 295: 182 won, 31 deaths, 82 lost races |
+
+  v20 won 61.7 % against v19's 62.2 % against a field 0.94 rating points weaker. At v19's rating (25.59) the model
+  expects 198.0 wins from v20's field; v20 won 182. It is above v19 against the players rated 24 or more and below it
+  in every band from 17 to 24.
+- **P1 after upload 1** (the report of 12:31:29): 23.67 against v19's mean 25.09, above the early-rollback line 20.16:
+  upload the candidate again.
+- **P1 after upload 2** (the report of 13:56:35): mean 24.63 against 25.09, −0.46 against −M = −2.46; performance −0.89
+  against −2 SE = −1.47. "Not clearly worse": by P1 **v20 is the selected version** (2026-11-17, two placements of the
+  one configuration). Gold's own M was 1.73 on 16 df.
+- **P1 verdict with three placements** (the report of 21:37:06; the table's figures). M is 2.46, borrowed from Bronze.
+  Gold's own M is now **1.68 on 17 df** (pooled SD 0.84 from v11's pair, the threes of v12, v15, v16, v17, v18, v19 and
+  v20 and the pairs of v13 and v14; 1.64 on 15 df before), printed as context.
+  - Mean: 24.55 against 25.09, −0.54 against −M = −2.46.
+  - Performance: 24.57 ± 0.47 against 25.59 ± 0.45, −1.02 ± 0.65 against −2 SE = −1.30.
+  - Neither rollback condition holds: v20 is the selected version. Its artifact `d5f381f5` is the rollback artifact for
+    the next candidate, whose first placement rolls back early below 19.62 (24.55 − 2M; 20.16 before).
+  - **The arena shows no gain and leans the other way.** Both measures are below v19's: the mean by 0.22 of M, the
+    performance by 1.6 SE, the first candidate since v16 below the version it replaces on both. P1 cannot tell this
+    from noise, and "not clearly worse" is all it says: at M 2.46 a candidate half a point worse passes.
+  - Of the −1.02, about 0.4 is the games played after the placements, all 55 of them against one player, Yizhi1026,
+    who placed new versions through the day: v19 won 20 of 34 from the earlier ones, v20 6 of 21 from the later ones,
+    rated up to 29.5 at the fetch. On the placement games alone (270 and 274) the ratings are 25.26 ± 0.48 and
+    24.62 ± 0.49, −0.64 ± 0.68; without any game against that player 25.16 ± 0.49 and 24.58 ± 0.50, −0.58 ± 0.70 (the
+    model of `arena_compare.py` at the scale 3.59, computed apart; it gives the tool's 25.59 and 24.58 on all games).
+- **Ratings of identical code:** 23.67, 25.45 and 24.44, SD 0.90 against standard errors of about 0.8; v19's three were
+  25.10, 25.70 and 25.88 at this scale.
+- **The proxy's forward check (PV7)** (`docs/data/exp-2026-11-17-press-towers/forward.json`; `cgCounter` with v19 and v20
+  on v20's own Gold games, 293 scripts after the two referee removals): the recorded v20 less the proxy's v19 loses
+  **+0.28 HP (−0.02..+0.59)** to knights on turns 0-49, against G6's reading −0.23 (−0.50..+0.04): the intervals overlap,
+  so by PV7's rule **the check agrees**. They overlap by 0.07 HP and the two readings have opposite signs, 0.51 apart
+  (about 2.4 standard errors of the difference); each time the version whose own games the scripts are reads the
+  worse of the two. On turns 0-99 +0.37 (−0.24..+0.97); the contact turns +0.50 (+0.07..+0.93); the covered share of
+  contact turns 100.00 % against 99.96 %; the opponent's script off the record by turn 50 in 4.1 % of the scripts with
+  v19. On the same scripts the first contact comes with one own tower or none in 17.1 % for v20 and 17.4 % for v19.
+- **Local against arena:** P2's screen (the evaluation, one arm on block 13) gave S 0.5299 against v19, `rival1`
+  +1.90 pp and the flood opponent +4.59 pp; the experiment put +0.3..+0.8 points on the candidate, inferred. The arena
+  moved −0.54 on the placement means and −1.02 ± 0.65 on performance (−0.64 ± 0.68 on the placement games): below the
+  expectation and inside the noise of three placements. The local gain did not show. The mirror's and `rival1`'s part
+  of it was the tower sites' weight, v15's lever, whose local gain did not show on the arena either (22.23 against
+  v14's 22.61); the towers in the gaps alone were 0.5000 in the mirror and have not been on the arena without it.
+- **What the rules did on the arena** (`docs/data/exp-2026-11-17-press-towers/arena.txt` and `arena-more.txt`: the probe
+  on v20's 295 games beside v19's 304, v19's answers on v20's positions; differences with a bootstrap over games):
+  - v19 would command otherwise in 232 of the 295 games, on 1,491 turns (median 6 a game), the first at turn 45 (the
+    median; quartiles 21 and 66): a BUILD against a MOVE in 80 games, another MOVE in 79, a BUILD of another site in 72;
+  - the gate (the opponent at four mines or more from turn 30, fewer than six own towers) is open in 148 games (50 %;
+    v19 155), on 68.6 turns of each (v19 75.6). In the hold with a covered free site within 220 of her (2.9 turns a
+    game; v19 4.5) v20's command is a tower on a free site on 1.62 of them and a top-up on 0.55; v19's 0.11 and 3.34.
+    Towers built in the hold on a covered site with the gate open: 0.42 a game in those games against 0.11 (0.21
+    against 0.06 over all games, +0.15, +0.09..+0.22);
+  - own towers: 3.88 against 3.79 at turn 100 (+0.09, −0.09..+0.25) and **4.44 against 4.18 at turn 150** (+0.26,
+    +0.03..+0.48); in the games with a booming opponent (four mines before turn 120: 119 games; v19 128) 3.69 against
+    3.57 and 3.75 against 3.43 (+0.32, −0.02..+0.67); three towers or fewer at turn 100 in 31.4 % of the games that
+    reach it against 33.9 %; the second barracks stands in 74.9 % of the games against 65.1 % (+9.8 points,
+    +2.2..+16.8), as against the flood opponent locally;
+  - **our queen's deaths fall to 31 (10.5 %) from 45 (14.8 %)**: −4.3 points (−9.6..+1.1). In the booming games 27 of
+    119 (22.7 %) against 35 of 128 (27.3 %); without enemy giants 12 of 222 (5.4 %) against 26 of 232 (11.2 %); with
+    them 19 of 73 against 19 of 72. The HP to knights over the game is 16.9 against 18.4 (−1.4, −4.9..+2.0);
+  - **the races turn the other way.** 214 games reach turn 250 in each set; v20 wins 132 of them (61.7 %), v19 144
+    (67.3 %). Of the close ones (the final HP within 5) v20 wins 25 and loses 37, v19 wins 51 and loses 27; the lost
+    races are 82 (27.8 %; 52 within 10 HP) against 70 (23.0 %; 37): +4.8 points (−2.4..+11.6);
+  - against the nine opponents both versions met five times or more (155 games of v20, 216 of v19), at v20's mix of
+    them, v19's rates give 51.1 % won, 31.2 % lost races and 17.7 % deaths; v20 has 51.6 %, 34.2 % and 14.2 %: the same
+    wins, with deaths turned into lost races;
+  - against the rest of the field v20 has 140 games against 95 players (rated 19.13 on average) and wins 72.9 % (29
+    lost races, 9 deaths); v19 88 games against 58 players (19.16) and 81.8 % (10 lost races, 6 deaths). 18 of the 29
+    lost races are upload 1's and 17 were lost by 5 HP or less (v19: 4 of its 10), three of them equal scores as
+    player 1: mostly games where neither queen loses HP after the first wave. Nothing in the probe or the proxy ties them to the rules (the
+    first wave reads the same on the same scripts); they are where the gain was expected least and where the result
+    was lost;
+  - **enemy towers.** Our queen lost HP to enemy towers in 9 games (161 HP) against v19's 12 (92 HP). In four of v20's
+    races she stood at an own tower inside an enemy tower's range for 14 to 41 turns (53, 34, 27 and 23 HP: 923206262
+    against NitMpez, 923085672 against Vingte, 923098345 against Magus, 923580059 against Inferno_dragon), and four
+    races were lost by less than the towers took (v19: one; its own case is 922700771, 41 HP in 25 turns and a death).
+    v19 answers the same there: in 923085672 and 923098345 its only other command is the tower's site at turn 18 or
+    17, in the other two it differs on 7 and 5 turns of 250. No rule of either version moves the queen out of an
+    enemy tower's range while she tops up or waits.
+- **Placement speed:** 40, 42 and 35 minutes from the agents' creation to the leaderboard's last update.
+- **The gap to the boss:** its rating at the fetches, 27.34 to 28.84, is 2.8 to 4.3 above v20's mean and 1.8 to 3.3
+  above its best placement (v19: 2.3 to 2.8 and 1.9 to 2.4, against a boss rated 27.43 to 27.91).
+- **The arena entry** is agent 6894506, v20 upload 3: the selected version.
+- **Files:** `replays/arena/v20/gold/upload-0{1,2,3}/{games,snapshots,checks}` (the main checkout),
+  `docs/data/arena-6891034-placement-2026-11-17.json`, `docs/data/arena-6891034-games-2026-11-17.json` and the same two
+  files for 6891820 and 6894506, the registry's entries; v19 upload 3's manifest re-fetched at 11:46 (124 games); the
+  probes, the proxy's csv, v19's answers and the code checks in `replays/study/gold-v20-2026-11-17/` (`arena.sh`, sha256
+  in the experiment's README).

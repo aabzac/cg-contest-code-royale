@@ -362,3 +362,90 @@ The user's "Да, v20" (2026-11-17). Before the freeze:
 - The arm is the `current` default and frozen as v20 by `tools/freeze.py` (the freeze's entry in `docs/DEVLOG.md`;
   `docs/STATUS.md`, the local champion). The upload is the user's decision; P2 passes the version and does not
   recommend the upload (S 0.5299 against the 0.60 line).
+
+## On the arena (2026-11-17)
+
+The user uploaded v20 three times in Gold (agents 6891034, 6891820, 6894506): **23.67, 25.59 and 24.38** (ranks 7, 1 and
+4 of 347-348), mean 24.55 against v19's 25.09; performance 24.57 ± 0.47 against 25.59 ± 0.45 (−1.02 ± 0.65; −0.64 ± 0.68
+on the placement games alone). P1: not clearly worse, v20 selected (`docs/arena-uploads.md`, Eighteenth candidate). The
+expectation written above was +0.3..+0.8 points: **the arena does not show it**, and both of its measures are below
+v19's, inside the noise of three placements.
+
+`arena.sh` (cgCounter for the forward check, the v13 study's probe on v20's 295 games and v19's 304, `cgAttribute
+-Pbot=v19` on v20's games, the code of the games played after the placements), `arena.py` → `arena.txt`,
+`arena_more.py` → `arena-more.txt`, `forward.json`.
+
+- **The forward check (PV7) agrees by its rule**: on v20's own 293 scripts the recorded v20 less the proxy's v19 is
+  +0.283 HP to knights on turns 0-49 (−0.022..+0.588) against G6's −0.229 (−0.502..+0.044). The intervals overlap by
+  0.07 HP; the readings have opposite signs and are 0.51 apart, about 2.4 standard errors of their difference. In both
+  the version whose own games the scripts are reads the worse one, which is what a home script would do to a reading
+  of zero. On the same scripts the first contact comes with one own tower or none in 17.1 % for v20 and 17.4 % for
+  v19, at turn 25.3 and 25.5: the first wave is met alike.
+- **The measures named before the upload**, v19 → v20 (v19's 304 games hold the 34 its third upload played after the
+  placement; the study's figures were on its 270):
+
+  | measure | v19 (304 games) | v20 (295 games) | difference (95 %, bootstrap over the games) |
+  | --- | --- | --- | --- |
+  | our queen's deaths, share of the games | 14.8 % | 10.5 % | −4.3 points (−9.6..+1.1) |
+  | the same where the opponent reaches four mines before turn 120 | 27.3 % of 128 | 22.7 % of 119 | −4.7 points (−15.8..+6.3) |
+  | own towers at turn 100 in those games | 3.57 | 3.69 | +0.12 (−0.11..+0.38) |
+  | own towers at turn 150 in those games | 3.43 | 3.75 | +0.32 (−0.02..+0.67) |
+  | three towers or fewer at turn 100, share of the games that reach it | 33.9 % | 31.4 % | −2.6 points (−10.1..+5.2) |
+  | own towers at turn 100, all games | 3.79 | 3.88 | +0.09 (−0.09..+0.25) |
+  | own towers at turn 150, all games | 4.18 | 4.44 | +0.26 (+0.03..+0.48) |
+  | lost races, share of the games | 23.0 % | 27.8 % | +4.8 points (−2.4..+11.6) |
+  | won, share of the games | 62.2 % | 61.7 % | −0.5 points (−8.2..+7.9) |
+  | the opponent's rating | 23.28 | 22.35 | −0.94 (−1.61..−0.30) |
+
+- **What the rules change**: v19 would command otherwise in 232 of the 295 games, on 1,491 turns (median 6 a game), the
+  first time at turn 45 (median; quartiles 21 and 66): a BUILD against a MOVE in 80 games, another MOVE in 79, a BUILD
+  of another site in 72; 69 first differences before turn 30, 64 on turns 30-49, 68 on turns 50-99, 31 later.
+- **The towers in the gaps are built.** The gate (from turn 30, the opponent at four mines or more, fewer than six own
+  towers) is open in 148 games (50 %; v19 155), 68.6 turns a game there (v19 75.6: threat 27.1 against 32.4, hold 17.4
+  against 19.9, clear 24.1 against 23.2). In the hold with a covered free site within 220 (2.9 turns a game; v19 4.5)
+  v20 commands a tower on a free site on 1.62 of them and a top-up on 0.55; v19 0.11 and 3.34. Towers built in the hold
+  on a covered site with the gate open: 0.42 a game in those games against 0.11 (over all games 0.21 against 0.06,
+  +0.15, +0.09..+0.22). The second barracks stands in 74.9 % of the games against 65.1 % (+9.8 points, +2.2..+16.8),
+  as against the flood opponent locally (38.8 % against 17.5 % there).
+- **The deaths fell as the local games said.** 31 against 45; in the booming games 27 of 119 against 35 of 128;
+  without enemy giants 12 of 222 (5.4 %) against 26 of 232 (11.2 %); with them 19 of 73 against 19 of 72: the deaths
+  with enemy giants do not move. The HP to knights over the game 16.9 against 18.4 (−1.4, −4.9..+2.0), on turns
+  150-199 3.8 against 5.0.
+- **The races went the other way, which no local opponent showed.** 214 games reach turn 250 in each set: v20 wins 132
+  (61.7 %), v19 144 (67.3 %). Within 5 HP v20 wins 25 and loses 37, v19 wins 51 and loses 27 (as player 0 14 of 28
+  against 23 of 33, as player 1 11 of 34 against 28 of 45). Against the nine opponents both versions met five times
+  or more (155 games of v20, 216 of v19), at v20's mix, v19's rates are 51.1 % won, 31.2 % lost races and 17.7 % deaths
+  and v20's 51.6 %, 34.2 % and 14.2 %: the same wins, deaths turned into lost races. Against the rest of the field v20
+  wins 72.9 % of 140 games (95 players rated 19.13 on average; 29 lost races, 9 deaths) and v19 81.8 % of 88 (58
+  players, 19.16; 10 lost races, 6 deaths); 18 of the 29 are upload 1's, 17 were lost by 5 HP or less (v19: 4 of its
+  10) and three are equal scores as player 1. These are mostly games where neither queen loses HP after the first
+  wave: the mirror's and `rival1`'s gain (the sites') was expected there and is not seen, and nothing measured ties
+  the losses to the rules either (the first wave reads the same on the same scripts). Open: whether the tighter sites
+  cost something in such games that the probe does not record, or the field of upload 1 and chance did it. The
+  sites' weight is also v15's lever (`SITE_NEAR=50`: 0.5425 against v14 on its screen, Gold mean 22.23 against
+  22.61): twice now its local gain has not shown on the arena, and the towers in the gaps alone (arm T: 0.5000
+  in the mirror, the flood opponent +3.95 pp) were never on the arena without it.
+- **By the opponents' rating** v20 is above v19 against the players rated 24 or more (49.1 % of 108 games against
+  44.7 % of 132) and below it from 17 to 24 (76 %, 65 % and 59 % of 42, 54 and 63 games against 83 %, 91 % and 69 % of
+  23, 22 and 108). The Gold boss: 12 wins in 24 games against 3 in 15 (a two-sided Fisher test gives 0.09).
+- **Enemy towers** (not named before the upload): our queen lost HP to enemy towers in 9 games (161 HP) against v19's
+  12 (92 HP). In four of v20's races she stood at an own tower inside an enemy tower's range for 14 to 41 turns (53 HP
+  in 923206262 against NitMpez, 34 in 923085672 against Vingte, 27 in 923098345 against Magus, 23 in 923580059 against
+  Inferno_dragon), and four races were lost by less than the towers took (v19: one; its 922700771 cost 41 HP in 25
+  turns and the queen). v19 answers the same there: in 923085672 and 923098345 its only other command is the tower's
+  site at turn 18 or 17, in the other two it differs on 7 and 5 turns of 250. No rule of either version moves the
+  queen out of an enemy tower's range while she tops up or waits: a candidate of its own.
+- **Equal scores**: eleven of v20's games, four ranked wins as player 0 and seven losses as player 1 (v19: seven, four
+  and three); CG ranks player 0 first in all 55 known games (`docs/rules/inferred.md`).
+- **The 55 games after the placements** are all against one player, Yizhi1026, who placed new versions through the
+  day: v19 won 20 of 34 from the earlier ones and v20 6 of 21 from the later ones (rated up to 29.5 at the fetch). They
+  are 0.4 of the −1.02 between the pooled ratings.
+- **The predictions**: the forward check "about 0" held (inside its interval, on the other side of zero); the deaths
+  and the towers moved as predicted, the towers at turn 150 with an interval that excludes zero; the points did not
+  come. What was listed as not shown locally stays open (opponents that flood on few mines; the players' answer to a
+  queen who walks between waves; the races lost with four towers or more), and the races are where the result went.
+- sha256 with CR removed: `arena.txt` `aa258c79…399e`, `arena-more.txt` `ea8ccdf6…eae1`, `forward.json`
+  `c126f23d…564a`, `arena.sh` `1ffc4a1e…60cd`, `arena.py` `dfe35044…7837`, `arena_more.py` `f3190ee7…79ba`. Raw outputs
+  (gitignored, `replays/study/gold-v20-2026-11-17/`, 43 MB, copied to the main checkout): `forward.csv` `1463fc35…fbe0`
+  (586 rows), the probes' csv of both versions (`probe-v20/turns.csv` `e084bd3a…1b68`, `probe-v19/turns.csv`
+  `85cc9f9b…22da`), the three `as-v19-upload-0N.txt` and the three code checks `code-*.txt`.

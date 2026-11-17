@@ -1,0 +1,45 @@
+More of v20's Gold games beside v19's (docs/data/exp-2026-11-17-press-towers/arena_more.py).
+
+== v19's answers on v20's recorded positions (cgAttribute -Pbot=v19)
+  63 games the same, 232 differ, 0 not compared; in the games that differ 1491 turns in all (median 6 a game); the first difference at turn: median 45, quartiles 21 / 66
+  its kind: a BUILD against a MOVE 80, another MOVE 79, a BUILD of another site 72, another building on the site 1
+  first differences before turn 30: 69; on turns 30-49: 64; on turns 50-99: 68; from turn 100 on: 31
+
+== the proxy on v20's own scripts (cgCounter, 293 scripts, v19 played by the proxy beside the recorded v20)
+  the first contact with one own tower or none: v19 51 scripts (17.4 %), v20 50 (17.1 %); its turn (scripts where both have one): v19 25.5, v20 25.3
+  HP to knights on turns 0-24: v19 0.66, v20 0.71, v20 less v19 +0.05 +- 0.08
+  on turns 25-49: v19 3.98, v20 4.22, v20 less v19 +0.24 +- 0.29
+
+== our queen's deaths
+  v19: 45 deaths of 304 games (14.8 %): with enemy giants 19 (games with giants 72, 26.4 % of them end in a death), without 26 (11.2 % of 232); booming 35 of 128 (27.3 %); the death's turn median 189; opponent's rating 24.80
+  v20: 31 deaths of 295 games (10.5 %): with enemy giants 19 (games with giants 73, 26.0 % of them end in a death), without 12 (5.4 % of 222); booming 27 of 119 (22.7 %); the death's turn median 190; opponent's rating 23.43
+
+== opponents met 5 times or more by both versions: games, won, lost races, deaths; the opponent's rating (v19 | v20)
+    Yizhi1026          53 games, 33 won, 17 lost races,  3 deaths, rated 25.55 | 28 games, 10 won, 15 lost races,  3 deaths, rated 26.82
+    (boss)             15 games,  3 won, 11 lost races,  1 deaths, rated 27.73 | 24 games, 12 won, 11 lost races,  1 deaths, rated 27.82
+    Nagatsuka_Akiya    22 games,  9 won,  3 lost races, 10 deaths, rated 25.83 | 19 games, 11 won,  2 lost races,  6 deaths, rated 24.74
+    NitMpez            23 games, 15 won,  8 lost races,  0 deaths, rated 23.76 | 17 games,  8 won,  9 lost races,  0 deaths, rated 24.79
+    40R15T3            19 games, 13 won,  6 lost races,  0 deaths, rated 24.04 | 16 games,  8 won,  8 lost races,  0 deaths, rated 23.74
+    sayelr             22 games,  9 won,  1 lost races, 12 deaths, rated 25.71 | 14 games, 10 won,  0 lost races,  4 deaths, rated 23.79
+    ChuOkupai          28 games, 13 won,  8 lost races,  7 deaths, rated 24.38 | 13 games,  8 won,  3 lost races,  2 deaths, rated 25.28
+    YALOKGAR           20 games, 14 won,  6 lost races,  0 deaths, rated 23.66 | 13 games,  7 won,  5 lost races,  1 deaths, rated 23.70
+    PACO_SponQy        14 games,  8 won,  0 lost races,  6 deaths, rated 23.47 | 11 games,  6 won,  0 lost races,  5 deaths, rated 23.06
+    together: v19 216 games, 54.2 % won, 27.8 % lost races, 18.1 % deaths | v20 155 games, 51.6 % won, 34.2 % lost races, 14.2 % deaths
+    v19's rates against these opponents weighted by v20's games with each: 51.1 % won, 31.2 % lost races, 17.7 % deaths (v20's own above)
+    the other opponents, v19: 88 games against 58 players, 81.8 % won (72), 10 lost races, 6 deaths; rated 19.16
+    the other opponents, v20: 140 games against 95 players, 72.9 % won (102), 29 lost races, 9 deaths; rated 19.13
+
+== the races (games that reach turn 250): games, won; close ones (within 5 HP) won and lost; HP lost to knights and to towers, ours | theirs
+  v19: 214 races, 144 won (67.3 %); close 78: 51 won, 27 lost; ours 12.28 and 0.24 | theirs 18.50 and 0.40; the opponent's rating 23.54
+     booming     76 races, 47 won (61.8 %); close 28: 21 won, 7 lost; ours 16.55 and 0.28 | theirs 18.12 and 0.54; rated 24.17
+     the others 138 races, 97 won (70.3 %); close 50: 30 won, 20 lost; ours 9.92 and 0.22 | theirs 18.71 and 0.32; rated 23.19
+  v20: 214 races, 132 won (61.7 %); close 62: 25 won, 37 lost; ours 11.58 and 0.72 | theirs 19.59 and 0.62; the opponent's rating 22.68
+     booming     74 races, 47 won (63.5 %); close 17: 8 won, 9 lost; ours 13.95 and 0.00 | theirs 22.24 and 0.54; rated 23.55
+     the others 140 races, 85 won (60.7 %); close 45: 17 won, 28 lost; ours 10.34 and 1.10 | theirs 18.19 and 0.66; rated 22.22
+  the close races by seat (an equal score is ranked for player 0):
+     v19: as player 0 23 won of 33, as player 1 28 won of 45; equal scores 7 (3 as player 1)
+     v20: as player 0 14 won of 28, as player 1 11 won of 34; equal scores 11 (7 as player 1)
+
+== the Gold boss
+  v19: 15 games, 3 won (as player 0 2 of 6, as player 1 1 of 9); 14 at turn 250; our HP lost to knights 10.9 and to towers 0.1, its 8.3 and 0.6; rated 27.43-27.91
+  v20: 24 games, 12 won (as player 0 5 of 9, as player 1 7 of 15); 22 at turn 250; our HP lost to knights 12.5 and to towers 0.0, its 11.5 and 0.0; rated 27.34-28.84

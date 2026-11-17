@@ -6025,3 +6025,94 @@ The user's decision. `tools/freeze.py v20 "SITE_NEAR=100,PRESS_TOWER=220" --bloc
   identical to current, 60 wins, 0 timeouts, max first turn 168.2 ms, later 15.1 ms; playsAs v20: 6 of 6 games the
   same, told from 20 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/d5f381f5/Player.java`.
+
+## 2026-11-17 — After the v20 freeze: the checks in the main checkout; its `build/submit` still holds v19's artifact
+
+The freeze is commit 4c803b6 (83 files: the study, the experiment, the version, the tool's fix), and the tool
+fast-forwarded master in the main checkout to it (its tracked files were clean). From the worktree, with nothing else
+running:
+- `./gradlew -p <main checkout> test`: 175 tests, 0 failures, 0 skipped. `python -B -I -m unittest discover -s
+  tools/tests`: 91 OK. The visualizer's tests: 18 pass.
+- `./gradlew -p <main checkout> submit` **did not rebuild the artifact there**: `FileMerger` could not rename
+  `build\submit` to `build\submit.old` (a sharing violation, twice, minutes apart), so the old folder stayed whole, as
+  the build is written to leave it, and the main checkout's `build/submit/Player.java` is still v19's artifact
+  (`1653f9f9…`, 90,189 characters). No file of that folder is open in any process (Windows' Restart Manager lists none)
+  and no process has its working directory under the main checkout's `build`, which leaves a handle on the folder
+  itself: a program that watches it, such as an editor or an app with `Player.java` open. Nothing was closed or killed,
+  and the holder is not identified.
+- The artifact does not rest on that build: the freeze's clean export of the committed tree rebuilt `d5f381f5…`; the
+  worktree's `build/submit/Player.java` and the kept copy `artifacts/d5f381f5/Player.java` are those bytes (sha256
+  checked, 91,500 characters, build `727da56d`, `PARAMS = ""`); the main checkout is at the same commit with a clean
+  status.
+- For the upload the file to paste is the kept copy, `artifacts/d5f381f5/Player.java`. By the rule of 2026-11-10
+  `tools/arena.py follow v20` does not take a `build/submit/Player.java` that holds another label's bytes and looks
+  among the kept copies for the file that plays as v20; that was not run here (no network tool was).
+- The freeze itself: the real run took 84 s and repeated the rehearsal step for step (procCheck's later turns at most
+  15.1 ms this time, 10.0 in the rehearsal).
+
+## 2026-11-17 — v20's three Gold uploads (23.67, 25.59, 24.38; P1: v20 selected, no gain shown), the forward check and what the towers in the gaps did on the arena
+
+The user's "загрузил 3 загрузки новой версии" (they ran `python -B -I tools/arena.py follow v20 --selected v19` in the
+main checkout before each paste). What the tool recorded, what was measured afterwards and where it is written.
+
+- **Uploads** (`docs/BOTS.md`, Uploads; `docs/data/arena-uploads.json`; `checks/arena.log` of each upload). The artifact
+  `d5f381f5…7ac2` (build `727da56d`, config `243622dc`) three times:
+  - upload 1, agent 6891034 (submission 41733741): at 11:46:43 the tool found that the main checkout's
+    `build/submit/Player.java` was v19's artifact and did not take it; it found the kept copy by its play at 11:46:52,
+    saved v19 upload 3 (124 games), named the copy at 11:47:42; pasted 11:50:03, registered 11:50:44 on game
+    923082642; complete 12:30:54: **23.67**, rank 7/348; 91 games, 61 won (98 and 64 with the seven it played until
+    13:14); `cgAttribute` SAME 91/91 (20,300 turns);
+  - upload 2, agent 6891820 (submission 41734545): the copy named 12:50:35, pasted 13:14:01, registered 13:14:48 on
+    game 923172622; complete 13:56:04: **25.59**, **rank 1/348**; 93 games, 60 won (107 and 63 with the 14 it played
+    until 21:00); SAME 93/93 (20,450 turns);
+  - upload 3, agent 6894506 (submission 41738830; the live entry): pasted 21:00:04, registered 21:00:52 on game
+    923577515; complete 21:36:07: **24.38**, rank 4/347; 90 games, 55 won; SAME 90/90 (19,512 turns).
+
+  The placements took 40, 42 and 35 minutes. The rule of 2026-11-10 worked as written: a `build/submit` holding
+  another label's bytes was named and left alone, and the kept copy was the file of all three pastes.
+- **The code of the later games** (`arena.sh`, step 4): `cgAttribute` against the kept copies on the whole manifests:
+  v20 upload 1 SAME 98/98 (21,902 turns), upload 2 SAME 107/107 (23,882), v19 upload 3 SAME 124/124 (27,523).
+- **P1** (`python -B -I tools/arena_compare.py --candidate v20 --selected v19`, exit 0; `docs/arena-uploads.md`,
+  Eighteenth candidate): Gold's scale refitted at 3.59 on 27 uploads; v20 mean 24.55 (SD 0.97), performance
+  24.57 ± 0.47 (295 games); v19 25.09, 25.59 ± 0.45 (304 games, with the 34 its upload 3 played afterwards); −0.54
+  against −M −2.46, −1.02 against −2 SE −1.30: not clearly worse, **v20 selected**. After the first placement: upload
+  again (−1.42); after the second: the verdict already (24.63, −0.46; −0.89 against −1.47). Gold's own M 1.68 on 17 df
+  (pooled SD 0.84); the next candidate's early rollback below 19.62. **No gain is shown**: both measures are below
+  v19's. On the placement games alone (the same model, computed apart) 24.62 ± 0.49 against 25.26 ± 0.48,
+  −0.64 ± 0.68; the 55 games after the placements are all against Yizhi1026's successive versions (v19 20 of 34, v20 6
+  of 21).
+- **The proxy's forward check** (PV7; `docs/data/exp-2026-11-17-press-towers/arena.sh`, step 1; `forward.json`):
+  `cgCounter` with v19 and v20 on v20's own games, 293 scripts: the recorded v20 less the proxy's v19 on turns 0-49 is
+  +0.283 HP (−0.022..+0.588) against G6's −0.229 (−0.502..+0.044): the intervals overlap by 0.07, the check agrees by
+  its rule, the signs differ; turns 0-99 +0.369 (−0.236..+0.973); the cover 100.00 % against 99.96 %.
+- **The arena-side measures** (`arena.sh` steps 2 and 3, `arena.py` → `arena.txt`, `arena_more.py` → `arena-more.txt`;
+  the v13 study's probe unchanged on v20's 295 games and v19's 304; `cgAttribute -Pbot=v19` on v20's games):
+  - v19 would command otherwise in 232 of the 295 games, on 1,491 turns; the first difference at turn 45 (median;
+    quartiles 21 and 66): a BUILD against a MOVE in 80 games, another MOVE in 79, a BUILD of another site in 72;
+  - the gate is open in 148 games; in the hold at a covered free site within 220 a tower on a free site on 1.62 turns
+    a game against 0.11, towers built there 0.42 against 0.11; own towers at turn 150 4.44 against 4.18 (+0.26,
+    +0.03..+0.48); the second barracks 74.9 % against 65.1 % of the games (+9.8, +2.2..+16.8);
+  - our queen's deaths 14.8 % → 10.5 % (−4.3 points, −9.6..+1.1), 31 against 45; with a booming opponent 27 of 119
+    against 35 of 128; without enemy giants 12 of 222 against 26 of 232;
+  - lost races 23.0 % → 27.8 % (+4.8, −2.4..+11.6), 82 against 70; of 214 races each v20 wins 132 and v19 144; within
+    5 HP 25 won and 37 lost against 51 and 27;
+  - won 61.7 % against 62.2 %; the opponent's rating 22.35 against 23.28 (−0.94, −1.61..−0.30); at v19's performance
+    the field expects 198.0 wins, v20 won 182; against the nine opponents both met five times or more, at v20's mix,
+    51.6 % against 51.1 % won; against the rest of the field 72.9 % of 140 games against 81.8 % of 88;
+  - HP to enemy towers in 9 games (161 HP) against 12 (92 HP): four races where the queen stood at an own tower in an
+    enemy tower's range for 14 to 41 turns, four races lost by less than the towers took; v19 commands the same there.
+- **The Gold boss** (agent 1886843, rated 27.34-28.84 at the day's fetches): 24 games, twelve won (one of two, seven
+  of nine with a kill at turn 34, four of thirteen); eleven races lost at turn 250, three of them by 5 HP or less; one
+  death at turn 147. In all 46 games against it, 16 won.
+- **Equal scores** (`docs/rules/inferred.md`): twelve more games (eleven of v20's and one of v19 upload 3's later
+  games), five ranked wins as player 0 and seven losses as player 1; player 0 is ranked first in all 55 known games.
+- **Found on the way**: `arena.py`'s rating bands began at 0 and dropped the games against players the referee removes
+  on turn 0, who are rated below 0 at the fetch (two of v19's games, one of v20's); the lowest band now starts below.
+- **Records**: `docs/BOTS.md` (v20's version row, the upload rows, the artifact row), `docs/arena-uploads.md`,
+  `docs/local-screen.md` (v20's row), `docs/rules/inferred.md`, `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`,
+  the experiment's README (On the arena), `docs/bot-architecture.html` (v20 is the selected version). The follow tool
+  wrote its `docs/data` files in the main checkout; their copies are in this worktree, and the main checkout's are
+  left for the user's go-ahead before a merge. The raw probe outputs are in `replays/study/gold-v20-2026-11-17/`
+  (gitignored; copied to the main checkout).
+- Next: the choice of the next candidate, screened against v20; G6 reads v20's 293 Gold scripts. From these games:
+  the queen under an enemy tower's fire, the equal scores as player 1 and the close races.

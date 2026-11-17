@@ -355,13 +355,19 @@
 - [x] `SITE_NEAR=100,PRESS_TOWER=220` the `current` default and frozen as v20 (2026-11-17, the user's "Да, v20";
   `tools/freeze.py`, which now keeps an older version's own value of a field that changes again; three tests that
   assumed v19's defaults pin them; the bot's code is the screened one)
-- [ ] v20 on the arena, if the user decides (P2 passes it; S 0.5299 is below the 0.60 recommendation): `tools/arena.py
-  follow v20 --selected v19`, two placements and P1 against v19 (the first below 20.16 is an early rollback), then the
-  proxy's forward check (about 0 expected) and the arena-side measures (our queen's deaths, v19 15.6 %; the own towers
-  at turn 100 where the opponent reaches four mines, 3.6); BOTS' version row and the architecture page when P1 selects
-  it
+- [x] v20 in Gold, three uploads (2026-11-17, an exception: S 0.5299 below 0.60; the user's "загрузил 3 загрузки новой
+  версии"): placements 23.67, 25.59 (rank 1 of 348) and 24.38, mean 24.55 against v19's 25.09, P1 not clearly worse,
+  **v20 selected**, with no gain shown (performance −1.02 ± 0.65); the proxy's forward check agrees by its rule (+0.28 HP
+  on turns 0-49 against G6's −0.23, the intervals overlapping by 0.07); our queen's deaths 14.8 % → 10.5 % of the games,
+  the own towers at turn 150 4.18 → 4.44, the lost races 23.0 % → 27.8 % with the close ones turning; twelve wins in 24
+  games against the Gold boss (`docs/arena-uploads.md`, `docs/data/exp-2026-11-17-press-towers/`); BOTS' version row and
+  the architecture page written for v20
+- [ ] From v20's Gold games (`docs/data/exp-2026-11-17-press-towers/`, On the arena): the queen under an enemy tower's
+  fire (no rule moves her out of an enemy tower's range while she tops up or waits: four races lost by less than the
+  towers took, and v19 commands the same there); the equal scores as player 1 (ranked losses: seven of v20's eleven;
+  CG ranks player 0 first in all 55 known games) and the close races (25 won and 37 lost within 5 HP)
 - [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence
-- [ ] After it: the gate at three enemy mines (`PRESS_MINES=3`, on fresh sets over v20); the archer answer
+- [ ] Also on record: the gate at three enemy mines (`PRESS_MINES=3`, on fresh sets over v20); the archer answer
   to giants (`docs/data/exp-2026-11-17-press-towers/archers.patch`; the question is its new deaths on the proxy's giant
   scripts); the wider kiting rollout (`KITE_SIM_TOP=16`: −0.37 HP on turns 0-49 on the proxy,
   +4.4 pp against the flood opponent) once its worst turn is cut from 28.6 ms; the 31 races lost with four towers or
