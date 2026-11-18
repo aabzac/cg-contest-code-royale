@@ -1,0 +1,117 @@
+### current?RUSH_MODE=2, sets 3 4 5 6
+direct against v20 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0045, control 0.0045 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 19, 'extraLines': 0}
+against rush6, less v20's series:
+  pooled: 2000 maps, candidate 0.9519, control 0.8646, delta +0.0872 (95 % CI +0.0744..+0.1001, SD 0.292)
+  our queen's deaths: candidate 0.0000, control 0.0003 of the games, difference -0.0003 (-0.0007..+0.0002)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 16, 'extraLines': 0}
+against rush, less v20's series:
+  pooled: 2000 maps, candidate 0.9901, control 0.9908, delta -0.0006 (95 % CI -0.0049..+0.0037, SD 0.098)
+  our queen's deaths: candidate 0.0000, control 0.0000 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0}
+against rushF, less v20's series:
+  pooled: 2000 maps, candidate 0.8131, control 0.8086, delta +0.0045 (95 % CI +0.0016..+0.0074, SD 0.066)
+  our queen's deaths: candidate 0.0075, control 0.0075 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 22, 'extraLines': 0}
+### current?RUSH_MODE=2,RUSH_MINES=0, sets 3 4 5 6
+direct against v20 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0045, control 0.0045 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 11, 'extraLines': 0}
+against rush6, less v20's series:
+  pooled: 2000 maps, candidate 0.9519, control 0.8646, delta +0.0872 (95 % CI +0.0744..+0.1001, SD 0.292)
+  our queen's deaths: candidate 0.0000, control 0.0003 of the games, difference -0.0003 (-0.0007..+0.0002)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0}
+against rush, less v20's series:
+  pooled: 2000 maps, candidate 0.9901, control 0.9908, delta -0.0006 (95 % CI -0.0049..+0.0037, SD 0.098)
+  our queen's deaths: candidate 0.0000, control 0.0000 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 18, 'extraLines': 0}
+against rushF, less v20's series:
+  pooled: 2000 maps, candidate 0.8131, control 0.8086, delta +0.0045 (95 % CI +0.0016..+0.0074, SD 0.066)
+  our queen's deaths: candidate 0.0075, control 0.0075 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 26, 'extraLines': 0}
+less current?RUSH_MODE=2 on the same maps, against v20:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?RUSH_MODE=2 on the same maps, against rush6:
+  pooled: 2000 maps, candidate 0.9519, control 0.9519, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?RUSH_MODE=2 on the same maps, against rush:
+  pooled: 2000 maps, candidate 0.9901, control 0.9901, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?RUSH_MODE=2 on the same maps, against rushF:
+  pooled: 2000 maps, candidate 0.8131, control 0.8131, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+### current?RUSH_MODE=1,RUSH_TURN=2, sets 3 4 5 6
+direct against v20 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0045, control 0.0045 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+against rush6, less v20's series:
+  pooled: 2000 maps, candidate 0.9590, control 0.8646, delta +0.0944 (95 % CI +0.0819..+0.1069, SD 0.285)
+  our queen's deaths: candidate 0.0000, control 0.0003 of the games, difference -0.0003 (-0.0007..+0.0002)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 6, 'extraLines': 0}
+against rush, less v20's series:
+  pooled: 2000 maps, candidate 0.9800, control 0.9908, delta -0.0107 (95 % CI -0.0160..-0.0055, SD 0.119)
+  our queen's deaths: candidate 0.0005, control 0.0000 of the games, difference +0.0005 (-0.0002..+0.0012)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 24, 'extraLines': 0}
+against rushF, less v20's series:
+  pooled: 2000 maps, candidate 0.8086, control 0.8086, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0075, control 0.0075 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 28, 'extraLines': 0}
+less current?RUSH_MODE=2 on the same maps, against v20:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?RUSH_MODE=2 on the same maps, against rush6:
+  pooled: 2000 maps, candidate 0.9590, control 0.9519, delta +0.0071 (95 % CI -0.0016..+0.0158, SD 0.198)
+less current?RUSH_MODE=2 on the same maps, against rush:
+  pooled: 2000 maps, candidate 0.9800, control 0.9901, delta -0.0101 (95 % CI -0.0154..-0.0049, SD 0.120)
+less current?RUSH_MODE=2 on the same maps, against rushF:
+  pooled: 2000 maps, candidate 0.8086, control 0.8131, delta -0.0045 (95 % CI -0.0074..-0.0016, SD 0.066)
+### current?RUSH_MODE=2,RUSH_TOWERS=1, sets 3 4 5 6
+direct against v20 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0045, control 0.0045 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0}
+against rush6, less v20's series:
+  pooled: 2000 maps, candidate 0.8335, control 0.8646, delta -0.0311 (95 % CI -0.0469..-0.0154, SD 0.360)
+  our queen's deaths: candidate 0.0005, control 0.0003 of the games, difference +0.0003 (-0.0006..+0.0011)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 1, 'extraLines': 0}
+against rush, less v20's series:
+  pooled: 2000 maps, candidate 0.9671, control 0.9908, delta -0.0236 (95 % CI -0.0302..-0.0170, SD 0.150)
+  our queen's deaths: candidate 0.0000, control 0.0000 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 23, 'extraLines': 0}
+against rushF, less v20's series:
+  pooled: 2000 maps, candidate 0.8130, control 0.8086, delta +0.0044 (95 % CI +0.0012..+0.0076, SD 0.073)
+  our queen's deaths: candidate 0.0075, control 0.0075 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 22, 'extraLines': 0}
+less current?RUSH_MODE=2 on the same maps, against v20:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?RUSH_MODE=2 on the same maps, against rush6:
+  pooled: 2000 maps, candidate 0.8335, control 0.9519, delta -0.1184 (95 % CI -0.1313..-0.1055, SD 0.295)
+less current?RUSH_MODE=2 on the same maps, against rush:
+  pooled: 2000 maps, candidate 0.9671, control 0.9901, delta -0.0230 (95 % CI -0.0290..-0.0170, SD 0.137)
+less current?RUSH_MODE=2 on the same maps, against rushF:
+  pooled: 2000 maps, candidate 0.8130, control 0.8131, delta -0.0001 (95 % CI -0.0014..+0.0012, SD 0.030)
+### current?RUSH_MODE=2,RUSH_TOWERS=3, sets 3 4 5 6
+direct against v20 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.4956, control 0.5000, delta -0.0044 (95 % CI -0.0096..+0.0009, SD 0.120)
+  our queen's deaths: candidate 0.0045, control 0.0045 of the games, difference +0.0000 (-0.0012..+0.0012)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+against rush6, less v20's series:
+  pooled: 2000 maps, candidate 0.9386, control 0.8646, delta +0.0740 (95 % CI +0.0608..+0.0872, SD 0.301)
+  our queen's deaths: candidate 0.0003, control 0.0003 of the games, difference +0.0000 (-0.0007..+0.0007)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 4, 'extraLines': 0}
+against rush, less v20's series:
+  pooled: 2000 maps, candidate 0.9862, control 0.9908, delta -0.0045 (95 % CI -0.0091..+0.0001, SD 0.105)
+  our queen's deaths: candidate 0.0003, control 0.0000 of the games, difference +0.0003 (-0.0002..+0.0007)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 22, 'extraLines': 0}
+against rushF, less v20's series:
+  pooled: 2000 maps, candidate 0.8075, control 0.8086, delta -0.0011 (95 % CI -0.0069..+0.0047, SD 0.132)
+  our queen's deaths: candidate 0.0077, control 0.0075 of the games, difference +0.0003 (-0.0014..+0.0019)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 30, 'extraLines': 0}
+less current?RUSH_MODE=2 on the same maps, against v20:
+  pooled: 2000 maps, candidate 0.4956, control 0.5000, delta -0.0044 (95 % CI -0.0096..+0.0009, SD 0.120)
+less current?RUSH_MODE=2 on the same maps, against rush6:
+  pooled: 2000 maps, candidate 0.9386, control 0.9519, delta -0.0132 (95 % CI -0.0216..-0.0049, SD 0.189)
+less current?RUSH_MODE=2 on the same maps, against rush:
+  pooled: 2000 maps, candidate 0.9862, control 0.9901, delta -0.0039 (95 % CI -0.0077..-0.0001, SD 0.087)
+less current?RUSH_MODE=2 on the same maps, against rushF:
+  pooled: 2000 maps, candidate 0.8075, control 0.8131, delta -0.0056 (95 % CI -0.0107..-0.0006, SD 0.115)

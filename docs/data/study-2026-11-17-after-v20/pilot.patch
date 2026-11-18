@@ -1,0 +1,52 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index dfa9762..d1cb075 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -30,6 +30,7 @@ public final class MainBot implements Bot {
+     private final Physics ph = new Physics();
+     private RoutePlanner route;
+     private int deadSite = -1, deadSince;
++    private boolean rushSeen;
+     private Boolean homeLeft;
+ 
+     public MainBot(Params p) { this.p = p; }
+@@ -68,9 +69,15 @@ public final class MainBot implements Bot {
+             if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) bar++;
+             if (s.stType[i] == Const.TOWER) tow++;
+         }
+-        final int barracks = bar, towers = tow, mines = min;
++        // RUSH_TURN (pilot): an enemy knight barracks seen by turn RUSH_TURN; until RUSH_TOWERS own towers stand the ladder
++        // takes the first mines, the barracks and the income as met, so that it builds towers first.
++        if (p.RUSH_TURN > 0 && !rushSeen && s.turn <= p.RUSH_TURN)
++            for (int i = 0; i < s.nSites; i++)
++                if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) rushSeen = true;
++        final boolean rush = rushSeen && tow < p.RUSH_TOWERS && s.turn < p.RUSH_UNTIL;
++        final int barracks = rush && p.RUSH_MODE != 2 ? Math.max(bar, p.BARRACKS) : bar, towers = tow, mines = rush && p.RUSH_MODE != 3 ? Math.max(min, p.MINES_FIRST) : min;
+         // MINE_WAIT: with the first mines up, the ladder sees the income target as met until the turn and two own towers.
+-        final int income = p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
++        final int income = rush || p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
+         double qx = s.qx[0], qy = s.qy[0];
+         // Home corner: the side we started on (queen 0 starts top-left or bottom-right).
+         boolean left = homeLeft(s);
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 6fd25b0..5b91dfd 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -143,6 +143,17 @@ public final class Params {
+     public int PRESS_TOWER = 220;
+     public int PRESS_MODE = 5;
+     public int PRESS_MINES = 4;
++    /**
++     * RUSH_TURN=T &gt; 0 (pilot): an enemy knight barracks seen on a turn up to T marks a rush. From then, until RUSH_TOWERS
++     * own towers stand and before turn RUSH_UNTIL, the ladder counts the first mines, the barracks and the income as met,
++     * so that towers come before the second mine and the knight barracks. 0: off (v20). RUSH_MODE=2: the knight barracks
++     * keeps its place (only the mines wait for the towers). RUSH_MODE=3: the first mines keep their place (only the
++     * barracks and the income wait).
++     */
++    public int RUSH_TURN = 0;
++    public int RUSH_TOWERS = 2;
++    public int RUSH_UNTIL = 40;
++    public int RUSH_MODE = 1;
+ 
+     public Params copy() {
+         Params p = new Params();

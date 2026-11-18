@@ -5,7 +5,7 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-17. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+- Date: 2026-11-18. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
   1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
@@ -23,9 +23,31 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **the choice of the next candidate, screened against v20** (the selected version and the local champion,
-  below), by P2 with G6 (PV7; G6 now reads v20's Gold games, 293 scripts). **v20 = v19 + towers in the gaps on tighter
-  sites is on the arena and selected** (2026-11-17; `docs/data/exp-2026-11-17-press-towers/`, chosen by
+- Next step: **the upload of v21, the user's decision**: `python -B -I tools/arena.py follow v21 --selected v20` from
+  the main checkout before each paste; the file is the kept copy the freeze names (the local champion's bullet,
+  below). v21 = v20 + towers before the second mine against an early barracks (`RUSH_TOWERS=2`), frozen 2026-11-18 on
+  the user's "Да, v21" (`docs/data/exp-2026-11-18-rush-towers/`, on the user's "Да, начинай"; chosen by
+  `docs/data/study-2026-11-17-after-v20/`). Once an enemy knight barracks has been seen by turn 30,
+  the second mine waits until two own towers stand (mine, barracks, tower, tower, mine; with an own mine up, before
+  turn 40). v20 won 7 of its 26 Gold games against a knight barracks built on turn 0 or 1 (62-67 % against the other
+  openings): that wave reaches the queen at turn 19 with one own tower standing. By P2 the rule is a targeted fix and
+  passes on PV3 screen block 14: no map of the mirror changes (S 0.5000), `boss` +0.10 pp (it opens with its barracks,
+  so the rule acts in each of its games: 1,000 wins of 1,000), `field` and `rival1` unchanged, G6 on v20's 293 Gold
+  scripts −0.44 HP to knights on turns 0-49 (−0.67..−0.21; 29 scripts change, 5.28 → 0.79 HP on them), G0 by repeats at
+  2 threads, the regression test. What stands for it beside the gates: `rush6`, a local opponent with that opening,
+  +7.19 pp on the block (+5.89..+8.49; +8.72 pp on four fresh development sets), `rushF` +0.29 pp, the flood opponent
+  unchanged; on the proxy's 2,245 development scripts −3.08 ± 0.87 HP on turns 0-49 on the 115 it changes. The price
+  against `rush6`: 4 % less gold, 0.7 fewer early releases, 2.9 HP less dealt. Left out by the form rule written before
+  the runs: the barracks waiting too, one tower, three towers. Expected on the arena (inferred): about +0.3 points,
+  below what three placements resolve; the candidate's own games would show the HP of turns 0-49 and the towers at the
+  first contact against that opening. By P2 a targeted fix needs no upload of its own; v21's first placement below
+  19.62 would be an early rollback to v20 (P1). `playsAs` cannot tell v21 from v20, since no mirror game differs:
+  `follow v21` warns about it, and the artifact's bytes and the build marker tell the builds apart. Also on record
+  from the study: no rule moves the queen out of an enemy
+  tower's range (four of v20's races), and 23 races were lost within 2 HP, seven of them equal scores as player 1. The
+  next candidates are screened against v21 (the local champion, below; v20 is the selected version) by P2 with G6
+  (PV7; G6 reads the selected version's Gold games: v20's 293 scripts until v21 has its own). **v20 = v19 + towers in the gaps on tighter sites is on the arena and
+  selected** (2026-11-17; `docs/data/exp-2026-11-17-press-towers/`, chosen by
   `docs/data/study-2026-11-17-next-candidate/`): while the opponent holds four mines or more, after the first-wave
   window and with two to five own towers, the queen takes the covered free site within 220 of her where `LADDER_CLEAR`
   would hold her or before the ladder's own tower site, and the tower sites' weight on the standing towers is 100
@@ -91,7 +113,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v20; the next screen block is 14, the next
+  upload (+1.2, an inference). The next P2 candidates are screened against v21; the next screen block is 15, the next
   evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the
@@ -103,7 +125,19 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   the hold at her tower against the first wave (`docs/data/exp-2026-11-14-first-wave-hold/`, on the development seeds;
   the one variant not run then, `WAVE_TOWER_HP` triggered by the wave's distance, is v18's rule). The off flags left `current` and the
   artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v20's artifact has 91,500 of 100,000 characters.
-- Local champion and `current` defaults: **v20** = v19 with the towers in the gaps on tighter sites (against an
+- Local champion and `current` defaults: **v21** = v20 with the towers before the second mine against an early
+  barracks (once an enemy knight barracks has been seen by turn 30, the second mine waits until two own towers stand:
+  mine, barracks, tower, tower, mine) (RUSH_TOWERS=2), frozen 2026-11-18 by the user's decision
+  (`cr.bot.v21.GreedyBot`, `versions/v21.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV21`). P2: S 0.5000
+  against v20 on PV3 screen block 14 as a targeted fix: no map of the mirror changed; boss +0.10 pp, field 0.00 pp,
+  rival1 0.00 pp; G6 on v20's 293 Gold scripts -0.44 HP to knights on turns 0-49 (-0.67..-0.21, limit +0.5); G0 by
+  repeats at 2 threads; beside the gates the barracks-first opponent rush6 +7.19 pp (+5.89..+8.49); a targeted fix has
+  no final evaluation (docs/data/exp-2026-11-18-rush-towers). Artifact `51884f98…` (92003 chars of 100000, build
+  `d8e9656f`, config `8ebe5650`; the kept copy `artifacts/51884f98/Player.java`); procCheck against v01 on 30 maps:
+  60/60 identical to current, 60 wins, 0 timeouts, max first turn 179.1 ms, later 9.8 ms; playsAs v21: 6 of 6 games
+  the same, told from 20 other versions. Frozen by `tools/freeze.py`; BOTS' version row and the architecture page
+  follow the selection by P1. The next P2 candidates are screened against v21.
+- Previous local champion: v20 (? to 2026-11-18) = v19 with the towers in the gaps on tighter sites (against an
   opponent holding four mines or more the queen takes the free site within 220 of her under an own tower's cover,
   where LADDER_CLEAR would hold her at her towers and before the ladder's own tower site; the tower-site choice weighs
   the distance to the second-nearest own tower at 100 instead of 50) (SITE_NEAR=100, PRESS_TOWER=220), frozen
@@ -120,7 +154,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   and the architecture page are written. **The main checkout's `build/submit/Player.java` is still v19's artifact**
   (`1653f9f9…`): another program holds that folder, so `submit` could not replace it there; `tools/arena.py follow v20`
   said so before the first paste and named the kept copy `artifacts/d5f381f5/Player.java`, the file of all three
-  uploads. The next P2 candidates are screened against v20.
+  uploads.
 - Previous local champion: v19 (2026-11-16 to 2026-11-17) = v18 with the nearest barracks training alone (once two own knight
   barracks stand, only the one nearest the enemy queen trains, as soon as it is idle and has its 80 gold; the defence
   rule's radius is 700 instead of 500) (TRAIN_NEAR=1, THREAT_RADIUS=700), frozen 2026-11-16 by the user's decision
@@ -790,8 +824,11 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
     worse, −0.54 where the line is −M). The arena shows no gain and leans the other way inside its noise; keeping v20
     is P1's rule, and going back to v19's artifact (a fourth placement of `1653f9f9`, added to v19's baseline) is the
     user's to choose against it;
-  - the choice of the next candidate, screened against v20 (Next step above); and whether the flood opponent joins
-    P2's panel as a named spec (a PV8: a gate, or the benefit's evidence beside the gates). On record: the queen under
+  - the upload of v21, frozen 2026-11-18 (Next step above; `docs/data/exp-2026-11-18-rush-towers/`): three pastes of
+    its kept copy with `tools/arena.py follow v21 --selected v20`, or the next rule on top of it first (a targeted
+    fix needs no upload of its own by P2); and whether the flood opponent joins
+    P2's panel as a named spec (a PV8: a gate, or the benefit's evidence beside the gates), the barracks-first
+    opponents `rush6` and `rushF` now beside it. On record: the queen under
     an enemy tower's fire and the equal scores as player 1 (v20's Gold games), the gate at three enemy mines, the
     archer answer to giants (`archers.patch`), the wider kiting rollout once its worst turn is cut, the
     backlog of 2026-11-15 (`TRAIN_END`, late mines off the knights' line, the defence rule's site). Done since 2026-11-13: the rival with the

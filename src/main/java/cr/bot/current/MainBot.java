@@ -30,6 +30,10 @@ public final class MainBot implements Bot {
     private final Physics ph = new Physics();
     private RoutePlanner route;
     private int deadSite = -1, deadSince;
+    /** RUSH_TOWERS: an enemy knight barracks was seen by turn RUSH_SEEN. */
+    private boolean rushSeen;
+    /** RUSH_TOWERS: the last turn on which an enemy knight barracks marks a rush, and the turn from which the ladder is v20's again whatever stands. */
+    private static final int RUSH_SEEN = 30, RUSH_UNTIL = 40;
     private Boolean homeLeft;
 
     public MainBot(Params p) { this.p = p; }
@@ -68,9 +72,15 @@ public final class MainBot implements Bot {
             if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) bar++;
             if (s.stType[i] == Const.TOWER) tow++;
         }
-        final int barracks = bar, towers = tow, mines = min;
+        // RUSH_TOWERS: an enemy knight barracks seen by turn RUSH_SEEN. Until RUSH_TOWERS own towers stand, with a mine up, the
+        // ladder takes its first mines and its income as met, so that the second mine waits for the towers.
+        if (p.RUSH_TOWERS > 0 && !rushSeen && s.turn <= RUSH_SEEN)
+            for (int i = 0; i < s.nSites; i++)
+                if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) rushSeen = true;
+        final boolean rush = rushSeen && tow < p.RUSH_TOWERS && s.turn < RUSH_UNTIL && min >= 1;
+        final int barracks = bar, towers = tow, mines = rush ? Math.max(min, p.MINES_FIRST) : min;
         // MINE_WAIT: with the first mines up, the ladder sees the income target as met until the turn and two own towers.
-        final int income = p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
+        final int income = rush || p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
         double qx = s.qx[0], qy = s.qy[0];
         // Home corner: the side we started on (queen 0 starts top-left or bottom-right).
         boolean left = homeLeft(s);

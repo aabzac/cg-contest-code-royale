@@ -362,6 +362,21 @@
   the own towers at turn 150 4.18 → 4.44, the lost races 23.0 % → 27.8 % with the close ones turning; twelve wins in 24
   games against the Gold boss (`docs/arena-uploads.md`, `docs/data/exp-2026-11-17-press-towers/`); BOTS' version row and
   the architecture page written for v20
+- [x] The next candidate after v20 (2026-11-17, the user's "Да, выбирай"; `docs/data/study-2026-11-17-after-v20/`):
+  v20's 295 Gold games read (82 of the 113 losses are races, 23 of them lost within 2 HP; 7 of 26 games won against a
+  knight barracks built on turn 0 or 1, 62-67 % against the other openings), two local opponents with that opening set
+  by parameters (`rush6`, `rush`), seven pilot arms in local games and on the proxy's 2,245 development scripts;
+  chosen: towers before the second mine against an early barracks (−3.1 HP on turns 0-49 on the 115 scripts it
+  changes, `rush6` +9.6 and +9.3 pp on two sets, no game of the mirror, `rival1`, the flood opponent or `field` changed)
+- [x] The experiment on it (2026-11-18, the user's "Да, начинай"; `docs/data/exp-2026-11-18-rush-towers/`): the flag
+  `RUSH_TOWERS` with a test; five arms on four fresh development sets, the bars and the form rule written before the
+  runs; `RUSH_TOWERS=2` passes P2 as a targeted fix on PV3 block 14 (no map of the mirror changed; G0, `boss`, G4-G6),
+  with `rush6`, `rushF` and the flood opponent reported beside the gates; the barracks' wait, one tower and three
+  towers left out
+- [x] `RUSH_TOWERS=2` the `current` default and frozen as v21 (2026-11-18, the user's "Да, v21"; `tools/freeze.py`;
+  four tests that assumed v20's opening pin it; the bot's code is the screened one)
+- [ ] v21 in Gold: the uploads are the user's decision (by P2 a targeted fix needs none); the forward check then reads
+  the games against a knight barracks built before our second mine
 - [ ] From v20's Gold games (`docs/data/exp-2026-11-17-press-towers/`, On the arena): the queen under an enemy tower's
   fire (no rule moves her out of an enemy tower's range while she tops up or waits: four races lost by less than the
   towers took, and v19 commands the same there); the equal scores as player 1 (ranked losses: seven of v20's eleven;

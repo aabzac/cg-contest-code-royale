@@ -1,0 +1,195 @@
+{
+ "mode": "common",
+ "inputs": [
+  {
+   "botA": "current?RUSH_TOWERS=2",
+   "botB": "field",
+   "effectiveA": "current INCOME_TARGET=3,MAX_TOWERS=6,BARRACKS=2,BARRACKS_AFTER_TOWERS=4,BARRACKS_FORWARD=50,TRAIN_SYNC=1,THREAT_RANGE=250,THREAT_TOWERS_NEAR=2,THREAT_RADIUS=700,KITE_RANGE=250,KITE_PULL=100,ROUTE=1,MINES_FIRST=2,TOWER_HP=700,LATE_HOLD=200,SAFE_LADDER=1,WAVE_ANCHOR=50,WAVE_UNTIL=30,LADDER_CLEAR=500,HOLD_OVERLAP=300,IDLE_OVERLAP=1,SITE_NEAR=100,DEAD_MINE=400,DEAD_HP=700,DEAD_CLEAR=500,DEAD_CLEAR_HP=11,KITE_SIM=3,KITE_SIM_W=100,KITE_SIM_PLAN=0,KITE_SIM_TOP=8,WAVE_TOWER_HP=400,WAVE_LEAD=2,MINE_WAIT=30,TRAIN_NEAR=1,PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4,RUSH_TOWERS=2",
+   "effectiveB": "field INCOME=8,MINES=3,TOWERS=4,TOWER_HP=600,GIANTS=0,GIANT_TOWERS=2,THREAT_TOWERS_NEAR=2,THREAT_RADIUS=500,THREAT_RANGE=250,KITE=0,KITE_RANGE=250,KITE_PULL=100,MINES_FIRST=1,GIANT_TURN=0,GIANTS_MAX=0,BARRACKS_FORWARD=0,BARRACKS_SECOND=0,SEED=1",
+   "seedBase": 1014000000,
+   "seedStride": 397,
+   "maps": 2000,
+   "turnMs": 50,
+   "threads": 8,
+   "java": "17.0.12",
+   "revision": {
+    "commit": "06db185cbe621ee7dd26ba3a6b4b2f27873ab656",
+    "status": [
+     " M docs/DEVLOG.md",
+     " M docs/PLAN.md",
+     " M docs/STATUS.md",
+     " M docs/SUMMARY.md",
+     " M src/main/java/cr/bot/current/MainBot.java",
+     " M src/main/java/cr/bot/current/Params.java",
+     " M src/test/java/cr/bot/BotFactoryTest.java",
+     " M src/test/java/cr/bot/current/StrategyParamsTest.java",
+     "?? docs/data/exp-2026-11-18-rush-towers/",
+     "?? docs/data/study-2026-11-17-after-v20/"
+    ],
+    "diffSha256": "aaa064be7176a4de5fd5fbd2825dde9c2564001b0e5cab4f89218e8eac448216",
+    "untracked": {
+     "docs/data/exp-2026-11-18-rush-towers/README.md": "389a871876d567d20ab791033ac8ae6cbb906655f976ba4efeee02f20378f2ed",
+     "docs/data/exp-2026-11-18-rush-towers/arms.patch": "1b6d53543ca1b05cc3d7729fddaa8be4e0e24b4069a057329b86999690068f1b",
+     "docs/data/exp-2026-11-18-rush-towers/candidate.patch": "4bce679584f4666fd4a967e0df08674c8878022a53911cb55591116514b7f445",
+     "docs/data/exp-2026-11-18-rush-towers/dev.sh": "340895d485e34119db3cbe5967b89d55e42cc68b064c4b5f9a188991dfd6a0ec",
+     "docs/data/exp-2026-11-18-rush-towers/mech-rush6.txt": "c56ddbedafbadde1a9aceabee08f296bb988abdb8d6a63c8643f941dde3d10ab",
+     "docs/data/exp-2026-11-18-rush-towers/mech.sh": "e326b5326e2bfceb4de474da1030b04f818c5c5a96532cc8e30260d9b92ac123",
+     "docs/data/exp-2026-11-18-rush-towers/pool.txt": "4ffa388669c7dc418c3680fe1bf18817c07ae1a69d9a11bf08837f313265d226",
+     "docs/data/exp-2026-11-18-rush-towers/pooled.sh": "444df673c32197429de3c874cb75fe3adfa05ed4cc425f0f00cb881e5a75f607",
+     "docs/data/exp-2026-11-18-rush-towers/proxy-dev.txt": "0cdbde9225a3afb91b25815dee6a6ab2f9ce77ab0a85875cb3afd79436e864f8",
+     "docs/data/exp-2026-11-18-rush-towers/proxy-table.txt": "d24d737ac75efbdd0f1c594916606b6ca7c42bd8e37752d121fa61d0851cc210",
+     "docs/data/exp-2026-11-18-rush-towers/proxy.sh": "05b873863e7d6ca5a27bb32363325b9d62bd920170ceeb56d57510acf733ed16",
+     "docs/data/exp-2026-11-18-rush-towers/proxy_table.py": "2b79e7736bcf976c62ad9eed627c63ee9f6b6379935257ef55b6064650077430",
+     "docs/data/exp-2026-11-18-rush-towers/screen.sh": "c1474b33d9317b95c056079a6797b51f3230f10e064a0a443d55c9197be99be1",
+     "docs/data/exp-2026-11-18-rush-towers/sets_table.py": "50e85fcdf04bf53ed21f5fcc46416896d02d43b586bed79aab44b00a7e180ae5",
+     "docs/data/exp-2026-11-18-rush-towers/sweep.sh": "09fce8d791ae4c3292257ab12ded9a16f151866efb5574194de9ba7163bd677e",
+     "docs/data/exp-2026-11-18-rush-towers/sweep.txt": "51924ae8246c86a2911b5603f815aaf042eacaea02bb844a666f571ba7438cbf",
+     "docs/data/study-2026-11-17-after-v20/README.md": "d4c9174317cbf42174f8ddd71e7e0d501f5db29af8f503781432335cfc948b0a",
+     "docs/data/study-2026-11-17-after-v20/losses.py": "efcfa9deff878c1b362b249200ae16aa90be8325477b3e2c6b7529b72ffaa804",
+     "docs/data/study-2026-11-17-after-v20/losses.txt": "2adde375c24e792a5428447f482b0e3cefa4f4b5989d1bf388741ec6e0b43df1",
+     "docs/data/study-2026-11-17-after-v20/mech-rush6.txt": "eff1572d4f507f8f314bdb64ff55aaca76e089a2fcc15a67b495ab0f9062edf1",
+     "docs/data/study-2026-11-17-after-v20/mech.sh": "2cdf94f732bab0ed964de5d26978fe37539d276a8384c93b351af46d4cc60ef9",
+     "docs/data/study-2026-11-17-after-v20/pilot.patch": "a7ec4c7c594eab0602a1882fb3f640f5ccfc0bf88906f5f9a10516c5fc2024d6",
+     "docs/data/study-2026-11-17-after-v20/proxy-dev.txt": "b6301b2cd11c6cc10fc461d8d011a2662e828d62a8cc2c4ba8aadb4940ca86ef",
+     "docs/data/study-2026-11-17-after-v20/proxy-table.txt": "28b5b90c69e18e0397d09b5dd3b1e7652e3bf1ea56f59d3f3d34ce7442252ca5",
+     "docs/data/study-2026-11-17-after-v20/proxy.sh": "b01b50520e3a654eddc09e1abea12f6eca085af71dc2ad4359636b46ec172b1e",
+     "docs/data/study-2026-11-17-after-v20/proxy_scan.py": "da62a5225b5f5cfbd972ada1b79a4aee844d831d2f1b780a4b8b6f96f9f4a5eb",
+     "docs/data/study-2026-11-17-after-v20/sweep.sh": "5047b5bc3a752f4398cc2fdc663e41db7b828deef6d965d34b72bc9798fbc8c1",
+     "docs/data/study-2026-11-17-after-v20/sweep.txt": "45a42be77c0816d4deeffd2224745cfe2ee4dd7a39269163ebd537e4074796f5",
+     "docs/data/study-2026-11-17-after-v20/tables.py": "791dffa480bec59dee2f1a6f938d51e0e76951ceb62f01f3630411e633b34e1e"
+    }
+   },
+   "path": "replays/bench/exp-2026-11-18-rush-towers/screen-14/field-cand.json",
+   "sha256": "d62e3f0242cb23a665324abc64ae9abe4f9433badb3d308fc734cf2aa3b185bc"
+  },
+  {
+   "botA": "v20",
+   "botB": "field",
+   "effectiveA": "v20 INCOME_TARGET=3,MAX_TOWERS=6,BARRACKS=2,BARRACKS_AFTER_TOWERS=4,BARRACKS_FORWARD=50,TRAIN_SYNC=1,THREAT_RANGE=250,THREAT_TOWERS_NEAR=2,THREAT_RADIUS=700,KITE_RANGE=250,KITE_PULL=100,ROUTE=1,MINES_FIRST=2,TOWER_HP=700,LATE_HOLD=200,SAFE_LADDER=1,WAVE_ANCHOR=50,WAVE_UNTIL=30,LADDER_CLEAR=500,HOLD_OVERLAP=300,IDLE_OVERLAP=1,SITE_NEAR=100,DEAD_MINE=400,DEAD_HP=700,DEAD_CLEAR=500,DEAD_CLEAR_HP=11,KITE_SIM=3,KITE_SIM_W=100,KITE_SIM_PLAN=0,KITE_SIM_TOP=8,WAVE_TOWER_HP=400,WAVE_LEAD=2,MINE_WAIT=30,TRAIN_NEAR=1,PRESS_TOWER=220,PRESS_MODE=5,PRESS_MINES=4",
+   "effectiveB": "field INCOME=8,MINES=3,TOWERS=4,TOWER_HP=600,GIANTS=0,GIANT_TOWERS=2,THREAT_TOWERS_NEAR=2,THREAT_RADIUS=500,THREAT_RANGE=250,KITE=0,KITE_RANGE=250,KITE_PULL=100,MINES_FIRST=1,GIANT_TURN=0,GIANTS_MAX=0,BARRACKS_FORWARD=0,BARRACKS_SECOND=0,SEED=1",
+   "seedBase": 1014000000,
+   "seedStride": 397,
+   "maps": 2000,
+   "turnMs": 50,
+   "threads": 8,
+   "java": "17.0.12",
+   "revision": {
+    "commit": "06db185cbe621ee7dd26ba3a6b4b2f27873ab656",
+    "status": [
+     " M docs/DEVLOG.md",
+     " M docs/PLAN.md",
+     " M docs/STATUS.md",
+     " M docs/SUMMARY.md",
+     " M src/main/java/cr/bot/current/MainBot.java",
+     " M src/main/java/cr/bot/current/Params.java",
+     " M src/test/java/cr/bot/BotFactoryTest.java",
+     " M src/test/java/cr/bot/current/StrategyParamsTest.java",
+     "?? docs/data/exp-2026-11-18-rush-towers/",
+     "?? docs/data/study-2026-11-17-after-v20/"
+    ],
+    "diffSha256": "aaa064be7176a4de5fd5fbd2825dde9c2564001b0e5cab4f89218e8eac448216",
+    "untracked": {
+     "docs/data/exp-2026-11-18-rush-towers/README.md": "389a871876d567d20ab791033ac8ae6cbb906655f976ba4efeee02f20378f2ed",
+     "docs/data/exp-2026-11-18-rush-towers/arms.patch": "1b6d53543ca1b05cc3d7729fddaa8be4e0e24b4069a057329b86999690068f1b",
+     "docs/data/exp-2026-11-18-rush-towers/candidate.patch": "4bce679584f4666fd4a967e0df08674c8878022a53911cb55591116514b7f445",
+     "docs/data/exp-2026-11-18-rush-towers/dev.sh": "340895d485e34119db3cbe5967b89d55e42cc68b064c4b5f9a188991dfd6a0ec",
+     "docs/data/exp-2026-11-18-rush-towers/mech-rush6.txt": "c56ddbedafbadde1a9aceabee08f296bb988abdb8d6a63c8643f941dde3d10ab",
+     "docs/data/exp-2026-11-18-rush-towers/mech.sh": "e326b5326e2bfceb4de474da1030b04f818c5c5a96532cc8e30260d9b92ac123",
+     "docs/data/exp-2026-11-18-rush-towers/pool.txt": "4ffa388669c7dc418c3680fe1bf18817c07ae1a69d9a11bf08837f313265d226",
+     "docs/data/exp-2026-11-18-rush-towers/pooled.sh": "444df673c32197429de3c874cb75fe3adfa05ed4cc425f0f00cb881e5a75f607",
+     "docs/data/exp-2026-11-18-rush-towers/proxy-dev.txt": "0cdbde9225a3afb91b25815dee6a6ab2f9ce77ab0a85875cb3afd79436e864f8",
+     "docs/data/exp-2026-11-18-rush-towers/proxy-table.txt": "d24d737ac75efbdd0f1c594916606b6ca7c42bd8e37752d121fa61d0851cc210",
+     "docs/data/exp-2026-11-18-rush-towers/proxy.sh": "05b873863e7d6ca5a27bb32363325b9d62bd920170ceeb56d57510acf733ed16",
+     "docs/data/exp-2026-11-18-rush-towers/proxy_table.py": "2b79e7736bcf976c62ad9eed627c63ee9f6b6379935257ef55b6064650077430",
+     "docs/data/exp-2026-11-18-rush-towers/screen.sh": "c1474b33d9317b95c056079a6797b51f3230f10e064a0a443d55c9197be99be1",
+     "docs/data/exp-2026-11-18-rush-towers/sets_table.py": "50e85fcdf04bf53ed21f5fcc46416896d02d43b586bed79aab44b00a7e180ae5",
+     "docs/data/exp-2026-11-18-rush-towers/sweep.sh": "09fce8d791ae4c3292257ab12ded9a16f151866efb5574194de9ba7163bd677e",
+     "docs/data/exp-2026-11-18-rush-towers/sweep.txt": "51924ae8246c86a2911b5603f815aaf042eacaea02bb844a666f571ba7438cbf",
+     "docs/data/study-2026-11-17-after-v20/README.md": "d4c9174317cbf42174f8ddd71e7e0d501f5db29af8f503781432335cfc948b0a",
+     "docs/data/study-2026-11-17-after-v20/losses.py": "efcfa9deff878c1b362b249200ae16aa90be8325477b3e2c6b7529b72ffaa804",
+     "docs/data/study-2026-11-17-after-v20/losses.txt": "2adde375c24e792a5428447f482b0e3cefa4f4b5989d1bf388741ec6e0b43df1",
+     "docs/data/study-2026-11-17-after-v20/mech-rush6.txt": "eff1572d4f507f8f314bdb64ff55aaca76e089a2fcc15a67b495ab0f9062edf1",
+     "docs/data/study-2026-11-17-after-v20/mech.sh": "2cdf94f732bab0ed964de5d26978fe37539d276a8384c93b351af46d4cc60ef9",
+     "docs/data/study-2026-11-17-after-v20/pilot.patch": "a7ec4c7c594eab0602a1882fb3f640f5ccfc0bf88906f5f9a10516c5fc2024d6",
+     "docs/data/study-2026-11-17-after-v20/proxy-dev.txt": "b6301b2cd11c6cc10fc461d8d011a2662e828d62a8cc2c4ba8aadb4940ca86ef",
+     "docs/data/study-2026-11-17-after-v20/proxy-table.txt": "28b5b90c69e18e0397d09b5dd3b1e7652e3bf1ea56f59d3f3d34ce7442252ca5",
+     "docs/data/study-2026-11-17-after-v20/proxy.sh": "b01b50520e3a654eddc09e1abea12f6eca085af71dc2ad4359636b46ec172b1e",
+     "docs/data/study-2026-11-17-after-v20/proxy_scan.py": "da62a5225b5f5cfbd972ada1b79a4aee844d831d2f1b780a4b8b6f96f9f4a5eb",
+     "docs/data/study-2026-11-17-after-v20/sweep.sh": "5047b5bc3a752f4398cc2fdc663e41db7b828deef6d965d34b72bc9798fbc8c1",
+     "docs/data/study-2026-11-17-after-v20/sweep.txt": "45a42be77c0816d4deeffd2224745cfe2ee4dd7a39269163ebd537e4074796f5",
+     "docs/data/study-2026-11-17-after-v20/tables.py": "791dffa480bec59dee2f1a6f938d51e0e76951ceb62f01f3630411e633b34e1e"
+    }
+   },
+   "path": "replays/bench/exp-2026-11-18-rush-towers/screen-14/field-ctrl.json",
+   "sha256": "a8fbee3f906b7018dda9908f0571d8cfdcf5ad6fd002e01b1bac682bf30ed02c"
+  }
+ ],
+ "maps": 2000,
+ "keptMaps": 2000,
+ "droppedMaps": [],
+ "candidate": {
+  "mean": 0.997,
+  "sd": 0.04020955613037902,
+  "lower": 0.9952377385032887,
+  "upper": 0.9987622614967113
+ },
+ "control": {
+  "mean": 0.997,
+  "sd": 0.04020955613037902,
+  "lower": 0.9952377385032887,
+  "upper": 0.9987622614967113
+ },
+ "delta": {
+  "mean": 0.0,
+  "sd": 0.0,
+  "lower": 0.0,
+  "upper": 0.0
+ },
+ "candidateRecord": {
+  "seat0": {
+   "wins": 1995,
+   "draws": 1,
+   "losses": 4
+  },
+  "seat1": {
+   "wins": 1991,
+   "draws": 3,
+   "losses": 6
+  }
+ },
+ "controlRecord": {
+  "seat0": {
+   "wins": 1995,
+   "draws": 1,
+   "losses": 4
+  },
+  "seat1": {
+   "wins": 1991,
+   "draws": 3,
+   "losses": 6
+  }
+ },
+ "changedMaps": [
+  1014400970
+ ],
+ "candidateFailures": {
+  "errors": 0,
+  "timeouts": 0,
+  "slow": 6,
+  "extraLines": 0
+ },
+ "candidateFailureSeeds": [
+  1014000794,
+  1014001588,
+  1014059153,
+  1014061138,
+  1014062329,
+  1014062726
+ ],
+ "gates": {
+  "G0": false,
+  "delta >= -0.02": true
+ },
+ "policy": "P2",
+ "verdict": "fail"
+}

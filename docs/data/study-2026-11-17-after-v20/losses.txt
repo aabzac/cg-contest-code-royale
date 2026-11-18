@@ -1,0 +1,133 @@
+Where v20 loses in Gold: 295 games of v20 beside 304 of v19 (docs/data/study-2026-11-17-after-v20/losses.py).
+
+== 1. the results
+  v19: 304 games, won 189 (62.2 %): kills 42, won races 147; lost 115: deaths 45, lost races 70 (within 5 HP 27, within 2 11, equal scores as player 1 3); 214 races, 144 won; won within 5 HP 51
+     lost races by margin (16: 16 or more): 0: 3, 1: 3, 2: 5, 3: 6, 4: 7, 5: 3, 6: 5, 7: 2, 9: 3, 11: 1, 12: 4, 13: 3, 14: 4, 15: 2, 16: 19
+     won races by margin:                   0: 4, 1: 16, 2: 11, 3: 3, 4: 9, 5: 8, 6: 6, 7: 4, 8: 4, 9: 2, 10: 6, 11: 4, 12: 4, 13: 6, 14: 1, 15: 5, 16: 51
+  v20: 295 games, won 182 (61.7 %): kills 48, won races 134; lost 113: deaths 31, lost races 82 (within 5 HP 37, within 2 23, equal scores as player 1 7); 214 races, 132 won; won within 5 HP 25
+     lost races by margin (16: 16 or more): 0: 7, 1: 9, 2: 7, 3: 5, 4: 5, 5: 4, 6: 2, 7: 4, 8: 6, 9: 1, 10: 2, 12: 1, 13: 1, 14: 3, 15: 2, 16: 23
+     won races by margin:                   0: 4, 1: 6, 2: 2, 3: 4, 4: 3, 5: 6, 6: 5, 7: 6, 8: 3, 9: 5, 10: 4, 11: 6, 12: 5, 13: 4, 14: 3, 15: 6, 16: 60
+
+== 2. HP to knights by phase (turns 0-24, 25-49, 50-99, 100-149, 150-199, 200-249), ours and theirs, and to towers
+  v19 all games                  304 games | ours  0.37  4.92  1.61  3.62  4.99  2.85 (sum 18.36), towers 0.30 | theirs  0.95  9.51  3.99  2.99  2.68  1.96 (sum 22.07), towers 0.35 | the opponent's rating 23.28
+  v19 races won by more than 5    93 games | ours  0.27  2.70  1.02  1.69  0.91  1.49 (sum  8.09), towers 0.24 | theirs  1.01 13.15  4.52  4.16  3.67  4.32 (sum 30.83), towers 0.78 | the opponent's rating 22.55
+  v19 races won within 5          51 games | ours  0.08  3.49  0.47  0.76  1.14  1.35 (sum  7.29), towers 0.02 | theirs  0.35  4.49  1.82  1.47  0.63  0.76 (sum  9.53), towers 0.20 | the opponent's rating 23.80
+  v19 races lost within 5         27 games | ours  1.07  4.33  1.07  0.59  1.30  0.78 (sum  9.15), towers 0.07 | theirs  0.59  2.81  0.56  0.37  1.19  0.93 (sum  6.44), towers 0.04 | the opponent's rating 24.47
+  v19 races lost by 6-15          24 games | ours  1.54  9.79  2.29  2.00  1.75  4.04 (sum 21.42), towers 0.54 | theirs  0.71  5.75  1.75  0.46  0.88  1.75 (sum 11.29), towers 0.04 | the opponent's rating 24.25
+  v19 races lost by more than 15  19 games | ours  0.05  8.95  4.16  8.42  7.68  9.79 (sum 39.05), towers 0.68 | theirs  0.37  4.26  1.89  0.84  0.84  0.26 (sum  8.47), towers 0.00 | the opponent's rating 25.45
+  v19 deaths                      45 games | ours  0.18  8.60  3.89 14.09 24.47  7.78 (sum 59.00), towers 0.91 | theirs  0.51 10.40  6.60  3.82  2.60  0.13 (sum 24.07), towers 0.29 | the opponent's rating 24.80
+  v19 kills                       42 games | ours  0.02  3.86  0.81  1.19  1.21  0.07 (sum  7.17), towers 0.00 | theirs  2.76 16.67  7.36  5.79  6.48  2.52 (sum 41.57), towers 0.21 | the opponent's rating 21.82
+  v20 all games                  295 games | ours  0.70  4.19  2.08  3.84  3.76  2.37 (sum 16.94), towers 0.55 | theirs  1.36 10.34  3.84  3.00  3.43  2.34 (sum 24.32), towers 0.48 | the opponent's rating 22.35
+  v20 races won by more than 5   107 games | ours  0.36  2.36  0.94  1.60  1.20  1.30 (sum  7.76), towers 0.00 | theirs  1.79 10.58  4.61  4.36  5.30  4.19 (sum 30.82), towers 0.93 | the opponent's rating 21.65
+  v20 races won within 5          25 games | ours  0.24  2.52  1.44  1.72  0.92  0.88 (sum  7.72), towers 0.40 | theirs  0.08  4.80  2.92  0.80  1.28  0.80 (sum 10.68), towers 0.00 | the opponent's rating 22.98
+  v20 races lost within 5         37 games | ours  0.86  4.22  2.08  0.86  0.30  0.92 (sum  9.24), towers 0.73 | theirs  0.19  4.38  1.00  0.24  0.78  0.86 (sum  7.46), towers 0.41 | the opponent's rating 23.05
+  v20 races lost by 6-15          22 games | ours  3.23  4.55  1.23  3.68  2.14  0.82 (sum 15.64), towers 0.14 | theirs  0.27  2.86  0.50  0.64  0.55  1.05 (sum  5.86), towers 0.18 | the opponent's rating 25.46
+  v20 races lost by more than 15  23 games | ours  0.48  7.43  4.13  8.00  7.04  6.39 (sum 33.48), towers 4.96 | theirs  0.78  5.70  1.48  0.61  0.83  0.30 (sum  9.70), towers 0.57 | the opponent's rating 23.84
+  v20 deaths                      31 games | ours  0.71  6.35  6.00 17.03 22.29 10.81 (sum 63.19), towers 0.03 | theirs  1.52 13.00  5.58  3.77  4.00  1.74 (sum 29.61), towers 0.00 | the opponent's rating 23.43
+  v20 kills                       48 games | ours  0.56  6.15  1.92  1.96  0.98  0.06 (sum 11.62), towers 0.12 | theirs  2.67 21.65  6.52  5.12  4.79  2.21 (sum 42.96), towers 0.23 | the opponent's rating 21.14
+
+== 3. the opponent's first knight barracks (the turn of its BUILD) and the result
+  v19 turns  0-1    10 games, won   7 (70.0 %), deaths  0, lost races  3 (within 5 HP  1); rating 18.38; our HP to knights on turns 0-24 5.80, 25-49 0.20; dealt on turns 0-49 6.90; first contact at turn 18.4 with 1.10 own towers; our first tower at turn 13.2, the second at 21.6
+       its openings: K/M/M 6, K/T/T 3, K/M/K 1; the opponents (won/games): Neumann 2/3, gpoussel_ 1/2, _proton 1/1, Hvosten 1/1, Meruem 1/1, jft63 0/1, Psio 1/1
+  v19 turns  2-5    27 games, won  17 (63.0 %), deaths  2, lost races  8 (within 5 HP  5); rating 23.39; our HP to knights on turns 0-24 1.26, 25-49 0.81; dealt on turns 0-49 2.96; first contact at turn 21.4 with 1.70 own towers; our first tower at turn 13.2, the second at 21.4
+       its openings: M/K/T 24, M/K/M 3; the opponents (won/games): NitMpez 15/23, Temba 1/3, ntsd 1/1
+  v19 turns  6-11   86 games, won  55 (64.0 %), deaths 14, lost races 17 (within 5 HP 10); rating 24.21; our HP to knights on turns 0-24 0.22, 25-49 3.27; dealt on turns 0-49 5.80; first contact at turn 24.0 with 1.88 own towers; our first tower at turn 13.3, the second at 22.2
+       its openings: M/M/K 79, M/K/T 3, M/M/M 2, K/M/M 1, M/K/M 1; the opponents (won/games): Yizhi1026 22/30, sayelr 7/15, (boss) 1/7, ChuOkupai 5/7, Donrico79 5/6, Nagatsuka_Akiya 2/6, LeMasSon 1/1, Riddiel 1/1, yoyo_305 1/1, invi2k 1/1
+  v19 turns 12-24  168 games, won  97 (57.7 %), deaths 29, lost races 42 (within 5 HP 11); rating 23.56; our HP to knights on turns 0-24 0.01, 25-49 7.08; dealt on turns 0-49 13.85; first contact at turn 27.4 with 1.99 own towers; our first tower at turn 14.2, the second at 24.4
+       its openings: M/M/K 124, M/M/M 21, M/M/T 20, M/T/K 3; the opponents (won/games): Yizhi1026 11/23, ChuOkupai 8/21, 40R15T3 13/18, YALOKGAR 10/16, Nagatsuka_Akiya 6/15, PACO_SponQy 8/14, TetraktysPhi 6/8, (boss) 2/8, sayelr 2/7, IFleeXyZz 3/5
+  v19 turns 25-on   10 games, won  10 (100.0 %), deaths  0, lost races  0 (within 5 HP  0); rating 21.24; our HP to knights on turns 0-24 0.00, 25-49 0.10; dealt on turns 0-49 17.90; first contact at turn 65.0 with 3.60 own towers; our first tower at turn 14.1, the second at 24.7
+       its openings: M/M/M 5, M/M/T 2, M/M/K 2, M/T/T 1; the opponents (won/games): YALOKGAR 3/3, jbl 1/1, fabianoliver.at 1/1, Nagatsuka_Akiya 1/1, Konstanta 1/1, pataplop 1/1, Vingte 1/1, Temba 1/1
+  v19 no knight barracks: 3 games, won 3
+  v20 turns  0-1    26 games, won   7 (26.9 %), deaths  2, lost races 17 (within 5 HP 10); rating 23.38; our HP to knights on turns 0-24 4.04, 25-49 0.77; dealt on turns 0-49 2.92; first contact at turn 19.2 with 1.15 own towers; our first tower at turn 14.0, the second at 21.5
+       its openings: K/M/T 9, K/M/M 6, K/T/T 4, K/M/K 3, K/T/M 3; the opponents (won/games): Yizhi1026 1/11, gpoussel_ 3/5, Neumann 0/3, Snef 0/2, Tabaxi3K 1/2, Galrauch 0/1, Meruem 1/1, nmahoude 1/1
+  v20 turns  2-5    24 games, won  15 (62.5 %), deaths  0, lost races  9 (within 5 HP  5); rating 22.72; our HP to knights on turns 0-24 2.92, 25-49 0.38; dealt on turns 0-49 3.38; first contact at turn 19.7 with 1.39 own towers; our first tower at turn 13.4, the second at 20.9
+       its openings: M/K/T 19, M/K/M 4, K/M/M 1; the opponents (won/games): NitMpez 8/16, Temba 2/2, CortexSuperior 0/1, Valkilaen 1/1, logiqub 1/1, RafaelSan 1/1, TheMonsterGBA 1/1, HackWalker 1/1
+  v20 turns  6-11   79 games, won  53 (67.1 %), deaths  4, lost races 22 (within 5 HP 11); rating 22.87; our HP to knights on turns 0-24 0.41, 25-49 2.57; dealt on turns 0-49 7.04; first contact at turn 23.5 with 1.84 own towers; our first tower at turn 13.6, the second at 22.1
+       its openings: M/M/K 65, M/K/T 8, M/K/M 5, M/M/M 1; the opponents (won/games): (boss) 9/17, sayelr 7/8, ChuOkupai 4/7, Yizhi1026 3/5, Nagatsuka_Akiya 4/4, Wildum 1/3, ntsd 2/2, Donrico79 2/2, yoyo_305 1/2, skotz 1/1
+  v20 turns 12-24  157 games, won  98 (62.4 %), deaths 25, lost races 34 (within 5 HP 11); rating 22.26; our HP to knights on turns 0-24 0.00, 25-49 6.39; dealt on turns 0-49 16.61; first contact at turn 27.0 with 2.00 own towers; our first tower at turn 13.8, the second at 23.8
+       its openings: M/M/K 94, M/M/M 38, M/M/T 15, M/K/T 8, M/T/K 2; the opponents (won/games): 40R15T3 8/15, Nagatsuka_Akiya 7/15, Yizhi1026 6/12, YALOKGAR 5/11, PACO_SponQy 6/11, (boss) 3/7, yoyo_305 4/6, ChuOkupai 4/6, sayelr 3/6, IFleeXyZz 2/4
+  v20 turns 25-on    6 games, won   6 (100.0 %), deaths  0, lost races  0 (within 5 HP  0); rating 19.70; our HP to knights on turns 0-24 0.00, 25-49 0.00; dealt on turns 0-49 17.50; first contact at turn 51.7 with 4.00 own towers; our first tower at turn 13.0, the second at 23.5
+       its openings: M/M/T 3, M/M/K 2, M/M/M 1; the opponents (won/games): YALOKGAR 2/2, Vry 1/1, Kristijonas 1/1, DGynn 1/1, Stilgart 1/1
+  v20 no knight barracks: 3 games, won 3
+
+== 4. the own towers standing at the first contact
+  v19 1 tower(s):  31 games, the contact at turn 20.8, HP to knights on turns 0-49 11.84, won 32.3 %
+  v19 2 tower(s): 258 games, the contact at turn 26.2, HP to knights on turns 0-49 4.80, won 63.6 %
+  v19 3 tower(s):  11 games, the contact at turn 60.4, HP to knights on turns 0-49 0.18, won 100.0 %
+     v19 the opponent's barracks on turns 0-1, 1 tower(s) at the contact:  9 games, HP to knights on turns 0-49 6.67, won 6
+     v19 the opponent's barracks on turns 0-1, 2 tower(s) at the contact:  1 games, HP to knights on turns 0-49 0.00, won 1
+     v19 the opponent's barracks on turns 2-5, 1 tower(s) at the contact:  8 games, HP to knights on turns 0-49 6.88, won 1
+     v19 the opponent's barracks on turns 2-5, 2 tower(s) at the contact: 19 games, HP to knights on turns 0-49 0.05, won 16
+  v20 1 tower(s):  50 games, the contact at turn 19.9, HP to knights on turns 0-49 6.40, won 42.0 %
+  v20 2 tower(s): 234 games, the contact at turn 25.7, HP to knights on turns 0-49 4.79, won 64.1 %
+  v20 3 tower(s):   7 games, the contact at turn 49.4, HP to knights on turns 0-49 0.00, won 100.0 %
+     v20 the opponent's barracks on turns 0-1, 1 tower(s) at the contact: 22 games, HP to knights on turns 0-49 5.68, won 7
+     v20 the opponent's barracks on turns 0-1, 2 tower(s) at the contact:  4 games, HP to knights on turns 0-49 0.00, won 0
+     v20 the opponent's barracks on turns 2-5, 1 tower(s) at the contact: 14 games, HP to knights on turns 0-49 5.50, won 9
+     v20 the opponent's barracks on turns 2-5, 2 tower(s) at the contact:  9 games, HP to knights on turns 0-49 0.22, won 5
+
+== 5. v20's games against a knight barracks built on turn 0 or 1 (ours and theirs: the first six buildings with their turns)
+  923082642 u1 seat 0 Neumann      lost  74:93  | contact t19 with 1 tower(s) | our HP to knights  4 +  0 + 17 (turns 0-24, 25-49, 50 on), dealt  0 +  2 | ours M1 M5 K13 T15 T23 T33 | theirs K1 M4 M8 T15 T29 T36
+  923082651 u1 seat 1 Galrauch     lost  65:65  | contact t18 with 2 tower(s) | our HP to knights  0 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M3 K5 T9 T16 T28 | theirs K0 T6 T10 T15 T30 T54
+  923083379 u1 seat 0 Snef         lost  27:28  | contact t21 with 1 tower(s) | our HP to knights  2 +  0 +  1 (turns 0-24, 25-49, 50 on), dealt  2 +  0 | ours M0 M4 K7 T14 T22 T29 | theirs K0 M2 T7 T12 T20 T28
+  923092798 u1 seat 0 gpoussel_    won   52:40  | contact t20 with 1 tower(s) | our HP to knights  5 +  0 +  3 (turns 0-24, 25-49, 50 on), dealt 12 +  8 | ours M0 M3 K6 T14 T21 T29 | theirs K0 K3 M6 M9 T16 M29
+  923095657 u1 seat 0 gpoussel_    lost   0:28  | contact t20 with 1 tower(s) | our HP to knights  4 +  1 + 35 (turns 0-24, 25-49, 50 on), dealt  0 + 12 | ours M0 M4 K7 T12 T21 T99 | theirs K0 M3 K6 M10 T16 T21
+  923099080 u1 seat 1 gpoussel_    lost  64:73  | contact t20 with 1 tower(s) | our HP to knights  4 +  4 + 13 (turns 0-24, 25-49, 50 on), dealt  8 +  4 | ours M0 M4 K8 T15 T22 T39 | theirs K0 M2 M6 K13 T17 T22
+  923109123 u1 seat 1 Neumann      lost  87:88  | contact t21 with 1 tower(s) | our HP to knights  3 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  2 | ours M0 M4 K6 T12 T21 M37 | theirs K0 T3 T11 T16 T25 T35
+  923172623 u2 seat 0 gpoussel_    won   36:0   | contact t18 with 1 tower(s) | our HP to knights  4 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 + 40 | ours M0 M3 K6 T12 T21 M44 | theirs K0 M3 K6 M10 T14 T20
+  923172624 u2 seat 1 Tabaxi3K     lost   0:74  | contact t17 with 1 tower(s) | our HP to knights 10 +  8 + 77 (turns 0-24, 25-49, 50 on), dealt 17 +  4 | ours M0 M5 K10 T14 T20 T26 | theirs K0 M4 M10 K16 T22 T40
+  923172633 u2 seat 1 Meruem       won   54:46  | contact t19 with 1 tower(s) | our HP to knights  1 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  9 | ours M0 M3 K7 T11 T19 T36 | theirs K0 M2 M7 T12 T17 T26
+  923175448 u2 seat 1 Tabaxi3K     won   80:77  | contact t20 with 1 tower(s) | our HP to knights  0 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  3 +  0 | ours M0 M4 K7 T13 T20 T29 | theirs K0 M2 K6 M10 T20 T22
+  923177034 u2 seat 0 gpoussel_    won   76:66  | contact t17 with 1 tower(s) | our HP to knights  8 +  0 +  1 (turns 0-24, 25-49, 50 on), dealt 15 +  4 | ours M0 M3 K7 T11 T19 T27 | theirs K0 M3 M8 K12 T27 T46
+  923274625 u2 seat 0 Yizhi1026    lost  45:50  | contact t19 with 1 tower(s) | our HP to knights  5 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M4 K9 T13 T21 T32 | theirs K0 M3 T9 T12 M24 T30
+  923275678 u2 seat 1 Yizhi1026    lost  38:45  | contact t20 with 1 tower(s) | our HP to knights  3 +  0 +  4 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M5 K11 T14 T21 T46 | theirs K0 M3 T8 T11 M14 T27
+  923278653 u2 seat 1 Yizhi1026    lost  40:40  | contact t20 with 2 tower(s) | our HP to knights  0 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M3 K6 T13 T19 T29 | theirs K0 T3 T6 M14 T20 M37
+  923284861 u2 seat 0 Yizhi1026    lost  75:80  | contact t17 with 1 tower(s) | our HP to knights  5 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M5 K12 T15 T20 T31 | theirs K0 M3 T12 T15 T50 M74
+  923285464 u2 seat 1 Yizhi1026    lost  58:65  | contact t17 with 1 tower(s) | our HP to knights  7 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M1 M4 K8 T11 T18 T31 | theirs K1 T3 M13 T17 T28 T38
+  923288136 u2 seat 1 Yizhi1026    lost  26:40  | contact t17 with 1 tower(s) | our HP to knights 12 +  2 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M1 M7 K12 T16 T20 T37 | theirs K1 M5 T10 T15 M41 T53
+  923294622 u2 seat 1 Yizhi1026    lost  83:84  | contact t22 with 1 tower(s) | our HP to knights  1 +  1 +  0 (turns 0-24, 25-49, 50 on), dealt  1 +  0 | ours M0 M5 K9 T14 T24 T33 | theirs K0 M2 T6 T9 M12 T31
+  923296564 u2 seat 1 Yizhi1026    lost  74:82  | contact t19 with 1 tower(s) | our HP to knights 10 +  0 +  1 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M3 K7 T15 T23 T35 | theirs K0 T2 M10 T16 M27 T33
+  923299820 u2 seat 0 Yizhi1026    lost   8:20  | contact t16 with 1 tower(s) | our HP to knights 10 +  4 +  3 (turns 0-24, 25-49, 50 on), dealt  0 +  5 | ours M1 M5 K11 T14 T20 T47 | theirs K1 M3 T11 T14 T28 M38
+  923304194 u2 seat 1 Yizhi1026    lost  75:80  | contact t23 with 2 tower(s) | our HP to knights  0 +  0 +  5 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M0 M4 K9 T13 T22 T35 | theirs K0 T3 M14 T21 M24 T30
+  923304932 u2 seat 0 Yizhi1026    won   40:40  | contact t20 with 1 tower(s) | our HP to knights  0 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M1 M4 K10 T14 T22 T37 | theirs K1 M3 T8 T13 T25 M40
+  923577515 u3 seat 1 Neumann      lost  70:70  | contact t24 with 2 tower(s) | our HP to knights  0 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  0 | ours M1 M3 K6 T9 T20 T28 | theirs K1 T3 T10 T15 T25 T30
+  923577521 u3 seat 0 Snef         lost  83:84  | contact t18 with 1 tower(s) | our HP to knights  2 +  0 +  0 (turns 0-24, 25-49, 50 on), dealt  0 +  1 | ours M0 M2 K5 T12 T19 M31 | theirs K0 M2 T5 T10 T35 T45
+  923579677 u3 seat 1 nmahoude     won   71:10  | contact t17 with 1 tower(s) | our HP to knights  5 +  0 +  4 (turns 0-24, 25-49, 50 on), dealt 18 + 47 | ours M1 M3 K8 T12 T19 M43 | theirs K1 M4 M10 T16 T24 T38
+
+== 6. where the HP goes: v20's HP to knights a game by the queen's command that turn (the phases of 2)
+  all 295 games (295):
+     turns   0- 24:  0.70 HP: MOVE 0.28; a walk to a free site 0.20; BUILD on the free site she touches 0.15; BUILD on the own tower she touches 0.05 | by the own towers covering her: 1: 0.36; 2: 0.34
+     turns  25- 49:  4.19 HP: MOVE 3.06; BUILD on the own tower she touches 0.84; a walk to an own tower 0.27; BUILD on the free site she touches 0.01 | by the own towers covering her: 1: 1.22; 2: 2.97
+     turns  50- 99:  2.08 HP: MOVE 1.57; BUILD on the own tower she touches 0.35; a walk to an own tower 0.15; a walk to a free site 0.01 | by the own towers covering her: 1: 0.73; 2: 0.93; 3: 0.34; 4: 0.09
+     turns 100-149:  3.84 HP: MOVE 2.87; BUILD on the own tower she touches 0.39; a walk to a free site 0.26; a walk to an own tower 0.17 | by the own towers covering her: 0: 0.01; 1: 1.84; 2: 1.18; 3: 0.59; 4: 0.22
+     turns 150-199:  3.76 HP: MOVE 2.61; a walk to a free site 0.40; BUILD on the own tower she touches 0.29; BUILD on the free site she touches 0.29 | by the own towers covering her: 0: 0.30; 1: 1.44; 2: 1.39; 3: 0.48; 4: 0.16
+     turns 200-249:  2.37 HP: MOVE 1.64; BUILD on the own tower she touches 0.28; a walk to an own tower 0.18; BUILD on the free site she touches 0.14 | by the own towers covering her: 0: 0.09; 1: 0.89; 2: 1.03; 3: 0.28; 4: 0.06
+  the close races (62):
+     turns   0- 24:  0.61 HP: MOVE 0.37; BUILD on the free site she touches 0.11; BUILD on the own tower she touches 0.05; a walk to a free site 0.05 | by the own towers covering her: 1: 0.18; 2: 0.44
+     turns  25- 49:  3.53 HP: MOVE 2.76; BUILD on the own tower she touches 0.58; a walk to an own tower 0.15; BUILD on the free site she touches 0.05 | by the own towers covering her: 1: 0.37; 2: 3.16
+     turns  50- 99:  1.82 HP: MOVE 1.23; BUILD on the own tower she touches 0.52; a walk to an own tower 0.08 | by the own towers covering her: 1: 0.10; 2: 0.97; 3: 0.63; 4: 0.13
+     turns 100-149:  1.21 HP: MOVE 0.89; BUILD on the own tower she touches 0.19; a walk to an own tower 0.13 | by the own towers covering her: 1: 0.27; 2: 0.32; 3: 0.56; 4: 0.05
+     turns 150-199:  0.55 HP: MOVE 0.48; BUILD on the own tower she touches 0.03; a walk to an own tower 0.03 | by the own towers covering her: 1: 0.03; 2: 0.16; 3: 0.24; 4: 0.11
+     turns 200-249:  0.90 HP: MOVE 0.56; a walk to an own tower 0.18; BUILD on the own tower she touches 0.15; a walk to a free site 0.02 | by the own towers covering her: 1: 0.13; 2: 0.53; 3: 0.18; 4: 0.06
+
+== 7. HP to enemy towers
+  v19: 12 games, 92 HP; in races 11 games, 51 HP, 4 of them lost, 1 lost by no more than the towers took
+     922700771 u2 against depthzer0         41 HP on 25 turns (turns 48-92), lost 0:35
+     922728814 u3 against NitMpez           13 HP on 13 turns (turns 67-80), lost 77:90
+     922929214 u3 against Yizhi1026         13 HP on 13 turns (turns 150-185), lost 46:81
+     922725922 u3 against yoyo_305           6 HP on  6 turns (turns 176-181), won 45:37
+     922719256 u3 against Ariko              5 HP on  5 turns (turns 113-118), won 70:9
+     922648955 u1 against LeMasSon           3 HP on  3 turns (turns 96-98), won 43:18
+  v20: 9 games, 161 HP; in races 7 games, 154 HP, 6 of them lost, 4 lost by no more than the towers took
+     923206262 u2 against NitMpez           53 HP on 41 turns (turns 99-164), lost 10:65
+     923085672 u1 against Vingte            34 HP on 33 turns (turns 92-143), lost 17:43
+     923098345 u1 against Magus             27 HP on 27 turns (turns 176-202), lost 68:84
+     923580059 u3 against Inferno_dragon    23 HP on 14 turns (turns 92-105), lost 31:34
+     923087461 u1 against Inferno_dragon    10 HP on 10 turns (turns 88-97), won 54:53
+     923578586 u3 against NicoDeug           6 HP on  6 turns (turns 52-57), won 8:0
+
+== 8. the races by seat (CG ranks an equal score for player 0)
+  v19 as player 0: 103 races, 71 won (68.9 %); equal scores 4; lost by 1 or 2 HP 5; won by 1 or 2 HP 13
+  v19 as player 1: 111 races, 73 won (65.8 %); equal scores 3; lost by 1 or 2 HP 3; won by 1 or 2 HP 14
+  v20 as player 0: 92 races, 63 won (68.5 %); equal scores 4; lost by 1 or 2 HP 9; won by 1 or 2 HP 4
+  v20 as player 1: 122 races, 69 won (56.6 %); equal scores 7; lost by 1 or 2 HP 7; won by 1 or 2 HP 4

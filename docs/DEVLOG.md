@@ -6116,3 +6116,157 @@ main checkout before each paste). What the tool recorded, what was measured afte
   (gitignored; copied to the main checkout).
 - Next: the choice of the next candidate, screened against v20; G6 reads v20's 293 Gold scripts. From these games:
   the queen under an enemy tower's fire, the equal scores as player 1 and the close races.
+
+## 2026-11-17 — The next candidate after v20: towers before the second mine against an early barracks (`docs/data/study-2026-11-17-after-v20/`)
+
+The user's "Да, выбирай" after the merge of v20's upload records (master at 06db185; the forced run of the whole suite
+in the main checkout, `./gradlew -p <main> test --rerun`: 175 tests, 0 failures, 4 min 51 s; a plain `test` had answered
+UP-TO-DATE with the morning's results). No P2 block was used and v20's own 293 scripts were not read by a pilot arm.
+
+- **Where v20 loses** (`losses.py` → `losses.txt`, on the probes of the experiment's `arena.sh`): 113 losses of 295, 31
+  deaths and 82 races; 37 races lost within 5 HP and 23 within 2 (seven equal scores as player 1, nine by one point);
+  v19 lost 27 within 5 and won 51, v20 won 25.
+- **The opponent's opening**: against a knight barracks built on turn 0 or 1 v20 won 7 of 26 games (26.9 %); 15 of
+  24 against one on turns 2-5, 53 of 79 on turns 6-11, 98 of 157 on turns 12-24. The barracks-first wave reaches the
+  queen at turn 19.2 with 1.15 own towers (the second stands at 21.5) and takes 4.04 HP before turn 25; with one tower
+  at the contact (22 games) 5.68 HP on turns 0-49, with two (4 games) none. Yizhi1026 took 10 of its 11 such games; it
+  had opened with two mines against v19 (33 won of 53). v20's rating without the 26 games: 25.07 ± 0.49 (24.58 with
+  them); v19's without its 10: 25.67 (25.59).
+- **The pilot** (`pilot.patch` on 06db185: `RUSH_TURN`, `RUSH_TOWERS`, `RUSH_UNTIL`, `RUSH_MODE`; removed after the
+  runs; `MainBotTest` passes with it). Local opponents by parameters: `rush6` =
+  `field?MINES_FIRST=0,KITE=1,TOWER_HP=700,MINES=1,TOWERS=6`, `rush` = `field?MINES_FIRST=0,KITE=1,TOWER_HP=700`.
+  `OUT=replays/bench/study-2026-11-17-after-v20/dev-1 bash docs/data/study-2026-11-17-after-v20/sweep.sh ARM...` for
+  seven arms (set 1), `BASE=2` for the chosen one, `boss` on 200 maps, `proxy.sh` three times (2,245 development
+  scripts), `mech.sh` (400 probe games against `rush6`), `tables.py` for `sweep.txt` and `proxy-table.txt`.
+  - `RUSH_TURN=30,RUSH_MODE=2` (the second mine waits for two towers once an enemy knight barracks is seen; the
+    barracks keeps its place): the mirror 0 of 1,000 maps changed; `rush6` +9.55 pp (+6.96..+12.14) and +9.30 pp
+    (+6.71..+11.89) on sets 1 and 2; `rush` +0.35 and +1.00 pp; `rival1`, the flood opponent, `field` and `boss`
+    unchanged. The proxy: 115 scripts changed, −3.08 ± 0.87 HP on turns 0-49 there, one tower or none at the first
+    contact 79 → 2, our first release 4.25 turns earlier, the dealt damage of turns 0-49 level; −0.16 ± 0.05 over all
+    scripts. The probe against `rush6`: 3.39 → 0.22 HP on turns 0-49, 0.72 fewer early releases, 2.92 HP less dealt,
+    −4 % gold.
+  - The forms that make the barracks wait (`RUSH_MODE` 1 and 3): the same HP saved, the first release 26-29 turns
+    later, −2.2..−2.6 pp against `field` once the gate meets its opening and −1.5 pp against `rush`.
+- **The choice**: towers before the second mine against an early barracks; a targeted fix under P2; expected
+  (inferred) 7 of 26 → 13 of 26 on such games, about +0.3 rating points at v20's mix. Not chosen: leaving an enemy
+  tower's range (the second candidate), the equal scores, the barracks' wait, the wider kiting, the gate at three
+  mines, the archers, `SITE_NEAR` back to 50.
+- **Records**: the study's README, `docs/STATUS.md` (Next step, Waiting on the user), `docs/SUMMARY.md`,
+  `docs/PLAN.md`. The bot's sources are v20's (`git status` clean for `src`); the raw reports and csv files are in
+  `replays/bench/study-2026-11-17-after-v20/` and `replays/study/after-v20-2026-11-17/` (gitignored; copied to the main
+  checkout).
+- Next: the experiment, on the user's go-ahead.
+
+## 2026-11-18 — Towers before the second mine against an early barracks pass P2 as a targeted fix (`docs/data/exp-2026-11-18-rush-towers/`)
+
+The user's "Да, начинай" (2026-11-18) on the candidate chosen by the study of 2026-11-17. Revision 06db185 with
+uncommitted changes: `arms.patch` is the code the development runs played, `candidate.patch` the code the screen
+played. The hypothesis, the predictions, the eight bars and the form rule were in the README before any run on the
+fresh maps.
+
+- **The flag as the arms ran** (`RUSH_MODE`, `RUSH_TURN`, `RUSH_TOWERS`, `RUSH_MINES`): an enemy knight barracks seen
+  by turn `RUSH_TURN` latches a rush; until `RUSH_TOWERS` own towers stand and before turn 40, with `RUSH_MINES` own
+  mines up, the ladder takes `MINES_FIRST` as built and its income target as met. Arms: M `RUSH_MODE=2` (mine,
+  barracks, tower, tower, mine), M0 with `RUSH_MINES=0` (the pilot's), B `RUSH_MODE=1,RUSH_TURN=2` (the barracks waits
+  too), T1 and T3 (`RUSH_TOWERS` 1 and 3). Opponents by parameters beside the panel: `rush6` and `rush` (the study's)
+  and `rushF` = `rival1?MINES_FIRST=0,GIANTS=0` (R1's forward barracks first, no giants).
+- **Development** (`bash docs/data/exp-2026-11-18-rush-towers/dev.sh`: sets 1 and 3-6, seeds BASE + 397 k, k < 500,
+  both seats, 8 threads; `pooled.sh`, `sets_table.py`). On the four fresh sets pooled (2,000 maps), the arm less v20:
+  - M: 0 maps of the mirror changed; `rush6` +8.72 pp (+7.44..+10.01; by set +8.85, +7.40, +12.50, +6.15); `rush`
+    −0.06 pp (−0.49..+0.37); `rushF` +0.45 pp (+0.16..+0.74). M0 plays M's games everywhere and on set 1 repeats the
+    pilot's three series game for game.
+  - B: `rush6` +9.44 pp, `rush` −1.07 pp (−1.60..−0.55), no game against `rushF` changed; less M +0.71 pp
+    (−0.16..+1.58) against `rush6`. T1: `rush6` −3.11 pp, `rush` −2.36 pp. T3: `rush6` +7.40 pp, and 220 maps of the
+    mirror changed (S 0.4956).
+  - Guards for M on set 3: `rival1`, the flood opponent, `field` and R0 play v20's games; `boss` on set 1 1.000 against
+    1.000 (at 3 threads the pair was invalid: the `boss` process timed out on turn 1 in 10 maps of v20's series; both
+    series rerun at 2 threads without a failure).
+- **The proxy on the 2,245 development scripts** (`proxy.sh`; `proxy-dev.csv` sha256 `1426e171…`): M changes 115
+  scripts and takes 3.08 ± 0.87 HP to knights off turns 0-49 there; one own tower or none at the first contact in 187
+  scripts for v20's 264; our first release 4.25 turns earlier; −0.16 ± 0.05 HP over all scripts; the opponent's
+  script off the record before turn 50 in 16.2 %. Two deaths on M's changed scripts against none, both long after the
+  script left the record. B: 89 changed, −3.39 ± 0.94, the first release 27 turns later. T1: +0.35 ± 0.89. T3: −1.55 ±
+  0.44 on 271.
+- **The mechanism against `rush6`** (`mech.sh`: the study probe, 400 games): won 0.899 → 0.955; HP to knights on turns
+  0-49 3.39 → 0.22; releases before turn 50 3.19 → 2.47; HP dealt over the game 15.77 → 12.85; gold 872 → 838 (−4.0 %).
+- **Predictions**: eight of nine held (no map of the mirror, `rush6` +7..+11 pp, `rushF` within ± 4 pp, one tower
+  under half, three no more than two, the barracks' wait level against `rush6` and lower against `rush`, the proxy
+  −2.5..−3.5 HP, G6 −0.2..−0.6 HP); `rush` came out at −0.06 pp for the predicted 0..+1.5. **The bars**: M passes all
+  eight. By the form rule M goes to the screen: B is under the 1.5 pp margin against `rush6` and 1.01 pp below M
+  against `rush`.
+- **The flag reduced to one parameter** before the screen: `RUSH_TOWERS` (0 off; 2 is arm M), with the latch's last
+  turn (30) and the cap (40) as constants and the first mine always kept; arm B's branch, `RUSH_MINES` and `RUSH_TURN`
+  left the code. `current?RUSH_TOWERS=2` repeats arm M in six replayed series (6,000 games) and on all 2,245
+  development scripts of the proxy. `StrategyParamsTest.rushTowersPutTheTowersBeforeTheSecondMine` (both seats) pins
+  the order, the latch's last turn and the cap.
+- **The screen** (`ARM=RUSH_TOWERS=2 K=14 bash docs/data/exp-2026-11-18-rush-towers/screen.sh`, then the wave-lead
+  experiment's `quiet.sh` on four reports; PV3 screen block 14, control v20), as a targeted fix:
+  - direct: S 0.5000, 0 of 2,000 maps changed;
+  - G2 `boss`: 1.0000 against 0.9990 (+0.10 pp). `boss` opens with its barracks, so the rule acts in all 1,000 games;
+    v20's queen dies at turn 49 on one map;
+  - G4 `field` and G5 `rival1` (run as for a strategy candidate): Δ 0.0000 each (one `field` game of 4,000 differs);
+  - G6 on v20's 293 Gold scripts: −0.44 HP to knights on turns 0-49 (−0.67..−0.21) against the limit +0.5; the cover
+    100 % against 100 %; the opponent's script off the record before turn 50 in 5.8 %; 29 scripts change (Yizhi1026
+    11, gpoussel_ 5, Neumann 3), 5.28 → 0.79 HP on turns 0-49 there, one tower or none at the first contact 25 → 3;
+    expected points +0.35 as context;
+  - G0: no error, timeout or extra line in 25,000 games; the slow turns at 8 threads (`field` 6, `rival1` 12, flood 19,
+    `rushF` 15) repeated at 2 threads: the same 16,000 games, no slow turn;
+  - beside the gates: `rush6` 0.9437 against 0.8719, +7.19 pp (+5.89..+8.49); `rushF` +0.29 pp (+0.08..+0.49); the
+    flood opponent plays v20's games.
+  **Pass; the local champion by P2.** One arm on the block, so no final evaluation; the 0.60 recommendation does not
+  apply to a fix that leaves the mirror alone.
+- **Found on the way**: `boss` is a barracks-first opponent, so G2 is not neutral for this rule; the screen's
+  `cgCounter` run covers the development scripts too, which gave the reduced flag's identity with arm M for free.
+- **Checks**: `./gradlew test --rerun` in the worktree, 176 tests, 0 failures, 1 skipped; `python -B -I -m unittest
+  discover -s tools/tests`, 91 OK; the visualizer's tests, 18 pass; `./gradlew procCheck -Pparams=RUSH_TOWERS=2` on 30
+  maps against v01 and against `boss`: 60/60 wins each, `sameAsCurrent` 120/120, no timeout or SLOW line (the artifact
+  has 92,016 characters of 100,000, build `dd977425`); `git diff -- src` is `candidate.patch` byte for byte after the
+  checks.
+- **Records**: the experiment's README, `docs/data/seed-ledger.json` (block 14; the next is 15), `docs/STATUS.md`,
+  `docs/SUMMARY.md`, `docs/PLAN.md`. The raw reports are in `replays/bench/exp-2026-11-18-rush-towers/` (gitignored;
+  copied to the main checkout). Nothing is committed; `RUSH_TOWERS` is 0 by default, so `current` plays as v20.
+- Next: the user's decision on the freeze (v21) and the upload.
+
+## 2026-11-18 — Before the v21 freeze: the tests that assumed v20's opening
+
+The user's "Да, v21" on the candidate that passed P2 as a targeted fix (the entry above). Before the freeze command,
+with nothing running:
+- **The code is the screened one.** `git diff -- src/main` is the bot's part of
+  `docs/data/exp-2026-11-18-rush-towers/candidate.patch` byte for byte; nothing left `current` after the screen.
+- **A trial run of the whole suite with v21's default** (`RUSH_TOWERS=2` set by hand in `cr.bot.current.Params`, then
+  restored from a copy, byte for byte): 18 failures, 14 of them the version-chain tests the freeze rewrites
+  (`MainBotTest`'s thirteen, `BotFactoryTest.frozenSnapshotIsIndependentOfLiveDefaults`). The other four assumed v20's
+  opening and now spell it out as `RUSH_TOWERS=0`: `StrategyParamsTest`'s `ANCHOR_PLAIN` (its positions show an enemy
+  knight barracks: `waveAnchorKeepsTheTowerTargetsBack` expects a mine on a gold site in the mine phase and
+  `waveLeadLeavesTheFirstTowerOnlyWhenTheWaveWouldBeatTheSecond` the top-up while the ladder's next is a mine, where
+  the rule puts a tower); `RoutePlannerTest`'s `V02` (a captured position carries no turn number, so the rule reads its
+  enemy barracks as an early one); `StallScanTest`'s two audit games with the straight walk (v01 builds its barracks
+  early); and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker` (`RUSH_TOWERS=0` added to its v16
+  parameters; it passed without). With the pins the trial run fails only the fourteen; with v20's defaults all 176
+  tests pass (1 skipped).
+- **What the failures show about the rule**: inside its window the ladder builds a tower where v20 would build a
+  mine, on a gold site too, and with one tower up and a wave in sight v18's `WAVE_LEAD` leaves the first tower for the
+  second, because the ladder's next is now a tower. Both are the rule as screened; the route planner's two stall
+  fixtures stay walked around with the rule on (`StallScanTest`'s games at today's defaults).
+- **A dry run of the freeze** showed the transformations as for v18-v20; no rehearsal on a snapshot (nothing in the
+  tool is new, and the field changes its default for the first time).
+- **Expected at the upload**: `playsAs` cannot tell v21 from v20, since no mirror game differs; `tools/arena.py follow
+  v21` warns about that and goes on, and the artifact's bytes and the build marker tell the builds apart.
+- The records of the frozen state (`docs/STATUS.md`'s next step, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's
+  README) were written before the command, so that they are in the freeze commit with the study and the experiment.
+
+## 2026-11-18 — Freeze v21: the towers before the second mine against an early barracks (once an enemy knight barracks has been seen by turn 30, the second mine waits until two own towers stand: mine, barracks, tower, tower, mine) (RUSH_TOWERS=2); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v21 "RUSH_TOWERS=2" --block 14` (experiment
+  docs/data/exp-2026-11-18-rush-towers): the defaults in `cr.bot.current.Params`, the copy `cr.bot.v21` (GreedyBot,
+  RoutePlanner, Params, the diff against `current` that every frozen copy has), `versions/v21.properties` (the fields
+  of the new Params with their defaults; v20's chain through restricted()), `BotFactory`, `LocalGames` with the
+  visualizer's fallback and docs, the version ranges of `.ai/project.md` (`AGENTS.md` regenerated from
+  `.ai/project.md` by the kit's synchronizer), the version-chain tests (`withDefaultsCurrentPlaysAsV21`, v20's test
+  renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`).
+  the targeted tests pass. current at its defaults repeats v21's mirror game for game on the 100 development maps 1 +
+  397 k (0 of 200 games differ). `./gradlew submit`: 92003 characters of 100000, build `d8e9656f`, config `8ebe5650`,
+  sha256 `51884f989e8670675daf9a0012c7616331faeda169bf69b8729d7df1cf675ce2`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 179.1 ms, later 9.8 ms; playsAs v21: 6 of 6 games the
+  same, told from 20 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/51884f98/Player.java`.

@@ -18,8 +18,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RoutePlannerTest {
     private static final Gson JSON = new Gson();
-    /** v01's and v02's parameters, as far as they still exist: the stall fixtures were captured with them (the kiting, retired as a flag, is always on now). */
-    private static final String V02 = "INCOME_TARGET=10,MAX_TOWERS=4,MINES_FIRST=0,MINE_WAIT=0,WAVE_TOWER_HP=0,MAX_TOWERS=8,BARRACKS=1,TRAIN_SYNC=0,THREAT_TOWERS_NEAR=0,";
+    /**
+     * v01's and v02's parameters, as far as they still exist: the stall fixtures were captured with them (the kiting, retired as a flag, is always on now).
+     * RUSH_TOWERS=0: a captured position carries no turn number, so v21's rule would read its enemy knight barracks as an early one.
+     */
+    private static final String V02 = "INCOME_TARGET=10,MAX_TOWERS=4,MINES_FIRST=0,MINE_WAIT=0,WAVE_TOWER_HP=0,RUSH_TOWERS=0,MAX_TOWERS=8,BARRACKS=1,TRAIN_SYNC=0,THREAT_TOWERS_NEAR=0,";
 
     private static InputReader position(String name) throws IOException {
         InputReader in = new InputReader(RoutePlannerTest.class.getResourceAsStream(name));

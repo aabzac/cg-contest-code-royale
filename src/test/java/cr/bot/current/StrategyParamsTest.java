@@ -478,9 +478,10 @@ class StrategyParamsTest {
 
     /**
      * The ladder's tower target nearest its point, as v12-v14 (SITE_NEAR, 50 by default in v15-v19 and 100 since v20, also
-     * counts the towers that stand), with v17's ladder and pump (MINE_WAIT, WAVE_TOWER_HP and WAVE_LEAD are v18's).
+     * counts the towers that stand), with v17's ladder and pump (MINE_WAIT, WAVE_TOWER_HP and WAVE_LEAD are v18's) and
+     * without v21's towers before the second mine (RUSH_TOWERS: these positions show an enemy knight barracks).
      */
-    private static final String ANCHOR_PLAIN = "MINES_FIRST=1,ROUTE=0,SITE_NEAR=0,WAVE_ANCHOR=0,MINE_WAIT=0,WAVE_TOWER_HP=0,WAVE_LEAD=0", ANCHOR_ON = ANCHOR_PLAIN + ",WAVE_UNTIL=50,WAVE_ANCHOR=";
+    private static final String ANCHOR_PLAIN = "MINES_FIRST=1,ROUTE=0,SITE_NEAR=0,WAVE_ANCHOR=0,MINE_WAIT=0,WAVE_TOWER_HP=0,WAVE_LEAD=0,RUSH_TOWERS=0", ANCHOR_ON = ANCHOR_PLAIN + ",WAVE_UNTIL=50,WAVE_ANCHOR=";
 
     /**
      * WAVE_ANCHOR (2026-11-07, docs/data/exp-2026-11-07-meet-back) on {@link #anchorPosition()}, on both sides of the board.
@@ -966,5 +967,52 @@ class StrategyParamsTest {
         assertEquals("BUILD 3 TOWER", queen(on, base + ",PRESS_TOWER=220"));
         on.sGold[3] = 200; on.sMaxMine[3] = 2;
         assertEquals("BUILD 3 MINE", queen(on, base + ",PRESS_TOWER=220,INCOME_TARGET=3"), "the touch rule's mine on a gold site");
+    }
+
+    /**
+     * The opening's position of the experiment of 2026-11-18 (docs/data/exp-2026-11-18-rush-towers): {@link #position()} with
+     * a third gold site (700,600), three free sites without gold near home and an enemy knight barracks far away (site 7).
+     */
+    private static GameState rushPosition() {
+        GameState s = position();
+        site(s, 3, 700, 600, 300, 3);
+        site(s, 4, 150, 150, 0, 0);
+        site(s, 5, 150, 500, 0, 0);
+        site(s, 6, 550, 120, 0, 0);
+        site(s, 7, 1600, 800, 0, 0); s.stType[7] = Const.BARRACKS; s.stOwner[7] = 1; s.barrType[7] = Const.KNIGHT;
+        return s;
+    }
+
+    private static String order(GameState s, String params) {
+        return builds(s.copy(), "ROUTE=0," + params, 70).replaceAll("\\d+:", "").replace(" ", "");
+    }
+
+    /**
+     * RUSH_TOWERS: with an enemy knight barracks seen by turn 30, a mine not yet built waits until RUSH_TOWERS own towers
+     * stand; the first mine and the knight barracks keep their place. v20 (RUSH_TOWERS=0) builds two mines, the barracks
+     * and then the towers.
+     */
+    @Test
+    void rushTowersPutTheTowersBeforeTheSecondMine() {
+        for (int side = 0; side < 2; side++) {
+            GameState s = side == 0 ? rushPosition() : mirror(rushPosition());
+            assertTrue(order(s, "RUSH_TOWERS=0").startsWith("MMBTT"), "v20: two mines, the barracks, the towers: " + order(s, "RUSH_TOWERS=0"));
+            assertTrue(order(s, "RUSH_TOWERS=2").startsWith("MBTTM"), "the first mine, the barracks, two towers, the second mine: " + order(s, "RUSH_TOWERS=2"));
+            assertTrue(order(s, "RUSH_TOWERS=1").startsWith("MBTMT"), "with 1 one tower is enough: " + order(s, "RUSH_TOWERS=1"));
+            GameState none = s.copy();
+            none.barrType[7] = Const.GIANT;
+            assertEquals(order(none, "RUSH_TOWERS=0"), order(none, "RUSH_TOWERS=2"), "an enemy giant barracks is no rush");
+            none.clearStructure(7);
+            assertEquals(order(none, "RUSH_TOWERS=0"), order(none, "RUSH_TOWERS=2"), "no enemy barracks, no rush");
+            GameState late = s.copy();
+            late.turn = 20;
+            assertTrue(order(late, "RUSH_TOWERS=2").startsWith("MBTMT"), "from turn 40 the ladder is v20's: the second mine before the second tower: " + order(late, "RUSH_TOWERS=2"));
+            late = s.copy();
+            late.turn = 30;
+            assertTrue(order(late, "RUSH_TOWERS=2").startsWith("MBM"), "a barracks first seen on turn 30 marks a rush, over at turn 40: " + order(late, "RUSH_TOWERS=2"));
+            late = s.copy();
+            late.turn = 31;
+            assertEquals(order(late, "RUSH_TOWERS=0"), order(late, "RUSH_TOWERS=2"), "a barracks first seen on turn 31 is no rush");
+        }
     }
 }

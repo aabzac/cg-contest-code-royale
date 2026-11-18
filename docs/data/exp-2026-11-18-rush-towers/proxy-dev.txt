@@ -1,0 +1,421 @@
+The experiment's arms on the replay proxy (docs/data/study-2026-11-17-after-v20/proxy_scan.py): 2245 scripts, control v20.
+
+== current?RUSH_MODE=1;RUSH_TURN=2: 2245 scripts, 89 changed (4.0 %)
+  all scripts: 2245 scripts
+    HP to knights, turns 0-24          control    0.37, arm    0.24, arm less control  -0.13 +- 0.04
+    HP to knights, turns 25-49         control    4.07, arm    4.07, arm less control  -0.00 +- 0.01
+    HP to knights, turns 0-49          control    4.45, arm    4.31, arm less control  -0.13 +- 0.05
+    HP to knights, turns 50-99         control    1.70, arm    1.70, arm less control  -0.01 +- 0.02
+    HP to knights, turns 100-249       control    4.08, arm    4.09, arm less control  +0.01 +- 0.03
+    HP to towers, the game             control    0.39, arm    0.37, arm less control  -0.02 +- 0.02
+    the queen's HP at turn 50          control   57.60, arm   57.74, arm less control  +0.13 +- 0.05
+    the queen's HP at turn 100         control   55.81, arm   55.95, arm less control  +0.14 +- 0.05
+    the queen's HP at the script's end control   51.43, arm   51.58, arm less control  +0.15 +- 0.07
+    own towers at the first contact    control     nan, arm     nan, arm less control  +0.03 +- 0.01
+    the first contact's turn           control     nan, arm     nan, arm less control  +0.18 +- 0.08
+    our first release's turn           control    9.33, arm     nan, arm less control  +1.06 +- 0.23
+    dealt on turns 0-49 (biased)       control   13.82, arm   13.62, arm less control  -0.20 +- 0.09
+    dealt on turns 50-249 (biased)     control   28.67, arm   29.01, arm less control  +0.33 +- 0.16
+    deaths: control 38, arm 39; first contact with one own tower or none: control 264, arm 199; the opponent's script off the record before turn 50: control 320, arm 345
+  the changed scripts: 89 scripts
+    HP to knights, turns 0-24          control    3.35, arm    0.01, arm less control  -3.34 +- 0.91
+    HP to knights, turns 25-49         control    0.15, arm    0.09, arm less control  -0.06 +- 0.13
+    HP to knights, turns 0-49          control    3.49, arm    0.10, arm less control  -3.39 +- 0.94
+    HP to knights, turns 50-99         control    0.56, arm    0.42, arm less control  -0.15 +- 0.63
+    HP to knights, turns 100-249       control    0.75, arm    0.89, arm less control  +0.13 +- 0.87
+    HP to towers, the game             control    0.51, arm    0.04, arm less control  -0.46 +- 0.59
+    the queen's HP at turn 50          control   59.54, arm   62.93, arm less control  +3.39 +- 0.94
+    the queen's HP at turn 100         control   58.98, arm   62.48, arm less control  +3.51 +- 1.11
+    the queen's HP at the script's end control   57.72, arm   61.58, arm less control  +3.87 +- 1.68
+    own towers at the first contact    control     nan, arm     nan, arm less control  +0.85 +- 0.13
+    the first contact's turn           control     nan, arm     nan, arm less control  +4.59 +- 1.92
+    our first release's turn           control    8.97, arm     nan, arm less control +27.43 +- 1.77
+    dealt on turns 0-49 (biased)       control    6.63, arm    1.52, arm less control  -5.11 +- 2.16
+    dealt on turns 50-249 (biased)     control   38.45, arm   46.88, arm less control  +8.43 +- 3.61
+    deaths: control 0, arm 1; first contact with one own tower or none: control 65, arm 0; the opponent's script off the record before turn 50: control 20, arm 45
+  changed, the control's first contact by turn 21: 77 scripts
+    HP to knights, turns 0-24          control    3.83, arm    0.01, arm less control  -3.82 +- 1.01
+    HP to knights, turns 25-49         control    0.17, arm    0.08, arm less control  -0.09 +- 0.15
+    HP to knights, turns 0-49          control    4.00, arm    0.09, arm less control  -3.91 +- 1.04
+    HP to knights, turns 50-99         control    0.45, arm    0.48, arm less control  +0.03 +- 0.61
+    HP to knights, turns 100-249       control    0.78, arm    1.01, arm less control  +0.23 +- 0.99
+    HP to towers, the game             control    0.58, arm    0.05, arm less control  -0.53 +- 0.68
+    the queen's HP at turn 50          control   60.81, arm   64.71, arm less control  +3.91 +- 1.04
+    the queen's HP at turn 100         control   60.35, arm   64.19, arm less control  +3.84 +- 1.20
+    the queen's HP at the script's end control   58.99, arm   63.17, arm less control  +4.18 +- 1.89
+    own towers at the first contact    control    1.19, arm     nan, arm less control  +0.91 +- 0.14
+    the first contact's turn           control   18.96, arm     nan, arm less control  +5.01 +- 2.10
+    our first release's turn           control    9.03, arm     nan, arm less control +27.21 +- 1.91
+    dealt on turns 0-49 (biased)       control    7.04, arm    1.38, arm less control  -5.66 +- 2.40
+    dealt on turns 50-249 (biased)     control   38.12, arm   47.13, arm less control  +9.01 +- 4.05
+    deaths: control 0, arm 1; first contact with one own tower or none: control 61, arm 0; the opponent's script off the record before turn 50: control 19, arm 41
+  changed, the control's first contact after turn 21: 11 scripts
+    HP to knights, turns 0-24          control    0.27, arm    0.00, arm less control  -0.27 +- 0.38
+    HP to knights, turns 25-49         control    0.00, arm    0.18, arm less control  +0.18 +- 0.36
+    HP to knights, turns 0-49          control    0.27, arm    0.18, arm less control  -0.09 +- 0.56
+    HP to knights, turns 50-99         control    1.36, arm    0.00, arm less control  -1.36 +- 2.67
+    HP to knights, turns 100-249       control    0.64, arm    0.09, arm less control  -0.55 +- 0.97
+    HP to towers, the game             control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    the queen's HP at turn 50          control   52.91, arm   53.00, arm less control  +0.09 +- 0.56
+    the queen's HP at turn 100         control   51.55, arm   53.00, arm less control  +1.45 +- 3.07
+    the queen's HP at the script's end control   50.91, arm   52.91, arm less control  +2.00 +- 2.93
+    own towers at the first contact    control    1.64, arm     nan, arm less control  +0.40 +- 0.32
+    the first contact's turn           control   22.55, arm     nan, arm less control  +1.40 +- 4.01
+    our first release's turn           control    8.64, arm   37.91, arm less control +29.27 +- 5.15
+    dealt on turns 0-49 (biased)       control    4.36, arm    2.64, arm less control  -1.73 +- 4.49
+    dealt on turns 50-249 (biased)     control   41.09, arm   47.18, arm less control  +6.09 +- 6.15
+    deaths: control 0, arm 0; first contact with one own tower or none: control 4, arm 0; the opponent's script off the record before turn 50: control 1, arm 3
+  changed, on the record to the end with the arm: 3 scripts
+    HP to knights, turns 0-24          control   13.00, arm    0.00, arm less control -13.00 +- 4.08
+    HP to knights, turns 25-49         control    0.33, arm    0.00, arm less control  -0.33 +- 0.65
+    HP to knights, turns 0-49          control   13.33, arm    0.00, arm less control -13.33 +- 4.57
+    HP to knights, turns 50-99         control    0.00, arm    0.33, arm less control  +0.33 +- 0.65
+    HP to knights, turns 100-249       control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to towers, the game             control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    the queen's HP at turn 50          control   38.33, arm   51.67, arm less control +13.33 +- 4.57
+    the queen's HP at turn 100         control   38.33, arm   51.33, arm less control +13.00 +- 4.08
+    the queen's HP at the script's end control   38.33, arm   51.33, arm less control +13.00 +- 4.08
+    own towers at the first contact    control    0.67, arm    2.00, arm less control  +1.33 +- 0.65
+    the first contact's turn           control   17.00, arm   20.00, arm less control  +3.00 +- 2.99
+    our first release's turn           control   10.00, arm   43.67, arm less control +33.67 +- 9.76
+    dealt on turns 0-49 (biased)       control    3.33, arm    0.00, arm less control  -3.33 +- 6.53
+    dealt on turns 50-249 (biased)     control   34.00, arm   26.00, arm less control  -8.00 +- 26.51
+    deaths: control 0, arm 0; first contact with one own tower or none: control 3, arm 0; the opponent's script off the record before turn 50: control 0, arm 0
+  the changed scripts by the recorded version: v11 16, v12 12, v13 7, v14 10, v15 15, v16 9, v17 9, v18 3, v19 8
+  the changed scripts by the opponent: Neumann 11, daaskare 10, _proton 8, gpoussel_ 7, Bob 6, Kirbiby 6, Counterbalance 5, matsu7874 4, Snef 4, Temba 4, bot-1 2, nmahoude 2, Merome 2, Hvosten 2
+
+== current?RUSH_MODE=2: 2245 scripts, 115 changed (5.1 %)
+  all scripts: 2245 scripts
+    HP to knights, turns 0-24          control    0.37, arm    0.23, arm less control  -0.15 +- 0.05
+    HP to knights, turns 25-49         control    4.07, arm    4.06, arm less control  -0.01 +- 0.02
+    HP to knights, turns 0-49          control    4.45, arm    4.29, arm less control  -0.16 +- 0.05
+    HP to knights, turns 50-99         control    1.70, arm    1.69, arm less control  -0.01 +- 0.03
+    HP to knights, turns 100-249       control    4.08, arm    4.10, arm less control  +0.01 +- 0.05
+    HP to towers, the game             control    0.39, arm    0.38, arm less control  -0.01 +- 0.02
+    the queen's HP at turn 50          control   57.60, arm   57.76, arm less control  +0.16 +- 0.05
+    the queen's HP at turn 100         control   55.81, arm   55.98, arm less control  +0.17 +- 0.06
+    the queen's HP at the script's end control   51.43, arm   51.59, arm less control  +0.17 +- 0.09
+    own towers at the first contact    control     nan, arm     nan, arm less control  +0.04 +- 0.01
+    the first contact's turn           control     nan, arm     nan, arm less control  +0.18 +- 0.20
+    our first release's turn           control    9.33, arm    9.11, arm less control  -0.22 +- 0.04
+    dealt on turns 0-49 (biased)       control   13.82, arm   13.87, arm less control  +0.04 +- 0.07
+    dealt on turns 50-249 (biased)     control   28.67, arm   28.75, arm less control  +0.08 +- 0.15
+    deaths: control 38, arm 40; first contact with one own tower or none: control 264, arm 187; the opponent's script off the record before turn 50: control 320, arm 363
+  the changed scripts: 115 scripts
+    HP to knights, turns 0-24          control    2.98, arm    0.14, arm less control  -2.84 +- 0.77
+    HP to knights, turns 25-49         control    0.42, arm    0.18, arm less control  -0.23 +- 0.35
+    HP to knights, turns 0-49          control    3.40, arm    0.32, arm less control  -3.08 +- 0.87
+    HP to knights, turns 50-99         control    0.65, arm    0.47, arm less control  -0.18 +- 0.54
+    HP to knights, turns 100-249       control    1.14, arm    1.40, arm less control  +0.26 +- 1.01
+    HP to towers, the game             control    0.45, arm    0.19, arm less control  -0.26 +- 0.41
+    the queen's HP at turn 50          control   59.86, arm   62.94, arm less control  +3.08 +- 0.87
+    the queen's HP at turn 100         control   59.15, arm   62.44, arm less control  +3.30 +- 0.99
+    the queen's HP at the script's end control   57.62, arm   60.88, arm less control  +3.26 +- 1.60
+    own towers at the first contact    control     nan, arm    2.07, arm less control  +0.77 +- 0.12
+    the first contact's turn           control     nan, arm   23.13, arm less control  +3.49 +- 3.89
+    our first release's turn           control    9.09, arm    4.83, arm less control  -4.25 +- 0.26
+    dealt on turns 0-49 (biased)       control    6.83, arm    7.64, arm less control  +0.82 +- 1.41
+    dealt on turns 50-249 (biased)     control   38.21, arm   39.68, arm less control  +1.47 +- 3.03
+    deaths: control 0, arm 2; first contact with one own tower or none: control 79, arm 2; the opponent's script off the record before turn 50: control 28, arm 71
+  changed, the control's first contact by turn 21: 94 scripts
+    HP to knights, turns 0-24          control    3.61, arm    0.17, arm less control  -3.44 +- 0.90
+    HP to knights, turns 25-49         control    0.44, arm    0.21, arm less control  -0.22 +- 0.41
+    HP to knights, turns 0-49          control    4.04, arm    0.38, arm less control  -3.66 +- 1.02
+    HP to knights, turns 50-99         control    0.44, arm    0.49, arm less control  +0.05 +- 0.51
+    HP to knights, turns 100-249       control    1.13, arm    1.56, arm less control  +0.44 +- 1.21
+    HP to towers, the game             control    0.48, arm    0.18, arm less control  -0.30 +- 0.49
+    the queen's HP at turn 50          control   60.43, arm   64.09, arm less control  +3.66 +- 1.02
+    the queen's HP at turn 100         control   59.99, arm   63.60, arm less control  +3.61 +- 1.09
+    the queen's HP at the script's end control   58.38, arm   61.85, arm less control  +3.47 +- 1.83
+    own towers at the first contact    control    1.22, arm    2.04, arm less control  +0.82 +- 0.12
+    the first contact's turn           control   19.09, arm   21.00, arm less control  +1.91 +- 1.57
+    our first release's turn           control    9.09, arm    4.77, arm less control  -4.32 +- 0.28
+    dealt on turns 0-49 (biased)       control    7.32, arm    8.44, arm less control  +1.12 +- 1.60
+    dealt on turns 50-249 (biased)     control   38.47, arm   39.59, arm less control  +1.12 +- 3.58
+    deaths: control 0, arm 2; first contact with one own tower or none: control 72, arm 2; the opponent's script off the record before turn 50: control 25, arm 62
+  changed, the control's first contact after turn 21: 20 scripts
+    HP to knights, turns 0-24          control    0.20, arm    0.00, arm less control  -0.20 +- 0.23
+    HP to knights, turns 25-49         control    0.35, arm    0.05, arm less control  -0.30 +- 0.53
+    HP to knights, turns 0-49          control    0.55, arm    0.05, arm less control  -0.50 +- 0.64
+    HP to knights, turns 50-99         control    1.70, arm    0.40, arm less control  -1.30 +- 1.99
+    HP to knights, turns 100-249       control    1.25, arm    0.70, arm less control  -0.55 +- 1.26
+    HP to towers, the game             control    0.35, arm    0.25, arm less control  -0.10 +- 0.45
+    the queen's HP at turn 50          control   58.45, arm   58.95, arm less control  +0.50 +- 0.64
+    the queen's HP at turn 100         control   56.40, arm   58.40, arm less control  +2.00 +- 2.45
+    the queen's HP at the script's end control   55.15, arm   57.60, arm less control  +2.45 +- 3.31
+    own towers at the first contact    control    1.65, arm    2.20, arm less control  +0.55 +- 0.41
+    the first contact's turn           control   22.50, arm   33.40, arm less control +10.90 +- 21.01
+    our first release's turn           control    9.15, arm    5.20, arm less control  -3.95 +- 0.70
+    dealt on turns 0-49 (biased)       control    4.85, arm    4.20, arm less control  -0.65 +- 2.96
+    dealt on turns 50-249 (biased)     control   37.15, arm   40.45, arm less control  +3.30 +- 4.52
+    deaths: control 0, arm 0; first contact with one own tower or none: control 7, arm 0; the opponent's script off the record before turn 50: control 3, arm 9
+  changed, on the record to the end with the arm: 6 scripts
+    HP to knights, turns 0-24          control    5.83, arm    0.00, arm less control  -5.83 +- 4.81
+    HP to knights, turns 25-49         control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to knights, turns 0-49          control    5.83, arm    0.00, arm less control  -5.83 +- 4.81
+    HP to knights, turns 50-99         control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to knights, turns 100-249       control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to towers, the game             control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    the queen's HP at turn 50          control   59.17, arm   65.00, arm less control  +5.83 +- 4.81
+    the queen's HP at turn 100         control   59.17, arm   65.00, arm less control  +5.83 +- 4.81
+    the queen's HP at the script's end control   59.17, arm   65.00, arm less control  +5.83 +- 4.81
+    own towers at the first contact    control    1.33, arm    2.00, arm less control  +0.67 +- 0.41
+    the first contact's turn           control   18.33, arm   20.50, arm less control  +2.17 +- 1.38
+    our first release's turn           control    9.17, arm    4.83, arm less control  -4.33 +- 1.31
+    dealt on turns 0-49 (biased)       control    0.33, arm    0.83, arm less control  +0.50 +- 1.10
+    dealt on turns 50-249 (biased)     control   12.50, arm    8.00, arm less control  -4.50 +- 9.56
+    deaths: control 0, arm 0; first contact with one own tower or none: control 4, arm 0; the opponent's script off the record before turn 50: control 0, arm 0
+  the changed scripts by the recorded version: v11 18, v12 14, v13 9, v14 13, v15 17, v16 16, v17 13, v18 5, v19 10
+  the changed scripts by the opponent: Neumann 11, daaskare 10, _proton 9, gpoussel_ 7, Counterbalance 6, Bob 6, Kirbiby 6, ruu 5, Temba 5, matsu7874 4, Snef 4, nmahoude 3, ntsd 3, Aiwa 3
+
+== current?RUSH_MODE=2;RUSH_MINES=0: 2245 scripts, 115 changed (5.1 %)
+  all scripts: 2245 scripts
+    HP to knights, turns 0-24          control    0.37, arm    0.23, arm less control  -0.15 +- 0.05
+    HP to knights, turns 25-49         control    4.07, arm    4.06, arm less control  -0.01 +- 0.02
+    HP to knights, turns 0-49          control    4.45, arm    4.29, arm less control  -0.16 +- 0.05
+    HP to knights, turns 50-99         control    1.70, arm    1.69, arm less control  -0.01 +- 0.03
+    HP to knights, turns 100-249       control    4.08, arm    4.10, arm less control  +0.01 +- 0.05
+    HP to towers, the game             control    0.39, arm    0.38, arm less control  -0.01 +- 0.02
+    the queen's HP at turn 50          control   57.60, arm   57.76, arm less control  +0.16 +- 0.05
+    the queen's HP at turn 100         control   55.81, arm   55.98, arm less control  +0.17 +- 0.06
+    the queen's HP at the script's end control   51.43, arm   51.59, arm less control  +0.17 +- 0.09
+    own towers at the first contact    control     nan, arm     nan, arm less control  +0.04 +- 0.01
+    the first contact's turn           control     nan, arm     nan, arm less control  +0.18 +- 0.20
+    our first release's turn           control    9.33, arm    9.11, arm less control  -0.22 +- 0.04
+    dealt on turns 0-49 (biased)       control   13.82, arm   13.87, arm less control  +0.04 +- 0.07
+    dealt on turns 50-249 (biased)     control   28.67, arm   28.75, arm less control  +0.08 +- 0.15
+    deaths: control 38, arm 40; first contact with one own tower or none: control 264, arm 187; the opponent's script off the record before turn 50: control 320, arm 363
+  the changed scripts: 115 scripts
+    HP to knights, turns 0-24          control    2.98, arm    0.14, arm less control  -2.84 +- 0.77
+    HP to knights, turns 25-49         control    0.42, arm    0.18, arm less control  -0.23 +- 0.35
+    HP to knights, turns 0-49          control    3.40, arm    0.32, arm less control  -3.08 +- 0.87
+    HP to knights, turns 50-99         control    0.65, arm    0.47, arm less control  -0.18 +- 0.54
+    HP to knights, turns 100-249       control    1.14, arm    1.40, arm less control  +0.26 +- 1.01
+    HP to towers, the game             control    0.45, arm    0.19, arm less control  -0.26 +- 0.41
+    the queen's HP at turn 50          control   59.86, arm   62.94, arm less control  +3.08 +- 0.87
+    the queen's HP at turn 100         control   59.15, arm   62.44, arm less control  +3.30 +- 0.99
+    the queen's HP at the script's end control   57.62, arm   60.88, arm less control  +3.26 +- 1.60
+    own towers at the first contact    control     nan, arm    2.07, arm less control  +0.77 +- 0.12
+    the first contact's turn           control     nan, arm   23.13, arm less control  +3.49 +- 3.89
+    our first release's turn           control    9.09, arm    4.83, arm less control  -4.25 +- 0.26
+    dealt on turns 0-49 (biased)       control    6.83, arm    7.64, arm less control  +0.82 +- 1.41
+    dealt on turns 50-249 (biased)     control   38.21, arm   39.68, arm less control  +1.47 +- 3.03
+    deaths: control 0, arm 2; first contact with one own tower or none: control 79, arm 2; the opponent's script off the record before turn 50: control 28, arm 71
+  changed, the control's first contact by turn 21: 94 scripts
+    HP to knights, turns 0-24          control    3.61, arm    0.17, arm less control  -3.44 +- 0.90
+    HP to knights, turns 25-49         control    0.44, arm    0.21, arm less control  -0.22 +- 0.41
+    HP to knights, turns 0-49          control    4.04, arm    0.38, arm less control  -3.66 +- 1.02
+    HP to knights, turns 50-99         control    0.44, arm    0.49, arm less control  +0.05 +- 0.51
+    HP to knights, turns 100-249       control    1.13, arm    1.56, arm less control  +0.44 +- 1.21
+    HP to towers, the game             control    0.48, arm    0.18, arm less control  -0.30 +- 0.49
+    the queen's HP at turn 50          control   60.43, arm   64.09, arm less control  +3.66 +- 1.02
+    the queen's HP at turn 100         control   59.99, arm   63.60, arm less control  +3.61 +- 1.09
+    the queen's HP at the script's end control   58.38, arm   61.85, arm less control  +3.47 +- 1.83
+    own towers at the first contact    control    1.22, arm    2.04, arm less control  +0.82 +- 0.12
+    the first contact's turn           control   19.09, arm   21.00, arm less control  +1.91 +- 1.57
+    our first release's turn           control    9.09, arm    4.77, arm less control  -4.32 +- 0.28
+    dealt on turns 0-49 (biased)       control    7.32, arm    8.44, arm less control  +1.12 +- 1.60
+    dealt on turns 50-249 (biased)     control   38.47, arm   39.59, arm less control  +1.12 +- 3.58
+    deaths: control 0, arm 2; first contact with one own tower or none: control 72, arm 2; the opponent's script off the record before turn 50: control 25, arm 62
+  changed, the control's first contact after turn 21: 20 scripts
+    HP to knights, turns 0-24          control    0.20, arm    0.00, arm less control  -0.20 +- 0.23
+    HP to knights, turns 25-49         control    0.35, arm    0.05, arm less control  -0.30 +- 0.53
+    HP to knights, turns 0-49          control    0.55, arm    0.05, arm less control  -0.50 +- 0.64
+    HP to knights, turns 50-99         control    1.70, arm    0.40, arm less control  -1.30 +- 1.99
+    HP to knights, turns 100-249       control    1.25, arm    0.70, arm less control  -0.55 +- 1.26
+    HP to towers, the game             control    0.35, arm    0.25, arm less control  -0.10 +- 0.45
+    the queen's HP at turn 50          control   58.45, arm   58.95, arm less control  +0.50 +- 0.64
+    the queen's HP at turn 100         control   56.40, arm   58.40, arm less control  +2.00 +- 2.45
+    the queen's HP at the script's end control   55.15, arm   57.60, arm less control  +2.45 +- 3.31
+    own towers at the first contact    control    1.65, arm    2.20, arm less control  +0.55 +- 0.41
+    the first contact's turn           control   22.50, arm   33.40, arm less control +10.90 +- 21.01
+    our first release's turn           control    9.15, arm    5.20, arm less control  -3.95 +- 0.70
+    dealt on turns 0-49 (biased)       control    4.85, arm    4.20, arm less control  -0.65 +- 2.96
+    dealt on turns 50-249 (biased)     control   37.15, arm   40.45, arm less control  +3.30 +- 4.52
+    deaths: control 0, arm 0; first contact with one own tower or none: control 7, arm 0; the opponent's script off the record before turn 50: control 3, arm 9
+  changed, on the record to the end with the arm: 6 scripts
+    HP to knights, turns 0-24          control    5.83, arm    0.00, arm less control  -5.83 +- 4.81
+    HP to knights, turns 25-49         control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to knights, turns 0-49          control    5.83, arm    0.00, arm less control  -5.83 +- 4.81
+    HP to knights, turns 50-99         control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to knights, turns 100-249       control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to towers, the game             control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    the queen's HP at turn 50          control   59.17, arm   65.00, arm less control  +5.83 +- 4.81
+    the queen's HP at turn 100         control   59.17, arm   65.00, arm less control  +5.83 +- 4.81
+    the queen's HP at the script's end control   59.17, arm   65.00, arm less control  +5.83 +- 4.81
+    own towers at the first contact    control    1.33, arm    2.00, arm less control  +0.67 +- 0.41
+    the first contact's turn           control   18.33, arm   20.50, arm less control  +2.17 +- 1.38
+    our first release's turn           control    9.17, arm    4.83, arm less control  -4.33 +- 1.31
+    dealt on turns 0-49 (biased)       control    0.33, arm    0.83, arm less control  +0.50 +- 1.10
+    dealt on turns 50-249 (biased)     control   12.50, arm    8.00, arm less control  -4.50 +- 9.56
+    deaths: control 0, arm 0; first contact with one own tower or none: control 4, arm 0; the opponent's script off the record before turn 50: control 0, arm 0
+  the changed scripts by the recorded version: v11 18, v12 14, v13 9, v14 13, v15 17, v16 16, v17 13, v18 5, v19 10
+  the changed scripts by the opponent: Neumann 11, daaskare 10, _proton 9, gpoussel_ 7, Counterbalance 6, Bob 6, Kirbiby 6, ruu 5, Temba 5, matsu7874 4, Snef 4, nmahoude 3, ntsd 3, Aiwa 3
+
+== current?RUSH_MODE=2;RUSH_TOWERS=1: 2245 scripts, 115 changed (5.1 %)
+  all scripts: 2245 scripts
+    HP to knights, turns 0-24          control    0.37, arm    0.38, arm less control  +0.01 +- 0.04
+    HP to knights, turns 25-49         control    4.07, arm    4.08, arm less control  +0.01 +- 0.02
+    HP to knights, turns 0-49          control    4.45, arm    4.47, arm less control  +0.02 +- 0.05
+    HP to knights, turns 50-99         control    1.70, arm    1.69, arm less control  -0.01 +- 0.03
+    HP to knights, turns 100-249       control    4.08, arm    4.07, arm less control  -0.02 +- 0.02
+    HP to towers, the game             control    0.39, arm    0.39, arm less control  +0.00 +- 0.03
+    the queen's HP at turn 50          control   57.60, arm   57.58, arm less control  -0.02 +- 0.05
+    the queen's HP at turn 100         control   55.81, arm   55.81, arm less control  -0.00 +- 0.05
+    the queen's HP at the script's end control   51.43, arm   51.44, arm less control  +0.01 +- 0.06
+    own towers at the first contact    control     nan, arm     nan, arm less control  -0.01 +- 0.00
+    the first contact's turn           control     nan, arm     nan, arm less control  +0.02 +- 0.03
+    our first release's turn           control    9.33, arm    9.11, arm less control  -0.22 +- 0.04
+    dealt on turns 0-49 (biased)       control   13.82, arm   13.88, arm less control  +0.06 +- 0.07
+    dealt on turns 50-249 (biased)     control   28.67, arm   28.82, arm less control  +0.14 +- 0.17
+    deaths: control 38, arm 38; first contact with one own tower or none: control 264, arm 291; the opponent's script off the record before turn 50: control 320, arm 364
+  the changed scripts: 115 scripts
+    HP to knights, turns 0-24          control    2.98, arm    3.19, arm less control  +0.21 +- 0.80
+    HP to knights, turns 25-49         control    0.42, arm    0.56, arm less control  +0.14 +- 0.32
+    HP to knights, turns 0-49          control    3.40, arm    3.75, arm less control  +0.35 +- 0.89
+    HP to knights, turns 50-99         control    0.65, arm    0.38, arm less control  -0.27 +- 0.54
+    HP to knights, turns 100-249       control    1.14, arm    0.81, arm less control  -0.33 +- 0.45
+    HP to towers, the game             control    0.45, arm    0.52, arm less control  +0.07 +- 0.63
+    the queen's HP at turn 50          control   59.86, arm   59.51, arm less control  -0.35 +- 0.89
+    the queen's HP at turn 100         control   59.15, arm   59.11, arm less control  -0.03 +- 0.99
+    the queen's HP at the script's end control   57.62, arm   57.79, arm less control  +0.17 +- 1.18
+    own towers at the first contact    control     nan, arm    1.09, arm less control  -0.21 +- 0.09
+    the first contact's turn           control     nan, arm   20.04, arm less control  +0.37 +- 0.49
+    our first release's turn           control    9.09, arm    4.83, arm less control  -4.25 +- 0.26
+    dealt on turns 0-49 (biased)       control    6.83, arm    7.97, arm less control  +1.15 +- 1.40
+    dealt on turns 50-249 (biased)     control   38.21, arm   40.99, arm less control  +2.78 +- 3.21
+    deaths: control 0, arm 0; first contact with one own tower or none: control 79, arm 106; the opponent's script off the record before turn 50: control 28, arm 72
+  changed, the control's first contact by turn 21: 94 scripts
+    HP to knights, turns 0-24          control    3.61, arm    3.29, arm less control  -0.32 +- 0.89
+    HP to knights, turns 25-49         control    0.44, arm    0.48, arm less control  +0.04 +- 0.35
+    HP to knights, turns 0-49          control    4.04, arm    3.77, arm less control  -0.28 +- 0.97
+    HP to knights, turns 50-99         control    0.44, arm    0.41, arm less control  -0.02 +- 0.47
+    HP to knights, turns 100-249       control    1.13, arm    0.84, arm less control  -0.29 +- 0.49
+    HP to towers, the game             control    0.48, arm    0.63, arm less control  +0.15 +- 0.76
+    the queen's HP at turn 50          control   60.43, arm   60.70, arm less control  +0.28 +- 0.97
+    the queen's HP at turn 100         control   59.99, arm   60.27, arm less control  +0.28 +- 1.09
+    the queen's HP at the script's end control   58.38, arm   58.81, arm less control  +0.43 +- 1.28
+    own towers at the first contact    control    1.22, arm    1.07, arm less control  -0.15 +- 0.09
+    the first contact's turn           control   19.09, arm   19.71, arm less control  +0.63 +- 0.47
+    our first release's turn           control    9.09, arm    4.77, arm less control  -4.32 +- 0.28
+    dealt on turns 0-49 (biased)       control    7.32, arm    8.69, arm less control  +1.37 +- 1.63
+    dealt on turns 50-249 (biased)     control   38.47, arm   41.12, arm less control  +2.65 +- 3.81
+    deaths: control 0, arm 0; first contact with one own tower or none: control 72, arm 88; the opponent's script off the record before turn 50: control 25, arm 63
+  changed, the control's first contact after turn 21: 20 scripts
+    HP to knights, turns 0-24          control    0.20, arm    2.90, arm less control  +2.70 +- 1.55
+    HP to knights, turns 25-49         control    0.35, arm    0.95, arm less control  +0.60 +- 0.78
+    HP to knights, turns 0-49          control    0.55, arm    3.85, arm less control  +3.30 +- 1.82
+    HP to knights, turns 50-99         control    1.70, arm    0.25, arm less control  -1.45 +- 2.11
+    HP to knights, turns 100-249       control    1.25, arm    0.70, arm less control  -0.55 +- 1.29
+    HP to towers, the game             control    0.35, arm    0.05, arm less control  -0.30 +- 0.70
+    the queen's HP at turn 50          control   58.45, arm   55.15, arm less control  -3.30 +- 1.82
+    the queen's HP at turn 100         control   56.40, arm   54.90, arm less control  -1.50 +- 2.35
+    the queen's HP at the script's end control   55.15, arm   54.15, arm less control  -1.00 +- 3.24
+    own towers at the first contact    control    1.65, arm    1.15, arm less control  -0.50 +- 0.22
+    the first contact's turn           control   22.50, arm   21.65, arm less control  -0.85 +- 1.68
+    our first release's turn           control    9.15, arm    5.20, arm less control  -3.95 +- 0.70
+    dealt on turns 0-49 (biased)       control    4.85, arm    4.90, arm less control  +0.05 +- 2.44
+    dealt on turns 50-249 (biased)     control   37.15, arm   40.90, arm less control  +3.75 +- 4.53
+    deaths: control 0, arm 0; first contact with one own tower or none: control 7, arm 17; the opponent's script off the record before turn 50: control 3, arm 9
+  changed, on the record to the end with the arm: 6 scripts
+    HP to knights, turns 0-24          control    5.83, arm    4.83, arm less control  -1.00 +- 3.61
+    HP to knights, turns 25-49         control    0.00, arm    0.17, arm less control  +0.17 +- 0.33
+    HP to knights, turns 0-49          control    5.83, arm    5.00, arm less control  -0.83 +- 3.90
+    HP to knights, turns 50-99         control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to knights, turns 100-249       control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    HP to towers, the game             control    0.00, arm    3.17, arm less control  +3.17 +- 6.21
+    the queen's HP at turn 50          control   63.33, arm   64.17, arm less control  +0.83 +- 3.90
+    the queen's HP at turn 100         control   63.33, arm   64.17, arm less control  +0.83 +- 3.90
+    the queen's HP at the script's end control   63.33, arm   61.00, arm less control  -2.33 +- 7.60
+    own towers at the first contact    control    1.33, arm    1.17, arm less control  -0.17 +- 0.33
+    the first contact's turn           control   18.67, arm   19.50, arm less control  +0.83 +- 1.28
+    our first release's turn           control    8.83, arm    4.67, arm less control  -4.17 +- 1.47
+    dealt on turns 0-49 (biased)       control    0.00, arm    0.83, arm less control  +0.83 +- 0.79
+    dealt on turns 50-249 (biased)     control   15.83, arm    6.83, arm less control  -9.00 +- 10.83
+    deaths: control 0, arm 0; first contact with one own tower or none: control 4, arm 5; the opponent's script off the record before turn 50: control 0, arm 0
+  the changed scripts by the recorded version: v11 18, v12 14, v13 9, v14 13, v15 17, v16 16, v17 13, v18 5, v19 10
+  the changed scripts by the opponent: Neumann 11, daaskare 10, _proton 9, gpoussel_ 7, Counterbalance 6, Bob 6, Kirbiby 6, ruu 5, Temba 5, matsu7874 4, Snef 4, nmahoude 3, ntsd 3, Aiwa 3
+
+== current?RUSH_MODE=2;RUSH_TOWERS=3: 2245 scripts, 271 changed (12.1 %)
+  all scripts: 2245 scripts
+    HP to knights, turns 0-24          control    0.37, arm    0.23, arm less control  -0.15 +- 0.05
+    HP to knights, turns 25-49         control    4.07, arm    4.03, arm less control  -0.04 +- 0.02
+    HP to knights, turns 0-49          control    4.45, arm    4.26, arm less control  -0.19 +- 0.06
+    HP to knights, turns 50-99         control    1.70, arm    1.65, arm less control  -0.05 +- 0.04
+    HP to knights, turns 100-249       control    4.08, arm    4.08, arm less control  -0.00 +- 0.08
+    HP to towers, the game             control    0.39, arm    0.38, arm less control  -0.01 +- 0.03
+    the queen's HP at turn 50          control   57.60, arm   57.79, arm less control  +0.19 +- 0.06
+    the queen's HP at turn 100         control   55.81, arm   56.05, arm less control  +0.24 +- 0.07
+    the queen's HP at the script's end control   51.43, arm   51.67, arm less control  +0.25 +- 0.11
+    own towers at the first contact    control     nan, arm     nan, arm less control  +0.04 +- 0.01
+    the first contact's turn           control     nan, arm     nan, arm less control  +0.17 +- 0.20
+    our first release's turn           control    9.33, arm    9.11, arm less control  -0.22 +- 0.04
+    dealt on turns 0-49 (biased)       control   13.82, arm   13.86, arm less control  +0.03 +- 0.07
+    dealt on turns 50-249 (biased)     control   28.67, arm   28.81, arm less control  +0.14 +- 0.21
+    deaths: control 38, arm 39; first contact with one own tower or none: control 264, arm 187; the opponent's script off the record before turn 50: control 320, arm 364
+  the changed scripts: 271 scripts
+    HP to knights, turns 0-24          control    1.40, arm    0.20, arm less control  -1.21 +- 0.37
+    HP to knights, turns 25-49         control    1.32, arm    0.97, arm less control  -0.35 +- 0.20
+    HP to knights, turns 0-49          control    2.72, arm    1.17, arm less control  -1.55 +- 0.44
+    HP to knights, turns 50-99         control    1.41, arm    1.01, arm less control  -0.41 +- 0.35
+    HP to knights, turns 100-249       control    2.20, arm    2.17, arm less control  -0.03 +- 0.63
+    HP to towers, the game             control    0.31, arm    0.26, arm less control  -0.05 +- 0.25
+    the queen's HP at turn 50          control   59.70, arm   61.25, arm less control  +1.55 +- 0.44
+    the queen's HP at turn 100         control   58.26, arm   60.22, arm less control  +1.96 +- 0.56
+    the queen's HP at the script's end control   55.77, arm   57.81, arm less control  +2.04 +- 0.87
+    own towers at the first contact    control     nan, arm     nan, arm less control  +0.36 +- 0.07
+    the first contact's turn           control     nan, arm     nan, arm less control  +1.42 +- 1.65
+    our first release's turn           control    8.07, arm    6.27, arm less control  -1.80 +- 0.27
+    dealt on turns 0-49 (biased)       control    8.24, arm    8.50, arm less control  +0.26 +- 0.60
+    dealt on turns 50-249 (biased)     control   36.73, arm   37.88, arm less control  +1.15 +- 1.75
+    deaths: control 2, arm 3; first contact with one own tower or none: control 89, arm 12; the opponent's script off the record before turn 50: control 71, arm 115
+  changed, the control's first contact by turn 21: 127 scripts
+    HP to knights, turns 0-24          control    2.93, arm    0.39, arm less control  -2.54 +- 0.71
+    HP to knights, turns 25-49         control    0.83, arm    0.55, arm less control  -0.28 +- 0.30
+    HP to knights, turns 0-49          control    3.76, arm    0.94, arm less control  -2.83 +- 0.83
+    HP to knights, turns 50-99         control    0.90, arm    0.68, arm less control  -0.22 +- 0.54
+    HP to knights, turns 100-249       control    1.79, arm    1.64, arm less control  -0.15 +- 1.06
+    HP to towers, the game             control    0.37, arm    0.33, arm less control  -0.04 +- 0.47
+    the queen's HP at turn 50          control   59.66, arm   62.49, arm less control  +2.83 +- 0.83
+    the queen's HP at turn 100         control   58.76, arm   61.80, arm less control  +3.04 +- 0.94
+    the queen's HP at the script's end control   56.61, arm   59.84, arm less control  +3.23 +- 1.45
+    own towers at the first contact    control    1.37, arm     nan, arm less control  +0.60 +- 0.11
+    the first contact's turn           control   19.30, arm     nan, arm less control  +1.20 +- 1.09
+    our first release's turn           control    8.55, arm    5.35, arm less control  -3.20 +- 0.39
+    dealt on turns 0-49 (biased)       control    7.37, arm    8.13, arm less control  +0.76 +- 1.18
+    dealt on turns 50-249 (biased)     control   37.23, arm   38.55, arm less control  +1.32 +- 3.01
+    deaths: control 1, arm 2; first contact with one own tower or none: control 79, arm 9; the opponent's script off the record before turn 50: control 35, arm 72
+  changed, the control's first contact after turn 21: 143 scripts
+    HP to knights, turns 0-24          control    0.06, arm    0.03, arm less control  -0.03 +- 0.03
+    HP to knights, turns 25-49         control    1.76, arm    1.35, arm less control  -0.41 +- 0.27
+    HP to knights, turns 0-49          control    1.81, arm    1.38, arm less control  -0.43 +- 0.27
+    HP to knights, turns 50-99         control    1.88, arm    1.31, arm less control  -0.57 +- 0.47
+    HP to knights, turns 100-249       control    2.59, arm    2.66, arm less control  +0.08 +- 0.74
+    HP to towers, the game             control    0.26, arm    0.20, arm less control  -0.06 +- 0.24
+    the queen's HP at turn 50          control   59.90, arm   60.33, arm less control  +0.43 +- 0.27
+    the queen's HP at turn 100         control   57.97, arm   58.99, arm less control  +1.02 +- 0.62
+    the queen's HP at the script's end control   55.17, arm   56.17, arm less control  +0.99 +- 0.99
+    own towers at the first contact    control    1.98, arm    2.13, arm less control  +0.15 +- 0.08
+    the first contact's turn           control   26.24, arm   27.87, arm less control  +1.62 +- 2.96
+    our first release's turn           control    7.64, arm    7.09, arm less control  -0.55 +- 0.25
+    dealt on turns 0-49 (biased)       control    9.07, arm    8.87, arm less control  -0.20 +- 0.42
+    dealt on turns 50-249 (biased)     control   36.30, arm   37.46, arm less control  +1.16 +- 1.93
+    deaths: control 1, arm 1; first contact with one own tower or none: control 10, arm 3; the opponent's script off the record before turn 50: control 36, arm 43
+  changed, on the record to the end with the arm: 9 scripts
+    HP to knights, turns 0-24          control    0.67, arm    0.00, arm less control  -0.67 +- 1.31
+    HP to knights, turns 25-49         control    1.22, arm    1.00, arm less control  -0.22 +- 0.44
+    HP to knights, turns 0-49          control    1.89, arm    1.00, arm less control  -0.89 +- 1.32
+    HP to knights, turns 50-99         control    1.22, arm    0.33, arm less control  -0.89 +- 1.36
+    HP to knights, turns 100-249       control    1.56, arm    0.33, arm less control  -1.22 +- 1.59
+    HP to towers, the game             control    0.00, arm    0.00, arm less control  +0.00 +- 0.00
+    the queen's HP at turn 50          control   61.44, arm   62.33, arm less control  +0.89 +- 1.32
+    the queen's HP at turn 100         control   60.22, arm   62.00, arm less control  +1.78 +- 1.63
+    the queen's HP at the script's end control   58.67, arm   61.67, arm less control  +3.00 +- 2.53
+    own towers at the first contact    control    1.89, arm    2.00, arm less control  +0.11 +- 0.22
+    the first contact's turn           control   23.22, arm   23.22, arm less control  +0.00 +- 0.00
+    our first release's turn           control    7.33, arm    6.56, arm less control  -0.78 +- 1.52
+    dealt on turns 0-49 (biased)       control    9.00, arm    9.67, arm less control  +0.67 +- 1.08
+    dealt on turns 50-249 (biased)     control   29.44, arm   24.33, arm less control  -5.11 +- 7.21
+    deaths: control 0, arm 0; first contact with one own tower or none: control 1, arm 0; the opponent's script off the record before turn 50: control 0, arm 0
+  the changed scripts by the recorded version: v11 30, v12 39, v13 19, v14 22, v15 48, v16 34, v17 33, v18 22, v19 24
+  the changed scripts by the opponent: Neumann 11, daaskare 10, NitMpez 10, _proton 9, gpoussel_ 7, Aiwa 7, Donrico79 7, Counterbalance 6, Bob 6, ruu 6, Kirbiby 6, jolehuit 5, Temba 5, YALOKGAR 5

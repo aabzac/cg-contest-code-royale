@@ -143,6 +143,14 @@ public final class Params {
     public int PRESS_TOWER = 220;
     public int PRESS_MODE = 5;
     public int PRESS_MINES = 4;
+    /**
+     * RUSH_TOWERS=N &gt; 0 (experiment 2026-11-18, docs/data/exp-2026-11-18-rush-towers): towers before the second mine
+     * against an early barracks. An enemy knight barracks seen on a turn up to 30 marks a rush (a latch). From then, until
+     * N own towers stand, with an own mine up and before turn 40, the ladder takes its first mines (MINES_FIRST) as built
+     * and its income target as met, so that a mine not yet built waits for the towers: mine, barracks, tower, tower,
+     * mine. The knight barracks keeps its place. 0: off (v20).
+     */
+    public int RUSH_TOWERS = 2;
 
     public Params copy() {
         Params p = new Params();
