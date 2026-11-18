@@ -66,6 +66,8 @@ class CompareTest(unittest.TestCase):
                      "placement": {"score": spec.get("score")}, "games": path}
             if spec.get("promotedTo"):
                 entry["promotedTo"] = spec["promotedTo"]
+            if spec.get("replaced"):
+                entry["replaced"] = spec["replaced"]
             entries.append(entry)
         return {"uploads": entries}
 
@@ -246,6 +248,32 @@ class CompareTest(unittest.TestCase):
         v = arena_compare.compare(reg, "v02", "v01")["leagues"]["bronze"]["verdict"]
         self.assertEqual("pending: wait for the placement", v["decision"])
         self.assertIn("v02/upload-2", v["why"])
+
+    def test_an_upload_replaced_before_its_placement_ended_is_not_waited_for(self):
+        """v21 upload 1 (2026-11-18): a second paste 82 s after the first; its placement can never complete."""
+        later = "2026-11-18T03:00:44+02:00 by v02 upload 2"
+        reg = self.registry([{"label": "v01", "upload": 1, "score": 18.0, "replaced": "by v01 upload 2"}, {"label": "v01", "upload": 2, "score": 16.0},
+                             {"label": "v02", "upload": 1, "score": None, "replaced": later},
+                             {"label": "v02", "upload": 2, "score": 17.5, "replaced": "by v02 upload 3"}, {"label": "v02", "upload": 3, "score": 18.5}])
+        report = arena_compare.compare(reg, "v02", "v01")
+        bronze = report["leagues"]["bronze"]
+        v02 = bronze["labels"]["v02"]
+        self.assertEqual([17.5, 18.5], v02["placementScores"], "no score from the upload cut short")
+        self.assertEqual(["v02/upload-1"], v02["cutShort"])
+        self.assertEqual([], v02["pending"])
+        self.assertEqual([], bronze["labels"]["v01"]["cutShort"], "a replaced upload with a score is an ordinary one")
+        self.assertEqual(60, v02["games"], "its games still count for the rating")
+        self.assertEqual(later, [r for r in bronze["uploads"] if r["upload"] == "v02/upload-1"][0]["cutShort"])
+        self.assertEqual("not clearly worse", bronze["verdict"]["decision"])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            arena_compare.print_report(report)
+        self.assertIn("cut short by the next paste, no placement score: v02/upload-1", out.getvalue())
+        self.assertTrue([l for l in out.getvalue().splitlines() if l.startswith("v02/upload-1") and "cut short" in l])
+        # alone, it leaves the candidate without data rather than pending
+        only = self.registry([{"label": "v01", "upload": 1, "score": 18.0}, {"label": "v01", "upload": 2, "score": 16.0},
+                              {"label": "v02", "upload": 1, "score": None, "replaced": later}])
+        self.assertEqual("no data", arena_compare.compare(only, "v02", "v01")["leagues"]["bronze"]["verdict"]["decision"])
 
     def test_shared_opponents_are_stratified(self):
         a = manifest(1, [(1.0, 10, "x"), (1.0, 10, "x"), (0.0, 10, "y")])

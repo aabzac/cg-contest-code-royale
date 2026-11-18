@@ -375,12 +375,22 @@
   towers left out
 - [x] `RUSH_TOWERS=2` the `current` default and frozen as v21 (2026-11-18, the user's "Да, v21"; `tools/freeze.py`;
   four tests that assumed v20's opening pin it; the bot's code is the screened one)
-- [ ] v21 in Gold: the uploads are the user's decision (by P2 a targeted fix needs none); the forward check then reads
-  the games against a knight barracks built before our second mine
+- [x] v21 in Gold, five uploads (2026-11-18, the user's "сделал несколько загрузок"; the first cut short by a second
+  paste and kept in the registry without a placement score): the four whole placements select v21 by P1 (not clearly
+  worse, both measures the highest so far); the rule acted in 8 of the 371 games and did there what the local games
+  showed, so the difference to v20 is the day's, not the rule's; the proxy's forward check agrees; `arena_compare.py`
+  reads an upload replaced before its placement ended as cut short (`docs/arena-uploads.md`,
+  `docs/data/exp-2026-11-18-rush-towers/`); BOTS' version row and the architecture page written for v21
+- [x] The upload cut short stays in the registry as P1 reads it (2026-11-18, the user's "Оставить как есть"; the rule
+  is in `.ai/project.md` and `docs/arena-uploads.md`, Procedure, item 11)
+- [ ] The next candidate after v21, on the user's go-ahead. From v21's Gold games: the knight barracks of turns 2-5
+  that stands after our second mine (the rule does not answer it; one opponent's 39 games, decided by a point or by
+  the seat), the second mine's wait after the two towers stand, the deaths against one opponent
 - [ ] From v20's Gold games (`docs/data/exp-2026-11-17-press-towers/`, On the arena): the queen under an enemy tower's
   fire (no rule moves her out of an enemy tower's range while she tops up or waits: four races lost by less than the
   towers took, and v19 commands the same there); the equal scores as player 1 (ranked losses: seven of v20's eleven;
-  CG ranks player 0 first in all 55 known games) and the close races (25 won and 37 lost within 5 HP)
+  CG ranks player 0 first in all 68 known games; v21 has seven more such losses) and the close races (25 won and 37
+  lost within 5 HP for v20; 51 and 27 for v21 with the same play, so that turn was chance)
 - [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence
 - [ ] Also on record: the gate at three enemy mines (`PRESS_MINES=3`, on fresh sets over v20); the archer answer
   to giants (`docs/data/exp-2026-11-17-press-towers/archers.patch`; the question is its new deaths on the proxy's giant

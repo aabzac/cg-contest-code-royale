@@ -35,7 +35,7 @@ Result in strict mode (no corrections): **97/98 and 137/138 games match on every
 
 ## Not explained
 
-1. **Tie-break.** Fifty-five games end with equal scores:
+1. **Tie-break.** Sixty-eight games end with equal scores:
    - 911493205 (turn 250, 11:11);
    - 908057307 (both queens die on turn 72, 0:0);
    - 913398184 (v02 upload 1, 2026-10-30, both queens die on turn 38, 0:0);
@@ -92,24 +92,40 @@ Result in strict mode (no corrections): **97/98 and 137/138 games match on every
    - 923304932 (v20 upload 2 as the arena entry after its placement, Gold, 2026-11-17, turn 250, 40:40; player 0 was us);
    - 923577515 (v20 upload 3, Gold, 2026-11-17, turn 250, 70:70; player 0 was the opponent);
    - 923584990 (v20 upload 3, Gold, 2026-11-17, turn 250, 31:31; player 0 was the opponent);
-   - 923601994 (v20 upload 3, Gold, 2026-11-17, turn 250, 55:55; player 0 was the opponent).
+   - 923601994 (v20 upload 3, Gold, 2026-11-17, turn 250, 55:55; player 0 was the opponent);
+   - 923895120 (v21 upload 2, Gold, 2026-11-18, turn 250, 60:60; player 0 was us);
+   - 923895461 (v21 upload 2, Gold, 2026-11-18, turn 250, 61:61; player 0 was the opponent);
+   - 923895685 (v21 upload 2, Gold, 2026-11-18, turn 250, 50:50; player 0 was the opponent);
+   - 924297937 (v21 upload 3, Gold, 2026-11-18, turn 250, 55:55; player 0 was the opponent);
+   - 924299872 (v21 upload 3, Gold, 2026-11-18, turn 250, 41:41; player 0 was the opponent);
+   - 924429765 (v21 upload 3, Gold, 2026-11-18, turn 250, 65:65; player 0 was us);
+   - 924512500 (v21 upload 4, Gold, 2026-11-18, turn 250, 94:94; player 0 was the opponent);
+   - 924528047 (v21 upload 4, Gold, 2026-11-18, turn 250, 82:82; player 0 was the opponent);
+   - 924529140 (v21 upload 4, Gold, 2026-11-18, turn 250, 92:92; player 0 was us);
+   - 924567163 (v21 upload 4, Gold, 2026-11-18, turn 250, 42:42; player 0 was us);
+   - 924584022 (v21 upload 5, Gold, 2026-11-18, turn 250, 60:60; player 0 was us);
+   - 924591763 (v21 upload 5, Gold, 2026-11-18, turn 250, 70:70, against the Gold boss; player 0 was us);
+   - 924605226 (v21 upload 5, Gold, 2026-11-18, turn 250, 29:29; player 0 was the opponent).
 
-   The game result (`gameResult/findByGameId`) ranks player 0 first in all fifty-five, while the simulator
-   calls a draw (`winner 0 vs -1`). A tie-break by seat would fit all fifty-five; it is not adopted on fifty-five
+   The game result (`gameResult/findByGameId`) ranks player 0 first in all sixty-eight, while the simulator
+   calls a draw (`winner 0 vs -1`). A tie-break by seat would fit all sixty-eight; it is not adopted on sixty-eight
    samples. No game of v01's 180 placement games had equal scores; v18's 286 Gold games have nine (v17's 270 one): six
    count as wins of ours as player 0 and three as losses as player 1; v19's 270 have six, three wins as player 0 and
    three losses as player 1, two of the losses against the Gold boss (a seventh, a win as player 0, came in the games its
-   third upload played afterwards); v20's 295 have eleven, four wins as player 0 and seven losses as player 1.
+   third upload played afterwards); v20's 295 have eleven, four wins as player 0 and seven losses as player 1; v21's 371 have thirteen, six wins as
+   player 0 and seven losses as player 1, nine of the thirteen against one opponent, NitMpez, whose games deal and take
+   a point or two of knight damage.
 
    The battle list (`findLastBattlesByAgentId`) says otherwise: it gives both players position 0, a draw,
-   in each of our fifty-three such games with saved lists. That is every saved list that holds the finished game:
-   80, 48, 24, 16, 27, 4, 15, 20, 9, 3, 19, 10, 33, 12, 12, 23, 15, 6, 10, 22, 9, 36, 28, 39, 9, 16, 20, 14, 12, 35, 27, 21, 18, 9, 9, 42, 18, 16, 8, 22, 11, 2, 61, 47, 37, 32, 31, 13, 2, 2, 51, 41 and 25 lists for 913398184,
+   in each of our sixty-six such games with saved lists. That is every saved list that holds the finished game:
+   80, 48, 24, 16, 27, 4, 15, 20, 9, 3, 19, 10, 33, 12, 12, 23, 15, 6, 10, 22, 9, 36, 28, 39, 9, 16, 20, 14, 12, 35, 27, 21, 18, 9, 9, 42, 18, 16, 8, 22, 11, 2, 61, 47, 37, 32, 31, 13, 2, 2, 51, 41, 25, 12, 10, 9, 179, 178, 44, 65, 47, 46, 5, 34, 26 and 14 lists for 913398184,
    913453290, 913522461, 916297591, 916719390, 917804072, 917810075, 917833240, 917834882, 917850788, 917985146,
    917987888, 918143672, 918166983, 919175620, 919249780, 919263364, 919264164, 919316915, 919623558, 919633674,
    920032727, 921463673, 921474921, 921481455, 921623688, 922191891, 922193079, 922193886, 922195780, 922197140, 922198129,
    922198588, 922241870, 922241927, 922650289, 922675135, 922676671, 922690751, 922707506, 922731591, 922929846,
-   923082651, 923095279, 923189995, 923193823, 923194757, 923207574, 923278653, 923304932, 923577515, 923584990 and
-   923601994. Which of the
+   923082651, 923095279, 923189995, 923193823, 923194757, 923207574, 923278653, 923304932, 923577515, 923584990, 923601994,
+   923895120, 923895461, 923895685, 924297937, 924299872, 924429765, 924512500, 924528047, 924529140, 924567163,
+   924584022, 924591763 and 924605226. Which of the
    two CG's rating uses is not known. The manifests and `arena_compare.py` count by the game result's
    ranks, so such a game is a win for player 0. The battle-list summaries of `arena_snapshot.py` count it as
    neither: 47 wins against the manifest's 48 in v08 upload 5.

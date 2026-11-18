@@ -19,7 +19,9 @@ all uploads of the league (profile likelihood; 2.0 until the league has 60 games
 not identifiable) and the standard error from the Fisher information, which treats the scale as known.
 Opponent scores are those at download time, not at game time. An upload whose placement ended in a
 promotion ("promotedTo") has no placement score in the old league: its games still count for the
-ratings, its score for no mean. Games where the referee removed a player (game score -1: a timeout or
+ratings, its score for no mean. An upload whose agent another paste replaced before its placement ended
+("replaced" with no placement score; 2026-11-18, v21 upload 1) is read the same way: it has no score, it
+is not waited for, and its games count for the ratings. Games where the referee removed a player (game score -1: a timeout or
 invalid output) are listed per upload and side; CG counts them like any game, and so does every figure here.
 
 Per label: the mean placement score and its SD between uploads. The noise margin M is twice the SD
@@ -170,6 +172,11 @@ def score(u):
     return s if isinstance(s, (int, float)) and not u.get("promotedTo") else None
 
 
+def cut_short(u):
+    """An upload whose agent another paste replaced before its placement ended: that placement can never complete."""
+    return score(u) is None and not u.get("promotedTo") and bool(u.get("replaced"))
+
+
 LEAGUES = ("wood3", "wood2", "wood1", "bronze", "silver", "gold", "legend")
 
 
@@ -252,6 +259,7 @@ def compare(registry, candidate=None, selected=None):
             rating, se, _ = fit_rating(games, scale)
             known = sorted(s for _, s in games)
             rows.append({"upload": name(u), "agent": u["agent"], "placement": score(u), "promotedTo": u.get("promotedTo"),
+                         "cutShort": u.get("replaced") if cut_short(u) else None,
                          "rank": (u.get("placement") or {}).get("rank"), "config": u["artifact"]["config"],
                          "build": u["artifact"].get("build"),
                          "noMarker": [g["gameId"] for g in m["games"] if "marker" in g and g["marker"] is None]
@@ -266,7 +274,8 @@ def compare(registry, candidate=None, selected=None):
             rating, se, _ = fit_rating(games, scale)
             labels[label] = {"uploads": len(mine), "config": mine[0]["artifact"]["config"], "placementScores": scores,
                              "promoted": [{"upload": name(u), "to": u["promotedTo"]} for u in mine if u.get("promotedTo")],
-                             "pending": [name(u) for u in mine if score(u) is None and not u.get("promotedTo")],
+                             "cutShort": [name(u) for u in mine if cut_short(u)],
+                             "pending": [name(u) for u in mine if score(u) is None and not u.get("promotedTo") and not cut_short(u)],
                              "mean": statistics.mean(scores) if scores else None,
                              "sd": statistics.stdev(scores) if len(scores) > 1 else None,
                              "performance": rating, "performanceSe": se, "games": len(games)}
@@ -381,7 +390,8 @@ def print_report(report):
         print("%-16s %-8s %-16s %-6s %-12s %-8s %-8s %-10s %-14s" %
               ("upload", "agent", "placement", "games", "win %", "seat0", "seat1", "opp.median", "performance"))
         for r in e["uploads"]:
-            place = ("promoted to %s" % r["promotedTo"]) if r["promotedTo"] else fmt(r["placement"]) + (" #%d" % r["rank"] if r.get("rank") else "")
+            place = ("promoted to %s" % r["promotedTo"]) if r["promotedTo"] else "cut short" if r.get("cutShort") \
+                else fmt(r["placement"]) + (" #%d" % r["rank"] if r.get("rank") else "")
             print("%-16s %-8d %-16s %-6d %-12s %-8s %-8s %-10s %-14s" % (
                 r["upload"], r["agent"], place, r["games"],
                 "%s +- %s" % (fmt(100 * r["rate"], 1), fmt(100 * r["rateSe"], 1)) if r["games"] else "-", r["seat0"], r["seat1"],
@@ -394,9 +404,10 @@ def print_report(report):
                     print("%s: %d game(s) where the referee removed the %s (score -1: timeout or invalid output; counted like "
                           "any game): %s" % (r["upload"], len(r["removed"][side]), side, r["removed"][side]))
         for label, v in e["labels"].items():
-            print("label %s (config %s): %d upload(s), placement %s, mean %s, SD %s; performance %s +- %s (%d games)" % (
+            print("label %s (config %s): %d upload(s), placement %s, mean %s, SD %s; performance %s +- %s (%d games)%s" % (
                 label, v["config"], v["uploads"], " ".join(fmt(x) for x in v["placementScores"]) or "-", fmt(v["mean"]),
-                fmt(v["sd"]), fmt(v["performance"]), fmt(v["performanceSe"]), v["games"]))
+                fmt(v["sd"]), fmt(v["performance"]), fmt(v["performanceSe"]), v["games"],
+                "; cut short by the next paste, no placement score: %s" % ", ".join(v["cutShort"]) if v.get("cutShort") else ""))
         n = e["noise"]
         line = "noise: pooled SD %s (%d df), M = 2 SD = %s" % (fmt(n["pooledSd"]), n["df"], fmt(n["M"]))
         if n["borrowed"]:

@@ -6298,3 +6298,71 @@ targeted tests 28 s, the identity 15 s, the artifact with `procCheck` and `plays
 - For the upload the file to paste is the kept copy, `artifacts/51884f98/Player.java` (the main checkout's
   `build/submit/Player.java` holds the same bytes), after `python -B -I tools/arena.py follow v21 --selected v20` from
   the main checkout.
+
+## 2026-11-18 — v21's Gold uploads (24.78, 26.09, 25.16, 26.03; the first of five cut short; P1: v21 selected), the forward check and what the rule did on the arena
+
+The user's "сделал несколько загрузок. Но после первой случайно перезапустил следующую, поэтому в первой около 10+ игр,
+может её удалить, а оставить 3 последние (может переименовать их)". `tools/arena.py follow v21 --selected v20` had run
+in the main checkout for every paste; nothing was fetched or run on the network here.
+
+- **What the registry held**: five uploads of v21, not four. Upload 1 (agent 6895675, pasted 02:59:22) was replaced
+  after 82 seconds by upload 2 (6895677, 03:00:44): 11 games, all won, `"placement": {"score": null}`. Uploads 2 to 5
+  are whole placements of 90 games: 24.78 (rank 2 of 347), 26.09 (rank 1), 25.16 (rank 2) and 26.03 (rank 2), each
+  SAME 90/90 against the kept copy `artifacts/51884f98/Player.java`. The four stand; "the last three" would have left
+  out the lowest of them.
+- **The upload cut short is kept, not deleted.** The tool's report after each placement was "pending: wait for the
+  placement (v21/upload-1 has no placement score yet)": `tools/arena_compare.py` read an upload with no score as one
+  still placing, and a replaced agent never finishes. It now reads an entry with `replaced` and no placement score as
+  cut short: no score, in no mean and no M, not waited for, its games in the ratings, as an upload ended by a
+  promotion (`cut_short`, the labels' `cutShort`, "cut short" in the printed table; a case in
+  `tools/tests/test_arena_tools.py`, 92 tools tests). `docs/arena-uploads.md`, Procedure, item 11 records the reading.
+  The registry and the follow tool's files are untouched; deleting the upload and renumbering the other four would
+  mean editing five registry entries, five folders, their manifests and logs by hand and losing 11 replays. The
+  choice is left to the user.
+- **P1** (`python -B -I tools/arena_compare.py --candidate v21 --selected v20` from the worktree, on the main
+  checkout's registry and manifests copied byte for byte): mean 25.52 (SD 0.65) against v20's 24.55, +0.97 against
+  −M = −2.46; performance 25.80 ± 0.41 on 371 games against 24.56 ± 0.47, +1.23 against −2 SE = −1.24 (25.74 ± 0.41 on
+  the 360 placement games). Not clearly worse: **v21 is the selected version.** Gold's scale 3.56 on thirty-two
+  uploads; Gold's own M 1.63 on 20 df; the next candidate's early rollback line 20.59.
+- **The data** (`bash docs/data/exp-2026-11-18-rush-towers/arena.sh`, 2 minutes: `cgCounter` with v20 and v21 on
+  v21's games, the v13 study's probe on them, `cgAttribute -Pbot=v20` on the five uploads, `cgAttribute` against the
+  kept copy on upload 1's games: SAME 11/11, 2,167 turns) and `arena.py` → `arena.txt` (the press-towers experiment's
+  loader, the study's opening classes, the ratings by `arena_compare`'s functions).
+- **The forward check (PV7)**: −0.117 HP to knights on turns 0-49 (−0.224..−0.011) on v21's 367 scripts against G6's
+  −0.444 (−0.675..−0.213): agrees, the same sign, an overlap of 0.011.
+- **The rule on the arena**: v20 would print the same commands in 363 of the 371 games. In the 8 where it would
+  not, v21 builds the knight barracks on a turn from 1 to 5 where v20 builds the second mine. 7 of the 8 won (v20
+  won 9 of the 29 games the arm changes for it); no HP lost to knights on turns 0-24 (4.55); two own towers at the
+  first contact in 8 of 8 (one or none in 25 of 29); the second tower at turn 15.6 (21.5), the first release at 4.2
+  (9.2). The price: the second mine at turn 31.5 (3.9), gold by turn 100 326 against 369, 2.25 releases before turn
+  50 against 3.17; the game's gold level. The opening came in 6 games on turn 0 or 1 (26 on v20's day; no game
+  against Yizhi1026), so the rule's part is about +0.2 rating points and the +0.97 is the day's: the seven placements
+  of v20 and v21 average 25.10 (SD 0.89), v19's mean.
+- **Also in the games**: the knight barracks of turns 2-5 the rule does not answer (43 games, 39 against NitMpez: 29
+  won, 12 of the 14 lost races within 5 HP); thirteen equal scores, six ranked wins as player 0 and seven losses as
+  player 1, nine against NitMpez (`docs/rules/inferred.md`: sixty-eight games now, all ranked for player 0; every
+  saved battle list gives both players position 0); the close races 51 won and 27 lost with v20's play (v20: 25 and
+  37); 52 deaths (14.4 %), 20 against Nagatsuka_Akiya; the Gold boss met 27 times, 13 won (73 and 29 in all); the
+  referee removed the opponent in four games.
+- **Found on the way**: `import arena` in the experiment's `arena.py` took `tools/arena.py` once the tools' folder
+  was first on the path; the press-towers loader is loaded by its file path now.
+- **Records**: `docs/arena-uploads.md` (item 11, the nineteenth candidate), `docs/BOTS.md` (v20's and v21's rows,
+  `current`, five upload rows, the artifact rows), `docs/rules/inferred.md`, `docs/local-screen.md` (v21's row),
+  `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's README (On the arena),
+  `docs/bot-architecture.html` (v21 is the selected version). The follow tool's `docs/data` files are copied from the
+  main checkout, whose copies are left for the user's go-ahead before a merge. The raw probe outputs are in
+  `replays/study/gold-v21-2026-11-18/` (gitignored; copied to the main checkout).
+- Next: the user's word on the upload cut short; then the choice of the next candidate, screened against v21 (G6 reads
+  v21's 367 Gold scripts).
+
+## 2026-11-18 — The upload cut short stays: the user's "Оставить как есть"
+
+Asked whether to delete v21 upload 1 and renumber the other four, the user chose to keep the record as it is.
+- **P1** (`.ai/project.md`, the row on following a placement; `AGENTS.md` regenerated by the kit's synchronizer): an
+  upload whose agent the next paste in the same league replaced before its placement ended has no placement score,
+  counts for no mean and no M, its games count for the ratings, and its registry entry stays. This is the reading
+  `tools/arena_compare.py` has had since the entry above; `docs/arena-uploads.md`, Procedure, item 11 names the
+  decision.
+- **Records**: `docs/STATUS.md` (the question left Waiting on the user), `docs/SUMMARY.md`, `docs/PLAN.md`, the
+  experiment's README. The registry, the manifests and the 11 replays are untouched.
+- Next: the choice of the next candidate, screened against v21, on the user's go-ahead.

@@ -1,0 +1,279 @@
+{
+ "fetched": "2026-11-18T03:02:37+0200",
+ "agentId": 6895675,
+ "offline": false,
+ "services": [
+  "gamesPlayersRanking/findLastBattlesByAgentId [agentId, null]",
+  "gameResult/findByGameId [gameId, null]"
+ ],
+ "raw": "replays/arena/v21/gold/upload-01/games/<gameId>.json (gitignored), unchanged response bytes",
+ "rawDirectory": "replays/arena/v21/gold/upload-01/games",
+ "snapshotDirectory": "replays/arena/v21/gold/upload-01/snapshots",
+ "battleRows": {
+  "live": 0,
+  "merged": 12,
+  "savedLists": [
+   "replays/arena/v21/gold/upload-01/snapshots/battles-20261118-030001-351630400.json",
+   "replays/arena/v21/gold/upload-01/snapshots/battles-20261118-030006-443708600.json",
+   "replays/arena/v21/gold/upload-01/snapshots/battles-20261118-030009-168306400.json",
+   "replays/arena/v21/gold/upload-01/snapshots/battles-20261118-030122-845572600.json",
+   "replays/arena/v21/gold/upload-01/snapshots/battles-20261118-030224-083275100.json"
+  ],
+  "notDone": 1
+ },
+ "summary": {
+  "games": 11,
+  "wins": 11,
+  "scoreTies": 0,
+  "markers": {
+   "d8e9656f": 11
+  },
+  "failures": 0,
+  "filesNotInLists": []
+ },
+ "games": [
+  {
+   "gameId": 923891095,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "Cadmiom",
+    "agentId": 5307469,
+    "ratingAtFetch": 21.39590313149432
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    15.0,
+    44.0
+   ],
+   "seed": "884735973",
+   "frames": 501,
+   "marker": "d8e9656f",
+   "sha256": "add093b0d5bb1a14c3c520c184a575aa525bd5b9d4a97b6933ac4bf92375ecff",
+   "bytes": 585439
+  },
+  {
+   "gameId": 923891096,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "VincentBab",
+    "agentId": 2612769,
+    "ratingAtFetch": 20.313475471092534
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    55.0,
+    90.0
+   ],
+   "seed": "741281919",
+   "frames": 501,
+   "marker": "d8e9656f",
+   "sha256": "98a58f24f92beb129f2259189a27cba48ab5a750ecb831502205cf79ac5e6a06",
+   "bytes": 539161
+  },
+  {
+   "gameId": 923891097,
+   "seat": 0,
+   "opponent": {
+    "pseudo": "dbdr",
+    "agentId": 2068013,
+    "ratingAtFetch": 18.50941407172893
+   },
+   "ranks": [
+    0,
+    1
+   ],
+   "scores": [
+    40.0,
+    -1.0
+   ],
+   "seed": "146108375",
+   "frames": 331,
+   "marker": "d8e9656f",
+   "sha256": "472ffbd305bb966954dd917330fb3d4220f313c4cfdb523a87f04923013d78bd",
+   "bytes": 353751
+  },
+  {
+   "gameId": 923891098,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "Kioljin",
+    "agentId": 4996244,
+    "ratingAtFetch": 18.21664059444669
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    29.0,
+    35.0
+   ],
+   "seed": "975619965",
+   "frames": 501,
+   "marker": "d8e9656f",
+   "sha256": "6b60b45da05b36cf479bdb943fb94cba9bece480dade6c187e9b8df807bf87da",
+   "bytes": 580353
+  },
+  {
+   "gameId": 923891099,
+   "seat": 0,
+   "opponent": {
+    "pseudo": "isoborneol",
+    "agentId": 3003901,
+    "ratingAtFetch": 17.344684994638346
+   },
+   "ranks": [
+    0,
+    1
+   ],
+   "scores": [
+    55.0,
+    46.0
+   ],
+   "seed": "497443770",
+   "frames": 501,
+   "marker": "d8e9656f",
+   "sha256": "c60783c64ab293ef49a2f3e1d042ccd9e49c7763c39d734fb5bffc73261722e9",
+   "bytes": 654672
+  },
+  {
+   "gameId": 923891100,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "vondermanzen",
+    "agentId": 3696514,
+    "ratingAtFetch": 16.793384313596388
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    0.0,
+    29.0
+   ],
+   "seed": "426375762",
+   "frames": 183,
+   "marker": "d8e9656f",
+   "sha256": "0f093148a76ab99146c9c8eb168bb218f6b0bfe1d1c229ad66af53f9fb5adc89",
+   "bytes": 191666
+  },
+  {
+   "gameId": 923891101,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "ArgoZ",
+    "agentId": 5767274,
+    "ratingAtFetch": 16.173238185445584
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    0.0,
+    27.0
+   ],
+   "seed": "861411463",
+   "frames": 447,
+   "marker": "d8e9656f",
+   "sha256": "27c5f5d26903294d38022c5d475d51002408469649a29e43e868512f250c992a",
+   "bytes": 584955
+  },
+  {
+   "gameId": 923891102,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "Maximuso2",
+    "agentId": 6084230,
+    "ratingAtFetch": 15.351213518310335
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    0.0,
+    33.0
+   ],
+   "seed": "144833539",
+   "frames": 375,
+   "marker": "d8e9656f",
+   "sha256": "0d2214d80e95cbb2702809ae171aa26dfaad7e10af6c80259215bb764c6b78d3",
+   "bytes": 434679
+  },
+  {
+   "gameId": 923891103,
+   "seat": 0,
+   "opponent": {
+    "pseudo": "Uljahn",
+    "agentId": 5099313,
+    "ratingAtFetch": 13.39543704358812
+   },
+   "ranks": [
+    0,
+    1
+   ],
+   "scores": [
+    27.0,
+    4.0
+   ],
+   "seed": "572740336",
+   "frames": 501,
+   "marker": "d8e9656f",
+   "sha256": "0574f353b6c07addd199a5a17f89a770aab405fa082a52eb219c54f0dbe6ff7e",
+   "bytes": 618576
+  },
+  {
+   "gameId": 923891104,
+   "seat": 0,
+   "opponent": {
+    "pseudo": "_Azke",
+    "agentId": 2652779,
+    "ratingAtFetch": -4.867209079238852
+   },
+   "ranks": [
+    0,
+    1
+   ],
+   "scores": [
+    35.0,
+    -1.0
+   ],
+   "seed": "611918613",
+   "frames": 3,
+   "marker": "d8e9656f",
+   "sha256": "37b26e59ce768ea7cf52e7283052b88fda188d55c1974c05506f65a621bb096e",
+   "bytes": 7468
+  },
+  {
+   "gameId": 923891178,
+   "seat": 1,
+   "opponent": {
+    "pseudo": "TetraktysPhi",
+    "agentId": 3075464,
+    "ratingAtFetch": 22.150411200578095
+   },
+   "ranks": [
+    1,
+    0
+   ],
+   "scores": [
+    75.0,
+    83.0
+   ],
+   "seed": "103443817",
+   "frames": 501,
+   "marker": "d8e9656f",
+   "sha256": "dc0096b04de8dfb23a8cc81a790b27bb7c76752293bcfae8a070927f9a8dcfc8",
+   "bytes": 549134
+  }
+ ],
+ "failures": []
+}

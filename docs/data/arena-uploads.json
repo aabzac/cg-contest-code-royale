@@ -1593,7 +1593,152 @@
    "snapshots": "docs/data/arena-6894506-placement-2026-11-17.json",
    "games": "docs/data/arena-6894506-games-2026-11-17.json",
    "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
-   "attribution": "cgAttribute against the kept copy artifacts/d5f381f5/Player.java: SAME in 90 of 90 games, 19,512 turns; markers {727da56d=90} (tools/arena.py, 2026-11-17)"
+   "attribution": "cgAttribute against the kept copy artifacts/d5f381f5/Player.java: SAME in 90 of 90 games, 19,512 turns; markers {727da56d=90} (tools/arena.py, 2026-11-17)",
+   "replaced": "2026-11-18T02:59:22+02:00 by v21 upload 1"
+  },
+  {
+   "label": "v21",
+   "upload": 1,
+   "agent": 6895675,
+   "submission": 41741068,
+   "league": "gold",
+   "artifact": {
+    "sha256": "51884f989e8670675daf9a0012c7616331faeda169bf69b8729d7df1cf675ce2",
+    "build": "d8e9656f",
+    "config": "8ebe5650",
+    "source": "build/submit/Player.java, 92003 chars, PARAMS \"\"; kept copy artifacts/51884f98/Player.java"
+   },
+   "created": "2026-11-18T02:59:22+02:00",
+   "placement": {
+    "score": null
+   },
+   "snapshots": "docs/data/arena-6895675-placement-2026-11-18.json",
+   "games": "docs/data/arena-6895675-games-2026-11-18.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "replaced": "2026-11-18T03:00:44+02:00 by v21 upload 2"
+  },
+  {
+   "label": "v21",
+   "upload": 2,
+   "agent": 6895677,
+   "submission": 41741073,
+   "league": "gold",
+   "artifact": {
+    "sha256": "51884f989e8670675daf9a0012c7616331faeda169bf69b8729d7df1cf675ce2",
+    "build": "d8e9656f",
+    "config": "8ebe5650",
+    "source": "the same bytes as v21 upload 1; kept copy artifacts/51884f98/Player.java"
+   },
+   "created": "2026-11-18T03:00:44+02:00",
+   "placement": {
+    "score": 24.78,
+    "rank": 2,
+    "agents": 347,
+    "games": 90,
+    "firstCompleteSnapshot": "2026-11-18T03:25:48+02:00",
+    "watched": true,
+    "lastUpdate": "2026-11-18T03:24:51+02:00 (leaderboard updateTime)",
+    "globalRank": 129,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-18T03:02:43+02:00 at 13 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6895677-placement-2026-11-18.json",
+   "games": "docs/data/arena-6895677-games-2026-11-18.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "attribution": "cgAttribute against the kept copy artifacts/51884f98/Player.java: SAME in 90 of 90 games, 20,607 turns; markers {d8e9656f=90} (tools/arena.py, 2026-11-18)",
+   "replaced": "2026-11-18T10:17:49+02:00 by v21 upload 3"
+  },
+  {
+   "label": "v21",
+   "upload": 3,
+   "agent": 6900444,
+   "submission": 41744961,
+   "league": "gold",
+   "artifact": {
+    "sha256": "51884f989e8670675daf9a0012c7616331faeda169bf69b8729d7df1cf675ce2",
+    "build": "d8e9656f",
+    "config": "8ebe5650",
+    "source": "the same bytes as v21 upload 1; kept copy artifacts/51884f98/Player.java"
+   },
+   "created": "2026-11-18T10:17:49+02:00",
+   "placement": {
+    "score": 26.09,
+    "rank": 1,
+    "agents": 347,
+    "games": 90,
+    "firstCompleteSnapshot": "2026-11-18T12:44:58+02:00",
+    "watched": true,
+    "lastUpdate": "2026-11-18T12:44:14+02:00 (leaderboard updateTime)",
+    "globalRank": 128,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-18T10:18:31+02:00 at 2 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6900444-placement-2026-11-18.json",
+   "games": "docs/data/arena-6900444-games-2026-11-18.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "attribution": "cgAttribute against the kept copy artifacts/51884f98/Player.java: SAME in 90 of 90 games, 20,880 turns; markers {d8e9656f=90} (tools/arena.py, 2026-11-18)",
+   "replaced": "2026-11-18T13:26:59+02:00 by v21 upload 4"
+  },
+  {
+   "label": "v21",
+   "upload": 4,
+   "agent": 6903075,
+   "submission": 41748231,
+   "league": "gold",
+   "artifact": {
+    "sha256": "51884f989e8670675daf9a0012c7616331faeda169bf69b8729d7df1cf675ce2",
+    "build": "d8e9656f",
+    "config": "8ebe5650",
+    "source": "the same bytes as v21 upload 1; kept copy artifacts/51884f98/Player.java"
+   },
+   "created": "2026-11-18T13:26:59+02:00",
+   "placement": {
+    "score": 25.16,
+    "rank": 2,
+    "agents": 347,
+    "games": 90,
+    "firstCompleteSnapshot": "2026-11-18T14:21:39+02:00",
+    "watched": true,
+    "lastUpdate": "2026-11-18T14:20:51+02:00 (leaderboard updateTime)",
+    "globalRank": 129,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-18T13:27:18+02:00 at 0 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6903075-placement-2026-11-18.json",
+   "games": "docs/data/arena-6903075-games-2026-11-18.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "attribution": "cgAttribute against the kept copy artifacts/51884f98/Player.java: SAME in 90 of 90 games, 20,578 turns; markers {d8e9656f=90} (tools/arena.py, 2026-11-18)",
+   "replaced": "2026-11-18T14:23:04+02:00 by v21 upload 5"
+  },
+  {
+   "label": "v21",
+   "upload": 5,
+   "agent": 6903833,
+   "submission": 41748988,
+   "league": "gold",
+   "artifact": {
+    "sha256": "51884f989e8670675daf9a0012c7616331faeda169bf69b8729d7df1cf675ce2",
+    "build": "d8e9656f",
+    "config": "8ebe5650",
+    "source": "the same bytes as v21 upload 1; kept copy artifacts/51884f98/Player.java"
+   },
+   "created": "2026-11-18T14:23:04+02:00",
+   "placement": {
+    "score": 26.03,
+    "rank": 2,
+    "agents": 347,
+    "games": 90,
+    "firstCompleteSnapshot": "2026-11-18T14:57:48+02:00",
+    "watched": true,
+    "lastUpdate": "2026-11-18T14:57:13+02:00 (leaderboard updateTime)",
+    "globalRank": 129,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-18T14:23:44+02:00 at 10 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6903833-placement-2026-11-18.json",
+   "games": "docs/data/arena-6903833-games-2026-11-18.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "attribution": "cgAttribute against the kept copy artifacts/51884f98/Player.java: SAME in 90 of 90 games, 20,376 turns; markers {d8e9656f=90} (tools/arena.py, 2026-11-18)"
   }
  ],
  "legacyUploads": [

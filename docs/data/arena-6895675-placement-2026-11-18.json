@@ -1,0 +1,160 @@
+{
+ "fetched": "2026-11-18T03:00:06+0200",
+ "agentId": 6895675,
+ "raw": "replays/arena/v21/gold/upload-01/snapshots",
+ "services": [
+  "Leaderboards/getFilteredPuzzleLeaderboard [code-royale, null, global, {active, KEYWORD, aabzac}]",
+  "gamesPlayersRanking/findLastBattlesByAgentId [agentId, null]"
+ ],
+ "entry": {
+  "rank": 143,
+  "localRank": 16,
+  "score": 21.6,
+  "eligibleForPromotion": false,
+  "programmingLanguage": "Java",
+  "updateTime": 1794963585428,
+  "creationTime": 1794963562737,
+  "percentage": 11,
+  "agentId": 6895675,
+  "inProgress": false,
+  "league": 5,
+  "leagueAgents": 347,
+  "pseudo": "aabzac"
+ },
+ "leagueTotal": 347,
+ "battles": {
+  "count": 12,
+  "done": 11,
+  "wins": 11,
+  "games": [
+   {
+    "gameId": 923891249,
+    "done": false,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": null
+   },
+   {
+    "gameId": 923891178,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "TetraktysPhi",
+     "agentId": 3075464,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891104,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "_Azke",
+     "agentId": 2652779,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891103,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "Uljahn",
+     "agentId": 5099313,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891102,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "Maximuso2",
+     "agentId": 6084230,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891101,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "ArgoZ",
+     "agentId": 5767274,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891100,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "vondermanzen",
+     "agentId": 3696514,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891099,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "isoborneol",
+     "agentId": 3003901,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891098,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "Kioljin",
+     "agentId": 4996244,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891097,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "dbdr",
+     "agentId": 2068013,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891096,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "VincentBab",
+     "agentId": 2612769,
+     "rank": 1
+    }
+   },
+   {
+    "gameId": 923891095,
+    "done": true,
+    "myRank": 0,
+    "submissionId": 41741068,
+    "opponent": {
+     "pseudo": "Cadmiom",
+     "agentId": 5307469,
+     "rank": 1
+    }
+   }
+  ]
+ }
+}

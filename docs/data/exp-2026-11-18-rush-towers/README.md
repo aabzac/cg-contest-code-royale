@@ -380,3 +380,73 @@ The user's "Да, v21" (2026-11-18). Before the freeze:
 - The arm is the `current` default and frozen as v21 by `tools/freeze.py` (the freeze's entry in `docs/DEVLOG.md`;
   `docs/STATUS.md`, the local champion). The upload is the user's decision: P2 passes the version as a targeted fix,
   which needs no upload of its own, and the expected +0.3 points are an inference.
+
+## On the arena (2026-11-18)
+
+The user uploaded v21 five times in Gold (agents 6895675, 6895677, 6900444, 6903075 and 6903833). The second paste
+followed the first by mistake after 82 seconds, so upload 1 has 11 games and no placement; the other four are whole
+placements: **24.78, 26.09, 25.16 and 26.03** (ranks 2, 1, 2 and 2 of 347), mean 25.52 against v20's 24.55; performance
+25.80 ± 0.41 against 24.56 ± 0.47 (+1.23 ± 0.62; +1.18 ± 0.62 on the whole placements alone). P1: not clearly worse, v21
+selected (`docs/arena-uploads.md`, Nineteenth candidate). The expectation written above was about +0.3 points. **The
+arena moved +1.0, and the rule is not what moved it**: it acted in 8 of the 371 games, and in the other 363 v20 would
+print the same commands. The seven placements of v20 and v21 are one play's: mean 25.10, SD 0.89, v19's mean.
+
+`arena.sh` (cgCounter for the forward check, the v13 study's probe on v21's 371 games, `cgAttribute -Pbot=v20` on them,
+the code of upload 1's 11 games), `arena.py` → `arena.txt`, `forward.json`.
+
+- **The forward check (PV7) agrees**: on v21's own 367 scripts the recorded v21 less the proxy's v20 is −0.117 HP to
+  knights on turns 0-49 (−0.224..−0.011) against G6's −0.444 (−0.675..−0.213). The intervals overlap by 0.011 HP, with
+  the same sign; the size follows the share of the games the rule acts in, 8 of 367 scripts (2.2 %) against 29 of 293
+  (9.9 %) on v20's. In such a game the proxy and the arena agree: 5.28 → 0.79 HP on turns 0-49 on v20's 29 scripts by
+  the proxy, 0.25 HP in v21's 8 games.
+- **The measures named before the upload** (the games where the opponent's knight barracks stands before our second
+  mine): v20's are its 29 games the screened arm changes on the proxy, v21's the 8 games where v20 would command
+  otherwise; the difference with a bootstrap over the games:
+
+  | measure | v20 (29 games) | v21 (8 games) | v21 less v20 (95 %) |
+  | --- | --- | --- | --- |
+  | won | 9 (31.0 %) | 7 (87.5 %) | +56 points (+23..+79) |
+  | lost races | 18 | 1 | −50 points (−76..−16) |
+  | HP to knights, turns 0-24 | 4.55 | 0.00 | −4.55 (−6.00..−3.17) |
+  | HP to knights, turns 25-49 | 0.72 | 0.25 | −0.47 (−1.24..+0.17) |
+  | first contact with one own tower or none | 25 | 0 | −86 points (−97..−72) |
+  | our second tower's turn | 21.5 | 15.6 | −5.9 (−6.7..−5.0) |
+  | our first release's turn | 9.2 | 4.2 | −4.9 (−6.0..−3.8) |
+  | our second mine's turn | 3.9 | 31.5 | +27.6 (+24.7..+31.6) |
+  | our knight releases, turns 0-49 | 3.17 | 2.25 | −0.92 (−1.29..−0.47) |
+  | gold mined by turn 50 | 179 | 118 | −61 (−90..−32) |
+  | gold mined by turn 100 | 369 | 326 | −42 (−81..−9) |
+  | gold mined in the game | 773 | 775 | +2 (−123..+124) |
+  | the enemy queen's HP to our knights, the game | 9.55 | 8.25 | −1.30 (−8.80..+6.00) |
+
+- **The eight games**: in each v21 builds its knight barracks on a turn from 1 to 5 where v20 builds the second mine,
+  and the order is mine, barracks, tower, tower, mine. Won: Dje54 65:61, Neumann 24:21 and 25:20, gpoussel_ 74:67,
+  _proton 85:62, NitMpez 29:27, Redstrike 25:9; lost: daaskare 84:90. All eight reach turn 250. Six of the opponents
+  built their barracks on turn 0 or 1 and two on turns 2-5.
+- **How often**: 8 of 360 placement games (2.2 %). A knight barracks on turn 0 or 1 came in 6 games against 26 on
+  v20's day, when one player (Yizhi1026) used it eleven times; v21 did not meet that player. The rule's part of the
+  result is about 4.5 wins of 360, some +0.2 rating points.
+- **The price is larger than the local one**: the second mine stands at turn 31.5 (26 to 42 in the eight games), not
+  right after the second tower (turn 15.6): the queen holds at her towers while the first waves pass. Gold by turn
+  100 is 12 % below v20's in such games (the probe against `rush6` read −4 % over the game); over the whole game it is
+  level. A follow-up on record: the second mine between the towers and the first wave.
+- **What the rule does not answer**: a knight barracks built on turns 2-5 stands after our second mine (turn 3.6 on
+  average). 43 games, 39 of them one player's (NitMpez): 29 won, 14 lost races, 12 of them within 5 HP, and nine of
+  v21's thirteen equal scores. Those games lose 0.8 HP to knights before turn 50 and deal 0.5; the first wave is not
+  what decides them.
+- **The other 352 placement games are v20's play on another day.** The close races (within 5 HP) are 51 won and 27
+  lost; v20 had 25 and 37 and v19 51 and 27: the turn of the close races in v20's uploads was chance. Our queen's
+  deaths are 52 (14.4 %) against 31 (10.5 %), 20 of them against one opponent (Nagatsuka_Akiya, 40 games). Against
+  the nine opponents both versions met five times or more, at v21's mix, v20's rates give 55.9 % won and v21 has
+  58.8 %; against the rest of the field 81.6 % of 98 games against 66.9 % of 160. The field was 0.70 rating points
+  stronger and thin: seven opponents gave 239 of the 360 games.
+- **The upload cut short** (v21 upload 1) stays in the registry as the follow tool wrote it. P1 reads it as an upload
+  without a placement score: in no mean and no M, its games in the ratings (25.80 ± 0.41 with them, 25.74 ± 0.41
+  without). `tools/arena_compare.py` answered "pending: wait for the placement" for it after every upload; it now
+  lists an upload replaced before its placement ended as cut short (a case in `tools/tests/test_arena_tools.py`). The
+  user had proposed deleting the upload and renumbering the rest and chose to keep it ("Оставить как есть",
+  2026-11-18).
+- **Files** (gitignored, `replays/study/gold-v21-2026-11-18/`, copied to the main checkout; sha256): `forward.csv`
+  `7b8df32c…5af83`, `probe-v21/events.csv` `4f6fce36…b127`, `turns.csv` `d365ca7e…ddf8`, `waves.csv` `f74881a3…b1be`,
+  `as-v20-upload-01.txt` to `-05.txt` `99ebd8bc…`, `e7acfaf7…`, `bb75c16c…`, `5d9144f6…`, `99ae75b0…`,
+  `code-v21-upload-01.txt` `a1531dbf…`. v20's probe is the one of 2026-11-17 (`replays/study/gold-v20-2026-11-17/`).

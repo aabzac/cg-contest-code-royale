@@ -1,0 +1,326 @@
+v21's Gold games beside v20's (docs/data/exp-2026-11-18-rush-towers/arena.py).
+v20: 295 games; by upload: 1: 98 games, 64 won, 14 kills, 11 deaths, 23 lost races, 2: 107 games, 63 won, 16 kills, 11 deaths, 33 lost races, 3: 90 games, 55 won, 18 kills, 9 deaths, 26 lost races; removed players 2, equal scores 11
+v21: 371 games; by upload: 1: 11 games, 11 won, 3 kills, 0 deaths, 0 lost races, 2: 90 games, 58 won, 8 kills, 15 deaths, 17 lost races, 3: 90 games, 59 won, 5 kills, 11 deaths, 20 lost races, 4: 90 games, 54 won, 9 kills, 13 deaths, 23 lost races, 5: 90 games, 63 won, 15 kills, 13 deaths, 14 lost races; removed players 4, equal scores 13
+v21's upload 1 was cut short by the second paste (11 games, all won, the placement's first opponents); the tables below take v21's four whole placements (360 games) unless they say otherwise.
+
+== 1. the ratings (tools/arena_compare.py's model, Gold's scale 3.556)
+  v19: placements 24.86 25.55 24.86, mean 25.090, SD 0.40; performance 25.58 +- 0.44 on 304 games
+  v20: placements 23.67 25.59 24.38, mean 24.547, SD 0.97; performance 24.56 +- 0.47 on 295 games
+  v21: placements 24.78 26.09 25.16 26.03, mean 25.515, SD 0.65; performance 25.80 +- 0.41 on 371 games
+  v21 on the four whole placements alone (360 games): 25.74 +- 0.41; with the 11 games of the upload cut short: 25.80 +- 0.41
+  P1: not clearly worse (mean +0.97 vs -M = -2.46; performance +1.23 vs -2 SE = -1.24); the difference of the performances 1.23 +- 0.62; on the whole placements alone 1.18 +- 0.62
+  Gold's own noise: pooled SD 0.815 on 20 df, M 1.63; the verdicts use M 2.46
+  the early rollback line for the next candidate (v21's mean less 2 M): 20.59
+
+== 2. all games: v20 295 games, v21 360 games (the four whole placements)
+measure                                                           v20        v21    v21-v20   95 % (bootstrap)
+won, share of games                                             0.617      0.650     +0.033   -0.043..+0.110
+kills of the enemy queen, share                                 0.163      0.103     -0.060   -0.112..-0.010
+won races, share                                                0.454      0.547     +0.093   +0.018..+0.172
+lost races, share                                               0.278      0.206     -0.072   -0.140..-0.005
+our queen's deaths, share                                       0.105      0.144     +0.039   -0.010..+0.091
+game length, turns                                            221.342    229.003     +7.660   -0.291..+15.578
+opponent's rating                                              22.346     23.049     +0.703   +0.133..+1.281
+the opponent's first knight barracks on turns 0-5, share        0.169      0.136     -0.033   -0.087..+0.024
+enemy giants in the game, share                                 0.247      0.325     +0.078   +0.009..+0.146
+a booming opponent (four mines before turn 120), share          0.403      0.442     +0.038   -0.039..+0.115
+first contact with one own tower or none, share                 0.169      0.075     -0.094   -0.145..-0.046
+the first contact's turn                                       25.282     27.419     +2.137   +0.907..+3.574
+our first tower's turn                                         13.683     13.446     -0.237   -0.520..+0.063
+our second tower's turn                                        22.898     22.961     +0.063   -0.301..+0.426
+our second mine's turn                                          3.754      4.242     +0.488   +0.060..+0.962
+our first release's turn                                        9.249      9.117     -0.132   -0.390..+0.152
+HP to knights, turns 0-24                                       0.702      0.122     -0.579   -0.832..-0.351
+HP to knights, turns 25-49                                      4.186      4.175     -0.011   -0.925..+0.947
+HP to knights, turns 50-99                                      2.081      2.119     +0.038   -0.788..+0.811
+HP to knights, turns 100-149                                    3.841      4.186     +0.345   -1.136..+1.865
+HP to knights, turns 150-199                                    3.759      4.158     +0.399   -1.167..+2.017
+HP to knights, turns 200-249                                    2.366      3.161     +0.795   -0.543..+2.183
+HP to knights, the game                                        16.936     17.922     +0.987   -2.425..+4.680
+HP to enemy towers, the game                                    0.546      0.161     -0.385   -0.950..+0.053
+the enemy queen's HP to our knights, turns 0-49                11.695     10.647     -1.048   -2.778..+0.707
+the same, turns 50-99                                           3.844      4.042     +0.198   -0.759..+1.123
+the same, turns 100-249                                         8.776      8.981     +0.204   -1.817..+2.015
+the same, the game                                             24.315     23.669     -0.646   -3.733..+2.301
+the final margin, our HP less theirs                            7.322      5.994     -1.328   -5.696..+2.710
+our knight releases, turns 0-49                                 3.139      3.119     -0.020   -0.120..+0.091
+our knight releases, turns 50-99                                2.095      2.161     +0.066   -0.072..+0.206
+our knight releases, turns 100-249                              4.573      4.822     +0.249   -0.159..+0.673
+their knight releases, turns 0-99                               5.437      5.450     +0.013   -0.284..+0.297
+their knight releases, turns 100-249                            6.647      6.833     +0.186   -0.610..+0.924
+gold mined by turn 50, ours                                   182.549    181.672     -0.877   -8.012..+6.987
+gold mined by turn 100, ours                                  359.478    364.622     +5.144   -7.292..+17.836
+gold mined in the game, ours                                  720.692    742.472    +21.781   -15.291..+60.315
+gold mined in the game, theirs                                987.685   1030.097    +42.412   -36.170..+118.305
+own towers at turn 50                                           2.699      2.677     -0.022   -0.124..+0.088
+own towers at turn 100                                          3.878      3.954     +0.076   -0.090..+0.243
+own towers at turn 150                                          4.438      4.473     +0.035   -0.195..+0.272
+the second barracks built, share                                0.749      0.792     +0.043   -0.024..+0.110
+its turn (games that built it)                                109.281    101.418     -7.863   -14.667..-1.538
+
+== 3. the opponent's first knight barracks (the turn of its BUILD) and the result
+  v20, turns 0-1                                  26 games, won   7 ( 26.9 %), kills  1, deaths  2, lost races 17 (within 5 HP 10); rating 23.38; our HP to knights on turns 0-24 4.04, 25-49 0.77, the game 11.12; dealt on turns 0-49 2.92; first contact at turn 19.2 with 1.15 own towers (one or none in 22 of 26); towers at turns 14.0 and 21.5; the second mine at 3.9; the first release at 9.2; gold by turn 100 381
+       our first five buildings: MMKTT 26; the opponents (won/games): Yizhi1026 1/11, gpoussel_ 3/5, Neumann 0/3, Snef 0/2, Tabaxi3K 1/2, Galrauch 0/1, Meruem 1/1, nmahoude 1/1
+  v20, turns 2-5                                  24 games, won  15 ( 62.5 %), kills  2, deaths  0, lost races  9 (within 5 HP  5); rating 22.72; our HP to knights on turns 0-24 2.92, 25-49 0.38, the game 4.79; dealt on turns 0-49 3.38; first contact at turn 19.7 with 1.39 own towers (one or none in 14 of 23); towers at turns 13.4 and 20.9; the second mine at 3.4; the first release at 9.1; gold by turn 100 378
+       our first five buildings: MMKTT 24; the opponents (won/games): NitMpez 8/16, Temba 2/2, CortexSuperior 0/1, Valkilaen 1/1, logiqub 1/1, RafaelSan 1/1, TheMonsterGBA 1/1, HackWalker 1/1
+  v20, turns 6-11                                 79 games, won  53 ( 67.1 %), kills 13, deaths  4, lost races 22 (within 5 HP 11); rating 22.87; our HP to knights on turns 0-24 0.41, 25-49 2.57, the game 10.56; dealt on turns 0-49 7.04; first contact at turn 23.5 with 1.84 own towers (one or none in 13 of 79); towers at turns 13.6 and 22.1; the second mine at 3.7; the first release at 9.2; gold by turn 100 363
+  v20, turns 12-24                               157 games, won  98 ( 62.4 %), kills 31, deaths 25, lost races 34 (within 5 HP 11); rating 22.26; our HP to knights on turns 0-24 0.00, 25-49 6.39, the game 23.69; dealt on turns 0-49 16.61; first contact at turn 27.0 with 2.00 own towers (one or none in 1 of 157); towers at turns 13.8 and 23.8; the second mine at 3.8; the first release at 9.4; gold by turn 100 359
+  v20, turns 25-on                                 6 games, won   6 (100.0 %), kills  0, deaths  0, lost races  0 (within 5 HP  0); rating 19.70; our HP to knights on turns 0-24 0.00, 25-49 0.00, the game 6.33; dealt on turns 0-49 17.50; first contact at turn 51.7 with 4.00 own towers (one or none in 0 of 6); towers at turns 13.0 and 23.5; the second mine at 3.3; the first release at 8.3; gold by turn 100 321
+  v20, no knight barracks                          3 games, won   3 (100.0 %), kills  1, deaths  0, lost races  0 (within 5 HP  0); rating 6.35; our HP to knights on turns 0-24 0.00, 25-49 0.00, the game 0.00; dealt on turns 0-49 8.33; first contact at turn nan with nan own towers (one or none in 0 of 0); towers at turns 13.0 and 24.0; the second mine at 3.0; the first release at 6.0; gold by turn 100 33
+  v21, turns 0-1                                   6 games, won   5 ( 83.3 %), kills  0, deaths  0, lost races  1 (within 5 HP  0); rating 20.29; our HP to knights on turns 0-24 0.00, 25-49 0.17, the game 0.33; dealt on turns 0-49 0.83; first contact at turn 21.3 with 2.00 own towers (one or none in 0 of 6); towers at turns 8.2 and 15.7; the second mine at 32.5; the first release at 4.2; gold by turn 100 325
+       our first five buildings: MKTTM 6; the opponents (won/games): Neumann 2/2, gpoussel_ 1/1, _proton 1/1, Redstrike 1/1, daaskare 0/1
+  v21, turns 2-5                                  43 games, won  29 ( 67.4 %), kills  1, deaths  0, lost races 14 (within 5 HP 12); rating 24.40; our HP to knights on turns 0-24 0.63, 25-49 0.19, the game 1.09; dealt on turns 0-49 0.53; first contact at turn 24.7 with 1.91 own towers (one or none in 10 of 43); towers at turns 12.8 and 20.8; the second mine at 4.8; the first release at 8.9; gold by turn 100 358
+       our first five buildings: MMKTT 41, MKTTM 2; the opponents (won/games): NitMpez 25/39, FrankR 1/1, Dje54 1/1, _proton 1/1, Temba 1/1
+  v21, turns 6-11                                 91 games, won  64 ( 70.3 %), kills 10, deaths 13, lost races 14 (within 5 HP  5); rating 23.05; our HP to knights on turns 0-24 0.15, 25-49 3.26, the game 16.80; dealt on turns 0-49 7.57; first contact at turn 23.7 with 1.87 own towers (one or none in 12 of 91); towers at turns 13.5 and 22.3; the second mine at 3.5; the first release at 8.9; gold by turn 100 370
+  v21, turns 12-24                               205 games, won 123 ( 60.0 %), kills 23, deaths 37, lost races 45 (within 5 HP 10); rating 23.14; our HP to knights on turns 0-24 0.01, 25-49 5.78, the game 22.36; dealt on turns 0-49 13.98; first contact at turn 27.5 with 2.00 own towers (one or none in 5 of 205); towers at turns 13.7 and 23.8; the second mine at 3.7; the first release at 9.4; gold by turn 100 366
+  v21, turns 25-on                                14 games, won  12 ( 85.7 %), kills  3, deaths  2, lost races  0 (within 5 HP  0); rating 20.82; our HP to knights on turns 0-24 0.00, 25-49 0.93, the game 20.71; dealt on turns 0-49 17.93; first contact at turn 64.4 with 3.92 own towers (one or none in 0 of 13); towers at turns 13.6 and 24.5; the second mine at 3.7; the first release at 9.2; gold by turn 100 379
+  v21, no knight barracks                          1 games, won   1 (100.0 %), kills  0, deaths  0, lost races  0 (within 5 HP  0); rating -4.82; our HP to knights on turns 0-24 0.00, 25-49 0.00, the game 0.00; dealt on turns 0-49 0.00; first contact at turn nan with nan own towers (one or none in 0 of 0); towers at turns nan and nan; the second mine at nan; the first release at nan; gold by turn 100 0
+  the early ones (turns 0-5) together, and the others:
+  v20, an early knight barracks                   50 games, won  22 ( 44.0 %), kills  3, deaths  2, lost races 26 (within 5 HP 15); rating 23.06; our HP to knights on turns 0-24 3.50, 25-49 0.58, the game 8.08; dealt on turns 0-49 3.14; first contact at turn 19.4 with 1.27 own towers (one or none in 36 of 49); towers at turns 13.7 and 21.2; the second mine at 3.7; the first release at 9.1; gold by turn 100 379
+  v20, the other games                           245 games, won 160 ( 65.3 %), kills 45, deaths 29, lost races 56 (within 5 HP 22); rating 22.20; our HP to knights on turns 0-24 0.13, 25-49 4.92, the game 18.74; dealt on turns 0-49 13.44; first contact at turn 26.5 with 2.00 own towers (one or none in 14 of 242); towers at turns 13.7 and 23.2; the second mine at 3.8; the first release at 9.3; gold by turn 100 355
+  v21, an early knight barracks                   49 games, won  34 ( 69.4 %), kills  1, deaths  0, lost races 15 (within 5 HP 12); rating 23.89; our HP to knights on turns 0-24 0.55, 25-49 0.18, the game 1.00; dealt on turns 0-49 0.57; first contact at turn 24.3 with 1.92 own towers (one or none in 10 of 49); towers at turns 12.3 and 20.2; the second mine at 8.2; the first release at 8.3; gold by turn 100 354
+  v21, the other games                           311 games, won 200 ( 64.3 %), kills 36, deaths 52, lost races 59 (within 5 HP 15); rating 22.92; our HP to knights on turns 0-24 0.05, 25-49 4.80, the game 20.59; dealt on turns 0-49 12.23; first contact at turn 27.9 with 2.04 own towers (one or none in 17 of 309); towers at turns 13.6 and 23.4; the second mine at 3.6; the first release at 9.2; gold by turn 100 366
+  the early ones, v21 less v20:
+measure                                                           v20        v21    v21-v20   95 % (bootstrap)
+won, share of games                                             0.440      0.694     +0.254   +0.071..+0.436
+lost races, share                                               0.520      0.306     -0.214   -0.395..-0.031
+our queen's deaths, share                                       0.040      0.000     -0.040   -0.100..+0.000
+opponent's rating                                              23.063     23.895     +0.831   -0.568..+2.219
+first contact with one own tower or none, share                 0.720      0.204     -0.516   -0.677..-0.352
+our second tower's turn                                        21.200     20.184     -1.016   -1.894..-0.173
+our second mine's turn                                          3.680      8.163     +4.483   +1.725..+7.507
+our first release's turn                                        9.120      8.347     -0.773   -1.627..+0.064
+HP to knights, turns 0-24                                       3.500      0.551     -2.949   -4.076..-1.884
+HP to knights, turns 25-49                                      0.580      0.184     -0.396   -0.856..-0.035
+HP to knights, the game                                         8.080      1.000     -7.080   -11.782..-3.840
+the enemy queen's HP to our knights, turns 0-49                 3.140      0.571     -2.569   -4.290..-1.052
+the same, the game                                             10.860      4.898     -5.962   -11.163..-1.175
+the final margin, our HP less theirs                            2.080      4.143     +2.063   -4.566..+9.016
+our knight releases, turns 0-49                                 3.140      2.918     -0.222   -0.505..+0.081
+gold mined by turn 50, ours                                   183.560    168.122    -15.438   -34.978..+5.104
+gold mined by turn 100, ours                                  379.460    354.245    -25.215   -56.091..+5.135
+  the other games, v21 less v20:
+measure                                                           v20        v21    v21-v20   95 % (bootstrap)
+won, share of games                                             0.653      0.643     -0.010   -0.087..+0.071
+lost races, share                                               0.229      0.190     -0.039   -0.107..+0.031
+our queen's deaths, share                                       0.118      0.167     +0.049   -0.011..+0.108
+opponent's rating                                              22.200     22.916     +0.717   +0.059..+1.334
+HP to knights, turns 0-24                                       0.131      0.055     -0.076   -0.187..+0.017
+HP to knights, the game                                        18.743     20.588     +1.846   -2.146..+5.740
+the final margin, our HP less theirs                            8.392      6.286     -2.106   -6.704..+2.702
+
+== 4. the rule's games
+  v20's answers on v21's recorded positions (all five uploads): 363 games the same, 8 differ, 0 not compared
+  the first difference's turn: median 3, quartiles 2 / 4, from 1 to 5; its kind: another building on the site 8
+  the first differing commands (v21's | v20's): BUILD N BARRACKS-KNIGHT | BUILD N MINE 8
+  v21, the rule acted (all five uploads)           8 games, won   7 ( 87.5 %), kills  0, deaths  0, lost races  1 (within 5 HP  0); rating 20.90; our HP to knights on turns 0-24 0.00, 25-49 0.25, the game 0.38; dealt on turns 0-49 0.62; first contact at turn 21.0 with 2.00 own towers (one or none in 0 of 8); towers at turns 7.8 and 15.6; the second mine at 31.5; the first release at 4.2; gold by turn 100 326
+  v21, the rule acted (the whole placements)       8 games, won   7 ( 87.5 %), kills  0, deaths  0, lost races  1 (within 5 HP  0); rating 20.90; our HP to knights on turns 0-24 0.00, 25-49 0.25, the game 0.38; dealt on turns 0-49 0.62; first contact at turn 21.0 with 2.00 own towers (one or none in 0 of 8); towers at turns 7.8 and 15.6; the second mine at 31.5; the first release at 4.2; gold by turn 100 326
+  v21, the rule did not act                      352 games, won 227 ( 64.5 %), kills 37, deaths 52, lost races 73 (within 5 HP 27); rating 23.10; our HP to knights on turns 0-24 0.12, 25-49 4.26, the game 18.32; dealt on turns 0-49 10.88; first contact at turn 27.6 with 2.03 own towers (one or none in 27 of 350); towers at turns 13.6 and 23.1; the second mine at 3.6; the first release at 9.2; gold by turn 100 365
+  v20, the 29 scripts of 293 the rule changes     29 games, won   9 ( 31.0 %), kills  3, deaths  2, lost races 18 (within 5 HP 11); rating 23.20; our HP to knights on turns 0-24 4.55, 25-49 0.72, the game 10.93; dealt on turns 0-49 4.03; first contact at turn 19.0 with 1.14 own towers (one or none in 25 of 29); towers at turns 13.9 and 21.5; the second mine at 3.9; the first release at 9.2; gold by turn 100 369
+  v20, its other games                           266 games, won 173 ( 65.0 %), kills 45, deaths 29, lost races 64 (within 5 HP 26); rating 22.25; our HP to knights on turns 0-24 0.28, 25-49 4.56, the game 17.59; dealt on turns 0-49 12.53; first contact at turn 26.0 with 1.95 own towers (one or none in 25 of 262); towers at turns 13.7 and 23.1; the second mine at 3.7; the first release at 9.3; gold by turn 100 358
+  by the opponent's first knight barracks: v21's rule games 0-1 6, 2-5 2; v20's games the rule would change 0-1 26, 2-5 3
+  our first five buildings in v21's rule games: MKTTM 8
+  the rule's games, v21 (the whole placements) less v20 (the scripts the rule changes):
+measure                                                           v20        v21    v21-v20   95 % (bootstrap)
+won, share of games                                             0.310      0.875     +0.565   +0.233..+0.793
+kills of the enemy queen, share                                 0.103      0.000     -0.103   -0.241..+0.000
+lost races, share                                               0.621      0.125     -0.496   -0.759..-0.164
+our queen's deaths, share                                       0.069      0.000     -0.069   -0.172..+0.000
+opponent's rating                                              23.201     20.903     -2.298   -4.791..+0.263
+first contact with one own tower or none, share                 0.862      0.000     -0.862   -0.966..-0.724
+the first contact's turn                                       18.966     21.000     +2.034   -0.297..+5.836
+our second tower's turn                                        21.483     15.625     -5.858   -6.746..-4.978
+our second mine's turn                                          3.862     31.500    +27.638   +24.737..+31.569
+our first release's turn                                        9.172      4.250     -4.922   -6.017..-3.849
+HP to knights, turns 0-24                                       4.552      0.000     -4.552   -6.000..-3.172
+HP to knights, turns 25-49                                      0.724      0.250     -0.474   -1.241..+0.168
+HP to knights, turns 50-99                                      1.103      0.000     -1.103   -2.655..-0.138
+HP to knights, the game                                        10.931      0.375    -10.556   -18.293..-5.328
+the enemy queen's HP to our knights, turns 0-49                 4.034      0.625     -3.409   -6.168..-0.802
+the same, the game                                              9.552      8.250     -1.302   -8.797..+5.996
+the final margin, our HP less theirs                           -1.103      6.750     +7.853   -1.927..+17.573
+our knight releases, turns 0-49                                 3.172      2.250     -0.922   -1.289..-0.466
+gold mined by turn 50, ours                                   179.103    117.875    -61.228   -89.647..-31.642
+gold mined by turn 100, ours                                  368.586    326.125    -42.461   -80.707..-8.504
+gold mined in the game, ours                                  773.310    774.875     +1.565   -122.603..+124.047
+own towers at turn 100                                          4.259      4.375     +0.116   -0.935..+1.019
+  v20, the rule would change, by opponent (won/games): Yizhi1026 1/11, gpoussel_ 3/5, Neumann 0/3, Snef 0/2, Tabaxi3K 1/2, Galrauch 0/1, Temba 1/1, Valkilaen 1/1, Meruem 1/1, nmahoude 1/1, NitMpez 0/1
+  v21, the rule acted, by opponent (won/games): Neumann 2/2, Dje54 1/1, gpoussel_ 1/1, _proton 1/1, NitMpez 1/1, Redstrike 1/1, daaskare 0/1
+  v20, the rule would change: 24 races, 6 won; lost by 1-2 HP 5, 3-5 3, 6-10 4, more 3; equal scores 4 (as player 1 3); deaths 2, kills 3
+  v21, the rule acted: 8 races, 7 won; lost by 1-2 HP 0, 3-5 0, 6-10 1, more 0; equal scores 0 (as player 1 0); deaths 0, kills 0
+
+== 5. the own towers standing at the first contact
+  v20 1 tower(s):  50 games, the contact at turn 19.9, HP to knights on turns 0-49 6.40, won 42.0 %
+  v20 2 tower(s): 234 games, the contact at turn 25.7, HP to knights on turns 0-49 4.79, won 64.1 %
+  v20 3 tower(s) or more:   7 games, the contact at turn 49.4, HP to knights on turns 0-49 0.00, won 100.0 %
+  v21 1 tower(s):  27 games, the contact at turn 21.5, HP to knights on turns 0-49 9.70, won 44.4 %
+  v21 2 tower(s): 312 games, the contact at turn 25.9, HP to knights on turns 0-49 4.10, won 65.1 %
+  v21 3 tower(s) or more:  19 games, the contact at turn 60.8, HP to knights on turns 0-49 0.32, won 89.5 %
+
+== 6. v20 by the opponent's rating
+  below 17:  28 games, won  89.3 % (25), kills  9, deaths  0, lost races  3; dealt 32.9, taken 11.0; an early barracks in 4 (won 3)
+  17-20:     42 games, won  76.2 % (32), kills  5, deaths  3, lost races  7; dealt 30.3, taken 15.8; an early barracks in 12 (won 7)
+  20-22:     54 games, won  64.8 % (35), kills 12, deaths  2, lost races 17; dealt 24.4, taken 13.3; an early barracks in 5 (won 1)
+  22-24:     63 games, won  58.7 % (37), kills 11, deaths 12, lost races 14; dealt 31.7, taken 25.8; an early barracks in 2 (won 2)
+  24 and up: 108 games, won  49.1 % (53), kills 11, deaths 14, lost races 41; dealt 15.4, taken 15.6; an early barracks in 27 (won 9)
+
+== 6. v21 by the opponent's rating
+  below 17:  19 games, won 100.0 % (19), kills  5, deaths  0, lost races  0; dealt 33.5, taken 6.6; an early barracks in 1 (won 1)
+  17-20:     28 games, won  92.9 % (26), kills  3, deaths  2, lost races  0; dealt 29.0, taken 8.2; an early barracks in 2 (won 2)
+  20-22:     44 games, won  72.7 % (32), kills  6, deaths  4, lost races  8; dealt 28.1, taken 18.9; an early barracks in 6 (won 5)
+  22-24:     94 games, won  63.8 % (60), kills 17, deaths 17, lost races 17; dealt 33.4, taken 25.0; an early barracks in 1 (won 1)
+  24 and up: 175 games, won  55.4 % (97), kills  6, deaths 29, lost races 49; dealt 15.4, taken 16.7; an early barracks in 39 (won 25)
+
+== 7. expected wins by the opponents' ratings (Gold's scale 3.556)
+  v20: 295 games, 182 won; expected at v19's performance 25.58: 198.1, at v20's 24.56: 182.0, at v21's 25.80: 201.4
+  v21: 360 games, 234 won; expected at v19's performance 25.58: 230.6, at v20's 24.56: 208.5, at v21's 25.80: 235.2
+  v21 with the upload cut short: 371 games, 245 won; expected at v19's performance 25.58: 240.3, at v20's 24.56: 218.0, at v21's 25.80: 245.0
+  v20, an early barracks: 50 games, 22 won; expected at v20's performance 28.7, at v21's 31.7
+  v20, the other games: 245 games, 160 won; expected at v20's performance 153.3, at v21's 169.7
+  v21, an early barracks: 49 games, 34 won; expected at v20's performance 26.4, at v21's 30.3
+  v21, the other games: 311 games, 200 won; expected at v20's performance 182.1, at v21's 204.9
+  the rating without the games against an early barracks, v20: 25.05 +- 0.52
+  the rating without the games against an early barracks, v21: 25.52 +- 0.44
+  the rating the games against an early barracks alone, v20: 21.98 +- 1.18
+  the rating the games against an early barracks alone, v21: 27.03 +- 1.12
+
+== 8. per upload: games; won, kills, deaths, lost races (shares); at turn 250; lost races within 10 HP; HP to knights; an early barracks (won); the opponent's rating (mean, median, players)
+  v20 upload 1:  98 games;  65.3 %, 14.3 %, 11.2 %, 23.5 %; 72 at turn 250, 26 before it; 13 of 23 lost races within 10 HP; 18.20; 10 (3); 20.96, 20.95, 64
+     seat 0: 29 of 46, seat 1: 35 of 52; rated 22 or more: 33 games (20 won), 24 or more: 20 (12), below 20: 33 (26)
+  v20 upload 2: 107 games;  58.9 %, 15.0 %, 10.3 %, 30.8 %; 80 at turn 250, 27 before it; 23 of 33 lost races within 10 HP; 14.90; 28 (12); 23.78, 24.17, 34
+     seat 0: 30 of 42, seat 1: 33 of 65; rated 22 or more: 80 games (40 won), 24 or more: 56 (27), below 20: 15 (13)
+  v20 upload 3:  90 games;  61.1 %, 20.0 %, 10.0 %, 28.9 %; 62 at turn 250, 28 before it; 16 of 26 lost races within 10 HP; 17.98; 12 (7); 22.14, 23.41, 42
+     seat 0: 34 of 49, seat 1: 21 of 41; rated 22 or more: 58 games (30 won), 24 or more: 32 (14), below 20: 22 (18)
+  v21 upload 1:  11 games; 100.0 %, 27.3 %,  0.0 %,  0.0 %; 6 at turn 250, 5 before it; 0 of 0 lost races within 10 HP;  7.00; 0 (0); 15.89, 17.34, 11
+     seat 0: 4 of 4, seat 1: 7 of 7; rated 22 or more: 1 games (1 won), 24 or more: 0 (0), below 20: 8 (8)
+  v21 upload 2:  90 games;  64.4 %,  8.9 %, 16.7 %, 18.9 %; 67 at turn 250, 23 before it; 9 of 17 lost races within 10 HP; 21.77; 10 (7); 22.29, 22.93, 40
+     seat 0: 28 of 44, seat 1: 30 of 46; rated 22 or more: 54 games (30 won), 24 or more: 22 (12), below 20: 14 (13)
+  v21 upload 3:  90 games;  65.6 %,  5.6 %, 12.2 %, 22.2 %; 73 at turn 250, 17 before it; 12 of 20 lost races within 10 HP; 15.81; 15 (12); 23.51, 24.48, 21
+     seat 0: 30 of 46, seat 1: 29 of 44; rated 22 or more: 77 games (47 won), 24 or more: 59 (35), below 20: 11 (11)
+  v21 upload 4:  90 games;  60.0 %, 10.0 %, 14.4 %, 25.6 %; 68 at turn 250, 22 before it; 13 of 23 lost races within 10 HP; 16.11; 15 (9); 23.89, 24.62, 20
+     seat 0: 28 of 48, seat 1: 26 of 42; rated 22 or more: 78 games (42 won), 24 or more: 61 (30), below 20: 8 (8)
+  v21 upload 5:  90 games;  70.0 %, 16.7 %, 14.4 %, 15.6 %; 62 at turn 250, 28 before it; 9 of 14 lost races within 10 HP; 18.00; 9 (6); 22.51, 23.03, 38
+     seat 0: 27 of 43, seat 1: 36 of 47; rated 22 or more: 60 games (38 won), 24 or more: 33 (20), below 20: 14 (13)
+
+== 9. the races (games that reach turn 250) and their margins
+  v20: 214 races, 132 won (61.7 %); close (within 5 HP) 62: 25 won, 37 lost; lost within 2 HP 23; equal scores 11 (as player 1 7, all ranked losses; as player 0 4); HP lost to knights 11.58 and to towers 0.72, theirs 19.59 and 0.62
+     the close races by seat: as player 0 14 won of 28, as player 1 11 won of 34
+     HP to enemy towers: 9 games, 161 HP in all; lost races among them 6, of them lost by less than the towers took 4
+  v21: 270 races, 196 won (72.6 %); close (within 5 HP) 78: 51 won, 27 lost; lost within 2 HP 21; equal scores 13 (as player 1 7, all ranked losses; as player 0 6); HP lost to knights 10.79 and to towers 0.13, theirs 20.39 and 0.34
+     the close races by seat: as player 0 30 won of 43, as player 1 21 won of 35
+     HP to enemy towers: 11 games, 58 HP in all; lost races among them 4, of them lost by less than the towers took 4
+
+== 10. our queen's deaths
+  v20: 31 deaths of 295 games (10.5 %): with enemy giants 19 (of 73 such games), without 12 (of 222); a booming opponent 27 (of 119); an early barracks 2; before turn 50 0, on turns 50-99 0, later 31; the opponent's rating 23.43
+  v21: 52 deaths of 360 games (14.4 %): with enemy giants 34 (of 117 such games), without 18 (of 243); a booming opponent 48 (of 159); an early barracks 0; before turn 50 0, on turns 50-99 2, later 50; the opponent's rating 24.09
+
+== 11. opponents met 5 times or more by both versions: games, won, lost races, deaths, an early barracks; the opponent's rating (v20 | v21)
+    ChuOkupai          13 games,  8 won,  3 lost races,  2 deaths, early  0, rated 25.28 | 42 games, 28 won,  9 lost races,  5 deaths, early  0, rated 24.57
+    Nagatsuka_Akiya    19 games, 11 won,  2 lost races,  6 deaths, early  0, rated 24.74 | 40 games, 17 won,  3 lost races, 20 deaths, early  0, rated 25.26
+    NitMpez            17 games,  8 won,  9 lost races,  0 deaths, early 16, rated 24.79 | 39 games, 25 won, 14 lost races,  0 deaths, early 39, rated 24.80
+    40R15T3            16 games,  8 won,  8 lost races,  0 deaths, early  0, rated 23.74 | 38 games, 21 won, 15 lost races,  2 deaths, early  0, rated 23.97
+    YALOKGAR           13 games,  7 won,  5 lost races,  1 deaths, early  0, rated 23.70 | 29 games, 19 won,  7 lost races,  3 deaths, early  0, rated 23.81
+    (boss)             24 games, 12 won, 11 lost races,  1 deaths, early  0, rated 27.82 | 27 games, 13 won, 12 lost races,  2 deaths, early  0, rated 27.51
+    sayelr             14 games, 10 won,  0 lost races,  4 deaths, early  0, rated 23.79 | 24 games, 15 won,  3 lost races,  6 deaths, early  0, rated 23.44
+    yoyo_305            8 games,  5 won,  1 lost races,  2 deaths, early  0, rated 22.46 | 15 games, 10 won,  1 lost races,  4 deaths, early  0, rated 22.58
+    PACO_SponQy        11 games,  6 won,  0 lost races,  5 deaths, early  0, rated 23.06 |  8 games,  6 won,  0 lost races,  2 deaths, early  0, rated 22.93
+    together: v20 135 games, 55.6 % won, 28.9 % lost races, 15.6 % deaths | v21 262 games, 58.8 % won, 24.4 % lost races, 16.8 % deaths
+    v20's rates against these opponents weighted by v21's games with each: 55.9 % won, 30.1 % lost races, 14.0 % deaths (v21's own above)
+    the other opponents, v20: 160 games against 95 players, 66.9 % won (107), 43 lost races, 10 deaths; rated 20.31
+    the other opponents, v21: 98 games against 73 players, 81.6 % won (80), 10 lost races, 8 deaths; rated 18.97
+
+== 12. v20: opponents met 6 times or more, and the Gold boss (no pseudo)
+  Yizhi1026          28 games, won 10, lost races 15, deaths  3, rating 26.82; dealt 9.4, taken 16.2; an early barracks in 11 (won 1); its first knight barracks at turn 7.8
+  (boss)             24 games, won 12, lost races 11, deaths  1, rating 27.82; dealt 11.5, taken 12.5; an early barracks in 0 (won 0); its first knight barracks at turn 10.5
+  Nagatsuka_Akiya    19 games, won 11, lost races  2, deaths  6, rating 24.74; dealt 29.5, taken 23.7; an early barracks in 0 (won 0); its first knight barracks at turn 13.1
+  NitMpez            17 games, won  8, lost races  9, deaths  0, rating 24.79; dealt 4.9, taken 2.8; an early barracks in 16 (won 8); its first knight barracks at turn 3.7
+  40R15T3            16 games, won  8, lost races  8, deaths  0, rating 23.74; dealt 15.2, taken 17.3; an early barracks in 0 (won 0); its first knight barracks at turn 17.6
+  sayelr             14 games, won 10, lost races  0, deaths  4, rating 23.79; dealt 39.9, taken 23.8; an early barracks in 0 (won 0); its first knight barracks at turn 10.9
+  ChuOkupai          13 games, won  8, lost races  3, deaths  2, rating 25.28; dealt 17.1, taken 17.5; an early barracks in 0 (won 0); its first knight barracks at turn 11.5
+  YALOKGAR           13 games, won  7, lost races  5, deaths  1, rating 23.70; dealt 21.5, taken 12.2; an early barracks in 0 (won 0); its first knight barracks at turn 17.3
+  PACO_SponQy        11 games, won  6, lost races  0, deaths  5, rating 23.06; dealt 47.2, taken 49.4; an early barracks in 0 (won 0); its first knight barracks at turn 15.5
+  yoyo_305            8 games, won  5, lost races  1, deaths  2, rating 22.46; dealt 41.8, taken 37.5; an early barracks in 0 (won 0); its first knight barracks at turn 13.4
+  the boss: 24 games, 12 won (as player 0 5 of 9, as player 1 7 of 15); 22 at turn 250; our HP lost to knights 12.5 and to towers 0.0, its 11.5 and 0.0; rated 27.34-28.84
+    boss game 923115541 upload 1 seat 1: scores [85.0, 62.0], lost, 250 turns, rating 28.84
+    boss game 923120351 upload 1 seat 0: scores [80.0, 59.0], won, 250 turns, rating 28.69
+    boss game 923184364 upload 2 seat 1: scores [50.0, 62.0], won, 250 turns, rating 28.38
+    boss game 923187205 upload 2 seat 1: scores [64.0, 65.0], won, 250 turns, rating 28.25
+    boss game 923188126 upload 2 seat 1: scores [63.0, 56.0], lost, 250 turns, rating 28.31
+    boss game 923190484 upload 2 seat 1: scores [14.0, 23.0], won, 250 turns, rating 28.18
+    boss game 923193111 upload 2 seat 0: scores [61.0, 54.0], won, 250 turns, rating 27.94
+    boss game 923199219 upload 2 seat 0: scores [40.0, 0.0], won, 34 turns, rating 27.82
+    boss game 923200140 upload 2 seat 1: scores [77.0, 88.0], won, 250 turns, rating 27.71
+    boss game 923207296 upload 2 seat 1: scores [27.0, 0.0], lost, 147 turns, rating 27.78
+    boss game 923208573 upload 2 seat 1: scores [63.0, 71.0], won, 250 turns, rating 27.66
+    boss game 923592382 upload 3 seat 0: scores [46.0, 65.0], lost, 250 turns, rating 27.45
+    boss game 923596709 upload 3 seat 1: scores [56.0, 57.0], won, 250 turns, rating 27.34
+    boss game 923599046 upload 3 seat 1: scores [60.0, 56.0], lost, 250 turns, rating 27.41
+    boss game 923600569 upload 3 seat 1: scores [95.0, 77.0], lost, 250 turns, rating 27.49
+    boss game 923601675 upload 3 seat 1: scores [84.0, 53.0], lost, 250 turns, rating 27.56
+    boss game 923602502 upload 3 seat 1: scores [94.0, 84.0], lost, 250 turns, rating 27.71
+    boss game 923603409 upload 3 seat 0: scores [43.0, 58.0], lost, 250 turns, rating 27.71
+    boss game 923604432 upload 3 seat 0: scores [74.0, 73.0], won, 250 turns, rating 27.59
+    boss game 923605857 upload 3 seat 0: scores [21.0, 25.0], lost, 250 turns, rating 27.66
+    boss game 923607621 upload 3 seat 1: scores [25.0, 80.0], won, 250 turns, rating 27.53
+    boss game 923608964 upload 3 seat 1: scores [25.0, 24.0], lost, 250 turns, rating 27.60
+    boss game 923611940 upload 3 seat 0: scores [63.0, 54.0], won, 250 turns, rating 27.47
+    boss game 923616947 upload 3 seat 0: scores [35.0, 73.0], lost, 250 turns, rating 27.54
+
+== 12. v21: opponents met 6 times or more, and the Gold boss (no pseudo)
+  ChuOkupai          42 games, won 28, lost races  9, deaths  5, rating 24.57; dealt 19.8, taken 13.7; an early barracks in 0 (won 0); its first knight barracks at turn 14.1
+  Nagatsuka_Akiya    40 games, won 17, lost races  3, deaths 20, rating 25.26; dealt 22.6, taken 35.9; an early barracks in 0 (won 0); its first knight barracks at turn 13.1
+  NitMpez            39 games, won 25, lost races 14, deaths  0, rating 24.80; dealt 2.8, taken 1.1; an early barracks in 39 (won 25); its first knight barracks at turn 3.7
+  40R15T3            38 games, won 21, lost races 15, deaths  2, rating 23.97; dealt 16.7, taken 12.7; an early barracks in 0 (won 0); its first knight barracks at turn 16.9
+  YALOKGAR           29 games, won 19, lost races  7, deaths  3, rating 23.81; dealt 23.1, taken 15.1; an early barracks in 0 (won 0); its first knight barracks at turn 18.8
+  (boss)             27 games, won 13, lost races 12, deaths  2, rating 27.51; dealt 14.2, taken 16.4; an early barracks in 0 (won 0); its first knight barracks at turn 12.0
+  sayelr             24 games, won 15, lost races  3, deaths  6, rating 23.44; dealt 35.3, taken 30.8; an early barracks in 0 (won 0); its first knight barracks at turn 9.7
+  yoyo_305           15 games, won 10, lost races  1, deaths  4, rating 22.58; dealt 48.7, taken 38.6; an early barracks in 0 (won 0); its first knight barracks at turn 12.9
+  TetraktysPhi        8 games, won  6, lost races  2, deaths  0, rating 21.99; dealt 27.1, taken 24.5; an early barracks in 0 (won 0); its first knight barracks at turn 15.8
+  PACO_SponQy         8 games, won  6, lost races  0, deaths  2, rating 22.93; dealt 60.1, taken 29.0; an early barracks in 0 (won 0); its first knight barracks at turn 15.9
+  the boss: 27 games, 13 won (as player 0 8 of 17, as player 1 5 of 10); 25 at turn 250; our HP lost to knights 16.4 and to towers 0.0, its 14.2 and 0.0; rated 27.28-27.73
+    boss game 923893411 upload 2 seat 0: scores [88.0, 17.0], won, 250 turns, rating 27.41
+    boss game 923895090 upload 2 seat 1: scores [28.0, 30.0], won, 250 turns, rating 27.28
+    boss game 923895732 upload 2 seat 0: scores [14.0, 38.0], lost, 250 turns, rating 27.42
+    boss game 923895781 upload 2 seat 1: scores [48.0, 19.0], lost, 250 turns, rating 27.42
+    boss game 924300716 upload 3 seat 0: scores [0.0, 42.0], lost, 188 turns, rating 27.56
+    boss game 924344518 upload 3 seat 0: scores [50.0, 43.0], won, 250 turns, rating 27.48
+    boss game 924374465 upload 3 seat 0: scores [35.0, 9.0], won, 250 turns, rating 27.40
+    boss game 924380483 upload 3 seat 1: scores [27.0, 1.0], lost, 250 turns, rating 27.49
+    boss game 924440407 upload 3 seat 1: scores [51.0, 52.0], won, 250 turns, rating 27.39
+    boss game 924449256 upload 3 seat 0: scores [54.0, 55.0], lost, 250 turns, rating 27.47
+    boss game 924515472 upload 4 seat 1: scores [59.0, 44.0], lost, 250 turns, rating 27.58
+    boss game 924527212 upload 4 seat 1: scores [88.0, 95.0], won, 250 turns, rating 27.51
+    boss game 924529715 upload 4 seat 0: scores [28.0, 23.0], won, 250 turns, rating 27.43
+    boss game 924530890 upload 4 seat 0: scores [76.0, 78.0], lost, 250 turns, rating 27.54
+    boss game 924537330 upload 4 seat 1: scores [70.0, 68.0], lost, 250 turns, rating 27.62
+    boss game 924540324 upload 4 seat 0: scores [85.0, 53.0], won, 250 turns, rating 27.53
+    boss game 924548347 upload 4 seat 0: scores [84.0, 82.0], won, 250 turns, rating 27.43
+    boss game 924549044 upload 4 seat 1: scores [29.0, 9.0], lost, 250 turns, rating 27.51
+    boss game 924556744 upload 4 seat 0: scores [4.0, 10.0], lost, 250 turns, rating 27.59
+    boss game 924560304 upload 4 seat 0: scores [33.0, 53.0], lost, 250 turns, rating 27.66
+    boss game 924563310 upload 4 seat 0: scores [44.0, 70.0], lost, 250 turns, rating 27.73
+    boss game 924591763 upload 5 seat 0: scores [70.0, 70.0], won, 250 turns, rating 27.73
+    boss game 924599646 upload 5 seat 1: scores [45.0, 49.0], won, 250 turns, rating 27.61
+    boss game 924603650 upload 5 seat 1: scores [65.0, 76.0], won, 250 turns, rating 27.50
+    boss game 924608998 upload 5 seat 0: scores [34.0, 23.0], won, 250 turns, rating 27.39
+    boss game 924611815 upload 5 seat 0: scores [0.0, 18.0], lost, 191 turns, rating 27.48
+    boss game 924615453 upload 5 seat 0: scores [38.0, 46.0], lost, 250 turns, rating 27.56
+
+== 13. v21's games with equal scores (CG's ranks; docs/rules/inferred.md) and with a removed player, all five uploads
+  v21 923891097 upload 1 seat 0 vs dbdr: scores [40.0, -1.0], ranks [0, 1], won, 165 turns
+  v21 923891104 upload 1 seat 0 vs _Azke: scores [35.0, -1.0], ranks [0, 1], won, 1 turns
+  v21 923895120 upload 2 seat 0 vs NitMpez: scores [60.0, 60.0], ranks [0, 1], won, 250 turns
+  v21 923895461 upload 2 seat 1 vs 40R15T3: scores [61.0, 61.0], ranks [0, 1], lost, 250 turns
+  v21 923895685 upload 2 seat 1 vs NitMpez: scores [50.0, 50.0], ranks [0, 1], lost, 250 turns
+  v21 924270457 upload 3 seat 1 vs Rexou: scores [-1.0, 85.0], ranks [1, 0], won, 1 turns
+  v21 924297937 upload 3 seat 1 vs NitMpez: scores [55.0, 55.0], ranks [0, 1], lost, 250 turns
+  v21 924299872 upload 3 seat 1 vs ChuOkupai: scores [41.0, 41.0], ranks [0, 1], lost, 250 turns
+  v21 924429765 upload 3 seat 0 vs NitMpez: scores [65.0, 65.0], ranks [0, 1], won, 250 turns
+  v21 924512500 upload 4 seat 1 vs NitMpez: scores [94.0, 94.0], ranks [0, 1], lost, 250 turns
+  v21 924528047 upload 4 seat 1 vs NitMpez: scores [82.0, 82.0], ranks [0, 1], lost, 250 turns
+  v21 924529140 upload 4 seat 0 vs NitMpez: scores [92.0, 92.0], ranks [0, 1], won, 250 turns
+  v21 924567163 upload 4 seat 0 vs YALOKGAR: scores [42.0, 42.0], ranks [0, 1], won, 250 turns
+  v21 924570306 upload 5 seat 0 vs tobakudan: scores [84.0, -1.0], ranks [0, 1], won, 46 turns
+  v21 924584022 upload 5 seat 0 vs NitMpez: scores [60.0, 60.0], ranks [0, 1], won, 250 turns
+  v21 924591763 upload 5 seat 0 vs None: scores [70.0, 70.0], ranks [0, 1], won, 250 turns
+  v21 924605226 upload 5 seat 1 vs NitMpez: scores [29.0, 29.0], ranks [0, 1], lost, 250 turns
