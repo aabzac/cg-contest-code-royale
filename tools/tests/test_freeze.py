@@ -286,6 +286,11 @@ class TransformTest(unittest.TestCase):
             self.assertIn("- Previous local champion: v16 (2026-11-14 to 2026-11-15) = v15 with the dead turns, frozen 2026-11-14", out)
             self.assertIn("- Previous local champion: v15 (2026-11-11 to 2026-11-14)", out)
             self.assertLess(out.index("**v17**"), out.index("Previous local champion: v16"))
+            # the champion's bullet is wrapped: the date may stand on the line after "frozen"
+            wrapped = text.replace("frozen 2026-11-14 by", "frozen" + ("\r\n" if "\r\n" in text else "\n") + "  2026-11-14 by")
+            self.assertNotEqual(wrapped, text)
+            out = freeze.status_update(wrapped, "v17", "v16", "2026-11-15", "- Local champion and `current` defaults: **v17** = v16 with X.")
+            self.assertIn("- Previous local champion: v16 (2026-11-14 to 2026-11-15) = v15 with the dead turns, frozen", out)
 
     def test_wrap(self):
         w = freeze.wrap("a " * 80, width=40)

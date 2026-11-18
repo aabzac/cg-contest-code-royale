@@ -312,7 +312,8 @@ def status_update(text, version, prev, today, champion_bullet):
     anchor = "- Local champion and `current` defaults: **%s**" % prev
     check(text.count(anchor) == 1, "STATUS: the champion's bullet of %s not found once" % prev)
     i = text.index(anchor)
-    prev_date = re.search(r"frozen (\d{4}-\d{2}-\d{2})", text[i:i + 2000])
+    # \s+: the bullet is wrapped, and v20's date stood on the line after "frozen" (v21's freeze wrote "? to ...")
+    prev_date = re.search(r"frozen\s+(\d{4}-\d{2}-\d{2})", text[i:i + 2000])
     demoted = "- Previous local champion: %s (%s to %s)" % (prev, prev_date.group(1) if prev_date else "?", today)
     return text[:i] + champion_bullet.replace("\n", nl) + nl + demoted + text[i + len(anchor):]
 

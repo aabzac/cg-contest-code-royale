@@ -6270,3 +6270,31 @@ The user's decision. `tools/freeze.py v21 "RUSH_TOWERS=2" --block 14` (experimen
   identical to current, 60 wins, 0 timeouts, max first turn 179.1 ms, later 9.8 ms; playsAs v21: 6 of 6 games the
   same, told from 20 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/51884f98/Player.java`.
+
+## 2026-11-18 — After the v21 freeze: the checks in the main checkout; `playsAs` and a version the mirror does not tell from its predecessor
+
+The freeze is commit e17972b (63 files: the study of 2026-11-17, the experiment, the version, the four tests' pins), and
+the tool fast-forwarded master in the main checkout to it (its tracked files were clean). The run took 137 s (the
+targeted tests 28 s, the identity 15 s, the artifact with `procCheck` and `playsAs` 79 s, the export and the commit
+11 s) and needed no second attempt. From the worktree, with nothing else running:
+- `./gradlew -p <main checkout> test --rerun`: 177 tests, 0 failures, 0 skipped (4 min 17 s). `python -B -I -m unittest
+  discover -s tools/tests`: 91 OK. The visualizer's tests: 18 pass.
+- `./gradlew -p <main checkout> submit` rebuilt the artifact there: the main checkout's `build/submit/Player.java`, the
+  worktree's and the kept copy `artifacts/51884f98/Player.java` are the same bytes (sha256 `51884f98…5ce2`, 92,003
+  characters, build `d8e9656f`, config `8ebe5650`, `PARAMS = ""`).
+- **`playsAs` does not tell v21 from v20.** `./gradlew playsAs -Pfile=artifacts/51884f98/Player.java -Pas=v21`: 6 of 6
+  games the same, told from 20 other versions, `notToldFrom: ["v20"]`; v20's kept copy (`d5f381f5`) plays as v21 in 6 of
+  6 games as well. No map among the 150 it scans tells the two apart: the rule acts only against a knight barracks
+  seen before our second mine, which neither version builds. `tools/arena.py follow v21` prints a warning for that and
+  goes on; it passes over v20's file because those bytes are registered to v20, and the build marker of the first
+  finished game (`d8e9656f` for v21, `727da56d` for v20) tells the builds apart. No network tool was run here.
+- **Found on the way**: the tool wrote "Previous local champion: v20 (? to 2026-11-18)" into `docs/STATUS.md`. Its
+  pattern asked for the date on the same line as "frozen", and v20's bullet was wrapped between the two. The line is
+  corrected and the pattern takes any whitespace (`tools/freeze.py`, a case in `tools/tests/test_freeze.py`; the tools'
+  91 tests pass). The tool's DEVLOG entry came with LF into the CRLF file; the working copy is normalized (the same
+  blob for Git).
+- These follow-ups (this entry, two lines of `docs/STATUS.md`, the tool's pattern with its test) are a commit of
+  their own after the freeze, made on the user's request.
+- For the upload the file to paste is the kept copy, `artifacts/51884f98/Player.java` (the main checkout's
+  `build/submit/Player.java` holds the same bytes), after `python -B -I tools/arena.py follow v21 --selected v20` from
+  the main checkout.

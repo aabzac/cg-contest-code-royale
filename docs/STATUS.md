@@ -135,9 +135,12 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   no final evaluation (docs/data/exp-2026-11-18-rush-towers). Artifact `51884f98…` (92003 chars of 100000, build
   `d8e9656f`, config `8ebe5650`; the kept copy `artifacts/51884f98/Player.java`); procCheck against v01 on 30 maps:
   60/60 identical to current, 60 wins, 0 timeouts, max first turn 179.1 ms, later 9.8 ms; playsAs v21: 6 of 6 games
-  the same, told from 20 other versions. Frozen by `tools/freeze.py`; BOTS' version row and the architecture page
-  follow the selection by P1. The next P2 candidates are screened against v21.
-- Previous local champion: v20 (? to 2026-11-18) = v19 with the towers in the gaps on tighter sites (against an
+  the same, told from 20 other versions (not from v20: no mirror game differs, and v20's own file plays as v21 there
+  too). Frozen by `tools/freeze.py` (commit e17972b, master fast-forwarded; the full suite in the main checkout 177
+  tests, 0 failures; `submit` there rebuilt the same bytes, so the main checkout's `build/submit/Player.java` is v21's
+  artifact); BOTS' version row and the architecture page follow the selection by P1. The next P2 candidates are
+  screened against v21.
+- Previous local champion: v20 (2026-11-17 to 2026-11-18) = v19 with the towers in the gaps on tighter sites (against an
   opponent holding four mines or more the queen takes the free site within 220 of her under an own tower's cover,
   where LADDER_CLEAR would hold her at her towers and before the ladder's own tower site; the tower-site choice weighs
   the distance to the second-nearest own tower at 100 instead of 50) (SITE_NEAR=100, PRESS_TOWER=220), frozen
