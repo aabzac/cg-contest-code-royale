@@ -1,0 +1,50 @@
+The enemy's giants in the play's Gold games (docs/data/study-2026-11-18-after-v21/giants.py): 637 games, 190 with enemy giants (29.8 %).
+
+== 1. the result by the giants released and by the own towers lost to them
+  giant games                        190 games, won 105 ( 55.3 %); deaths 53 (27.9 %), lost races 32 (16.8 %; within 5 HP  8, within 2  3, equal as player 1  1); kills 31; rating 23.48
+  the other games                    447 games, won 313 ( 70.0 %); deaths 28 ( 6.3 %), lost races 106 (23.7 %; within 5 HP 45, within 2 33, equal as player 1 10); kills 54; rating 22.22
+  giants released: 1                  55 games, won  30 ( 54.5 %); deaths 19 (34.5 %), lost races  6 (10.9 %; within 5 HP  4, within 2  1, equal as player 1  0); kills 12; rating 23.31
+  giants released: 2                  81 games, won  41 ( 50.6 %); deaths 29 (35.8 %), lost races 11 (13.6 %; within 5 HP  4, within 2  2, equal as player 1  1); kills 12; rating 23.36
+  giants released: 3-4                52 games, won  33 ( 63.5 %); deaths  5 ( 9.6 %), lost races 14 (26.9 %; within 5 HP  0, within 2  0, equal as player 1  0); kills  7; rating 23.88
+  giants released: 5 or more           2 games, won   1 ( 50.0 %); deaths  0 ( 0.0 %), lost races  1 (50.0 %; within 5 HP  0, within 2  0, equal as player 1  0); kills  0; rating 22.78
+  towers lost to giants: 0            14 games, won  13 ( 92.9 %); deaths  0 ( 0.0 %), lost races  1 ( 7.1 %; within 5 HP  1, within 2  0, equal as player 1  0); kills  9; rating 22.51
+  towers lost to giants: 1-2          46 games, won  38 ( 82.6 %); deaths  3 ( 6.5 %), lost races  5 (10.9 %; within 5 HP  3, within 2  1, equal as player 1  0); kills 10; rating 23.50
+  towers lost to giants: 3-4          65 games, won  34 ( 52.3 %); deaths 16 (24.6 %), lost races 15 (23.1 %; within 5 HP  4, within 2  2, equal as player 1  1); kills  7; rating 23.93
+  towers lost to giants: 5-6          35 games, won  16 ( 45.7 %); deaths 14 (40.0 %), lost races  5 (14.3 %; within 5 HP  0, within 2  0, equal as player 1  0); kills  4; rating 23.11
+  towers lost to giants: 7 or more    30 games, won   4 ( 13.3 %); deaths 20 (66.7 %), lost races  6 (20.0 %; within 5 HP  0, within 2  0, equal as player 1  0); kills  1; rating 23.37
+  by the opponent's rating: -99-20: giants in 13 % of 114 games; 20-22: giants in 15 % of 95 games; 22-24: giants in 38 % of 157 games; 24-26: giants in 46 % of 219 games; 26-99: giants in 2 % of 52 games
+
+== 2. what a giant does
+  395 giants released in 190 games (2.08 a giant game); a giant is on the board 40.2 turns; own towers lost to giants 752: 1.90 a giant, 3.96 a giant game
+  the turns (quartiles): the giant barracks built 54 / 69 / 94; the first giant released 68 / 84 / 113; the second 128 / 149 / 170; our first tower lost to a giant 101 / 117 / 145 (176 games); the last giant released 125 / 169 / 201
+  from the giant barracks to the first giant: 9 / 14 / 20 turns; from the first giant to our first tower lost: 26 / 32 / 38 turns
+  at the first giant's release: own towers 3.82, own knight barracks 1.25, our gold 42, our income 3.6; the opponent's income 6.8, its towers 2.98, its mines 3.51; our queen's HP 57.5, theirs 46.8
+  the 78.8 turns a giant game with a giant on the board: enemy giants out 1.06, enemy knights out 3.4, a knight within 500 of our queen on 54 % of them, within 250 on 36 %; own towers 3.67; our gold 43; her commands: B-TOWER/T 40 %, M 38 %, B-TOWER/F 12 %, B-MINE/F 7 %, B-BARRACKS-KNIGHT/F 2 %, B-MINE/M 2 %
+  our knight releases while a giant is out: 2.81 a giant game; our gold at the first giant's release: below 100 in 100 % of the games, 100-199 in 0 %, 200 or more in 0 %
+  our gold income over the 60 turns from the giant barracks: 194; over the 60 turns from the first giant: 181
+  after a tower is lost to a giant the next own tower is built 2 / 10 / 26 turns later (quartiles; 592 of 752), never in 160
+  own archers in these games: 0 releases; enemy archers: 0 releases in 0 games
+
+== 3. who trains them (giant games of the games met; giants a giant game; towers lost a giant game; won; deaths)
+  Nagatsuka_Akiya    51 of 59 games; giants 1.86; the barracks at 50 / 54 / 69, the first giant at 65 / 71 / 89; towers lost 3.67; won 25 (49 %), deaths 21, lost races  5; without giants won 3 of 8; its income at 100 6.9, towers at 100 2.27, knight releases 13.7
+  ChuOkupai          45 of 55 games; giants 2.33; the barracks at 64 / 77 / 97, the first giant at 87 / 94 / 118; towers lost 3.36; won 28 (62 %), deaths  6, lost races 11; without giants won 8 of 10; its income at 100 5.3, towers at 100 2.89, knight releases 9.9
+  yoyo_305           23 of 23 games; giants 2.26; the barracks at 48 / 52 / 58, the first giant at 51 / 55 / 59; towers lost 5.04; won 15 (65 %), deaths  6, lost races  2; without giants won 0 of 0; its income at 100 5.8, towers at 100 2.45, knight releases 11.4
+  YALOKGAR           17 of 42 games; giants 2.35; the barracks at 91 / 105 / 129, the first giant at 118 / 127 / 142; towers lost 4.00; won  6 (35 %), deaths  3, lost races  8; without giants won 20 of 25; its income at 100 4.5, towers at 100 3.41, knight releases 10.2
+  PACO_SponQy        15 of 19 games; giants 2.07; the barracks at 68 / 69 / 70, the first giant at 73 / 80 / 83; towers lost 4.87; won  8 (53 %), deaths  7, lost races  0; without giants won 4 of 4; its income at 100 7.9, towers at 100 3.27, knight releases 13.5
+  Temba               6 of  6 games; giants 2.50; the barracks at 41 / 51 / 54, the first giant at 42 / 52 / 55; towers lost 7.17; won  3 (50 %), deaths  3, lost races  0; without giants won 0 of 0; its income at 100 8.8, towers at 100 5.40, knight releases 11.5
+  IFleeXyZz           6 of  6 games; giants 1.83; the barracks at 67 / 69 / 70, the first giant at 74 / 81 / 82; towers lost 5.33; won  3 (50 %), deaths  3, lost races  0; without giants won 0 of 0; its income at 100 8.8, towers at 100 3.17, knight releases 15.7
+  PACO_Adel-Le-bogoss-du-59  3 of  3 games; giants 1.67; the barracks at 66 / 70 / 70, the first giant at 73 / 86 / 103; towers lost 3.33; won  2 (67 %), deaths  1, lost races  0; without giants won 0 of 0; its income at 100 3.0, towers at 100 4.00, knight releases 9.7
+  Yizhi1026           3 of 17 games; giants 1.33; the barracks at 100 / 144 / 202, the first giant at 116 / 160 / 214; towers lost 2.00; won  2 (67 %), deaths  0, lost races  1; without giants won 7 of 14; its income at 100 9.0, towers at 100 3.33, knight releases 17.0
+  Cadmiom             2 of  5 games; giants 3.00; the barracks at 67 / 179 / 179, the first giant at 95 / 224 / 224; towers lost 1.00; won  2 (100 %), deaths  0, lost races  0; without giants won 1 of 3; its income at 100 5.0, towers at 100 4.50, knight releases 7.5
+  LukvarTheCoder      2 of  2 games; giants 1.50; the barracks at 114 / 123 / 123, the first giant at 120 / 136 / 136; towers lost 6.50; won  1 (50 %), deaths  1, lost races  0; without giants won 0 of 0; its income at 100 5.0, towers at 100 3.00, knight releases 17.0
+  J0sh                2 of  2 games; giants 1.50; the barracks at 104 / 104 / 104, the first giant at 105 / 129 / 129; towers lost 4.50; won  2 (100 %), deaths  0, lost races  0; without giants won 0 of 0; its income at 100 5.0, towers at 100 2.50, knight releases 16.5
+
+== 4. the giant games by the own towers lost: the towers standing and the HP to knights (turns 100-149, 150-199, 200-249)
+  towers lost 0           14 games: giants 1.07; own towers at 100 4.22, 150 5.20, 200 5.20; HP to knights 0.6 0.2 0.1; the opponent's income at 100 4.0, 150 3.4; ours 4.0, 4.0; our knight releases from turn 100 2.0, theirs 2.9
+  towers lost 1-2         46 games: giants 1.78; own towers at 100 3.89, 150 4.51, 200 4.89; HP to knights 3.3 1.5 1.7; the opponent's income at 100 5.3, 150 4.6; ours 3.6, 3.3; our knight releases from turn 100 5.3, theirs 5.1
+  towers lost 3-4         65 games: giants 2.17; own towers at 100 3.89, 150 3.79, 200 4.10; HP to knights 8.8 4.4 2.8; the opponent's income at 100 6.4, 150 6.7; ours 3.4, 3.0; our knight releases from turn 100 4.6, theirs 6.4
+  towers lost 5-6         35 games: giants 2.29; own towers at 100 3.91, 150 3.24, 200 3.38; HP to knights 8.6 13.0 11.2; the opponent's income at 100 6.5, 150 7.3; ours 3.1, 2.4; our knight releases from turn 100 3.7, theirs 8.6
+  towers lost 7 or more   30 games: giants 2.57; own towers at 100 3.90, 150 2.55, 200 2.41; HP to knights 20.0 24.3 13.3; the opponent's income at 100 7.5, 150 9.6; ours 3.0, 1.4; our knight releases from turn 100 2.9, theirs 10.5
+
+== 5. the towers a giant takes: the tower's HP at the first hit is not in the probe; the queen's place when a tower falls to a giant
+  752 towers lost to giants: at the fall her command is M 55 %, B-TOWER/T 32 %, B-MINE/F 6 %, B-TOWER/F 5 %, B-MINE/M 1 %, B-BARRACKS-KNIGHT/F 1 %; a knight within 250 on 56 % of those turns, within 500 on 73 %; own towers left 3.52; her gold 42

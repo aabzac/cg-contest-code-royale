@@ -151,6 +151,18 @@ public final class Params {
      * mine. The knight barracks keeps its place. 0: off (v20).
      */
     public int RUSH_TOWERS = 2;
+    /**
+     * ARCHERS (2026-11-18, docs/data/exp-2026-11-18-archers): the answer to the enemy's giants. N &gt; 0: while no own archer
+     * barracks stands and an enemy giant barracks stands or an enemy giant is out, an archer barracks on the free site nearest
+     * the queen under an own tower's cover (none: the free site nearest the midpoint of the queen and home), before
+     * LADDER_CLEAR's hold and the ladder's next site; on a free site she touches it comes after the first mines and a knight
+     * barracks the ladder wants (not in LATE_HOLD's hold). One release of archers a giant (out, or in training at an enemy
+     * giant barracks) is trained before the knights; while it is wanted and its gold is short, nothing else trains. From the
+     * first sighting of an enemy giant barracks or giant until the first archers are in training the knights leave the
+     * archers' 100 gold unspent; that hold ends N turns after the sighting while no enemy giant has been seen in training or
+     * out, and is back once one is. 0: off (v21).
+     */
+    public int ARCHERS = 40;
 
     public Params copy() {
         Params p = new Params();

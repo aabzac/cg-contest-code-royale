@@ -1,0 +1,318 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index c735f37..c043b03 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -32,6 +32,9 @@ public final class MainBot implements Bot {
+     private int deadSite = -1, deadSince;
+     /** RUSH_TOWERS: an enemy knight barracks was seen by turn RUSH_SEEN. */
+     private boolean rushSeen;
++    /** ARCHERS: archer trainings ordered so far; the turn an enemy giant barracks or giant was first seen (-1: not yet); an enemy giant has been seen in training or out. */
++    private int archerReleases, giantSince = -1;
++    private boolean giantTrained;
+     /** RUSH_TOWERS: the last turn on which an enemy knight barracks marks a rush, and the turn from which the ladder is v20's again whatever stands. */
+     private static final int RUSH_SEEN = 30, RUSH_UNTIL = 40;
+     private Boolean homeLeft;
+@@ -65,11 +68,12 @@ public final class MainBot implements Bot {
+ 
+     @Override
+     public Command play(GameState s, int touched, long deadlineNanos) {
+-        int inc = 0, bar = 0, tow = 0, min = 0;
++        int inc = 0, bar = 0, tow = 0, min = 0, abar = 0;
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stOwner[i] != 0) continue;
+             if (s.stType[i] == Const.MINE) { inc += s.mineRate[i]; min++; }
+             if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) bar++;
++            if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.ARCHER) abar++;
+             if (s.stType[i] == Const.TOWER) tow++;
+         }
+         // RUSH_TOWERS: an enemy knight barracks seen by turn RUSH_SEEN. Until RUSH_TOWERS own towers stand, with a mine up, the
+@@ -79,6 +83,8 @@ public final class MainBot implements Bot {
+                 if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) rushSeen = true;
+         final boolean rush = rushSeen && tow < p.RUSH_TOWERS && s.turn < RUSH_UNTIL && min >= 1;
+         final int barracks = bar, towers = tow, mines = rush ? Math.max(min, p.MINES_FIRST) : min;
++        // ARCHERS: an archer barracks is wanted while none stands and an enemy giant barracks stands or an enemy giant is out.
++        final boolean wantArcher = p.ARCHERS > 0 && abar == 0 && giantSeen(s);
+         // MINE_WAIT: with the first mines up, the ladder sees the income target as met until the turn and two own towers.
+         final int income = rush || p.MINE_WAIT > 0 && min >= p.MINES_FIRST && (s.turn < p.MINE_WAIT || tow < 2) ? Math.max(inc, p.INCOME_TARGET) : inc;
+         double qx = s.qx[0], qy = s.qy[0];
+@@ -119,6 +125,7 @@ public final class MainBot implements Bot {
+             } else if (free(s, t)) {
+                 if (mines < p.MINES_FIRST && s.sGold[t] > 0 && threat == 0) cmd = Command.build(t, "MINE");
+                 else if (wantsBarracks(p, barracks, towers)) cmd = Command.build(t, "BARRACKS-KNIGHT");
++                else if (wantArcher) cmd = Command.build(t, "BARRACKS-ARCHER");
+                 else if (income < p.INCOME_TARGET && s.sGold[t] > 0 && threat == 0) cmd = Command.build(t, "MINE");
+                 else if (towers < p.MAX_TOWERS) cmd = Command.build(t, "TOWER");
+             }
+@@ -142,6 +149,11 @@ public final class MainBot implements Bot {
+                 if (o != null) cmd = o;
+             }
+         }
++        // ARCHERS: the archer barracks before LADDER_CLEAR's hold and the ladder's next site (a knight barracks the ladder wants comes first).
++        if (cmd == null && wantArcher && !hold && !wantsBarracks(p, barracks, towers)) {
++            int a = archerSite(s, qx, qy, hx, hy);
++            if (a >= 0) cmd = walkTo(s, Command.build(a, "BARRACKS-ARCHER"), false, hx, hy, barracks, income, towers);
++        }
+         // LADDER_CLEAR: an enemy knight within reach but not yet a threat, after the first wave and with two towers up: no
+         // walk to a new site; her nearest own tower outside the enemy towers' ranges instead (a top-up when she touches it).
+         // HOLD_OVERLAP: the hold stands on the best-covered spot within reach rather than at her nearest tower.
+@@ -209,6 +221,22 @@ public final class MainBot implements Bot {
+         return walkTo(s, Command.build(site, "TOWER"), site == touched, hx, hy, barracks, income, towers);
+     }
+ 
++    /** ARCHERS: an enemy giant is out or an enemy giant barracks stands. */
++    static boolean giantSeen(GameState s) {
++        for (int c = 0; c < s.nCreeps; c++) if (s.cOwner[c] == 1 && s.cType[c] == Const.GIANT) return true;
++        for (int i = 0; i < s.nSites; i++) if (s.stOwner[i] == 1 && s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.GIANT) return true;
++        return false;
++    }
++
++    /**
++     * ARCHERS: the archer barracks' site: the free site nearest the queen whose centre an own tower covers, else the
++     * free site nearest the midpoint of the queen and home; none under an enemy tower; -1 when no site is free.
++     */
++    private int archerSite(GameState s, double qx, double qy, double hx, double hy) {
++        int a = nearest(s, qx, qy, i -> free(s, i) && !underEnemyTower(s, i) && coveredByOwnTower(s, s.sx[i], s.sy[i]));
++        return a >= 0 ? a : nearest(s, (qx + hx) / 2, (qy + hy) / 2, i -> free(s, i) && !underEnemyTower(s, i));
++    }
++
+     /**
+      * WAVE_TOWER_HP: whether the top-ups of the own tower t she touches end now. Fewer than two own towers stand, the tower
+      * has WAVE_TOWER_HP or more, and the wave condition holds: with WAVE_LEAD = 0 a knight wave is coming; with WAVE_LEAD
+@@ -267,7 +295,8 @@ public final class MainBot implements Bot {
+      * of {@link Const#CREEP_LIMIT} creeps alive plus requested (the referee refuses the whole line
+      * otherwise). With TRAIN_SYNC=1 nothing is trained while any own barracks trains or the gold
+      * does not cover every own barracks, so that all of them start together. With TRAIN_NEAR, once two or more own knight
+-     * barracks stand, only the one nearest the enemy queen, on its own gold.
++     * barracks stand, only the one nearest the enemy queen, on its own gold. With ARCHERS, an own idle archer barracks
++     * comes first while an enemy giant is out or in training and has no archers of its own yet.
+      */
+     int[] train(GameState s) {
+         int gold = s.gold[0], units = 0, idle = 0, cost = 0, own = 0, nearest = -1;
+@@ -283,12 +312,45 @@ public final class MainBot implements Bot {
+             if (s.barrTraining[i]) idle = Integer.MIN_VALUE;
+             else { idle++; cost += Const.CREEP_COST[s.barrType[i]]; }
+         }
++        int archer = -1;
++        if (p.ARCHERS > 0) {
++            // ARCHERS: one release of archers a giant (out, or in training at an enemy giant barracks), before the knights; while it
++            // is wanted and its gold is short, nothing else trains.
++            int giants = 0, archers = 0, ab = -1, ac = Const.CREEP_COST[Const.ARCHER], au = Const.CREEP_COUNT[Const.ARCHER];
++            boolean giantBarracks = false;
++            for (int i = 0; i < s.nCreeps; i++) {
++                if (s.cOwner[i] == 1 && s.cType[i] == Const.GIANT) giants++;
++                if (s.cOwner[i] == 0 && s.cType[i] == Const.ARCHER) archers++;
++            }
++            for (int i = 0; i < s.nSites; i++) {
++                if (s.stType[i] != Const.BARRACKS) continue;
++                if (s.stOwner[i] == 1 && s.barrType[i] == Const.GIANT) { giantBarracks = true; if (s.barrTraining[i]) giants++; }
++                if (s.stOwner[i] != 0 || s.barrType[i] != Const.ARCHER) continue;
++                if (s.barrTraining[i]) archers += au;
++                else if (ab < 0) ab = i;
++            }
++            if ((giantBarracks || giants > 0) && giantSince < 0) giantSince = s.turn;
++            if (giants > 0) giantTrained = true;
++            if (ab >= 0 && giants > 0 && archers < au * giants && units + au <= Const.CREEP_LIMIT) {
++                if (gold < ac) return new int[0];
++                archer = ab;
++                gold -= ac;
++                units += au;
++                archerReleases++;
++            } else if ((giantBarracks || giants > 0) && archerReleases == 0 && (giantTrained || s.turn - giantSince < p.ARCHERS)) {
++                // Until the first archers are in training the knights leave their gold unspent, from the sighting of an enemy giant
++                // barracks or giant; with no giant seen in training or out the hold ends ARCHERS turns after the sighting.
++                gold -= ac;
++            }
++        }
+         if (p.TRAIN_NEAR == 1 && own >= 2) {
+             // TRAIN_NEAR: only the barracks nearest the enemy queen trains, as soon as it is idle and its gold is there.
+             int c = Const.CREEP_COST[Const.KNIGHT], u = Const.CREEP_COUNT[Const.KNIGHT];
+-            return s.barrTraining[nearest] || gold < c || units + u > Const.CREEP_LIMIT ? new int[0] : new int[] {nearest};
++            boolean knights = !s.barrTraining[nearest] && gold >= c && units + u <= Const.CREEP_LIMIT;
++            return knights ? (archer >= 0 ? new int[] {archer, nearest} : new int[] {nearest}) : archer >= 0 ? new int[] {archer} : new int[0];
+         }
+-        if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return new int[0];
++        if (archer >= 0) train[n++] = archer;
++        if (p.TRAIN_SYNC == 1 && (idle <= 0 || gold < cost)) return java.util.Arrays.copyOf(train, n);
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrTraining[i] || s.barrType[i] != Const.KNIGHT) continue;
+             int c = Const.CREEP_COST[s.barrType[i]], u = Const.CREEP_COUNT[s.barrType[i]];
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 4a5a87c..a5197e8 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -151,6 +151,18 @@ public final class Params {
+      * mine. The knight barracks keeps its place. 0: off (v20).
+      */
+     public int RUSH_TOWERS = 2;
++    /**
++     * ARCHERS (2026-11-18, docs/data/exp-2026-11-18-archers): the answer to the enemy's giants. N &gt; 0: while no own archer
++     * barracks stands and an enemy giant barracks stands or an enemy giant is out, an archer barracks on the free site nearest
++     * the queen under an own tower's cover (none: the free site nearest the midpoint of the queen and home), before
++     * LADDER_CLEAR's hold and the ladder's next site; on a free site she touches it comes after the first mines and a knight
++     * barracks the ladder wants (not in LATE_HOLD's hold). One release of archers a giant (out, or in training at an enemy
++     * giant barracks) is trained before the knights; while it is wanted and its gold is short, nothing else trains. From the
++     * first sighting of an enemy giant barracks or giant until the first archers are in training the knights leave the
++     * archers' 100 gold unspent; that hold ends N turns after the sighting while no enemy giant has been seen in training or
++     * out, and is back once one is. 0: off (v21).
++     */
++    public int ARCHERS = 0;
+ 
+     public Params copy() {
+         Params p = new Params();
+diff --git a/src/main/java/cr/bot/current/RoutePlanner.java b/src/main/java/cr/bot/current/RoutePlanner.java
+index 44c78e7..67807dd 100644
+--- a/src/main/java/cr/bot/current/RoutePlanner.java
++++ b/src/main/java/cr/bot/current/RoutePlanner.java
+@@ -308,7 +308,7 @@ final class RoutePlanner {
+         for (int i = 0; i < s.nSites; i++) {
+             if (s.stOwner[i] != 0) continue;
+             if (s.stType[i] == Const.MINE) { income += s.mineRate[i]; mines++; }
+-            else if (s.stType[i] == Const.BARRACKS) barracks++;
++            else if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) barracks++;   // the ladder counts knight barracks (ARCHERS builds an archer barracks)
+             else if (s.stType[i] == Const.TOWER) towers++;
+         }
+         if ("BARRACKS-KNIGHT".equals(structure)) barracks++;
+diff --git a/src/test/java/cr/bot/BotFactoryTest.java b/src/test/java/cr/bot/BotFactoryTest.java
+index 08fe828..20fb58d 100644
+--- a/src/test/java/cr/bot/BotFactoryTest.java
++++ b/src/test/java/cr/bot/BotFactoryTest.java
+@@ -56,7 +56,8 @@ class BotFactoryTest {
+         assertEquals(restricted(BotFactory.params("v19"), BotFactory.params("v20"), java.util.Map.of("PRESS_TOWER", "0", "PRESS_MODE", "5", "PRESS_MINES", "4")).replace("SITE_NEAR=50", "SITE_NEAR=100").replace("PRESS_TOWER=0", "PRESS_TOWER=220"), BotFactory.params("v20"));
+         // RUSH_TOWERS (experiment 2026-11-18, off) came after v20's snapshot: the live defaults are v20's with it at 0
+         assertEquals(restricted(BotFactory.params("v20"), BotFactory.params("v21"), java.util.Map.of("RUSH_TOWERS", "0")).replace("RUSH_TOWERS=0", "RUSH_TOWERS=2"), BotFactory.params("v21"));
+-        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v21"), "the live defaults are v21's until the next champion");
++        // ARCHERS (experiment 2026-11-18, off) came after v21's snapshot: the live defaults are v21's with it at 0
++        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v21") + ",ARCHERS=0", "the live defaults are v21's until the next champion");
+         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
+         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
+             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
+diff --git a/src/test/java/cr/bot/current/StrategyParamsTest.java b/src/test/java/cr/bot/current/StrategyParamsTest.java
+index 7a106d5..39a2f6d 100644
+--- a/src/test/java/cr/bot/current/StrategyParamsTest.java
++++ b/src/test/java/cr/bot/current/StrategyParamsTest.java
+@@ -1015,4 +1015,125 @@ class StrategyParamsTest {
+             assertEquals(order(late, "RUSH_TOWERS=0"), order(late, "RUSH_TOWERS=2"), "a barracks first seen on turn 31 is no rush");
+         }
+     }
++
++    /**
++     * The position of the experiment of 2026-11-18 (docs/data/exp-2026-11-18-archers): {@link #pressPosition()} (own towers at
++     * A and B at their full 700 HP, the queen between them, the covered free site D 141 from her, the covered free site E 316
++     * from her, the gold site C, four enemy mines) with an enemy giant barracks far away (site 9).
++     */
++    private static GameState giantPosition() {
++        GameState s = pressPosition();
++        site(s, 9, 1500, 450, 0, 0);
++        s.stType[9] = Const.BARRACKS; s.stOwner[9] = 1; s.barrType[9] = Const.GIANT;
++        return s;
++    }
++
++    /**
++     * ARCHERS: once an enemy giant barracks stands or an enemy giant is out, an archer barracks on the covered free site
++     * nearest the queen, before LADDER_CLEAR's hold and the ladder's next site; v21 (ARCHERS=0) builds its towers.
++     */
++    @Test
++    void archersBuildTheirBarracksOnceAGiantBarracksIsSeen() {
++        String v21 = PRESS_BASE + ",ARCHERS=0", on = PRESS_BASE + ",ARCHERS=40";
++        for (int side = 0; side < 2; side++) {
++            GameState s = side == 0 ? giantPosition() : mirrored(giantPosition());
++            assertEquals(-1, Protocol.touchedSite(s, 0));
++            assertEquals("BUILD 3 TOWER", queen(s, v21), "v21: a tower on D, the covered site near her (four enemy mines)");
++            assertEquals("BUILD 3 BARRACKS-ARCHER", queen(s, on), "an enemy giant barracks: the archer barracks on D");
++            GameState few = s.copy();
++            few.clearStructure(8);
++            assertEquals("BUILD 4 TOWER", queen(few, v21), "v21 against three enemy mines: the ladder's tower site E");
++            assertEquals("BUILD 3 BARRACKS-ARCHER", queen(few, on), "D, the covered free site nearest her, before the ladder's site");
++            GameState held = few.copy();
++            knight(held, side == 0 ? 900 : Const.WIDTH - 900, side == 0 ? 350 : Const.HEIGHT - 350);   // 400 from her: within LADDER_CLEAR, no threat
++            assertEquals("BUILD 0 TOWER", queen(held, v21), "v21: the hold at her nearest tower A");
++            assertEquals("BUILD 3 BARRACKS-ARCHER", queen(held, on), "the archer barracks before the hold");
++            GameState none = s.copy();
++            none.clearStructure(9);
++            assertEquals(queen(none, v21), queen(none, on), "no giant barracks and no giant: v21's command");
++            none.nCreeps = 1; none.cOwner[0] = 1; none.cType[0] = Const.GIANT; none.cHp[0] = 200; none.cx[0] = s.sx[9]; none.cy[0] = s.sy[9];
++            assertEquals("BUILD 3 BARRACKS-ARCHER", queen(none, on), "an enemy giant that is out asks for it too");
++            GameState knights = s.copy();
++            knights.barrType[9] = Const.KNIGHT;
++            assertEquals(queen(knights, v21), queen(knights, on), "an enemy knight barracks is no giant barracks");
++            GameState built = s.copy();
++            built.stType[4] = Const.BARRACKS; built.stOwner[4] = 0; built.barrType[4] = Const.ARCHER;
++            assertEquals("BUILD 3 TOWER", queen(built, on), "an own archer barracks stands: the ladder goes on");
++            GameState shot = s.copy();
++            site(shot, 10, (int) s.sx[3] + (side == 0 ? 160 : -160), (int) s.sy[3] + (side == 0 ? 110 : -110), 0, 0);
++            shot.stType[10] = Const.TOWER; shot.stOwner[10] = 1; shot.towerHp[10] = 300; shot.towerRange[10] = 250;   // 194 from D
++            assertEquals("BUILD 4 BARRACKS-ARCHER", queen(shot, on), "D lies under an enemy tower: E, the next covered free site");
++            GameState bare = s.copy();
++            bare.towerRange[0] = bare.towerRange[1] = 150;
++            assertEquals("BUILD 4 BARRACKS-ARCHER", queen(bare, on), "no free site under cover: the free site nearest the midpoint of her and home");
++            GameState late = s.copy();
++            late.turn = 210; late.hp[0] = 50; late.hp[1] = 40;
++            assertEquals(queen(late, v21), queen(late, on), "LATE_HOLD's hold: no walk to the site");
++            assertEquals(queen(s, v21.replace("BARRACKS=0", "BARRACKS=1")), queen(s, on.replace("BARRACKS=0", "BARRACKS=1")), "a knight barracks the ladder wants comes first");
++            GameState touch = s.copy();
++            touch.qx[0] = s.sx[3] + (side == 0 ? -1 : 1) * (70 + Const.QUEEN_RADIUS + 2); touch.qy[0] = s.sy[3];   // touching D
++            assertEquals(3, Protocol.touchedSite(touch, 0));
++            assertEquals("BUILD 3 TOWER", queen(touch, v21));
++            assertEquals("BUILD 3 BARRACKS-ARCHER", queen(touch, on), "the touch rule builds it on the free site she touches");
++            assertEquals("BUILD 3 BARRACKS-KNIGHT", queen(touch, on.replace("BARRACKS=0", "BARRACKS=1")), "after a knight barracks the ladder wants");
++        }
++    }
++
++    /**
++     * ARCHERS, the training: one release of archers a giant (out, or in training) before the knights, nothing else while its
++     * gold is short; until the first archers are in training the knights leave 100 gold unspent from the sighting of the
++     * giant barracks, for ARCHERS turns while no giant has been seen in training or out.
++     */
++    @Test
++    void archersTrainBeforeTheKnightsAndTheirGoldIsKeptFromTheSighting() {
++        GameState s = giantPosition();
++        s.stType[2] = Const.BARRACKS; s.stOwner[2] = 0; s.barrType[2] = Const.KNIGHT;   // an own knight barracks at C
++        s.stType[3] = Const.BARRACKS; s.stOwner[3] = 0; s.barrType[3] = Const.ARCHER;   // an own archer barracks at D
++        MainBot v21 = new MainBot(new Params().apply("ARCHERS=0")), on = new MainBot(new Params().apply("ARCHERS=40"));
++        s.gold[0] = 150;
++        assertArrayEquals(new int[]{2}, v21.train(s), "v21 trains its knights");
++        assertArrayEquals(new int[0], on.train(s), "the hold from the sighting (turn 60): 150 gold less the archers' 100 is below a knight wave");
++        s.gold[0] = 180;
++        assertArrayEquals(new int[]{2}, on.train(s), "the knights train on what is above the hold");
++        s.gold[0] = 150;
++        s.turn = 99;
++        assertArrayEquals(new int[0], on.train(s), "39 turns after the sighting the hold stands");
++        s.turn = 100;
++        assertArrayEquals(new int[]{2}, on.train(s), "40 turns after the sighting with no giant trained it is over");
++        assertArrayEquals(new int[0], new MainBot(new Params().apply("ARCHERS=250")).train(s), "a bot that first sees the barracks now holds");
++        s.barrTraining[9] = true;   // the enemy giant barracks trains
++        s.gold[0] = 99;
++        assertArrayEquals(new int[]{2}, v21.train(s));
++        assertArrayEquals(new int[0], on.train(s), "a giant in training: the archers are wanted, and nothing else trains on 99 gold");
++        s.gold[0] = 180;
++        assertArrayEquals(new int[]{3, 2}, on.train(s), "the archers first, the knights on the rest");
++        s.barrTraining[3] = true;   // the archers train
++        s.gold[0] = 80;
++        assertArrayEquals(new int[]{2}, on.train(s), "one release a giant, and no hold once the first archers are in training");
++        s.barrTraining[3] = false;
++        s.barrTraining[9] = false;
++        s.nCreeps = 3;
++        s.cOwner[0] = 1; s.cType[0] = Const.GIANT; s.cHp[0] = 150; s.cx[0] = 1200; s.cy[0] = 450;
++        for (int i = 1; i < 3; i++) { s.cOwner[i] = 0; s.cType[i] = Const.ARCHER; s.cHp[i] = 40; s.cx[i] = 700; s.cy[i] = 400; }
++        assertArrayEquals(new int[]{2}, on.train(s), "the giant is out and its two archers are alive: the knights");
++        s.barrTraining[9] = true;   // a second giant in training
++        s.gold[0] = 99;
++        assertArrayEquals(new int[0], on.train(s), "a second giant: its archers wait for their gold, and so do the knights");
++        s.gold[0] = 100;
++        assertArrayEquals(new int[]{3}, on.train(s));
++        // No own archer barracks yet and a giant already in training: the hold stands whatever the turn.
++        GameState bare = giantPosition();
++        bare.stType[2] = Const.BARRACKS; bare.stOwner[2] = 0; bare.barrType[2] = Const.KNIGHT;
++        bare.barrTraining[9] = true;
++        bare.gold[0] = 150;
++        MainBot fresh = new MainBot(new Params().apply("ARCHERS=40"));
++        assertArrayEquals(new int[0], fresh.train(bare));
++        bare.turn = 200;
++        assertArrayEquals(new int[0], fresh.train(bare), "a giant has been seen in training: the limit does not end the hold");
++        bare.gold[0] = 180;
++        assertArrayEquals(new int[]{2}, fresh.train(bare));
++        bare.clearStructure(9);
++        bare.gold[0] = 80;
++        assertArrayEquals(new int[]{2}, fresh.train(bare), "no giant barracks and no giant: no hold");
++    }
+ }

@@ -6366,3 +6366,196 @@ Asked whether to delete v21 upload 1 and renumber the other four, the user chose
 - **Records**: `docs/STATUS.md` (the question left Waiting on the user), `docs/SUMMARY.md`, `docs/PLAN.md`, the
   experiment's README. The registry, the manifests and the 11 replays are untouched.
 - Next: the choice of the next candidate, screened against v21, on the user's go-ahead.
+
+## 2026-11-18 — The next candidate after v21: archers against the enemy's giants, their gold kept from the sighting (`docs/data/study-2026-11-18-after-v21/`)
+
+The user's "Выбери следующего кандидата для улучшения бота" after the commit of v21's upload records (a885694, the
+worktree `next-bot-improvement-candidate-47c3d5`). A study, no P2 block; v21's own 367 scripts were read by no pilot
+arm; the bot's code in the tree is v21's (the pilot's flags are in the study's `pilot.patch`). Its README has the
+method, the tables and the limits; here the course of the work.
+
+- **The data in the worktree**: the probes of v20's and v21's Gold games and the screen's `proxy-v20.csv` copied from
+  the main checkout (`replays/study/gold-v20-2026-11-17`, `gold-v21-2026-11-18`,
+  `replays/bench/exp-2026-11-18-rush-towers/screen-14/`); `./gradlew classes` before the probe (`compileJava` alone
+  leaves the versions' parameter snapshots out of `build/resources`: "no parameter snapshot for v21").
+- **Where the play loses** (`losses.py`, `giants.py`, `standoff.py`): v21's 371 games and the 266 of v20 its rule would
+  not change, 637 games, 219 losses (81 deaths, 138 lost races). The opponent trains giants in 190 games: 85 losses, 53
+  deaths; 2.08 giants a giant game, 1.90 own towers a giant; won 82.6 % with one or two towers lost to giants and
+  41.5 % with three or more; the giant barracks on turn 54 / 69 / 94, the first giant's training 9 / 14 / 20 turns
+  later, our first tower lost 26 / 32 / 38 turns after that; we hold 42 gold then (below 100 in every game). No giants
+  but four enemy mines before turn 120: 132 games, 48 losses; neither: 315 games, 86 losses, 80 of them races. The
+  standoffs: 67 games, 29 lost, 22 by two points or fewer. Enemy towers' fire: 20 games, eight races lost by less than
+  the towers took.
+- **The top of Legend** (`legend.py`, `budget.py` on the probe of `replays/cg/legend-top`, 88 games): a text search
+  for `BARRACKS-ARCHER` found it in 80 of the 88 files, which I first read as archers being the standard answer; the
+  probe shows no archer training at all (the players walk with `BUILD <site> BARRACKS-ARCHER` and change the kind before
+  the touch), giants on 18 of 176 sides, and the sides facing them winning 11 of 18. What differs is the economy:
+  income 6.93 at turn 50 with 3.14 mines and towers at 477 HP, against our 4.18, 2.13 and 604; the third mine on turn
+  31 against our 91 (our opponents' 47).
+- **A giant boomer** (`probe.sh`, `oppprofile.py` → `gboom-profile.txt`): R1's giant barracks stands on turn 104 and
+  v21 wins 84 % against it. Five settings of the field ladder were profiled with v21 on 100 development maps; the
+  first, `rival1?TOWERS=2,INCOME=15,GIANT_TURN=50` (the flood opponent with R1's two giants from turn 50), has the Gold
+  giant users' fingerprint: the barracks on 54 / 62 / 73, 1.98 giants, 4.35 own towers lost a giant game, our deaths
+  29.3 %, its income 6.4 at turn 100; v21 scores 0.691-0.714 against it.
+- **The pilot** (`pilot.patch` on a885694: `ARCHERS`, `ARCHER_HOLD`, `ARCHER_PER_GIANT`, `ARCHER_OUT`, `ARCHER_PRIO`,
+  `ARCHER_SAVE`; the archers of `docs/data/exp-2026-11-17-press-towers/archers.patch` ported by hand, the old patch does
+  not apply; removed after the runs). `OUT=replays/bench/study-2026-11-18-after-v21/dev-1 bash
+  docs/data/study-2026-11-18-after-v21/sweep.sh ARM...` for 26 arms on set 1 (the opponents `v21 gboom rival1 flood`),
+  `BASE=2`, `3`, `4` for `ARCHERS=1` and `ARCHERS=1,ARCHER_HOLD=1`; `tables.py` → `sweep.txt`.
+  - `ARCHERS=1`: +2.95 pp against the giant boomer over the four sets (+1.42..+4.48; +5.15, +0.60, +1.45, +4.60),
+    +2.29 pp against `rival1`; no map of the mirror and no game against the flood opponent changes.
+  - The probe showed why it is late: the archer barracks stands 7 / 14 / 23 turns after the giant barracks, the first
+    archers' training starts 12 / 20 / 30 turns after the first giant's, waiting for its 100 gold. `ARCHER_HOLD=1` (the
+    knights leave 100 gold from the sighting until the first archers are in training): 1 / 6 / 13 turns, and +4.71 pp
+    over the four sets (+3.12..+6.30; +7.05, +2.90, +2.45, +6.45), +2.19 pp against `rival1` (+1.04..+3.33); own
+    towers lost a giant game 4.35 → 1.96, deaths 27.5 % → 17.0 %, kills 33.0 % → 27.5 %, knight releases 8.7 → 6.7,
+    the opponent's income at turn 100 6.4 → 8.9.
+  - A reserve always kept (`ARCHER_HOLD=2` +1.50 pp, `ARCHER_SAVE=100` level in the probe), the barracks before the
+    top-ups (`ARCHER_PRIO=1` +2.40), archers only for giants out (`ARCHER_OUT=1` +2.35), two releases a giant (+4.40;
+    +6.85 with the hold): no better than the hold alone on set 1.
+  - The parameters: `INCOME_TARGET` 4 / 5 / 6 0.4885 / 0.4660 / 0.4235 against v21, `MINES_FIRST=3` 0.3350, `DEAD_HP`
+    600 / 500 / 400 0.4570 / 0.3915 / 0.3445, `TOWER_HP` 600 0.4515, `PRESS_MINES=3` 0.5040, `KITE_SIM_TOP=16` 0.5130
+    (+2.65 pp against the flood), `MAX_TOWERS=8` 0.4585, `BARRACKS_AFTER_TOWERS=3` 0.5195, `TRAIN_NEAR=0` 0.4100.
+  - The slow turns of the reports are not judged (8 threads beside Python; a pilot).
+- **The proxy** (`proxy.sh`: `cgCounter` with v21 and the two arms on the 2,538 scripts of v11-v20, 110 s;
+  `proxy_split.py`): over all scripts the hold read 7 deaths against 33, which is the home-script bias again (v20's
+  scripts are v21's own play: 1 death against 19 there). On the third-party scripts of v11-v19 (429 changed of 2,245):
+  +2.79 ± 1.49 HP at the script's end, −3.06 ± 1.40 HP to knights from turn 100 on, 6 deaths against 14; without the
+  hold +0.84 ± 1.69 and 11 against 14. Turns 0-49: no change.
+- **The choice**: archers against the enemy's giants with their gold kept from the sighting; a targeted fix under P2
+  (0 of 2,000 mirror maps changed); expected (inferred) +0.1..+0.3 rating points, from 2-6 points more in the giant
+  games (30 % of the games). Not chosen: the economy (no form that does not lose locally), leaving an enemy tower's
+  range (the second candidate or a rider), the standoffs (no lever, no instrument), the wider kiting (its worst turn),
+  the gate at three mines and the other parameters (level or below).
+- **Records**: the study's README, `docs/STATUS.md` (Next step, Waiting on the user), `docs/SUMMARY.md`,
+  `docs/PLAN.md`. The bot's sources are v21's (`git status` clean for `src`; `git apply --check` passes for
+  `pilot.patch`); the raw reports, probes and the csv are in `replays/bench/study-2026-11-18-after-v21/` and
+  `replays/study/after-v21-2026-11-18/` (gitignored; copied to the main checkout). Nothing is committed.
+- Next: the experiment, on the user's go-ahead.
+
+## 2026-11-18 — Archers against the enemy's giants pass P2 as a targeted fix (`docs/data/exp-2026-11-18-archers/`)
+
+The user's "Да, начинай" (2026-11-18) on the candidate chosen by the study of 2026-11-18, for the archers alone.
+Revision a885694 with uncommitted changes: `arms.patch` is the code the development runs played, `candidate.patch`
+the code the screen played. The hypothesis, the predictions, the eight bars and the form rule were in the README
+before any run on the fresh maps.
+
+- **A fact found before the arms were written** (`gbarracks.py` on the probes of the play's 637 Gold games): an enemy
+  giant barracks is built in 211 games and trains no giant in 21 of them (YALOKGAR 9, Yizhi1026 4; idle for 150 turns
+  or more in seven); where it trains, the first giant starts 9 / 14 / 20 turns after it (29 at 90 %, 35 at 95 %), later
+  than 40 turns in five games. The pilot's hold would keep 100 gold idle for the rest of such a game: hence a limit.
+- **The flags as the arms ran**: the pilot's (`ARCHERS`, `ARCHER_HOLD`, `ARCHER_PER_GIANT` and the three not used as
+  arms) and two new ones, `ARCHER_HOLD_TURNS` (the hold ends N turns after the first sighting while no giant has
+  been seen in training or out) and `ARCHER_SITE` (the barracks on the covered free site nearest the own tower the
+  giant will reach first). Arms: H `ARCHERS=1,ARCHER_HOLD=1` (the pilot's), V = H with `ARCHER_HOLD_TURNS=40`, A (no
+  hold), H2 (two releases a giant), S (the site). Opponents by parameters beside the panel: the study's `gboom`, the
+  flood opponent, `rush6`.
+- **Development** (`bash docs/data/exp-2026-11-18-archers/dev.sh`: sets 1 and 5-8, seeds BASE + 397 k, k < 500, both
+  seats, 8 threads; `pooled.sh`, `sets_table.py`). On the four fresh sets pooled (2,000 maps), the arm less v21:
+  - V: 0 maps of the mirror changed; `gboom` +6.28 pp (+4.60..+7.95; by set +6.25, +7.20, +6.10, +5.55); `rival1`
+    +2.74 pp (+1.52..+3.96; by set +4.10, +3.70, +3.00, +0.15); no game against the flood opponent changed; our
+    queen's deaths against `gboom` 25.5 % → 17.2 %. H plays almost the same games (V less H +0.00 and +0.06 pp) and on
+    set 1 repeats the pilot's series game for game.
+  - A: `gboom` +4.61 pp, `rival1` +1.43 pp; less H −1.66 (−2.93..−0.39) and −1.25 (−2.13..−0.37). H2: +6.91 and +1.82;
+    less H +0.64 (−0.36..+1.64) and −0.85 (−1.51..−0.19). S: +6.00 and +1.12; less H −0.27 and −1.55 (−2.37..−0.73).
+  - Guards for V and H: `field`, `rush6` (set 5) and `boss` (set 1, 2 threads) play v21's games; R0 +1.35 pp
+    (+0.22..+2.48).
+- **The proxy on the 2,245 development scripts** (`proxy.sh`, `proxy_table.py`; `proxy-dev.csv` sha256 `ffa7ddcd…`):
+  V changes 428 scripts; on them the queen's HP at the script's end +2.85 ± 1.49, the HP to knights from turn 100
+  −3.08 ± 1.40 and on turns 50-99 +0.09 ± 0.25, 6 deaths for v21's 14; nothing on turns 0-49; the opponent's script
+  off the record before turn 50 in 16.2 %, as with v21. H repeats the pilot (+2.79 ± 1.49). V differs from H on 73
+  scripts: +0.33 ± 0.66 HP at the end, +6.56 ± 3.31 dealt from turn 50 (biased). A +0.84 ± 1.69 with 11 deaths; H2
+  +2.93 ± 1.43 with 4; S +1.67 ± 1.57 with 10.
+- **The mechanism against `gboom`** (`mech.sh`: the study probe on 200 fresh maps, 400 games): won 0.641 → 0.730; own
+  towers lost to giants a giant game 4.26 → 1.75 (giant games with no tower lost 26 → 141); our queen's deaths 28.2 %
+  → 18.0 %; the first archers' training 1 / 5 / 12 turns after the first giant's (A: 14 / 21 / 29); our knight
+  releases 8.6 → 7.0; the kills 35.8 % → 27.5 %; the opponent's income at turn 100 6.5 → 8.6.
+- **More giants** (added after the bar; `pool-many.txt`, `mech-gboom4.txt`): against the same ladder with four giants
+  at most V is +1.00 pp (−1.36..+3.36) and with no limit +0.55 pp (−1.35..+2.45) on 1,000 maps; in 400 probe games
+  against the four-giant boomer the towers lost fall from 6.11 to 2.59 and the deaths from 25.0 % to 17.5 %, while the
+  kills fall from 43.0 % to 27.3 % and our knight releases from 9.4 to 6.8. H2 there: +1.95 and −1.45 pp.
+- **Predictions**: held for the mirror and the flood opponent, `rival1` (+2.67 for the predicted +1..+3.5), V within
+  1 pp of H, A below H against `gboom`, H2 and S within their ranges, the towers lost, the deaths, the knight
+  releases and the proxy; missed for H against `gboom` (+6.28 for +2.5..+6), A against `rival1` (1.25 pp below H for
+  "level") and the kills (8.3 points fewer for about 5). **The bars**: V passes all eight (the tripwire on the kills
+  by 1.7 points). By the form rule V goes to the screen: it is level with H, and no other arm is 1.5 pp above it
+  against `gboom`.
+- **The flag reduced to one parameter** before the screen: `ARCHERS` (0 off; N the hold's limit in turns; 40 is arm
+  V). The other arms' branches and the pilot's unused flags left the code; `RoutePlanner`'s prediction of the ladder
+  counts knight barracks only. `current?ARCHERS=40` repeats arm V in six replayed series (`final.sh`, 6,000 games)
+  and on all 2,245 development scripts of the proxy (`proxy_same.py`). Two tests in `StrategyParamsTest`, both seats:
+  `archersBuildTheirBarracksOnceAGiantBarracksIsSeen` and
+  `archersTrainBeforeTheKnightsAndTheirGoldIsKeptFromTheSighting`.
+- **The screen** (`ARM=ARCHERS=40 K=15 bash docs/data/exp-2026-11-18-archers/screen.sh`, then the wave-lead
+  experiment's `quiet.sh` on four reports; PV3 screen block 15, control v21), as a targeted fix:
+  - direct: S 0.5000, 0 of 2,000 maps changed;
+  - G2 `boss`: 1.0000 against 1.0000, no game differs;
+  - G4 `field`: Δ 0.0000, no game differs; G5 `rival1`: 0.8217 against 0.8105, +1.12 pp (−0.10..+2.35), our deaths
+    3.0 % for 6.2 %;
+  - G6 on v21's 367 Gold scripts: +0.005 HP to knights on turns 0-49 (−0.005..+0.016) against the limit +0.5; the
+    cover 99.99 % against 99.99 %; no script off the record before turn 50; the candidate's lines differ from the
+    record in 127 scripts; expected points +0.01 as context (the proxy judges turns 0-49, the rule acts after them).
+    The script's end on v21's own scripts (+14.2 HP, 6 deaths for 34) is the home-script bias and is not read;
+  - G0: no error, timeout or extra line in 25,000 games; the slow turns at 8 threads (`field` 1, `rival1` 18, `gboom`
+    15, flood 16) repeated at 2 threads: the same 16,000 games, no slow turn;
+  - beside the gates: `gboom` 0.7664 against 0.7037, +6.26 pp (+4.65..+7.88), our deaths 15.5 % for 23.9 %; the flood
+    opponent and `rush6` play v21's games.
+  **Pass; the local champion by P2.** One arm on the block, so no final evaluation; the 0.60 recommendation does not
+  apply to a fix that leaves the mirror alone.
+- **Found on the way**: G6 cannot see a rule that acts after turn 50, so for such a candidate the gate only says that
+  the opening is untouched; the giant boomer's cap of two giants flatters the answer (with four the gain is gone);
+  a quick `./gradlew test` in a worktree skips four tests for lack of recorded games, and five copied games run them.
+- **Checks**: `./gradlew test --rerun` in the worktree, 179 tests, 0 failures (4 skipped for the recorded games, all
+  passing once the five games are copied); `python -B -I -m unittest discover -s tools/tests`, 92 OK; the
+  visualizer's tests, 18 pass; `./gradlew procCheck -Pparams=ARCHERS=40` on 30 maps against v01, `boss` and `rival1`:
+  60/60, 60/60 and 52/60 wins, `sameAsCurrent` 180/180, no timeout or SLOW line (the artifact has 95,063 characters
+  of 100,000, build `b81228c2`); `git diff -- src` is `candidate.patch` byte for byte after the checks.
+- **Before a freeze** (a trial run of the suite with `ARCHERS = 40` as the default, restored after it): 3 failures of
+  179, the chain in `BotFactoryTest` that the freeze rewrites and two tests that would spell out `ARCHERS=0`
+  (`StrategyParamsTest`'s `ANCHOR_PLAIN`, whose position shows an enemy giant barracks, and `CgAttributeTest`'s artifact
+  of v16's rules); `MainBotTest`'s chain passes as it is.
+- **Records**: the experiment's README, `docs/data/seed-ledger.json` (block 15; the next is 16), `docs/STATUS.md`,
+  `docs/SUMMARY.md`, `docs/PLAN.md`. The raw reports are in `replays/bench/exp-2026-11-18-archers/` (gitignored, 225
+  MB; copied to the main checkout). Nothing is committed; `ARCHERS` is 0 by default, so `current` plays as v21.
+- Next: the user's decision on the freeze (v22) and the upload.
+
+## 2026-11-19 — Before the v22 freeze: the tests that assumed a bot without the archers
+
+The user's "Да, v22" on the candidate that passed P2 as a targeted fix (the entry above). Before the freeze command,
+with nothing running:
+- **The code is the screened one.** `git diff -- src/main` is the bot's part of
+  `docs/data/exp-2026-11-18-archers/candidate.patch` byte for byte; nothing left `current` after the screen.
+- **A trial run of the whole suite with v22's default** (`ARCHERS = 40` set by hand in `cr.bot.current.Params`, then
+  restored from a copy, byte for byte): 3 failures of 179, one of them the chain the freeze rewrites
+  (`BotFactoryTest.frozenSnapshotIsIndependentOfLiveDefaults`). The other two assumed a bot without the rule and now
+  spell it out as `ARCHERS=0`: `StrategyParamsTest`'s `ANCHOR_PLAIN` (one of its positions closes the first-wave window
+  by turning the enemy barracks into a giant barracks: `waveAnchorKeepsTheTowerTargetsBack` expects a tower where the
+  rule builds the archer barracks) and `CgAttributeTest.anArtifactOfTodaysSourcesIsToldByItsMarker` (with the rule on,
+  the artifact of v16's rules differs from one of its two recorded games on nine turns instead of on turn 0 alone).
+  With the pins the trial run fails only the chain; with v21's defaults all 179 tests pass, none skipped (the five
+  recorded games those tests read copied into the worktree). `MainBotTest`'s chain needs nothing: v01 and v02 build
+  no giant barracks.
+- **A dry run of the freeze** showed the transformations as for v18-v21; no rehearsal on a snapshot (the field
+  changes its default for the first time, and the tool's one change since v21's freeze, the date of a wrapped
+  champion bullet, has its own test). The main checkout is on master at this branch's base, a885694, with no modified
+  tracked file.
+- **Expected at the upload**: `playsAs` cannot tell v22 from v21 or v20, since no mirror game differs; `tools/arena.py
+  follow v22` warns about that and goes on, and the artifact's bytes and the build marker tell the builds apart.
+- The records of the frozen state (`docs/STATUS.md`'s next step, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's
+  README) were written before the command, so that they are in the freeze commit with the study and the experiment.
+
+## 2026-11-19 — Freeze v22: the archers against the enemy's giants (once an enemy giant barracks stands or an enemy giant is out, an archer barracks on the covered free site nearest the queen and one release of archers a giant before the knights; the knights leave the archers' 100 gold unspent from the sighting until the first archers train, for 40 turns while no giant has been trained) (ARCHERS=40); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v22 "ARCHERS=40" --block 15` (experiment docs/data/exp-2026-11-18-archers): the
+  defaults in `cr.bot.current.Params`, the copy `cr.bot.v22` (GreedyBot, RoutePlanner, Params, the diff against
+  `current` that every frozen copy has), `versions/v22.properties` (the fields of the new Params with their defaults;
+  v21's chain through restricted()), `BotFactory`, `LocalGames` with the visualizer's fallback and docs, the version
+  ranges of `.ai/project.md` (`AGENTS.md` regenerated from `.ai/project.md` by the kit's synchronizer), the
+  version-chain tests (`withDefaultsCurrentPlaysAsV22`, v21's test renamed, the old values appended to the older
+  parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`). the targeted tests pass. current at its
+  defaults repeats v22's mirror game for game on the 100 development maps 1 + 397 k (0 of 200 games differ).
+  `./gradlew submit`: 95054 characters of 100000, build `6bceaef2`, config `01a6fa18`, sha256
+  `46c7de78b1ae4a2d1784d86f4a23f62806b2217cd37550507ff5f31193be729a`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 130.1 ms, later 8.2 ms; playsAs v22: 6 of 6 games the
+  same, told from 20 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/46c7de78/Player.java`.

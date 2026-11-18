@@ -1,0 +1,54 @@
+Local opponents' fingerprints (docs/data/study-2026-11-18-after-v21/oppprofile.py); our bot is the first of each pair.
+
+v21 against gboom: 200 games; won 0.655, deaths 27.5 %, kills 33.0 %, at turn 250 40 %; booming 74 %
+  giants in 94 % of the games, 1.98 a giant game; the barracks at 54/62/73, the first giant at 70/77/92, the second at 92/102/122; a giant on the board 45.6 turns; our towers lost to giants 4.35 a giant game, 2.20 a giant
+  by our towers lost to giants: 0: 15 games, won 100 %, deaths 0; 1-2: 49 games, won 90 %, deaths 3; 3-4: 67 games, won 72 %, deaths 14; 5-6: 24 games, won 31 %, deaths 14; 7+: 33 games, won 12 %, deaths 24
+  giant games: won 0.633, deaths 29.3 %; the others: won 1.000, deaths 0.0 % (12 games)
+  the opponent: mines at 100 3.34, income at 50 5.8, 100 6.4, 150 6.8; towers at 50 2.10, 100 2.61, 150 2.80; knight releases 13.1 | ours: income at 100 3.4, 150 2.7; towers at 100 4.15, 150 3.38; releases 8.7
+  HP to knights by 50 turns, ours 3.9 1.2 5.2 12.9 5.6 (sum 28.7) | dealt 11.2 9.5 8.6 9.4 3.7 (sum 42.4)
+  the first own tower lost to a giant 30/36/46 turns after the first giant's training starts (173 games)
+
+current?ARCHERS=1 against gboom: 200 games; won 0.730, deaths 18.0 %, kills 25.0 %, at turn 250 57 %; booming 76 %
+  giants in 94 % of the games, 1.99 a giant game; the barracks at 54/62/73, the first giant at 70/77/92, the second at 92/102/118; a giant on the board 34.1 turns; our towers lost to giants 2.38 a giant game, 1.20 a giant
+  by our towers lost to giants: 0: 41 games, won 100 %, deaths 0; 1-2: 91 games, won 80 %, deaths 9; 3-4: 27 games, won 48 %, deaths 9; 5-6: 11 games, won 36 %, deaths 6; 7+: 18 games, won 17 %, deaths 12
+  giant games: won 0.713, deaths 19.1 %; the others: won 1.000, deaths 0.0 % (12 games)
+  the opponent: mines at 100 3.68, income at 50 5.8, 100 7.5, 150 9.4; towers at 50 2.10, 100 2.54, 150 2.64; knight releases 16.5 | ours: income at 100 3.3, 150 2.5; towers at 100 3.89, 150 3.55; releases 7.2
+  HP to knights by 50 turns, ours 3.9 1.3 3.1 8.0 4.8 (sum 21.1) | dealt 11.2 8.0 5.4 7.0 3.7 (sum 35.3)
+  our archers: a barracks in 185 games (at turn 66/76/93; 7/14/23 turns after the giant barracks), 1.25 releases a game with one; the first archer training starts 12/20/30 turns after the first giant's
+  the first own tower lost to a giant 30/42/51 turns after the first giant's training starts (147 games)
+
+current?ARCHERS=1,ARCHER_HOLD=1 against gboom: 200 games; won 0.728, deaths 17.0 %, kills 27.5 %, at turn 250 56 %; booming 82 %
+  giants in 94 % of the games, 1.96 a giant game; the barracks at 54/62/73, the first giant at 70/77/91, the second at 91/99/114; a giant on the board 30.6 turns; our towers lost to giants 1.96 a giant game, 1.00 a giant
+  by our towers lost to giants: 0: 54 games, won 94 %, deaths 0; 1-2: 89 games, won 80 %, deaths 10; 3-4: 24 games, won 33 %, deaths 11; 5-6: 7 games, won 21 %, deaths 4; 7+: 14 games, won 14 %, deaths 9
+  giant games: won 0.710, deaths 18.1 %; the others: won 1.000, deaths 0.0 % (12 games)
+  the opponent: mines at 100 4.12, income at 50 5.8, 100 8.9, 150 9.6; towers at 50 2.10, 100 2.47, 150 2.59; knight releases 16.9 | ours: income at 100 3.3, 150 2.2; towers at 100 3.85, 150 3.51; releases 6.7
+  HP to knights by 50 turns, ours 3.9 1.3 3.2 8.6 4.1 (sum 21.1) | dealt 11.2 6.6 6.2 5.6 4.6 (sum 34.2)
+  our archers: a barracks in 184 games (at turn 66/77/93; 7/14/23 turns after the giant barracks), 1.53 releases a game with one; the first archer training starts 1/6/13 turns after the first giant's
+  the first own tower lost to a giant 39/49/56 turns after the first giant's training starts (134 games)
+
+current?ARCHERS=1,ARCHER_PER_GIANT=2 against gboom: 200 games; won 0.740, deaths 13.5 %, kills 22.0 %, at turn 250 64 %; booming 76 %
+  giants in 94 % of the games, 1.99 a giant game; the barracks at 54/62/73, the first giant at 70/77/92, the second at 92/102/118; a giant on the board 33.6 turns; our towers lost to giants 2.19 a giant game, 1.10 a giant
+  by our towers lost to giants: 0: 43 games, won 100 %, deaths 0; 1-2: 92 games, won 78 %, deaths 6; 3-4: 32 games, won 59 %, deaths 6; 5-6: 8 games, won 25 %, deaths 6; 7+: 13 games, won 0 %, deaths 9
+  giant games: won 0.723, deaths 14.4 %; the others: won 1.000, deaths 0.0 % (12 games)
+  the opponent: mines at 100 3.68, income at 50 5.8, 100 7.5, 150 10.3; towers at 50 2.10, 100 2.54, 150 2.60; knight releases 17.7 | ours: income at 100 3.3, 150 2.4; towers at 100 3.89, 150 3.62; releases 6.9
+  HP to knights by 50 turns, ours 3.9 1.3 2.9 6.2 4.2 (sum 18.4) | dealt 11.2 8.0 3.5 5.2 4.4 (sum 32.3)
+  our archers: a barracks in 185 games (at turn 66/76/93; 7/14/23 turns after the giant barracks), 1.70 releases a game with one; the first archer training starts 12/20/30 turns after the first giant's
+  the first own tower lost to a giant 30/42/50 turns after the first giant's training starts (145 games)
+
+current?ARCHERS=1,ARCHER_OUT=1 against gboom: 200 games; won 0.728, deaths 19.0 %, kills 26.5 %, at turn 250 55 %; booming 76 %
+  giants in 94 % of the games, 1.98 a giant game; the barracks at 54/62/73, the first giant at 70/77/92, the second at 92/103/120; a giant on the board 36.7 turns; our towers lost to giants 2.69 a giant game, 1.35 a giant
+  by our towers lost to giants: 0: 32 games, won 100 %, deaths 0; 1-2: 93 games, won 87 %, deaths 7; 3-4: 31 games, won 48 %, deaths 11; 5-6: 10 games, won 30 %, deaths 6; 7+: 22 games, won 14 %, deaths 14
+  giant games: won 0.710, deaths 20.2 %; the others: won 1.000, deaths 0.0 % (12 games)
+  the opponent: mines at 100 3.49, income at 50 5.8, 100 6.9, 150 9.5; towers at 50 2.10, 100 2.56, 150 2.72; knight releases 16.4 | ours: income at 100 3.3, 150 2.6; towers at 100 3.89, 150 3.46; releases 7.3
+  HP to knights by 50 turns, ours 3.9 1.3 3.9 8.7 4.4 (sum 22.2) | dealt 11.2 8.7 5.0 7.4 3.8 (sum 36.0)
+  our archers: a barracks in 185 games (at turn 66/76/93; 7/14/23 turns after the giant barracks), 1.14 releases a game with one; the first archer training starts 23/29/38 turns after the first giant's
+  the first own tower lost to a giant 30/37/47 turns after the first giant's training starts (156 games)
+
+current?ARCHERS=1,ARCHER_SAVE=100 against gboom: 200 games; won 0.657, deaths 19.0 %, kills 16.0 %, at turn 250 65 %; booming 78 %
+  giants in 94 % of the games, 1.98 a giant game; the barracks at 54/62/73, the first giant at 70/77/92, the second at 92/102/117; a giant on the board 33.5 turns; our towers lost to giants 2.30 a giant game, 1.16 a giant
+  by our towers lost to giants: 0: 39 games, won 90 %, deaths 2; 1-2: 96 games, won 72 %, deaths 11; 3-4: 27 games, won 54 %, deaths 5; 5-6: 12 games, won 8 %, deaths 9; 7+: 14 games, won 0 %, deaths 11
+  giant games: won 0.636, deaths 20.2 %; the others: won 1.000, deaths 0.0 % (12 games)
+  the opponent: mines at 100 3.81, income at 50 5.8, 100 7.8, 150 11.0; towers at 50 2.10, 100 2.52, 150 2.54; knight releases 19.0 | ours: income at 100 3.3, 150 2.3; towers at 100 3.88, 150 3.61; releases 5.9
+  HP to knights by 50 turns, ours 3.9 1.2 3.5 8.1 5.7 (sum 22.4) | dealt 11.2 7.6 2.4 3.3 4.0 (sum 28.5)
+  our archers: a barracks in 185 games (at turn 66/76/93; 7/14/23 turns after the giant barracks), 1.59 releases a game with one; the first archer training starts 8/16/27 turns after the first giant's
+  the first own tower lost to a giant 31/45/53 turns after the first giant's training starts (149 games)

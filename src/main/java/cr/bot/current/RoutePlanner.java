@@ -308,7 +308,7 @@ final class RoutePlanner {
         for (int i = 0; i < s.nSites; i++) {
             if (s.stOwner[i] != 0) continue;
             if (s.stType[i] == Const.MINE) { income += s.mineRate[i]; mines++; }
-            else if (s.stType[i] == Const.BARRACKS) barracks++;
+            else if (s.stType[i] == Const.BARRACKS && s.barrType[i] == Const.KNIGHT) barracks++;   // the ladder counts knight barracks (ARCHERS builds an archer barracks)
             else if (s.stType[i] == Const.TOWER) towers++;
         }
         if ("BARRACKS-KNIGHT".equals(structure)) barracks++;

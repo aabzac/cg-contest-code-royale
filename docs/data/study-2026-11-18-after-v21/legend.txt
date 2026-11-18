@@ -1,0 +1,26 @@
+What the top of Legend trains (docs/data/study-2026-11-18-after-v21/legend.py): 88 games, 176 sides; game length 116 / 154 / 250 (n 88) turns.
+
+== 1. the barracks and the releases of a side
+  a knight barracks  in 176 of 176 sides (100 %); the first built on turn 8 / 12 / 14 (n 176); 2.22 of them a side that builds one
+  an archer barracks in   3 of 176 sides (2 %); the first built on turn 118 / 143 / 146 (n 3); 1.00 of them a side that builds one
+  a giant barracks   in  22 of 176 sides (12 %); the first built on turn 51 / 55 / 58 (n 22); 1.32 of them a side that builds one
+  knight releases    12.00 a side (12.00 a side that has any, 176 sides); the first on turn 9 / 13 / 15 (n 176); the last on turn 91 / 124 / 184 (n 176)
+  archer releases    0.00 a side (nan a side that has any, 0 sides); the first on turn -; the last on turn -
+  giant releases     0.21 a side (2.06 a side that has any, 18 sides); the first on turn 59 / 68 / 78 (n 18); the last on turn 72 / 98 / 123 (n 18)
+  gold spent on creeps a side: knights 960, archers 0, giants 29
+  towers at turn 50 2.95, 100 3.89, 150 4.29; mines 3.14, 3.27, 2.82; income 6.9, 6.8, 5.7; towers built a side 6.9; lost to giants 0.38
+  the first three buildings: M/M/K 83, M/M/M 33, M/K/T 25, K/M/M 13, M/K/M 10, K/M/T 6, M/M/T 4, M/T/M 2
+
+== 2. the archers' answer to the other side's giants
+  the other side builds a giant barracks in 22 of 176 sides; the side builds an archer barracks in 0 of them (0 %), trains archers in 0
+  without an enemy giant barracks (154 sides): an archer barracks in 3, archers trained in 0
+  the archer barracks less the enemy's giant barracks, turns: -; built before it in 0 of 0
+  the first archer release less the enemy's first giant release (training starts), turns: -; before it in 0 of 0
+  archer releases a giant release of the other side: 0.00 (0 archer releases against 37 giants in 22 sides); by the enemy's giants: 0 giants: 0.00 archer releases (4 sides); 1 giants: 0.00 archer releases (9 sides); 2 giants: 0.00 archer releases (5 sides); 3 giants: 0.00 archer releases (2 sides); 4 giants: 0.00 archer releases (1 sides); 5 giants: nan archer releases (0 sides); 6 giants: 0.00 archer releases (1 sides)
+  an archer release comes - turns after the start of the enemy's latest giant training (of those within 10 turns ahead of it); with no giant before it: 0 of 0
+  towers lost to giants a side facing giants: 2.82; per enemy giant 1.68
+    archer releases 0:  18 sides; enemy giants 2.06; towers lost to giants 3.44 a side, 1.68 a giant; won 61 %
+
+== 3. the giants of a side
+  18 sides train giants: 2.06 a side; the giant barracks on turn 51 / 55 / 57 (n 18); the enemy's towers when it is built 3.28; at the first release 3.17
+  towers the other side loses to them: 3.44 a side, 1.68 a giant

@@ -1,0 +1,6 @@
+The experiment's arms on the replay proxy (docs/data/exp-2026-11-18-archers/proxy_table.py): 367 scripts of v21, control v21.
+
+== current?ARCHERS=40 less v21: 367 scripts, 123 changed (33.5 %)
+  all scripts: HP to knights on turns 0-49 +0.01 +- 0.01; contact turns of turns 0-99 under an own tower: control 99.99 %, arm 99.99 %; deaths: control 52, arm 24; the opponent's script off the record before turn 50 with the arm: 0 (0.0 %)
+  the changed scripts (123): the queen's HP at the script's end +14.19 +- 4.39; HP to knights on turns 50-99 -0.07 +- 0.40, from turn 100 -13.98 +- 4.31; dealt from turn 50 (biased) +9.40 +- 3.15; deaths: control 34, arm 6 (only the control 28, only the arm 0)
+    of them against the giant users (111): the queen's HP at the script's end +14.61 +- 4.71; HP to knights on turns 50-99 -0.07 +- 0.45, from turn 100 -14.45 +- 4.64; dealt from turn 50 (biased) +10.64 +- 3.32; deaths: control 31, arm 6 (only the control 25, only the arm 0)

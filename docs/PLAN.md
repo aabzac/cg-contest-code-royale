@@ -383,18 +383,35 @@
   `docs/data/exp-2026-11-18-rush-towers/`); BOTS' version row and the architecture page written for v21
 - [x] The upload cut short stays in the registry as P1 reads it (2026-11-18, the user's "Оставить как есть"; the rule
   is in `.ai/project.md` and `docs/arena-uploads.md`, Procedure, item 11)
-- [ ] The next candidate after v21, on the user's go-ahead. From v21's Gold games: the knight barracks of turns 2-5
-  that stands after our second mine (the rule does not answer it; one opponent's 39 games, decided by a point or by
-  the seat), the second mine's wait after the two towers stand, the deaths against one opponent
+- [x] The next candidate after v21 (2026-11-18, the user's "Выбери следующего кандидата";
+  `docs/data/study-2026-11-18-after-v21/`): the play's 637 Gold games read (the giant games hold 85 of the 219 losses
+  and 53 of the 81 deaths), the Legend corpus through the probe (no archers there; twice our income), a giant boomer
+  set by parameters (`rival1?TOWERS=2,INCOME=15,GIANT_TURN=50`), 26 pilot arms on set 1 and the main two on four
+  sets, the proxy on the 2,538 development scripts; chosen: archers against the enemy's giants with their gold kept
+  from the sighting (+4.71 pp against the giant boomer, +2.19 pp against `rival1`, the mirror unchanged)
+- [x] The experiment on it (2026-11-18, the user's "Да, начинай"; `docs/data/exp-2026-11-18-archers/`): five arms on
+  four fresh development sets, the bars and the form rule written before the runs; the hold gets a limit of 40 turns
+  (an enemy giant barracks trains no giant in 21 of the play's 211 Gold games with one); the flag reduced to `ARCHERS`
+  with two tests; `ARCHERS=40` passes P2 as a targeted fix on PV3 block 15 (no map of the mirror changed; G0, `boss`,
+  G4-G6), `gboom` +6.26 pp and `rival1` +1.12 pp on the block
+- [x] `ARCHERS=40` the `current` default and frozen as v22 (2026-11-19, the user's "Да, v22"; `tools/freeze.py`;
+  two tests that assumed a bot without the rule pin it; the bot's code is the screened one)
+- [ ] The user's decision on the upload of v22; then P1 against v21 and the proxy's forward check
+- [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the
+  rule does not answer it; one opponent's games, decided by a point or by the seat; the standoffs of the study of
+  2026-11-18 have no lever and no local opponent), the second mine's wait after the two towers stand
+- [ ] The economy against the top of Legend's (the same study, finding 3): the third mine on turn 91 against 31, the
+  towers at 600 HP against 480, the income 4.2 against 6.9 at turn 50; `INCOME_TARGET`, `MINES_FIRST`, `DEAD_HP` and
+  `TOWER_HP` all lose locally: a design, not a parameter
 - [ ] From v20's Gold games (`docs/data/exp-2026-11-17-press-towers/`, On the arena): the queen under an enemy tower's
   fire (no rule moves her out of an enemy tower's range while she tops up or waits: four races lost by less than the
   towers took, and v19 commands the same there); the equal scores as player 1 (ranked losses: seven of v20's eleven;
   CG ranks player 0 first in all 68 known games; v21 has seven more such losses) and the close races (25 won and 37
   lost within 5 HP for v20; 51 and 27 for v21 with the same play, so that turn was chance)
-- [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence
-- [ ] Also on record: the gate at three enemy mines (`PRESS_MINES=3`, on fresh sets over v20); the archer answer
-  to giants (`docs/data/exp-2026-11-17-press-towers/archers.patch`; the question is its new deaths on the proxy's giant
-  scripts); the wider kiting rollout (`KITE_SIM_TOP=16`: −0.37 HP on turns 0-49 on the proxy,
+- [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence;
+  the giant boomer of 2026-11-18 beside it
+- [ ] Also on record: the gate at three enemy mines (`PRESS_MINES=3`: level over v21 on the set 1 of the study of
+  2026-11-18); the wider kiting rollout (`KITE_SIM_TOP=16`: −0.37 HP on turns 0-49 on the proxy,
   +4.4 pp against the flood opponent) once its worst turn is cut from 28.6 ms; the 31 races lost with four towers or
   more (the boss's games) have no lever yet; the proxy's points per HP need a lever-specific reading
 - [ ] Riders and the backlog from the same study: `TRAIN_END` (the end-of-game single release, about +0.15 points),

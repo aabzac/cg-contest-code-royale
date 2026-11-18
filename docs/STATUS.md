@@ -5,7 +5,7 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-18. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+- Date: 2026-11-19. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
   1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
@@ -23,8 +23,32 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **the choice of the next candidate, screened against v21** (the selected version and the local champion,
-  below), on the user's go-ahead; by P2 with G6 (PV7; G6 now reads v21's Gold games, 367 scripts). **v21 = v20 + towers
+- Next step: **the user's decision on the upload of v22 = v21 + archers against the enemy's giants with their gold
+  kept from the sighting, the local champion (below), frozen on 2026-11-19 after it passed P2 as a targeted fix
+  against v21** (2026-11-18; `docs/data/exp-2026-11-18-archers/`, chosen by `docs/data/study-2026-11-18-after-v21/`).
+  P1 would compare its Gold placements with v21's (mean 25.52; an early rollback below 20.59). The rule: once
+  an enemy giant barracks stands or an enemy giant is out, an archer barracks on the covered free site nearest the
+  queen, before `LADDER_CLEAR`'s hold and the ladder's next site; one release of archers a giant (out or in training)
+  before the knights; the knights leave the archers' 100 gold unspent from the sighting until the first archers are
+  in training, for 40 turns while no giant has been trained (in 21 of the play's 211 Gold games with a giant barracks
+  it never trains). Five arms on four fresh development sets, the eight bars and the form rule written before the
+  runs: the form goes on with +6.28 pp against the giant boomer `gboom` (+4.60..+7.95) and +2.74 pp against `rival1`
+  (+1.52..+3.96) on 2,000 maps, no map of the mirror and no game against the flood opponent, `field`, `rush6` or
+  `boss` changed; own towers lost to giants a giant game 4.26 → 1.75 and our queen's deaths 28.2 % → 18.0 % in 400
+  probe games, for 1.6 knight releases a game and 8 points of kills; on the proxy's 428 changed third-party scripts
+  +2.85 ± 1.49 HP at the script's end and 6 deaths for 14. No hold, two releases a giant and the site beside the
+  giant's first tower are no better. On PV3 screen block 15: S 0.5000 with 0 of 2,000 maps changed; `boss` and
+  `field` 0.00 pp; `rival1` +1.12 pp (−0.10..+2.35); G6 on v21's 367 Gold scripts +0.005 HP to knights on turns 0-49
+  (−0.005..+0.016, limit +0.5; the rule acts after the proxy's horizon); G0 by repeats at 2 threads; beside the
+  gates `gboom` +6.26 pp (+4.65..+7.88). Against a giant boomer with four giants the gain is gone (+1.0 pp,
+  −1.4..+3.4: the towers hold, the kills fall from 43 % to 27 %). Expected on the arena (inferred): +0.1..+0.3 rating
+  points, below what three placements resolve; the candidate's own games would show the towers lost to giants (3.96
+  a giant game now), the deaths in the giant games (27.9 %) and the kills there (16 %). `playsAs` cannot tell v22
+  from v21 (no mirror game differs); the build marker and `cgAttribute` on the games against a giant barracks do.
+  From the study, still on record: the top of Legend trains no
+  archers and has twice our income (6.9 at turn 50 against 4.2; its third mine on turn 31, ours on 91), and every
+  existing knob toward that economy loses locally by 1-18 pp; eight races in 637 games are lost by less than enemy
+  towers took; the standoffs (29 losses, 22 by two points or fewer) have no lever and no local opponent. **v21 = v20 + towers
   before the second mine against an early barracks is on the arena and selected** (2026-11-18;
   `docs/data/exp-2026-11-18-rush-towers/`, chosen by `docs/data/study-2026-11-17-after-v20/`): once an enemy knight
   barracks has been seen by turn 30, the second mine waits until two own towers stand (`RUSH_TOWERS=2`). Five Gold
@@ -116,7 +140,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v21; the next screen block is 15, the next
+  upload (+1.2, an inference). The next P2 candidates are screened against v22; the next screen block is 16, the next
   evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the
@@ -128,7 +152,20 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   the hold at her tower against the first wave (`docs/data/exp-2026-11-14-first-wave-hold/`, on the development seeds;
   the one variant not run then, `WAVE_TOWER_HP` triggered by the wave's distance, is v18's rule). The off flags left `current` and the
   artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v20's artifact has 91,500 of 100,000 characters.
-- Local champion and `current` defaults: **v21** = v20 with the towers before the second mine against an early
+- Local champion and `current` defaults: **v22** = v21 with the archers against the enemy's giants (once an enemy
+  giant barracks stands or an enemy giant is out, an archer barracks on the covered free site nearest the queen and
+  one release of archers a giant before the knights; the knights leave the archers' 100 gold unspent from the sighting
+  until the first archers train, for 40 turns while no giant has been trained) (ARCHERS=40), frozen 2026-11-19 by the
+  user's decision (`cr.bot.v22.GreedyBot`, `versions/v22.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV22`).
+  P2: S 0.5000 against v21 on PV3 screen block 15 as a targeted fix: no map of the mirror changed; boss 0.00 pp, field
+  0.00 pp, rival1 +1.12 pp (-0.10..+2.35); G6 on v21's 367 Gold scripts +0.005 HP to knights on turns 0-49
+  (-0.005..+0.016, limit +0.5); G0 by repeats at 2 threads; beside the gates the giant boomer gboom +6.26 pp
+  (+4.65..+7.88); a targeted fix has no final evaluation (docs/data/exp-2026-11-18-archers). Artifact `46c7de78…`
+  (95054 chars of 100000, build `6bceaef2`, config `01a6fa18`; the kept copy `artifacts/46c7de78/Player.java`);
+  procCheck against v01 on 30 maps: 60/60 identical to current, 60 wins, 0 timeouts, max first turn 130.1 ms, later
+  8.2 ms; playsAs v22: 6 of 6 games the same, told from 20 other versions. Frozen by `tools/freeze.py`; BOTS' version
+  row and the architecture page follow the selection by P1. The next P2 candidates are screened against v22.
+- Previous local champion: v21 (2026-11-18 to 2026-11-19) = v20 with the towers before the second mine against an early
   barracks (once an enemy knight barracks has been seen by turn 30, the second mine waits until two own towers stand:
   mine, barracks, tower, tower, mine) (RUSH_TOWERS=2), frozen 2026-11-18 by the user's decision
   (`cr.bot.v21.GreedyBot`, `versions/v21.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV21`). P2: S 0.5000
@@ -873,11 +910,14 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - Waiting on the user:
   - nothing P1 requires: v21 is the selected version (four placements, mean 25.52 against v20's 24.55: not clearly
     worse, +0.97 where the line is −M);
-  - the go-ahead for the choice of the next candidate (Next step above); and whether the flood opponent joins
+  - the upload of v22 (Next step above: P2 passes it as a targeted fix, which needs no upload of its own, and the
+    expected +0.1..+0.3 points are an inference); whether leaving an enemy
+    tower's range is the candidate after it; and whether the flood opponent joins
     P2's panel as a named spec (a PV8: a gate, or the benefit's evidence beside the gates), the barracks-first
-    opponents `rush6` and `rushF` now beside it. On record: the queen under
-    an enemy tower's fire and the equal scores as player 1 (v20's Gold games), the gate at three enemy mines, the
-    archer answer to giants (`archers.patch`), the wider kiting rollout once its worst turn is cut, the
+    opponents `rush6` and `rushF` and the giant boomer of 2026-11-18 now beside it. On record: the queen under
+    an enemy tower's fire and the equal scores as player 1 (v20's Gold games), the economy (the third mine and the
+    towers' HP against the top of Legend's: no form that does not lose locally), the gate at three enemy mines
+    (level over v21 on 2026-11-18), the wider kiting rollout once its worst turn is cut, the
     backlog of 2026-11-15 (`TRAIN_END`, late mines off the knights' line, the defence rule's site). Done since 2026-11-13: the rival with the
     forward barracks (R1, gate G5), the economy with the dead turns (v16), the kiting rollout (v17), the replay proxy as
     gate G6 (PV7) and the second tower before the first wave (v18). Older candidates on record: what the tower-sites experiment left untried (a heavier weight on a fresh

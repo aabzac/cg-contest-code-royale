@@ -9,7 +9,7 @@
   "evaluation": "closed 2026-11-05 by PV3 (as the screen pool); was block k = seeds 400000 + 2000 k .. + 1999; its verdicts stand"
  },
  "next": {
-  "screen-pv3": 15,
+  "screen-pv3": 16,
   "evaluation-pv3": 6,
   "screen": null,
   "evaluation": null
@@ -443,6 +443,17 @@
    "control": "v20 (the local champion and the selected version)",
    "series": "direct and mirror on 2000 maps; candidate and v20 against boss on the first 500 maps (3 threads, 200 ms); candidate and v20 against field and rival1 (R1) on 2000 maps (G4 and G5, run as for a strategy candidate); G6 by cgCounter on v20's Gold games (not a block); beside the gates, candidate and v20 on 2000 maps each against the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15 and the barracks-first opponents field?MINES_FIRST=0,KITE=1,TOWER_HP=700,MINES=1,TOWERS=6 (rush6) and rival1?MINES_FIRST=0,GIANTS=0 (rushF)",
    "verdict": "pass as a targeted fix: S 0.5000 against v20, 0 of 2000 maps changed; G2 boss delta +0.0010 (1.0000 against 0.9990; boss opens with its barracks, so the rule acts in every game against it); G4 field delta 0.0000 (one game of 4000 differs); G5 rival1 delta 0.0000 (no game differs); G6 on v20's 293 Gold scripts: the HP to knights on turns 0-49 -0.44 (CI -0.67..-0.21) against the limit +0.5, the cover 100.00 % against 100.00 %, the opponent diverged by turn 50 in 5.8 % of the scripts; the regression test StrategyParamsTest.rushTowersPutTheTowersBeforeTheSecondMine; G0: no error, timeout or extra line in 25000 games, the slow turns at 8 threads (field 6, rival1 12, flood 19, rushF 15) repeated at 2 threads with the same 16000 games and none; G3 skipped (no old). Beside the gates: rush6 delta +0.0719 (CI +0.0589..+0.0849), 0.9437 against 0.8719; rushF delta +0.0029 (CI +0.0008..+0.0049); the flood opponent delta 0.0000 (no game differs). One arm on the block: no final evaluation; the 0.60 upload recommendation does not apply to a fix that leaves the mirror alone. The block's number was read from this ledger before the run and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 15,
+   "seeds": "1015000000 + 397 i, i < 2000",
+   "date": "2026-11-18",
+   "experiment": "docs/data/exp-2026-11-18-archers",
+   "candidate": "current?ARCHERS=40 (once an enemy giant barracks stands or an enemy giant is out: an archer barracks on the covered free site nearest the queen, before LADDER_CLEAR's hold and the ladder's next site; one release of archers a giant, out or in training, before the knights; the knights leave the archers' 100 gold unspent from the sighting until the first archers are in training, for 40 turns while no giant has been trained), screened as a targeted fix",
+   "control": "v21 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v21 against boss on the first 500 maps (3 threads, 200 ms); candidate and v21 against field and rival1 (R1) on 2000 maps (G4 and G5, run as for a strategy candidate); G6 by cgCounter on v21's Gold games (not a block); beside the gates, candidate and v21 on 2000 maps each against the giant boomer rival1?TOWERS=2,INCOME=15,GIANT_TURN=50 (gboom), the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15 and the barracks-first opponent field?MINES_FIRST=0,KITE=1,TOWER_HP=700,MINES=1,TOWERS=6 (rush6)",
+   "verdict": "pass as a targeted fix: S 0.5000 against v21, 0 of 2000 maps changed; G2 boss delta 0.0000 (1.0000 against 1.0000, no game differs); G4 field delta 0.0000 (no game differs); G5 rival1 delta +0.0112 (CI -0.0010..+0.0235), 0.8217 against 0.8105; G6 on v21's 367 Gold scripts: the HP to knights on turns 0-49 +0.005 (CI -0.005..+0.016) against the limit +0.5, the cover 99.99 % against 99.99 %, the opponent diverged by turn 50 in 0.0 % of the scripts; the regression tests StrategyParamsTest.archersBuildTheirBarracksOnceAGiantBarracksIsSeen and archersTrainBeforeTheKnightsAndTheirGoldIsKeptFromTheSighting; G0: no error, timeout or extra line in 25000 games, the slow turns at 8 threads (field 1, rival1 18, gboom 15, flood 16) repeated at 2 threads with the same 16000 games and none; G3 skipped (no old). Beside the gates: gboom delta +0.0626 (CI +0.0465..+0.0788), 0.7664 against 0.7037; the flood opponent and rush6 delta 0.0000 (no game differs). One arm on the block: no final evaluation; the 0.60 upload recommendation does not apply to a fix that leaves the mirror alone. The block's number was read from this ledger before the run and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
   }
  ]
 }

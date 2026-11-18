@@ -1,0 +1,270 @@
+Where v21 loses in Gold (docs/data/study-2026-11-18-after-v21/losses.py): v21 371 games, v20 295, the play's games 637 (v21's and the 266 of v20 the rule of the early barracks would not change).
+
+== 1. the results
+  v21, all five uploads              371 games, won 245 ( 66.0 %); deaths 52 (14.0 %), lost races 74 (19.9 %; within 5 HP 27, within 2 21, equal as player 1  7); kills 40; rating 22.84
+  v21, the four whole placements     360 games, won 234 ( 65.0 %); deaths 52 (14.4 %), lost races 74 (20.6 %; within 5 HP 27, within 2 21, equal as player 1  7); kills 37; rating 23.05
+  v20                                295 games, won 182 ( 61.7 %); deaths 31 (10.5 %), lost races 82 (27.8 %; within 5 HP 37, within 2 23, equal as player 1  7); kills 48; rating 22.35
+  the play's games                   637 games, won 418 ( 65.6 %); deaths 81 (12.7 %), lost races 138 (21.7 %; within 5 HP 53, within 2 36, equal as player 1 11); kills 85; rating 22.59
+  v21: 126 losses = 52 deaths + 74 lost races; races 276, won 202 (73.2 %); the lost races' margins: 0 (equal, player 1) 7, 1-2 HP 14, 3-5 6, 6-10 16, 11-20 18, more 13; the won races' margins: 0 (equal, player 0) 6, 1-2 24, 3-5 21, 6-10 27, more 124
+  the play: 219 losses = 81 deaths + 138 lost races; races 466, won 328 (70.4 %); the lost races' margins: 0 (equal, player 1) 11, 1-2 HP 25, 3-5 17, 6-10 27, 11-20 29, more 29; the won races' margins: 0 (equal, player 0) 9, 1-2 32, 3-5 33, 6-10 48, more 206
+
+== 2. the play's games by class (classes overlap)
+  enemy giants in the game           190 games, won 105 ( 55.3 %); deaths 53 (27.9 %), lost races 32 (16.8 %; within 5 HP  8, within 2  3, equal as player 1  1); kills 31; rating 23.48
+  no enemy giants                    447 games, won 313 ( 70.0 %); deaths 28 ( 6.3 %), lost races 106 (23.7 %; within 5 HP 45, within 2 33, equal as player 1 10); kills 54; rating 22.22
+  a booming opponent                 271 games, won 148 ( 54.6 %); deaths 74 (27.3 %), lost races 49 (18.1 %; within 5 HP 10, within 2  5, equal as player 1  2); kills 36; rating 23.33
+  not booming                        366 games, won 270 ( 73.8 %); deaths  7 ( 1.9 %), lost races 89 (24.3 %; within 5 HP 43, within 2 31, equal as player 1  9); kills 49; rating 22.05
+  giants and booming                 139 games, won  64 ( 46.0 %); deaths 52 (37.4 %), lost races 23 (16.5 %; within 5 HP  5, within 2  2, equal as player 1  1); kills 24; rating 23.65
+  booming, no giants                 132 games, won  84 ( 63.6 %); deaths 22 (16.7 %), lost races 26 (19.7 %; within 5 HP  5, within 2  3, equal as player 1  1); kills 12; rating 22.99
+  giants, not booming                 51 games, won  41 ( 80.4 %); deaths  1 ( 2.0 %), lost races  9 (17.6 %; within 5 HP  3, within 2  1, equal as player 1  0); kills  7; rating 23.01
+  neither                            315 games, won 229 ( 72.7 %); deaths  6 ( 1.9 %), lost races 80 (25.4 %; within 5 HP 40, within 2 30, equal as player 1  9); kills 42; rating 21.89
+  a standoff (5 HP or less each)      67 games, won  38 ( 56.7 %); deaths  0 ( 0.0 %), lost races 29 (43.3 %; within 5 HP 26, within 2 22, equal as player 1  9); kills  0; rating 24.67
+  their first knight barracks 0-5     70 games, won  47 ( 67.1 %); deaths  0 ( 0.0 %), lost races 23 (32.9 %; within 5 HP 16, within 2 14, equal as player 1  7); kills  1; rating 23.59
+  three own towers or fewer at 100   170 games, won  75 ( 44.1 %); deaths 43 (25.3 %), lost races 52 (30.6 %; within 5 HP 14, within 2  5, equal as player 1  2); kills 16; rating 23.09
+  four own towers or more at 100     431 games, won 309 ( 71.7 %); deaths 36 ( 8.4 %), lost races 86 (20.0 %; within 5 HP 39, within 2 31, equal as player 1  9); kills 40; rating 22.78
+  towers lost to giants: 3 or more   130 games, won  54 ( 41.5 %); deaths 50 (38.5 %), lost races 26 (20.0 %; within 5 HP  4, within 2  2, equal as player 1  1); kills 12; rating 23.58
+  towers lost to giants: 1-2          46 games, won  38 ( 82.6 %); deaths  3 ( 6.5 %), lost races  5 (10.9 %; within 5 HP  3, within 2  1, equal as player 1  0); kills 10; rating 23.50
+  their releases 16 or more          157 games, won  76 ( 48.4 %); deaths 39 (24.8 %), lost races 42 (26.8 %; within 5 HP 10, within 2  6, equal as player 1  2); kills  4; rating 23.26
+  their releases 10-15               252 games, won 162 ( 64.3 %); deaths 36 (14.3 %), lost races 54 (21.4 %; within 5 HP 15, within 2  7, equal as player 1  1); kills 22; rating 22.77
+  their releases below 10            228 games, won 180 ( 78.9 %); deaths  6 ( 2.6 %), lost races 42 (18.4 %; within 5 HP 28, within 2 23, equal as player 1  8); kills 59; rating 21.93
+  as player 0                        309 games, won 205 ( 66.3 %); deaths 43 (13.9 %), lost races 61 (19.7 %; within 5 HP 22, within 2 16, equal as player 1  0); kills 47; rating 22.65
+  as player 1                        328 games, won 213 ( 64.9 %); deaths 38 (11.6 %), lost races 77 (23.5 %; within 5 HP 31, within 2 20, equal as player 1 11); kills 38; rating 22.54
+
+   the same classes, the style and the HP by phase (turns 0-24, 25-49, 50-99, 100-149, 150-199, 200-249)
+  enemy giants in the game           190 games: giants in 100.0 %, booming 73.2 %; their knight releases 12.2 (ours 9.6); their towers at turn 50 2.52, 100 2.95; mines at 100 3.38; income at 100 6.2 (ours 3.4); their first knight barracks at turn 14.0; our towers at 100 3.91, 150 3.69; lost to giants 3.96, melted 0.53; HP to knights ours  0.14  4.87  1.71  8.62  8.12  5.55 | theirs  1.25 12.41  5.65  5.39  4.02  2.37; to towers ours 0.31 theirs 0.33
+  no enemy giants                    447 games: giants in  0.0 %, booming 29.5 %; their knight releases 12.0 (ours 10.1); their towers at turn 50 2.94, 100 3.63; mines at 100 2.43; income at 100 4.2 (ours 3.5); their first knight barracks at turn 13.0; our towers at 100 3.91, 150 4.78; lost to giants 0.00, melted 0.48; HP to knights ours  0.21  4.13  2.32  2.13  2.27  1.68 | theirs  1.40  9.20  3.32  2.68  2.97  2.33; to towers ours 0.36 theirs 0.50
+  a booming opponent                 271 games: giants in 51.3 %, booming 100.0 %; their knight releases 15.0 (ours 8.8); their towers at turn 50 2.66, 100 2.97; mines at 100 3.90; income at 100 7.1 (ours 3.2); their first knight barracks at turn 13.6; our towers at 100 3.77, 150 3.70; lost to giants 2.34, melted 0.50; HP to knights ours  0.16  4.63  2.73  7.70  8.00  5.30 | theirs  1.75 10.27  5.01  4.59  3.67  2.58; to towers ours 0.13 theirs 0.45
+  not booming                        366 games: giants in 13.9 %, booming  0.0 %; their knight releases 9.9 (ours 10.8); their towers at turn 50 2.93, 100 3.77; mines at 100 1.81; income at 100 3.1 (ours 3.6); their first knight barracks at turn 13.0; our towers at 100 4.02, 150 5.00; lost to giants 0.32, melted 0.49; HP to knights ours  0.21  4.15  1.69  1.37  1.06  1.02 | theirs  1.07 10.08  3.28  2.67  2.99  2.17; to towers ours 0.50 theirs 0.44
+  giants and booming                 139 games: giants in 100.0 %, booming 100.0 %; their knight releases 13.2 (ours 8.7); their towers at turn 50 2.57, 100 2.81; mines at 100 3.96; income at 100 7.3 (ours 3.2); their first knight barracks at turn 13.9; our towers at 100 3.93, 150 3.25; lost to giants 4.56, melted 0.53; HP to knights ours  0.17  5.02  1.91 11.12 10.58  6.60 | theirs  1.53 11.86  5.73  5.74  4.02  2.22; to towers ours 0.17 theirs 0.37
+  booming, no giants                 132 games: giants in  0.0 %, booming 100.0 %; their knight releases 16.9 (ours 8.8); their towers at turn 50 2.75, 100 3.13; mines at 100 3.83; income at 100 6.8 (ours 3.1); their first knight barracks at turn 13.3; our towers at 100 3.61, 150 4.16; lost to giants 0.00, melted 0.47; HP to knights ours  0.15  4.21  3.60  4.11  5.28  3.93 | theirs  1.98  8.60  4.26  3.38  3.30  2.96; to towers ours 0.08 theirs 0.54
+  giants, not booming                 51 games: giants in 100.0 %, booming  0.0 %; their knight releases 9.5 (ours 11.9); their towers at turn 50 2.39, 100 3.32; mines at 100 1.82; income at 100 3.2 (ours 3.8); their first knight barracks at turn 14.2; our towers at 100 3.88, 150 4.83; lost to giants 2.31, melted 0.51; HP to knights ours  0.06  4.47  1.18  1.80  1.39  2.71 | theirs  0.51 13.92  5.43  4.43  4.00  2.76; to towers ours 0.67 theirs 0.22
+  neither                            315 games: giants in  0.0 %, booming  0.0 %; their knight releases 9.9 (ours 10.6); their towers at turn 50 3.02, 100 3.85; mines at 100 1.81; income at 100 3.1 (ours 3.6); their first knight barracks at turn 12.8; our towers at 100 4.04, 150 5.03; lost to giants 0.00, melted 0.48; HP to knights ours  0.23  4.10  1.78  1.30  1.01  0.74 | theirs  1.16  9.46  2.93  2.39  2.83  2.07; to towers ours 0.48 theirs 0.48
+  a standoff (5 HP or less each)      67 games: giants in  0.0 %, booming 13.4 %; their knight releases 10.6 (ours 10.9); their towers at turn 50 3.19, 100 4.63; mines at 100 1.99; income at 100 3.4 (ours 3.5); their first knight barracks at turn 6.1; our towers at 100 4.54, 150 5.27; lost to giants 0.00, melted 0.58; HP to knights ours  0.21  0.39  0.12  0.18  0.04  0.07 | theirs  0.03  0.39  0.28  0.31  0.36  0.45; to towers ours 1.24 theirs 0.21
+  their first knight barracks 0-5     70 games: giants in  4.3 %, booming 14.3 %; their knight releases 10.0 (ours 11.0); their towers at turn 50 3.11, 100 4.67; mines at 100 1.86; income at 100 3.1 (ours 3.7); their first knight barracks at turn 3.4; our towers at 100 4.87, 150 5.49; lost to giants 0.17, melted 0.71; HP to knights ours  1.00  0.24  0.17  0.23  0.19  0.11 | theirs  0.03  0.94  1.56  1.61  1.99  1.10; to towers ours 1.29 theirs 0.86
+
+== 3. the play's games by opponent (met 8 times or more over the two days; the boss has no pseudo)
+  Nagatsuka_Akiya                     59 games, won  28 ( 47.5 %); deaths 26 (44.1 %), lost races  5 ( 8.5 %; within 5 HP  1, within 2  0, equal as player 1  0); kills  9; rating 25.10
+  NitMpez                             55 games, won  33 ( 60.0 %); deaths  0 ( 0.0 %), lost races 22 (40.0 %; within 5 HP 16, within 2 15, equal as player 1  7); kills  0; rating 24.80
+  ChuOkupai                           55 games, won  36 ( 65.5 %); deaths  7 (12.7 %), lost races 12 (21.8 %; within 5 HP  2, within 2  1, equal as player 1  1); kills  4; rating 24.73
+  40R15T3                             54 games, won  29 ( 53.7 %); deaths  2 ( 3.7 %), lost races 23 (42.6 %; within 5 HP  9, within 2  7, equal as player 1  2); kills  1; rating 23.90
+  (boss)                              51 games, won  25 ( 49.0 %); deaths  3 ( 5.9 %), lost races 23 (45.1 %; within 5 HP  6, within 2  4, equal as player 1  0); kills  1; rating 27.65
+  YALOKGAR                            42 games, won  26 ( 61.9 %); deaths  4 ( 9.5 %), lost races 12 (28.6 %; within 5 HP  2, within 2  2, equal as player 1  0); kills  1; rating 23.78
+  sayelr                              38 games, won  25 ( 65.8 %); deaths 10 (26.3 %), lost races  3 ( 7.9 %; within 5 HP  0, within 2  0, equal as player 1  0); kills  5; rating 23.57
+  yoyo_305                            23 games, won  15 ( 65.2 %); deaths  6 (26.1 %), lost races  2 ( 8.7 %; within 5 HP  0, within 2  0, equal as player 1  0); kills 10; rating 22.54
+  PACO_SponQy                         19 games, won  12 ( 63.2 %); deaths  7 (36.8 %), lost races  0 ( 0.0 %; within 5 HP  0, within 2  0, equal as player 1  0); kills 10; rating 23.01
+  Yizhi1026                           17 games, won   9 ( 52.9 %); deaths  3 (17.6 %), lost races  5 (29.4 %; within 5 HP  2, within 2  0, equal as player 1  0); kills  0; rating 25.08
+  TetraktysPhi                        13 games, won  10 ( 76.9 %); deaths  0 ( 0.0 %), lost races  3 (23.1 %; within 5 HP  0, within 2  0, equal as player 1  0); kills  1; rating 22.14
+  the other opponents                211 games, won 170 ( 80.6 %); deaths 13 ( 6.2 %), lost races 28 (13.3 %; within 5 HP 15, within 2  7, equal as player 1  1); kills 43; rating 18.59
+
+  Nagatsuka_Akiya                     59 games: giants in 86.4 %, booming 86.4 %; their knight releases 13.7 (ours 8.4); their towers at turn 50 2.05, 100 2.25; mines at 100 4.00; income at 100 7.3 (ours 3.2); their first knight barracks at turn 13.1; our towers at 100 3.66, 150 3.21; lost to giants 3.17, melted 0.44; HP to knights ours  0.00  5.05  2.97 11.39  8.12  4.44 | theirs  1.19  8.47  4.15  4.66  4.07  2.25; to towers ours 0.02 theirs 0.27
+  NitMpez                             55 games: giants in  0.0 %, booming  5.5 %; their knight releases 8.9 (ours 11.1); their towers at turn 50 3.24, 100 4.98; mines at 100 1.49; income at 100 2.4 (ours 3.5); their first knight barracks at turn 3.7; our towers at 100 4.96, 150 5.65; lost to giants 0.00, melted 0.78; HP to knights ours  0.84  0.31  0.15  0.13  0.04  0.09 | theirs  0.04  0.42  0.42  0.87  0.91  0.80; to towers ours 1.44 theirs 0.05
+  ChuOkupai                           55 games: giants in 81.8 %, booming 50.9 %; their knight releases 9.8 (ours 11.0); their towers at turn 50 2.13, 100 3.02; mines at 100 2.72; income at 100 4.9 (ours 3.8); their first knight barracks at turn 13.5; our towers at 100 4.04, 150 4.45; lost to giants 2.75, melted 0.60; HP to knights ours  0.09  4.18  1.53  1.67  4.35  2.80 | theirs  0.25  8.49  4.11  2.67  2.00  1.64; to towers ours 0.02 theirs 0.05
+  40R15T3                             54 games: giants in  0.0 %, booming 20.4 %; their knight releases 10.4 (ours 11.3); their towers at turn 50 3.00, 100 2.88; mines at 100 2.04; income at 100 3.1 (ours 3.7); their first knight barracks at turn 17.1; our towers at 100 3.62, 150 4.77; lost to giants 0.00, melted 0.39; HP to knights ours  0.02  6.57  2.80  2.52  1.50  0.67 | theirs  2.89  8.61  1.24  1.04  0.85  1.65; to towers ours 0.07 theirs 0.00
+  (boss)                              51 games: giants in  0.0 %, booming 33.3 %; their knight releases 15.2 (ours 10.1); their towers at turn 50 3.10, 100 3.68; mines at 100 2.86; income at 100 5.3 (ours 3.0); their first knight barracks at turn 11.3; our towers at 100 3.32, 150 3.86; lost to giants 0.00, melted 0.41; HP to knights ours  0.25  5.08  2.02  3.08  2.73  1.41 | theirs  1.20  6.37  0.14  1.35  1.88  2.00; to towers ours 0.00 theirs 0.04
+  YALOKGAR                            42 games: giants in 40.5 %, booming 26.2 %; their knight releases 9.4 (ours 11.6); their towers at turn 50 1.98, 100 3.29; mines at 100 2.12; income at 100 3.6 (ours 3.8); their first knight barracks at turn 18.3; our towers at 100 4.20, 150 5.22; lost to giants 1.62, melted 0.62; HP to knights ours  0.00  4.69  1.17  1.76  3.33  3.21 | theirs  0.24 10.31  4.55  3.07  2.31  2.17; to towers ours 0.00 theirs 0.10
+  sayelr                              38 games: giants in  0.0 %, booming 81.6 %; their knight releases 21.8 (ours 8.9); their towers at turn 50 2.08, 100 1.97; mines at 100 3.71; income at 100 6.9 (ours 3.2); their first knight barracks at turn 10.2; our towers at 100 3.68, 150 4.03; lost to giants 0.00, melted 0.58; HP to knights ours  0.05  3.05  1.95  2.95 10.74  9.50 | theirs  0.24  5.89  7.58  8.32  8.42  6.58; to towers ours 0.00 theirs 0.18
+  yoyo_305                            23 games: giants in 100.0 %, booming 95.7 %; their knight releases 11.4 (ours 8.3); their towers at turn 50 3.70, 100 2.45; mines at 100 3.20; income at 100 5.8 (ours 2.5); their first knight barracks at turn 13.0; our towers at 100 3.75, 150 2.67; lost to giants 5.04, melted 0.43; HP to knights ours  0.17  4.13  1.78 12.17  9.61 10.35 | theirs  3.39 20.04  6.13  9.70  4.52  2.52; to towers ours 0.39 theirs 0.00
+  PACO_SponQy                         19 games: giants in 78.9 %, booming 68.4 %; their knight releases 11.4 (ours 6.9); their towers at turn 50 3.00, 100 3.27; mines at 100 3.93; income at 100 7.9 (ours 3.5); their first knight barracks at turn 15.7; our towers at 100 4.20, 150 3.00; lost to giants 3.84, melted 0.47; HP to knights ours  0.00  6.89  1.47 16.16 13.16  3.11 | theirs  2.53 26.47  7.74  6.84  6.53  2.53; to towers ours 0.00 theirs 0.00
+  Yizhi1026                           17 games: giants in 17.6 %, booming 82.4 %; their knight releases 15.8 (ours 8.6); their towers at turn 50 3.59, 100 3.76; mines at 100 3.47; income at 100 7.4 (ours 2.8); their first knight barracks at turn 12.5; our towers at 100 3.24, 150 3.53; lost to giants 0.35, melted 0.35; HP to knights ours  0.00  5.12  6.47  3.65  5.53  1.71 | theirs  0.65  9.29  3.12  1.06  0.47  0.53; to towers ours 0.00 theirs 0.00
+  TetraktysPhi                        13 games: giants in  0.0 %, booming 53.8 %; their knight releases 12.2 (ours 10.2); their towers at turn 50 2.83, 100 3.00; mines at 100 2.33; income at 100 4.1 (ours 3.3); their first knight barracks at turn 16.5; our towers at 100 3.92, 150 5.00; lost to giants 0.00, melted 0.38; HP to knights ours  0.00  5.08  2.54  6.85  3.00  2.08 | theirs  2.15 13.31  3.15  2.23  3.08  3.31; to towers ours 0.00 theirs 0.00
+  the other opponents                211 games: giants in 17.1 %, booming 29.9 %; their knight releases 11.3 (ours 9.7); their towers at turn 50 3.11, 100 3.93; mines at 100 2.59; income at 100 4.5 (ours 3.5); their first knight barracks at turn 14.5; our towers at 100 3.92, 150 4.68; lost to giants 0.72, melted 0.44; HP to knights ours  0.23  4.36  2.39  2.86  2.20  2.04 | theirs  1.78 12.99  5.36  3.71  4.05  2.54; to towers ours 0.59 theirs 1.18
+
+   the same by version (won/games): Nagatsuka_Akiya v20 11/19 v21 17/40; NitMpez v20 8/17 v21 25/39; ChuOkupai v20 8/13 v21 28/42; 40R15T3 v20 8/16 v21 21/38; (boss) v20 12/24 v21 13/27; YALOKGAR v20 7/13 v21 19/29; sayelr v20 10/14 v21 15/24; yoyo_305 v20 5/8 v21 10/15; PACO_SponQy v20 6/11 v21 6/8; Yizhi1026 v20 10/28 v21 0/0; TetraktysPhi v20 3/4 v21 7/9
+
+   the share of the play's losses: Nagatsuka_Akiya 31 of 219; NitMpez 22 of 219; ChuOkupai 19 of 219; 40R15T3 25 of 219; (boss) 26 of 219; YALOKGAR 16 of 219; sayelr 13 of 219; yoyo_305 8 of 219; PACO_SponQy 7 of 219; Yizhi1026 8 of 219; TetraktysPhi 3 of 219
+
+== 4. our queen's deaths in the play's games
+  81 deaths of 637 games (12.7 %); by opponent: Nagatsuka_Akiya 26, sayelr 10, ChuOkupai 7, PACO_SponQy 7, yoyo_305 6, YALOKGAR 4, Temba 3, (boss) 3, IFleeXyZz 3, Yizhi1026 3, 40R15T3 2, Stilgart 1, PACO_Adel-Le-bogoss-du-59 1, LukvarTheCoder 1, Cadmiom 1, Maybe his dad 1, Piopio 1, TODO_Slytherin 1
+  the turn of the death: before 100 2, 100-149 18, 150-199 31, 200-249 30; median 186
+  deaths with enemy giants            53 games: giants in 100.0 %, booming 98.1 %; their knight releases 15.6 (ours 7.0); their towers at turn 50 2.53, 100 2.75; mines at 100 4.30; income at 100 8.6 (ours 3.0); their first knight barracks at turn 15.2; our towers at 100 3.58, 150 2.37; lost to giants 5.96, melted 0.57; HP to knights ours  0.19  5.96  2.51 21.36 21.87 12.57 | theirs  1.43 11.72  5.92  5.02  4.17  1.04; to towers ours 0.28 theirs 0.30
+  deaths without                      28 games: giants in  0.0 %, booming 78.6 %; their knight releases 17.5 (ours 5.8); their towers at turn 50 2.39, 100 2.62; mines at 100 4.12; income at 100 8.4 (ours 2.5); their first knight barracks at turn 12.9; our towers at 100 2.77, 150 3.06; lost to giants 0.00, melted 0.32; HP to knights ours  0.11  7.57  9.71  9.96 18.96 10.43 | theirs  2.32 10.21  3.68  2.14  2.07  1.11; to towers ours 0.00 theirs 0.00
+  the games she lives                556 games: giants in 24.6 %, booming 35.4 %; their knight releases 11.5 (ours 10.4); their towers at turn 50 2.86, 100 3.53; mines at 100 2.49; income at 100 4.3 (ours 3.5); their first knight barracks at turn 13.1; our towers at 100 4.00, 150 4.68; lost to giants 0.78, melted 0.49; HP to knights ours  0.19  4.04  1.72  2.12  1.56  1.53 | theirs  1.30 10.01  3.85  3.41  3.26  2.53; to towers ours 0.37 theirs 0.48
+  our towers standing at the death (the last state): 0: 2, 1: 17, 2: 49, 3: 6, 4: 4, 5: 2, 6: 1
+  the most own towers that ever stood in those games: 2: 14, 3: 10, 4: 38, 5: 14, 6: 5
+  towers lost to giants in the games of the deaths: 0: 28, 1: 2, 2: 1, 3: 10, 4: 6, 5: 5, 6: 9, 7: 6, 8: 3, 9: 5, 10: 2, 11: 1, 12: 2, 13: 1
+  the last 30 turns before the death: HP lost to knights 36.2, to towers 0.1; her commands: M 63 %, B-TOWER 32 %, B-MINE 4 %, B-BARRACKS-KNIGHT 0 %; own towers covering her (mean) 1.45; enemy knights within 500 5.6
+  one line a death (gid, opponent, upload, turn; own towers at 100 / 150 / the end; lost to giants / melted; their releases; giants; HP to knights by phase):
+    923207296 (boss)           v20 turn 147; T 2.0 / - / 2; giant 0 melt 1; releases 11; giants 0;  0.00 12.00 15.00 18.00  0.00  0.00
+    924300716 (boss)           v21 turn 188; T 1.0 / 1.0 / 2; giant 0 melt 2; releases 13; giants 0;  0.00 15.00 19.00 11.00 15.00  0.00
+    924611815 (boss)           v21 turn 191; T 2.0 / 2.0 / 2; giant 0 melt 0; releases 19; giants 0;  0.00  3.00  3.00  6.00 32.00  0.00
+    924430307 40R15T3          v21 turn  69; T - / - / 3; giant 0 melt 0; releases  4; giants 0;  1.00 22.00  2.00  0.00  0.00  0.00
+    924530335 40R15T3          v21 turn 183; T 4.0 / 5.0 / 5; giant 0 melt 0; releases 12; giants 0;  0.00  0.00  0.00 35.00 20.00  0.00
+    923892514 Cadmiom          v21 turn 171; T 2.0 / 2.0 / 2; giant 0 melt 0; releases 13; giants 0;  0.00  7.00 13.00 26.00 14.00  0.00
+    923203108 ChuOkupai        v20 turn 199; T 4.0 / 2.0 / 1; giant 10 melt 0; releases 13; giants 1;  0.00  6.00  0.00  5.00 34.00  0.00
+    923589065 ChuOkupai        v20 turn 181; T 4.0 / 3.0 / 2; giant 6 melt 0; releases 11; giants 1;  3.00  8.00  0.00  4.00 34.00  0.00
+    923894512 ChuOkupai        v21 turn 164; T 4.0 / 2.0 / 1; giant 1 melt 2; releases 12; giants 1;  0.00 10.00  0.00 21.00 29.00  0.00
+    923895428 ChuOkupai        v21 turn 153; T 4.0 / 2.0 / 2; giant 3 melt 1; releases  8; giants 1;  2.00 12.00  7.00  1.00  3.00  0.00
+    924405556 ChuOkupai        v21 turn 184; T 4.0 / 4.0 / 2; giant 3 melt 0; releases 12; giants 1;  0.00  8.00  0.00  3.00 14.00  0.00
+    924514522 ChuOkupai        v21 turn 102; T 2.0 / - / 2; giant 0 melt 0; releases 10; giants 0;  0.00 21.00 18.00  1.00  0.00  0.00
+    924597223 ChuOkupai        v21 turn 186; T 4.0 / 3.0 / 2; giant 3 melt 0; releases 11; giants 1;  0.00  1.00  0.00  5.00 19.00  0.00
+    923112481 IFleeXyZz        v20 turn 233; T 4.0 / 2.0 / 0; giant 9 melt 0; releases 19; giants 1;  0.00  5.00  0.00  8.00  9.00 23.00
+    923120966 IFleeXyZz        v20 turn 236; T 4.0 / 2.0 / 2; giant 8 melt 0; releases 20; giants 1;  0.00  3.00  6.00 14.00 44.00  8.00
+    924578304 IFleeXyZz        v21 turn 143; T 3.0 / - / 2; giant 4 melt 1; releases 13; giants 1;  0.00  0.00  4.00 56.00  0.00  0.00
+    923892094 LukvarTheCoder   v21 turn 194; T 4.0 / 3.0 / 2; giant 6 melt 1; releases 17; giants 1;  0.00  9.00  8.00  8.00 60.00  0.00
+    924573682 Maybe his dad    v21 turn 230; T 6.0 / 3.0 / 1; giant 6 melt 0; releases 16; giants 1;  0.00  0.00  0.00  0.00  1.00 37.00
+    923119487 Nagatsuka_Akiya  v20 turn 142; T 4.0 / - / 2; giant 2 melt 0; releases 15; giants 1;  0.00  5.00  3.00 27.00  0.00  0.00
+    923123857 Nagatsuka_Akiya  v20 turn 209; T 2.0 / 3.0 / 2; giant 6 melt 0; releases 21; giants 1;  0.00  6.00  8.00  9.00 24.00 23.00
+    923196960 Nagatsuka_Akiya  v20 turn 121; T 2.0 / - / 2; giant 6 melt 0; releases  9; giants 1;  0.00  3.00  4.00 38.00  0.00  0.00
+    923607958 Nagatsuka_Akiya  v20 turn 130; T 4.0 / - / 1; giant 3 melt 0; releases 11; giants 1;  0.00 11.00  4.00 10.00  0.00  0.00
+    923615911 Nagatsuka_Akiya  v20 turn 172; T 5.0 / 2.0 / 2; giant 7 melt 0; releases 12; giants 1;  0.00  7.00  0.00  5.00 38.00  0.00
+    923617748 Nagatsuka_Akiya  v20 turn 244; T 2.0 / 2.0 / 1; giant 5 melt 1; releases 25; giants 1;  0.00 16.00  0.00  4.00  0.00 45.00
+    923893844 Nagatsuka_Akiya  v21 turn 135; T 3.0 / - / 2; giant 4 melt 0; releases 13; giants 1;  0.00  1.00  0.00 39.00  0.00  0.00
+    924326249 Nagatsuka_Akiya  v21 turn 115; T 2.0 / - / 2; giant 0 melt 0; releases 12; giants 0;  0.00 19.00 30.00 21.00  0.00  0.00
+    924350060 Nagatsuka_Akiya  v21 turn 127; T 2.0 / - / 2; giant 4 melt 1; releases 12; giants 1;  0.00 18.00  8.00 14.00  0.00  0.00
+    924361269 Nagatsuka_Akiya  v21 turn 133; T 2.0 / - / 2; giant 0 melt 0; releases 16; giants 0;  0.00  6.00 10.00 29.00  0.00  0.00
+    924378618 Nagatsuka_Akiya  v21 turn 207; T 6.0 / 3.0 / 1; giant 7 melt 0; releases 20; giants 1;  0.00  4.00  0.00  3.00 35.00 18.00
+    924393158 Nagatsuka_Akiya  v21 turn 241; T 2.0 / 2.0 / 2; giant 0 melt 0; releases 29; giants 0;  0.00  3.00  9.00  0.00  9.00 49.00
+    924402380 Nagatsuka_Akiya  v21 turn 232; T 4.0 / 2.0 / 2; giant 4 melt 1; releases 22; giants 1;  0.00  7.00  0.00  0.00 23.00 65.00
+    924413360 Nagatsuka_Akiya  v21 turn 232; T 3.0 / 0.0 / 2; giant 7 melt 3; releases 20; giants 1;  0.00  1.00  0.00 38.00 19.00 17.00
+    924423980 Nagatsuka_Akiya  v21 turn 125; T 2.0 / - / 2; giant 3 melt 1; releases 12; giants 1;  0.00 20.00 19.00 51.00  0.00  0.00
+    924517647 Nagatsuka_Akiya  v21 turn  99; T - / - / 2; giant 0 melt 0; releases 10; giants 0;  0.00 10.00 15.00  0.00  0.00  0.00
+    924534279 Nagatsuka_Akiya  v21 turn 174; T 4.0 / 2.0 / 1; giant 8 melt 1; releases 18; giants 1;  0.00  2.00  0.00 16.00 72.00  0.00
+    924539503 Nagatsuka_Akiya  v21 turn 181; T 4.0 / 2.0 / 2; giant 3 melt 1; releases 16; giants 1;  0.00  3.00  5.00 57.00 34.00  0.00
+    924543437 Nagatsuka_Akiya  v21 turn 177; T 3.0 / 2.0 / 2; giant 5 melt 0; releases 17; giants 1;  0.00 15.00  2.00  6.00 57.00  0.00
+    924545795 Nagatsuka_Akiya  v21 turn 135; T 3.0 / - / 1; giant 4 melt 0; releases 11; giants 1;  0.00  1.00  0.00 29.00  0.00  0.00
+    924552725 Nagatsuka_Akiya  v21 turn 109; T 2.0 / - / 2; giant 0 melt 0; releases 14; giants 0;  0.00  0.00  7.00 18.00  0.00  0.00
+    924561194 Nagatsuka_Akiya  v21 turn 159; T 4.0 / 2.0 / 2; giant 7 melt 0; releases 21; giants 1;  0.00  7.00  2.00 41.00 30.00  0.00
+    924592826 Nagatsuka_Akiya  v21 turn 166; T 6.0 / 1.0 / 2; giant 5 melt 0; releases 11; giants 1;  0.00  0.00  4.00  8.00 18.00  0.00
+    924594123 Nagatsuka_Akiya  v21 turn 205; T 4.0 / 3.0 / 2; giant 3 melt 0; releases 19; giants 1;  0.00  5.00  0.00  1.00 20.00  9.00
+    924606771 Nagatsuka_Akiya  v21 turn 150; T 3.0 / - / 1; giant 3 melt 1; releases 11; giants 1;  0.00  5.00  1.00 34.00  0.00  0.00
+    924613859 Nagatsuka_Akiya  v21 turn 198; T 5.0 / 2.0 / 1; giant 4 melt 1; releases 17; giants 1;  0.00  3.00  0.00 18.00 34.00  0.00
+    923891586 PACO_Adel-Le-bogoss-du-59 v21 turn 236; T 3.0 / 3.0 / 1; giant 7 melt 1; releases 15; giants 1;  0.00 22.00  9.00  9.00  5.00 35.00
+    923121915 PACO_SponQy      v20 turn 154; T 4.0 / 2.0 / 2; giant 3 melt 1; releases 15; giants 1;  0.00 13.00  4.00 81.00  2.00  0.00
+    923180774 PACO_SponQy      v20 turn 243; T 4.0 / 1.0 / 2; giant 6 melt 4; releases 18; giants 1;  0.00  0.00  0.00  8.00 45.00 27.00
+    923606190 PACO_SponQy      v20 turn 201; T 4.0 / 2.0 / 2; giant 7 melt 0; releases 16; giants 1;  0.00  7.00  0.00 34.00 57.00  2.00
+    923607158 PACO_SponQy      v20 turn 196; T 5.0 / 2.0 / 2; giant 9 melt 1; releases 17; giants 1;  0.00  1.00  0.00  5.00 79.00  0.00
+    923610942 PACO_SponQy      v20 turn 162; T 5.0 / 4.0 / 4; giant 1 melt 0; releases 11; giants 1;  0.00  0.00  0.00 41.00 14.00  0.00
+    923895033 PACO_SponQy      v21 turn 211; T 3.0 / 2.0 / 1; giant 9 melt 1; releases 21; giants 1;  0.00  0.00  0.00 65.00 14.00 11.00
+    924576940 PACO_SponQy      v21 turn 177; T 3.0 / 2.0 / 2; giant 6 melt 0; releases 16; giants 1;  0.00  6.00  6.00 22.00 16.00  0.00
+    923089595 Piopio           v20 turn 243; T 3.0 / 3.0 / 2; giant 5 melt 0; releases 22; giants 1;  0.00 18.00  0.00  4.00 26.00 47.00
+    923891387 Stilgart         v21 turn 107; T 5.0 / - / 5; giant 0 melt 0; releases  5; giants 0;  0.00  4.00  4.00 22.00  0.00  0.00
+    923107804 TODO_Slytherin   v20 turn 229; T 3.0 / 4.0 / 4; giant 0 melt 0; releases 14; giants 0;  0.00  1.00  0.00  1.00 22.00 26.00
+    923180352 Temba            v20 turn 135; T 2.0 / - / 2; giant 9 melt 0; releases 14; giants 1;  5.00  5.00  2.00 63.00  0.00  0.00
+    923893554 Temba            v21 turn 208; T 3.0 / 2.0 / 1; giant 12 melt 1; releases 21; giants 1;  0.00  0.00  1.00  3.00 78.00 13.00
+    924579221 Temba            v21 turn 151; T 1.0 / 2.0 / 2; giant 8 melt 0; releases 12; giants 1;  0.00  0.00 19.00 70.00  1.00  0.00
+    923114135 YALOKGAR         v20 turn 190; T 6.0 / 6.0 / 6; giant 0 melt 0; releases  7; giants 0;  0.00  3.00  1.00  8.00 18.00  0.00
+    924541743 YALOKGAR         v21 turn 242; T 4.0 / 5.0 / 1; giant 13 melt 1; releases 10; giants 1;  0.00  2.00  0.00 10.00 29.00 44.00
+    924542940 YALOKGAR         v21 turn 198; T 3.0 / 2.0 / 2; giant 3 melt 2; releases 15; giants 1;  0.00  3.00  0.00  4.00 38.00  0.00
+    924552181 YALOKGAR         v21 turn 235; T 3.0 / 4.0 / 1; giant 9 melt 1; releases 13; giants 1;  0.00 16.00  0.00  0.00  3.00 41.00
+    923144298 Yizhi1026        v20 turn 102; T 2.0 / - / 2; giant 0 melt 0; releases 11; giants 0;  0.00 23.00 62.00  5.00  0.00  0.00
+    923188537 Yizhi1026        v20 turn 103; T 2.0 / - / 2; giant 0 melt 0; releases 10; giants 0;  0.00  4.00 25.00 11.00  0.00  0.00
+    923228169 Yizhi1026        v20 turn 182; T 2.0 / 3.0 / 3; giant 0 melt 0; releases 21; giants 0;  0.00  0.00  0.00  5.00 60.00  0.00
+    923185329 sayelr           v20 turn 229; T 4.0 / 3.0 / 3; giant 0 melt 1; releases 30; giants 0;  0.00  0.00  2.00  0.00 30.00 58.00
+    923195675 sayelr           v20 turn 203; T 3.0 / 3.0 / 3; giant 0 melt 0; releases 29; giants 0;  0.00  2.00  0.00  1.00 43.00  9.00
+    923592951 sayelr           v20 turn 182; T 3.0 / 2.0 / 2; giant 0 melt 1; releases 22; giants 0;  0.00  0.00  4.00 14.00 52.00  0.00
+    923609988 sayelr           v20 turn 129; T 2.0 / - / 2; giant 0 melt 1; releases  9; giants 0;  0.00 18.00 19.00 23.00  0.00  0.00
+    923894316 sayelr           v21 turn 205; T 2.0 / 2.0 / 2; giant 0 melt 1; releases 24; giants 0;  0.00  6.00  5.00  1.00 36.00 17.00
+    923894953 sayelr           v21 turn 245; T 4.0 / 4.0 / 4; giant 0 melt 0; releases 30; giants 0;  0.00  1.00  0.00  0.00 14.00 50.00
+    923895398 sayelr           v21 turn 188; T 3.0 / 3.0 / 3; giant 0 melt 0; releases 25; giants 0;  0.00 13.00  0.00  3.00 64.00  0.00
+    924559552 sayelr           v21 turn 218; T 3.0 / 3.0 / 4; giant 0 melt 0; releases 27; giants 0;  0.00  9.00  3.00  1.00 42.00 25.00
+    924589410 sayelr           v21 turn 231; T 4.0 / 4.0 / 3; giant 0 melt 1; releases 33; giants 0;  0.00  5.00  6.00 15.00 15.00 39.00
+    924595085 sayelr           v21 turn 215; T 3.0 / 3.0 / 2; giant 0 melt 1; releases 30; giants 0;  2.00  5.00  0.00  4.00 45.00 19.00
+    923115089 yoyo_305         v20 turn 238; T 3.0 / 2.0 / 2; giant 5 melt 1; releases 14; giants 1;  0.00  3.00  0.00 50.00  2.00 45.00
+    923179387 yoyo_305         v20 turn 192; T 2.0 / 3.0 / 1; giant 6 melt 0; releases 17; giants 1;  0.00  8.00  1.00  2.00 24.00  0.00
+    923894182 yoyo_305         v21 turn 165; T 4.0 / 2.0 / 1; giant 11 melt 0; releases 14; giants 1;  0.00  0.00  0.00 68.00 22.00  0.00
+    923894800 yoyo_305         v21 turn 234; T 4.0 / 2.0 / 2; giant 6 melt 0; releases 20; giants 1;  0.00  2.00  0.00  4.00  6.00 63.00
+    923894921 yoyo_305         v21 turn 224; T 3.0 / 3.0 / 0; giant 10 melt 0; releases 20; giants 1;  0.00  3.00  5.00  9.00 34.00 44.00
+    924578936 yoyo_305         v21 turn 249; T 4.0 / 2.0 / 2; giant 12 melt 0; releases 19; giants 1;  0.00  5.00  1.00  7.00 13.00 49.00
+
+== 5. the standoffs and the equal scores in the play's games
+  standoffs                           67 games, won  38 ( 56.7 %); deaths  0 ( 0.0 %), lost races 29 (43.3 %; within 5 HP 26, within 2 22, equal as player 1  9); kills  0; rating 24.67
+  by seat: as player 0 21 won of 33, as player 1 17 won of 34; equal scores 15 (player 0 6, player 1 9); by opponent: NitMpez 38, (boss) 13, 40R15T3 5, Neumann 2, Wildum 2, Dje54 1, mikmak 1, _La_Pulga 1
+  the standoffs' margins (ours less theirs): -55: 1, -11: 1, -6: 1, -5: 1, -4: 2, -3: 1, -2: 5, -1: 8, +0: 15, +1: 8, +2: 9, +3: 6, +4: 6, +5: 2, +13: 1
+  standoffs                           67 games: giants in  0.0 %, booming 13.4 %; their knight releases 10.6 (ours 10.9); their towers at turn 50 3.19, 100 4.63; mines at 100 1.99; income at 100 3.4 (ours 3.5); their first knight barracks at turn 6.1; our towers at 100 4.54, 150 5.27; lost to giants 0.00, melted 0.58; HP to knights ours  0.21  0.39  0.12  0.18  0.04  0.07 | theirs  0.03  0.39  0.28  0.31  0.36  0.45; to towers ours 1.24 theirs 0.21
+  all equal scores: 20 (player 0 9, player 1 11); standoffs among them 15; by opponent: NitMpez 11, 40R15T3 3, ChuOkupai 1, YALOKGAR 1, (boss) 1, Apofils 1, Yizhi1026 1, yanonymous 1
+    923187205 (boss)         seat 1 won  scores [64.0, 65.0]; HP to knights ours 0 theirs 1, to towers 0 / 0; our releases 13, theirs 11; their towers at 100 3.0; ours 4.0
+    923599046 (boss)         seat 1 lost scores [60.0, 56.0]; HP to knights ours 4 theirs 0, to towers 0 / 0; our releases 8, theirs 17; their towers at 100 3.0; ours 2.0
+    923604432 (boss)         seat 0 won  scores [74.0, 73.0]; HP to knights ours 1 theirs 2, to towers 0 / 0; our releases 8, theirs 18; their towers at 100 4.0; ours 4.0
+    923605857 (boss)         seat 0 lost scores [21.0, 25.0]; HP to knights ours 4 theirs 0, to towers 0 / 0; our releases 10, theirs 14; their towers at 100 4.0; ours 5.0
+    923608964 (boss)         seat 1 lost scores [25.0, 24.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 7, theirs 17; their towers at 100 3.0; ours 4.0
+    923895090 (boss)         seat 1 won  scores [28.0, 30.0]; HP to knights ours 0 theirs 2, to towers 0 / 0; our releases 10, theirs 14; their towers at 100 6.0; ours 4.0
+    924440407 (boss)         seat 1 won  scores [51.0, 52.0]; HP to knights ours 3 theirs 4, to towers 0 / 0; our releases 13, theirs 13; their towers at 100 4.0; ours 4.0
+    924449256 (boss)         seat 0 lost scores [54.0, 55.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 16, theirs 9; their towers at 100 3.0; ours 4.0
+    924530890 (boss)         seat 0 lost scores [76.0, 78.0]; HP to knights ours 4 theirs 2, to towers 0 / 0; our releases 8, theirs 19; their towers at 100 3.0; ours 4.0
+    924537330 (boss)         seat 1 lost scores [70.0, 68.0]; HP to knights ours 2 theirs 0, to towers 0 / 0; our releases 7, theirs 18; their towers at 100 3.0; ours 3.0
+    924548347 (boss)         seat 0 won  scores [84.0, 82.0]; HP to knights ours 1 theirs 3, to towers 0 / 0; our releases 11, theirs 14; their towers at 100 4.0; ours 4.0
+    924591763 (boss)         seat 0 won  scores [70.0, 70.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 11, theirs 16; their towers at 100 3.0; ours 4.0
+    924599646 (boss)         seat 1 won  scores [45.0, 49.0]; HP to knights ours 1 theirs 5, to towers 0 / 0; our releases 14, theirs 13; their towers at 100 4.0; ours 3.0
+    923207574 40R15T3        seat 0 won  scores [70.0, 70.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 13, theirs 9; their towers at 100 3.0; ours 5.0
+    923601994 40R15T3        seat 1 lost scores [55.0, 55.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 7, theirs 20; their towers at 100 3.0; ours 3.0
+    924334760 40R15T3        seat 0 lost scores [79.0, 80.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 13, theirs 10; their towers at 100 3.0; ours 4.0
+    924447750 40R15T3        seat 0 won  scores [44.0, 41.0]; HP to knights ours 1 theirs 4, to towers 0 / 0; our releases 7, theirs 17; their towers at 100 3.0; ours 4.0
+    924599235 40R15T3        seat 1 lost scores [49.0, 48.0]; HP to knights ours 2 theirs 1, to towers 0 / 0; our releases 14, theirs 8; their towers at 100 4.0; ours 4.0
+    923892420 Dje54          seat 1 won  scores [61.0, 65.0]; HP to knights ours 0 theirs 4, to towers 0 / 0; our releases 12, theirs 13; their towers at 100 5.0; ours 4.0
+    924571721 Icebox         seat 0 lost scores [54.0, 55.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 18, theirs 4; their towers at 100 7.0; ours 4.0
+    923892584 Neumann        seat 0 won  scores [24.0, 21.0]; HP to knights ours 1 theirs 4, to towers 0 / 0; our releases 10, theirs 12; their towers at 100 5.0; ours 4.0
+    923892702 Neumann        seat 0 won  scores [25.0, 20.0]; HP to knights ours 0 theirs 5, to towers 0 / 0; our releases 10, theirs 10; their towers at 100 3.0; ours 5.0
+    923189604 NitMpez        seat 1 won  scores [83.0, 85.0]; HP to knights ours 0 theirs 2, to towers 0 / 0; our releases 13, theirs 5; their towers at 100 3.0; ours 4.0
+    923189995 NitMpez        seat 1 lost scores [90.0, 90.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 16, theirs 7; their towers at 100 6.0; ours 4.0
+    923194757 NitMpez        seat 1 lost scores [70.0, 70.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 10, theirs 9; their towers at 100 5.0; ours 5.0
+    923206262 NitMpez        seat 0 lost scores [10.0, 65.0]; HP to knights ours 2 theirs 0, to towers 53 / 0; our releases 6, theirs 16; their towers at 100 6.0; ours 6.0
+    923609557 NitMpez        seat 0 won  scores [100.0, 99.0]; HP to knights ours 0 theirs 1, to towers 0 / 0; our releases 19, theirs 6; their towers at 100 3.0; ours 4.0
+    923892790 NitMpez        seat 1 lost scores [100.0, 99.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 13, theirs 5; their towers at 100 6.0; ours 4.0
+    923894773 NitMpez        seat 0 lost scores [47.0, 49.0]; HP to knights ours 0 theirs 1, to towers 3 / 0; our releases 10, theirs 8; their towers at 100 5.0; ours 4.0
+    923894901 NitMpez        seat 0 won  scores [90.0, 86.0]; HP to knights ours 0 theirs 4, to towers 0 / 0; our releases 11, theirs 7; their towers at 100 4.0; ours 6.0
+    923895120 NitMpez        seat 0 won  scores [60.0, 60.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 10, theirs 6; their towers at 100 5.0; ours 4.0
+    923895685 NitMpez        seat 1 lost scores [50.0, 50.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 8, theirs 15; their towers at 100 5.0; ours 4.0
+    924285807 NitMpez        seat 1 won  scores [77.0, 80.0]; HP to knights ours 0 theirs 3, to towers 0 / 0; our releases 13, theirs 12; their towers at 100 6.0; ours 4.0
+    924296411 NitMpez        seat 0 won  scores [78.0, 77.0]; HP to knights ours 1 theirs 3, to towers 1 / 0; our releases 9, theirs 12; their towers at 100 5.0; ours 6.0
+    924297937 NitMpez        seat 1 lost scores [55.0, 55.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 10, theirs 7; their towers at 100 6.0; ours 4.0
+    924304100 NitMpez        seat 0 won  scores [29.0, 27.0]; HP to knights ours 1 theirs 3, to towers 0 / 0; our releases 10, theirs 9; their towers at 100 6.0; ours 6.0
+    924307673 NitMpez        seat 0 lost scores [64.0, 65.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 10, theirs 6; their towers at 100 6.0; ours 6.0
+    924319991 NitMpez        seat 1 won  scores [53.0, 55.0]; HP to knights ours 0 theirs 2, to towers 0 / 0; our releases 14, theirs 7; their towers at 100 5.0; ours 6.0
+    924329214 NitMpez        seat 0 won  scores [80.0, 77.0]; HP to knights ours 0 theirs 3, to towers 0 / 0; our releases 16, theirs 5; their towers at 100 5.0; ours 5.0
+    924416494 NitMpez        seat 1 won  scores [30.0, 35.0]; HP to knights ours 0 theirs 5, to towers 0 / 0; our releases 9, theirs 11; their towers at 100 6.0; ours 5.0
+    924429765 NitMpez        seat 0 won  scores [65.0, 65.0]; HP to knights ours 0 theirs 0, to towers 0 / 0; our releases 10, theirs 11; their towers at 100 6.0; ours 5.0
+    924434814 NitMpez        seat 0 won  scores [84.0, 80.0]; HP to knights ours 1 theirs 5, to towers 0 / 0; our releases 13, theirs 9; their towers at 100 6.0; ours 4.0
+    924512500 NitMpez        seat 1 lost scores [94.0, 94.0]; HP to knights ours 1 theirs 1, to towers 0 / 0; our releases 12, theirs 4; their towers at 100 4.0; ours 5.0
+    924519323 NitMpez        seat 1 lost scores [65.0, 63.0]; HP to knights ours 2 theirs 0, to towers 0 / 0; our releases 11, theirs 7; their towers at 100 5.0; ours 5.0
+    924520344 NitMpez        seat 0 won  scores [50.0, 46.0]; HP to knights ours 0 theirs 4, to towers 0 / 0; our releases 9, theirs 14; their towers at 100 5.0; ours 6.0
+    924528047 NitMpez        seat 1 lost scores [82.0, 82.0]; HP to knights ours 2 theirs 3, to towers 1 / 0; our releases 10, theirs 9; their towers at 100 4.0; ours 6.0
+    924529140 NitMpez        seat 0 won  scores [92.0, 92.0]; HP to knights ours 3 theirs 3, to towers 0 / 0; our releases 7, theirs 16; their towers at 100 5.0; ours 6.0
+    924547843 NitMpez        seat 1 won  scores [93.0, 95.0]; HP to knights ours 0 theirs 2, to towers 0 / 0; our releases 14, theirs 4; their towers at 100 5.0; ours 5.0
+    924551103 NitMpez        seat 0 won  scores [75.0, 74.0]; HP to knights ours 0 theirs 1, to towers 0 / 0; our releases 13, theirs 4; their towers at 100 4.0; ours 4.0
+    924553701 NitMpez        seat 0 lost scores [51.0, 62.0]; HP to knights ours 0 theirs 3, to towers 14 / 0; our releases 7, theirs 14; their towers at 100 4.0; ours 6.0
+    924557247 NitMpez        seat 0 won  scores [40.0, 38.0]; HP to knights ours 0 theirs 2, to towers 0 / 0; our releases 13, theirs 4; their towers at 100 6.0; ours 5.0
+    924560791 NitMpez        seat 1 won  scores [92.0, 95.0]; HP to knights ours 0 theirs 3, to towers 0 / 0; our releases 14, theirs 6; their towers at 100 4.0; ours 5.0
+    924566004 NitMpez        seat 0 lost scores [37.0, 40.0]; HP to knights ours 3 theirs 0, to towers 0 / 0; our releases 7, theirs 14; their towers at 100 5.0; ours 6.0
+    924584022 NitMpez        seat 0 won  scores [60.0, 60.0]; HP to knights ours 5 theirs 5, to towers 0 / 0; our releases 14, theirs 6; their towers at 100 5.0; ours 4.0
+    924591368 NitMpez        seat 1 won  scores [64.0, 65.0]; HP to knights ours 0 theirs 1, to towers 0 / 0; our releases 13, theirs 9; their towers at 100 6.0; ours 6.0
+    924598755 NitMpez        seat 1 won  scores [43.0, 44.0]; HP to knights ours 1 theirs 2, to towers 0 / 0; our releases 8, theirs 12; their towers at 100 5.0; ours 4.0
+    924600933 NitMpez        seat 1 won  scores [46.0, 50.0]; HP to knights ours 0 theirs 4, to towers 0 / 0; our releases 9, theirs 4; their towers at 100 6.0; ours 5.0
+    924605226 NitMpez        seat 1 lost scores [29.0, 29.0]; HP to knights ours 1 theirs 1, to towers 0 / 0; our releases 8, theirs 19; their towers at 100 5.0; ours 4.0
+    924605725 NitMpez        seat 0 lost scores [59.0, 60.0]; HP to knights ours 1 theirs 0, to towers 0 / 0; our releases 7, theirs 15; their towers at 100 5.0; ours 5.0
+    924606239 NitMpez        seat 1 won  scores [53.0, 55.0]; HP to knights ours 0 theirs 2, to towers 0 / 0; our releases 13, theirs 5; their towers at 100 6.0; ours 6.0
+    923106861 Wildum         seat 0 lost scores [48.0, 50.0]; HP to knights ours 2 theirs 0, to towers 0 / 0; our releases 12, theirs 7; their towers at 100 5.0; ours 6.0
+    923107318 Wildum         seat 1 lost scores [85.0, 80.0]; HP to knights ours 5 theirs 0, to towers 0 / 0; our releases 12, theirs 6; their towers at 100 5.0; ours 5.0
+    923138210 Yizhi1026      seat 0 won  scores [69.0, 66.0]; HP to knights ours 1 theirs 4, to towers 0 / 0; our releases 8, theirs 12; their towers at 100 6.0; ours 4.0
+    924502926 _La_Pulga      seat 1 won  scores [66.0, 79.0]; HP to knights ours 1 theirs 5, to towers 0 / 9; our releases 11, theirs 7; their towers at 100 5.0; ours 4.0
+    924573151 daaskare       seat 1 lost scores [90.0, 84.0]; HP to knights ours 0 theirs 3, to towers 11 / 2; our releases 8, theirs 26; their towers at 100 3.0; ours 2.0
+    924270450 mikmak         seat 1 won  scores [67.0, 69.0]; HP to knights ours 1 theirs 0, to towers 0 / 3; our releases 6, theirs 9; their towers at 100 5.0; ours 4.0
+    923584990 yanonymous     seat 1 lost scores [31.0, 31.0]; HP to knights ours 4 theirs 4, to towers 0 / 0; our releases 12, theirs 9; their towers at 100 4.0; ours 4.0
+
+== 6. the lost races of the play: where the margin goes (HP to knights by phase, ours | theirs)
+  lost by 1-5 HP (and the equal scores)   53 games: ours  0.42  4.77  1.98  0.70  0.38  0.79 (sum 9.04, towers 0.58) | theirs  0.23  4.36  0.87  0.55  0.72  0.70 (sum 7.42, towers 0.28); their releases 11.4, ours 11.2; giants in 15 %; standoffs 26
+  lost by 6-15                            42 games: ours  0.74  6.69  2.24  4.67  2.74  2.43 (sum 19.50, towers 0.67) | theirs  0.43  5.19  1.64  1.38  0.52  1.10 (sum 10.26, towers 0.07); their releases 13.2, ours 11.0; giants in 33 %; standoffs 2
+  lost by more                            43 games: ours  0.23  9.77  4.19  6.58  8.28  8.91 (sum 37.95, towers 2.65) | theirs  1.19  7.93  1.09  0.91  1.26  0.47 (sum 12.84, towers 0.30); their releases 15.0, ours 9.9; giants in 23 %; standoffs 1
+  the won races                          333 games: ours  0.10  2.42  1.08  1.54  0.81  0.93 (sum 6.88) | theirs  1.26  8.95  3.95  3.63  3.76  3.37 (sum 24.91)
+  the lost races by opponent: 40R15T3 23, (boss) 23, NitMpez 22, YALOKGAR 12, ChuOkupai 12, Nagatsuka_Akiya 5, Yizhi1026 5, sayelr 3, TetraktysPhi 3, Taohbi 2, Goujon 2, yoyo_305 2
+
+== 7. HP to enemy towers in the play's games
+  20 games, 219 HP in all; results: won 6, deaths 4, lost races 10 (lost by less than the towers took 8)
+    923206262 NitMpez        lost margin -55; towers took 53 HP on 41 turns (99-164); her commands then: B-TOWER 39, B-MINE 2; touching: T 33, N 5, F 3
+    923085672 Vingte         lost margin -26; towers took 34 HP on 33 turns (92-143); her commands then: B-TOWER 32, B-MINE 1; touching: T 23, M 4, F 4
+    923098345 Magus          lost margin -16; towers took 27 HP on 27 turns (176-202); her commands then: B-TOWER 22, M 5; touching: T 19, B 7, N 1
+    923580059 Inferno_dragon lost margin -3; towers took 23 HP on 14 turns (92-105); her commands then: B-TOWER 9, B-MINE 5; touching: T 13, N 1
+    924553701 NitMpez        lost margin -11; towers took 14 HP on 14 turns (209-222); her commands then: B-TOWER 14; touching: T 14
+    924573151 daaskare       lost margin -6; towers took 11 HP on  8 turns (241-248); her commands then: B-TOWER 6, B-MINE 2; touching: N 5, T 3
+    923087461 Inferno_dragon won  margin +1; towers took 10 HP on 10 turns (88-97); her commands then: B-TOWER 10; touching: T 10
+    923895708 yoyo_305       won  margin +23; towers took  9 HP on  9 turns (208-216); her commands then: B-TOWER 9; touching: T 9
+    924573682 Maybe his dad  died margin -15; towers took  7 HP on  7 turns (157-163); her commands then: B-TOWER 5, B-MINE 2; touching: T 3, M 2, F 1
+    924579221 Temba          died margin -74; towers took  6 HP on  6 turns (126-133); her commands then: B-TOWER 6; touching: N 3, B 1, E 1
+    923578586 NicoDeug       won  margin +8; towers took  6 HP on  6 turns (52-57); her commands then: B-TOWER 5, B-MINE 1; touching: N 5, T 1
+    924563819 40R15T3        won  margin +21; towers took  4 HP on  4 turns (103-106); her commands then: B-TOWER 3, B-MINE 1; touching: N 3, F 1
+    923202836 NitMpez        lost margin -2; towers took  4 HP on  3 turns (61-117); her commands then: B-TOWER 2, B-BARRACKS-KNIGHT 1; touching: N 3
+    923894773 NitMpez        lost margin -2; towers took  3 HP on  3 turns (97-99); her commands then: B-BARRACKS-KNIGHT 3; touching: N 2, F 1
+    923589944 NitMpez        lost margin -8; towers took  3 HP on  3 turns (115-117); her commands then: B-TOWER 3; touching: T 3
+    923891390 Pask           won  margin +2; towers took  1 HP on  1 turns (226-226); her commands then: B-TOWER 1; touching: T 1
+    924296411 NitMpez        won  margin +1; towers took  1 HP on  1 turns (65-65); her commands then: B-TOWER 1; touching: T 1
+    924528047 NitMpez        lost margin +0; towers took  1 HP on  1 turns (140-140); her commands then: B-TOWER 1; touching: F 1
+    924539503 Nagatsuka_Akiya died margin -90; towers took  1 HP on  1 turns (77-77); her commands then: B-BARRACKS-KNIGHT 1; touching: F 1
+    923589065 ChuOkupai      died margin -42; towers took  1 HP on  1 turns (133-133); her commands then: B-MINE 1; touching: M 1

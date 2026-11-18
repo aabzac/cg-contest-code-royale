@@ -56,7 +56,9 @@ class BotFactoryTest {
         assertEquals(restricted(BotFactory.params("v19"), BotFactory.params("v20"), java.util.Map.of("PRESS_TOWER", "0", "PRESS_MODE", "5", "PRESS_MINES", "4")).replace("SITE_NEAR=50", "SITE_NEAR=100").replace("PRESS_TOWER=0", "PRESS_TOWER=220"), BotFactory.params("v20"));
         // RUSH_TOWERS (experiment 2026-11-18, off) came after v20's snapshot: the live defaults are v20's with it at 0
         assertEquals(restricted(BotFactory.params("v20"), BotFactory.params("v21"), java.util.Map.of("RUSH_TOWERS", "0")).replace("RUSH_TOWERS=0", "RUSH_TOWERS=2"), BotFactory.params("v21"));
-        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v21"), "the live defaults are v21's until the next champion");
+        // ARCHERS (experiment 2026-11-18, off) came after v21's snapshot: the live defaults are v21's with it at 0
+        assertEquals(restricted(BotFactory.params("v21"), BotFactory.params("v22"), java.util.Map.of("ARCHERS", "0")).replace("ARCHERS=0", "ARCHERS=40"), BotFactory.params("v22"));
+        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v22"), "the live defaults are v22's until the next champion");
         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
@@ -66,7 +68,7 @@ class BotFactoryTest {
     }
 
     /** The versions with their own Params class (tools/freeze.py appends each freeze). */
-    static final String[] OWN_PARAMS = new String[]{"v17", "v18", "v19", "v20", "v21"};
+    static final String[] OWN_PARAMS = new String[]{"v17", "v18", "v19", "v20", "v21", "v22"};
 
     static java.util.Set<String> keysOf(String params) {
         java.util.Set<String> keys = new java.util.TreeSet<>();

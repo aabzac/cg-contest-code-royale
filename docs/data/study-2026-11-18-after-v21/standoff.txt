@@ -1,0 +1,24 @@
+The standoffs of the play's Gold games (docs/data/study-2026-11-18-after-v21/standoff.py): 67 of 637 games.
+
+== 1. HP to knights by phase (turns 0-24, 25-49, 50-99, 100-149, 150-199, 200-249), ours | theirs
+  the lost standoffs   29 games: ours 0.28 0.66 0.24 0.21 0.00 0.17 | theirs 0.00 0.28 0.10 0.17 0.10 0.00; HP to towers ours 2.83 (5 games), theirs 0.07; our releases 10.2, theirs 11.7; their towers at turn 100 4.48
+  the won standoffs    38 games: ours 0.16 0.18 0.03 0.16 0.08 0.00 | theirs 0.05 0.47 0.42 0.42 0.55 0.79; HP to towers ours 0.03 (1 games), theirs 0.32; our releases 11.3, theirs 9.8; their towers at turn 100 4.74
+  lost by 0-2 HP: 22; of them with HP lost to knights on turns 0-49 13, with one own tower or none at the first contact 2, with HP lost to enemy towers 2
+  the standoffs' first contact: turn 23.0 (median); own towers standing then: 1: 6 games, 2: 58 games, 3: 1 games, 5: 2 games; HP to knights on turns 0-49 by them: 1: 1.83, 2: 0.50, 3: 0.00, 5: 0.00
+  by the opponent's first knight barracks (the turn of its BUILD): turns 0-2: 9, turns 12-14: 1, turns 15-17: 4, turns 3-5: 33, turns 6-8: 5, turns 9-11: 15
+
+== 2. what a knight release takes by the enemy towers standing when its training starts
+  the standoffs: 728 releases, 0.25 HP a release
+    enemy towers 0-1:        96 releases,  0.46 HP a release, from 1272 away
+    enemy towers 2-2:        58 releases,  0.14 HP a release, from 1303 away
+    enemy towers 3-3:       123 releases,  0.20 HP a release, from 1284 away
+    enemy towers 4-4:       113 releases,  0.20 HP a release, from 1001 away
+    enemy towers 5-6:       222 releases,  0.30 HP a release, from  819 away
+    enemy towers 7 or more:  116 releases,  0.16 HP a release, from  747 away
+  all the play's games: 6323 releases, 4.50 HP a release
+    enemy towers 0-1:      1305 releases, 11.93 HP a release, from 1137 away
+    enemy towers 2-2:       931 releases,  4.31 HP a release, from 1143 away
+    enemy towers 3-3:      1621 releases,  2.82 HP a release, from 1060 away
+    enemy towers 4-4:      1106 releases,  2.10 HP a release, from  934 away
+    enemy towers 5-6:      1047 releases,  1.54 HP a release, from  847 away
+    enemy towers 7 or more:  313 releases,  1.26 HP a release, from  758 away

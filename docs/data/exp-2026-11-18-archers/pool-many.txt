@@ -1,0 +1,25 @@
+The arms against the giant boomers with more giants (sweep.sh's labels gboom4 and gboomN; sets 5 and 6, 1,000 maps, both seats), pooled by the wave-lead experiment's pool.py; added after the bar was written, not among its lines.
+### ARCHERS-1_ARCHER_HOLD-1_ARCHER_HOLD_TURNS-40 against gboom4, less v21's series
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_HOLD_TURNS-40-gboom4.json: 500 maps, candidate 0.7515, control 0.7395, delta +0.0120 (-0.0232..+0.0472)
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_HOLD_TURNS-40-gboom4.json: 500 maps, candidate 0.7455, control 0.7375, delta +0.0080 (-0.0236..+0.0396)
+  pooled: 1000 maps, candidate 0.7485, control 0.7385, delta +0.0100 (95 % CI -0.0136..+0.0336, SD 0.381)
+  our queen's deaths: candidate 0.1760, control 0.2250 of the games, difference -0.0490 (-0.0705..-0.0275)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 26, 'extraLines': 0}
+### ARCHERS-1_ARCHER_HOLD-1_ARCHER_HOLD_TURNS-40 against gboomN, less v21's series
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_HOLD_TURNS-40-gboomN.json: 500 maps, candidate 0.8550, control 0.8610, delta -0.0060 (-0.0333..+0.0213)
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_HOLD_TURNS-40-gboomN.json: 500 maps, candidate 0.8590, control 0.8420, delta +0.0170 (-0.0093..+0.0433)
+  pooled: 1000 maps, candidate 0.8570, control 0.8515, delta +0.0055 (95 % CI -0.0135..+0.0245, SD 0.306)
+  our queen's deaths: candidate 0.0655, control 0.1180 of the games, difference -0.0525 (-0.0679..-0.0371)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0}
+### ARCHERS-1_ARCHER_HOLD-1_ARCHER_PER_GIANT-2 against gboom4, less v21's series
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_PER_GIANT-2-gboom4.json: 500 maps, candidate 0.7675, control 0.7395, delta +0.0280 (-0.0085..+0.0645)
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_PER_GIANT-2-gboom4.json: 500 maps, candidate 0.7485, control 0.7375, delta +0.0110 (-0.0213..+0.0433)
+  pooled: 1000 maps, candidate 0.7580, control 0.7385, delta +0.0195 (95 % CI -0.0049..+0.0439, SD 0.393)
+  our queen's deaths: candidate 0.1435, control 0.2250 of the games, difference -0.0815 (-0.1024..-0.0606)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 17, 'extraLines': 0}
+### ARCHERS-1_ARCHER_HOLD-1_ARCHER_PER_GIANT-2 against gboomN, less v21's series
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_PER_GIANT-2-gboomN.json: 500 maps, candidate 0.8310, control 0.8610, delta -0.0300 (-0.0582..-0.0018)
+  ARCHERS-1_ARCHER_HOLD-1_ARCHER_PER_GIANT-2-gboomN.json: 500 maps, candidate 0.8430, control 0.8420, delta +0.0010 (-0.0259..+0.0279)
+  pooled: 1000 maps, candidate 0.8370, control 0.8515, delta -0.0145 (95 % CI -0.0340..+0.0050, SD 0.314)
+  our queen's deaths: candidate 0.0505, control 0.1180 of the games, difference -0.0675 (-0.0822..-0.0528)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 18, 'extraLines': 0}

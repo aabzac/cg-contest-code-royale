@@ -1,0 +1,81 @@
+The queen's turns and the economy (docs/data/study-2026-11-18-after-v21/budget.py): the top of Legend, v21 in Gold, v21's opponents.
+
+== the queen's turns 0-24
+  Legend top       176 sides: MOVE 8.9; do TOWE/T 4.0; walk BARR/F 3.1; do MINE/M 2.5; do MINE/F 2.2; do TOWE/F 1.6; do BARR/F 1.0; walk TOWE/F 1.0; walk MINE/F 0.5; walk MINE/E 0.1
+  v21 in Gold      369 sides: do TOWE/T 6.1; walk TOWE/F 5.3; MOVE 4.7; do MINE/F 2.0; do MINE/M 1.9; do TOWE/F 1.9; walk BARR/F 1.4; do BARR/F 1.0; walk MINE/F 0.8; walk TOWE/T 0.0
+  v21's opponents  369 sides: MOVE 10.7; do TOWE/T 3.5; do MINE/F 2.0; do MINE/M 1.9; walk BARR/F 1.9; do TOWE/F 1.5; walk TOWE/F 1.4; walk MINE/F 1.0; do BARR/F 1.0; walk TOWE/T 0.0
+
+== the queen's turns 25-49
+  Legend top       176 sides: MOVE 8.2; do TOWE/T 7.2; walk BARR/F 2.2; do MINE/M 1.5; do TOWE/F 1.5; walk TOWE/F 1.2; do MINE/F 1.1; walk MINE/F 0.7; walk BARR/T 0.3; do BARR/F 0.2
+  v21 in Gold      366 sides: MOVE 11.3; do TOWE/T 9.2; walk TOWE/F 2.0; walk TOWE/T 0.9; do TOWE/F 0.8; walk MINE/F 0.5; do MINE/M 0.2; do MINE/F 0.2; walk BARR/F 0.0
+  v21's opponents  366 sides: MOVE 11.8; do TOWE/T 6.8; walk TOWE/F 1.5; do TOWE/F 1.2; walk MINE/F 1.0; walk TOWE/T 0.8; do MINE/M 0.6; do MINE/F 0.6; walk BARR/F 0.2; do MINE/T 0.1
+
+== the queen's turns 50-99
+  Legend top       150 sides: MOVE 22.4; do TOWE/T 11.0; walk BARR/F 3.1; do MINE/M 2.3; walk BARR/T 1.8; do TOWE/F 1.5; do MINE/F 1.3; walk TOWE/F 1.1; walk MINE/F 0.9; walk BARR/M 0.8
+  v21 in Gold      357 sides: MOVE 17.8; do TOWE/T 15.6; walk TOWE/F 4.8; walk MINE/F 2.9; walk TOWE/T 2.8; walk BARR/F 2.7; do TOWE/F 1.4; do MINE/M 0.8; do MINE/F 0.6; do BARR/F 0.5
+  v21's opponents  357 sides: MOVE 25.5; do TOWE/T 12.2; walk TOWE/T 2.6; walk MINE/F 2.2; walk TOWE/F 1.5; do MINE/M 1.5; do MINE/F 1.1; do TOWE/F 1.1; walk BARR/F 0.9; do BARR/F 0.3
+
+== the queen's turns 100-149
+  Legend top        94 sides: MOVE 24.0; do TOWE/T 10.4; do MINE/M 2.3; walk BARR/F 1.9; walk BARR/T 1.4; walk MINE/T 1.4; do TOWE/F 1.1; walk MINE/F 1.1; walk TOWE/F 1.0; walk TOWE/T 0.9
+  v21 in Gold      340 sides: do TOWE/T 15.6; MOVE 15.1; walk MINE/F 5.0; walk TOWE/F 4.8; walk TOWE/T 4.1; walk BARR/F 1.5; do MINE/M 1.4; do TOWE/F 1.1; do MINE/F 1.0; do BARR/F 0.3
+  v21's opponents  340 sides: MOVE 24.7; do TOWE/T 11.7; walk TOWE/T 3.3; walk MINE/F 2.5; do MINE/M 2.3; walk TOWE/F 1.5; do MINE/F 1.2; do TOWE/F 1.2; do MINE/T 0.4; walk BARR/F 0.3
+
+== the state at turn 25
+  Legend top       176 sides: towers 1.61, mines 2.18, barracks 0.99, income 4.65, gold 56, the towers' HP 677 (421 a tower), the queen's HP 59.0
+  v21 in Gold      369 sides: towers 1.85, mines 1.98, barracks 1.00, income 3.85, gold 38, the towers' HP 916 (494 a tower), the queen's HP 63.3
+  v21's opponents  369 sides: towers 1.51, mines 1.96, barracks 0.95, income 3.84, gold 51, the towers' HP 593 (394 a tower), the queen's HP 62.2
+
+== the state at turn 50
+  Legend top       174 sides: towers 2.95, mines 3.14, barracks 1.13, income 6.93, gold 109, the towers' HP 1405 (477 a tower), the queen's HP 42.1
+  v21 in Gold      366 sides: towers 2.68, mines 2.13, barracks 1.00, income 4.18, gold 35, the towers' HP 1620 (604 a tower), the queen's HP 59.2
+  v21's opponents  366 sides: towers 2.73, mines 2.38, barracks 1.04, income 4.60, gold 53, the towers' HP 1219 (447 a tower), the queen's HP 52.9
+
+== the state at turn 75
+  Legend top       168 sides: towers 3.67, mines 3.51, barracks 1.69, income 7.63, gold 113, the towers' HP 1792 (488 a tower), the queen's HP 37.9
+  v21 in Gold      364 sides: towers 3.52, mines 2.00, barracks 1.16, income 3.73, gold 59, the towers' HP 2215 (629 a tower), the queen's HP 58.6
+  v21's opponents  364 sides: towers 3.10, mines 2.65, barracks 1.24, income 5.04, gold 61, the towers' HP 1530 (493 a tower), the queen's HP 51.0
+
+== the state at turn 100
+  Legend top       150 sides: towers 3.89, mines 3.27, barracks 1.77, income 6.81, gold 104, the towers' HP 1897 (487 a tower), the queen's HP 30.6
+  v21 in Gold      357 sides: towers 3.96, mines 1.94, barracks 1.45, income 3.42, gold 46, the towers' HP 2362 (596 a tower), the queen's HP 57.9
+  v21's opponents  357 sides: towers 3.41, mines 2.72, barracks 1.34, income 4.80, gold 56, the towers' HP 1814 (533 a tower), the queen's HP 49.8
+
+== the state at turn 150
+  Legend top        94 sides: towers 4.29, mines 2.82, barracks 1.81, income 5.74, gold 99, the towers' HP 2028 (473 a tower), the queen's HP 26.4
+  v21 in Gold      339 sides: towers 4.49, mines 1.71, barracks 1.72, income 3.16, gold 42, the towers' HP 2512 (559 a tower), the queen's HP 55.8
+  v21's opponents  339 sides: towers 4.15, mines 2.66, barracks 1.46, income 5.02, gold 61, the towers' HP 2215 (533 a tower), the queen's HP 47.2
+
+== the mines and the towers in the order they are built (the turn of the BUILD as quartiles)
+  Legend top, 176 sides
+    mine 1: built by 176 sides on turn 0 / 0 / 1; 289 from home, under an own tower's cover 0 %, an enemy knight within 500 of the queen 0 %
+    mine 2: built by 168 sides on turn 4 / 6 / 10; 533 from home, under an own tower's cover 14 %, an enemy knight within 500 of the queen 1 %
+    mine 3: built by 150 sides on turn 13 / 31 / 41; 695 from home, under an own tower's cover 61 %, an enemy knight within 500 of the queen 25 %
+    mine 4: built by 139 sides on turn 36 / 46 / 71; 783 from home, under an own tower's cover 87 %, an enemy knight within 500 of the queen 28 %
+    mine 5: built by 120 sides on turn 48 / 65 / 90; 781 from home, under an own tower's cover 90 %, an enemy knight within 500 of the queen 27 %
+    tower 1: built by 176 sides on turn 13 / 16 / 19
+    tower 2: built by 176 sides on turn 21 / 23 / 27
+    tower 3: built by 172 sides on turn 30 / 37 / 49
+    tower 4: built by 165 sides on turn 45 / 55 / 77
+    mines built a side 6.59; lost a side: exhausted 2.23, creep 1.26, rebuilt 0.76, queen 0.03
+  v21 in Gold, 371 sides
+    mine 1: built by 371 sides on turn 0 / 0 / 0; 278 from home, under an own tower's cover 0 %, an enemy knight within 500 of the queen 0 %
+    mine 2: built by 369 sides on turn 3 / 4 / 4; 451 from home, under an own tower's cover 2 %, an enemy knight within 500 of the queen 0 %
+    mine 3: built by 328 sides on turn 70 / 91 / 124; 807 from home, under an own tower's cover 91 %, an enemy knight within 500 of the queen 13 %
+    mine 4: built by 272 sides on turn 108 / 133 / 162; 849 from home, under an own tower's cover 90 %, an enemy knight within 500 of the queen 10 %
+    mine 5: built by 176 sides on turn 144 / 172 / 200; 854 from home, under an own tower's cover 92 %, an enemy knight within 500 of the queen 7 %
+    tower 1: built by 369 sides on turn 11 / 12 / 14
+    tower 2: built by 369 sides on turn 20 / 22 / 24
+    tower 3: built by 354 sides on turn 43 / 47 / 56
+    tower 4: built by 337 sides on turn 57 / 68 / 82
+    mines built a side 4.58; lost a side: exhausted 2.51, creep 1.07, queen 0.00
+  v21's opponents, 371 sides
+    mine 1: built by 369 sides on turn 0 / 0 / 0; 287 from home, under an own tower's cover 0 %, an enemy knight within 500 of the queen 0 %
+    mine 2: built by 369 sides on turn 3 / 4 / 6; 501 from home, under an own tower's cover 15 %, an enemy knight within 500 of the queen 1 %
+    mine 3: built by 349 sides on turn 36 / 47 / 86; 688 from home, under an own tower's cover 76 %, an enemy knight within 500 of the queen 9 %
+    mine 4: built by 319 sides on turn 53 / 80 / 112; 749 from home, under an own tower's cover 85 %, an enemy knight within 500 of the queen 8 %
+    mine 5: built by 286 sides on turn 69 / 105 / 144; 789 from home, under an own tower's cover 82 %, an enemy knight within 500 of the queen 7 %
+    tower 1: built by 368 sides on turn 11 / 15 / 18
+    tower 2: built by 366 sides on turn 20 / 24 / 29
+    tower 3: built by 361 sides on turn 29 / 36 / 66
+    tower 4: built by 325 sides on turn 53 / 70 / 117
+    mines built a side 7.23; lost a side: exhausted 2.93, creep 1.56, rebuilt 0.46, queen 0.00

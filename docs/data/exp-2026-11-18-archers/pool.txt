@@ -1,0 +1,117 @@
+### current?ARCHERS=1,ARCHER_HOLD=1,ARCHER_HOLD_TURNS=40, sets 5 6 7 8
+direct against v21 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0053, control 0.0053 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 7, 'extraLines': 0}
+against gboom, less v21's series:
+  pooled: 2000 maps, candidate 0.7462, control 0.6835, delta +0.0628 (95 % CI +0.0460..+0.0795, SD 0.381)
+  our queen's deaths: candidate 0.1718, control 0.2545 of the games, difference -0.0828 (-0.0978..-0.0677)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 53, 'extraLines': 0}
+against rival1, less v21's series:
+  pooled: 2000 maps, candidate 0.8271, control 0.7997, delta +0.0274 (95 % CI +0.0152..+0.0396, SD 0.278)
+  our queen's deaths: candidate 0.0310, control 0.0643 of the games, difference -0.0333 (-0.0402..-0.0263)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 35, 'extraLines': 0}
+against flood, less v21's series:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.1020, control 0.1020 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 49, 'extraLines': 0}
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against v21:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against gboom:
+  pooled: 2000 maps, candidate 0.7462, control 0.7462, delta +0.0000 (95 % CI -0.0007..+0.0007, SD 0.016)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against rival1:
+  pooled: 2000 maps, candidate 0.8271, control 0.8265, delta +0.0006 (95 % CI -0.0001..+0.0014, SD 0.017)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against flood:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+### current?ARCHERS=1,ARCHER_HOLD=1, sets 5 6 7 8
+direct against v21 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0053, control 0.0053 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 2, 'extraLines': 0}
+against gboom, less v21's series:
+  pooled: 2000 maps, candidate 0.7462, control 0.6835, delta +0.0628 (95 % CI +0.0460..+0.0795, SD 0.381)
+  our queen's deaths: candidate 0.1718, control 0.2545 of the games, difference -0.0828 (-0.0978..-0.0677)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 54, 'extraLines': 0}
+against rival1, less v21's series:
+  pooled: 2000 maps, candidate 0.8265, control 0.7997, delta +0.0267 (95 % CI +0.0145..+0.0390, SD 0.279)
+  our queen's deaths: candidate 0.0310, control 0.0643 of the games, difference -0.0333 (-0.0402..-0.0263)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 25, 'extraLines': 0}
+against flood, less v21's series:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.1020, control 0.1020 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 62, 'extraLines': 0}
+### current?ARCHERS=1, sets 5 6 7 8
+direct against v21 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0053, control 0.0053 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 5, 'extraLines': 0}
+against gboom, less v21's series:
+  pooled: 2000 maps, candidate 0.7296, control 0.6835, delta +0.0461 (95 % CI +0.0302..+0.0621, SD 0.364)
+  our queen's deaths: candidate 0.1890, control 0.2545 of the games, difference -0.0655 (-0.0798..-0.0512)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 59, 'extraLines': 0}
+against rival1, less v21's series:
+  pooled: 2000 maps, candidate 0.8140, control 0.7997, delta +0.0143 (95 % CI +0.0030..+0.0255, SD 0.258)
+  our queen's deaths: candidate 0.0350, control 0.0643 of the games, difference -0.0293 (-0.0362..-0.0223)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 41, 'extraLines': 0}
+against flood, less v21's series:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.1020, control 0.1020 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 62, 'extraLines': 0}
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against v21:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against gboom:
+  pooled: 2000 maps, candidate 0.7296, control 0.7462, delta -0.0166 (95 % CI -0.0293..-0.0039, SD 0.290)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against rival1:
+  pooled: 2000 maps, candidate 0.8140, control 0.8265, delta -0.0125 (95 % CI -0.0213..-0.0037, SD 0.200)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against flood:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+### current?ARCHERS=1,ARCHER_HOLD=1,ARCHER_PER_GIANT=2, sets 5 6 7 8
+direct against v21 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0053, control 0.0053 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 9, 'extraLines': 0}
+against gboom, less v21's series:
+  pooled: 2000 maps, candidate 0.7526, control 0.6835, delta +0.0691 (95 % CI +0.0519..+0.0863, SD 0.392)
+  our queen's deaths: candidate 0.1515, control 0.2545 of the games, difference -0.1030 (-0.1179..-0.0881)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 47, 'extraLines': 0}
+against rival1, less v21's series:
+  pooled: 2000 maps, candidate 0.8180, control 0.7997, delta +0.0182 (95 % CI +0.0060..+0.0305, SD 0.279)
+  our queen's deaths: candidate 0.0265, control 0.0643 of the games, difference -0.0377 (-0.0447..-0.0308)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 28, 'extraLines': 0}
+against flood, less v21's series:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.1020, control 0.1020 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 71, 'extraLines': 0}
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against v21:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against gboom:
+  pooled: 2000 maps, candidate 0.7526, control 0.7462, delta +0.0064 (95 % CI -0.0036..+0.0164, SD 0.228)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against rival1:
+  pooled: 2000 maps, candidate 0.8180, control 0.8265, delta -0.0085 (95 % CI -0.0151..-0.0019, SD 0.150)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against flood:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+### current?ARCHERS=1,ARCHER_HOLD=1,ARCHER_SITE=1, sets 5 6 7 8
+direct against v21 (delta = S - 0.5):
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.0053, control 0.0053 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 8, 'extraLines': 0}
+against gboom, less v21's series:
+  pooled: 2000 maps, candidate 0.7435, control 0.6835, delta +0.0600 (95 % CI +0.0438..+0.0762, SD 0.369)
+  our queen's deaths: candidate 0.1742, control 0.2545 of the games, difference -0.0803 (-0.0950..-0.0655)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 55, 'extraLines': 0}
+against rival1, less v21's series:
+  pooled: 2000 maps, candidate 0.8110, control 0.7997, delta +0.0112 (95 % CI -0.0011..+0.0236, SD 0.282)
+  our queen's deaths: candidate 0.0375, control 0.0643 of the games, difference -0.0267 (-0.0341..-0.0194)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 45, 'extraLines': 0}
+against flood, less v21's series:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+  our queen's deaths: candidate 0.1020, control 0.1020 of the games, difference +0.0000 (+0.0000..+0.0000)
+  candidate failures (games): {'errors': 0, 'timeouts': 0, 'slow': 67, 'extraLines': 0}
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against v21:
+  pooled: 2000 maps, candidate 0.5000, control 0.5000, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against gboom:
+  pooled: 2000 maps, candidate 0.7435, control 0.7462, delta -0.0027 (95 % CI -0.0141..+0.0086, SD 0.260)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against rival1:
+  pooled: 2000 maps, candidate 0.8110, control 0.8265, delta -0.0155 (95 % CI -0.0237..-0.0073, SD 0.187)
+less current?ARCHERS=1,ARCHER_HOLD=1 on the same maps, against flood:
+  pooled: 2000 maps, candidate 0.8011, control 0.8011, delta +0.0000 (95 % CI +0.0000..+0.0000, SD 0.000)

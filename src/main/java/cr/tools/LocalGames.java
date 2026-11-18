@@ -59,6 +59,7 @@ final class LocalGames {
         new Choice("v19", "v19", "v18 + обучает только ближний к вражеской королеве барак, радиус защитной башни 700 (TRAIN_NEAR=1, THREAT_RADIUS=700)", "v19"),
         new Choice("v20", "v20", "v19 + башни в паузах между волнами против соперника с четырьмя шахтами, площадки башен плотнее (PRESS_TOWER=220, SITE_NEAR=100)", "v20"),
         new Choice("v21", "v21", "v20 + башни раньше второй шахты, если соперник рано ставит барак рыцарей (RUSH_TOWERS=2)", "v21"),
+        new Choice("v22", "v22", "v21 + лучники против гигантов: барак лучников, как только виден барак гигантов соперника, и 100 золота на них придержано (ARCHERS=40)", "v22"),
         new Choice("v11", "v11", "Обход вражеской базы лестницей: выбранная на арене версия", "v11"),
         new Choice("v10", "v10", "Второй барак рыцарей в центре поля: выбранная на арене версия", "v10"),
         new Choice("v09", "v09", "Удержание перевеса по HP после 200-го хода: прежняя замороженная версия", "v09"),
@@ -136,7 +137,7 @@ final class LocalGames {
         return Map.of("bots", CHOICES.stream().map(c -> Map.of("id", c.id, "label", c.label, "description", c.description,
                 "flags", c.id.equals("current") ? FLAGS.stream().map(f -> Map.of("id", f.id, "label", f.label,
                     "description", f.description, "default", f.defaultValue)).toList() : List.of())).toList(),
-            "defaults", Map.of("bot0", "current", "bot1", "v21"));
+            "defaults", Map.of("bot0", "current", "bot1", "v22"));
     }
 
     Map<String, Object> run(JsonObject request) throws IOException {
@@ -396,7 +397,7 @@ final class LocalGames {
                         result.put("classes/" + code.relativize(file).toString().replace('\\', '/'), sha256(Files.readAllBytes(file)));
                 }
             } else result.put("codeJar", sha256(Files.readAllBytes(code)));
-            for (String version : List.of("v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21")) {
+            for (String version : List.of("v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22")) {
                 String resource = "/cr/bot/versions/" + version + ".properties";
                 try (InputStream in = BotFactory.class.getResourceAsStream(resource)) {
                     if (in == null) throw new IOException("Missing parameter resource " + resource);

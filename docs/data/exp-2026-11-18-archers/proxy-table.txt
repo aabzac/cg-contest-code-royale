@@ -1,0 +1,46 @@
+The experiment's arms on the replay proxy (docs/data/exp-2026-11-18-archers/proxy_table.py): 2245 scripts, control v21.
+
+== current?ARCHERS=1 less v21: 2245 scripts, 397 changed (17.7 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.96 %; deaths: control 40, arm 37; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (397): the queen's HP at the script's end +0.84 +- 1.69; HP to knights on turns 50-99 +0.11 +- 0.26, from turn 100 -1.13 +- 1.60; dealt from turn 50 (biased) -4.19 +- 1.55; deaths: control 14, arm 11 (only the control 11, only the arm 8)
+    of them against the giant users (198): the queen's HP at the script's end +2.72 +- 2.96; HP to knights on turns 50-99 -0.05 +- 0.43, from turn 100 -2.78 +- 2.85; dealt from turn 50 (biased) -3.86 +- 2.50; deaths: control 12, arm 9 (only the control 9, only the arm 6)
+
+== current?ARCHERS=1;ARCHER_HOLD=1 less v21: 2245 scripts, 429 changed (19.1 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.95 %; deaths: control 40, arm 32; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (429): the queen's HP at the script's end +2.79 +- 1.49; HP to knights on turns 50-99 +0.09 +- 0.25, from turn 100 -3.06 +- 1.40; dealt from turn 50 (biased) -4.56 +- 1.50; deaths: control 14, arm 6 (only the control 13, only the arm 5)
+    of them against the giant users (208): the queen's HP at the script's end +5.47 +- 2.59; HP to knights on turns 50-99 +0.01 +- 0.46, from turn 100 -5.51 +- 2.48; dealt from turn 50 (biased) -2.94 +- 2.33; deaths: control 12, arm 4 (only the control 11, only the arm 3)
+
+== current?ARCHERS=1;ARCHER_HOLD=1;ARCHER_HOLD_TURNS=40 less v21: 2245 scripts, 428 changed (19.1 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.95 %; deaths: control 40, arm 32; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (428): the queen's HP at the script's end +2.85 +- 1.49; HP to knights on turns 50-99 +0.09 +- 0.25, from turn 100 -3.08 +- 1.40; dealt from turn 50 (biased) -3.46 +- 1.50; deaths: control 14, arm 6 (only the control 13, only the arm 5)
+    of them against the giant users (208): the queen's HP at the script's end +5.48 +- 2.59; HP to knights on turns 50-99 +0.01 +- 0.46, from turn 100 -5.51 +- 2.48; dealt from turn 50 (biased) -3.03 +- 2.36; deaths: control 12, arm 4 (only the control 11, only the arm 3)
+
+== current?ARCHERS=1;ARCHER_HOLD=1;ARCHER_PER_GIANT=2 less v21: 2245 scripts, 429 changed (19.1 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.95 %; deaths: control 40, arm 30; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (429): the queen's HP at the script's end +2.93 +- 1.43; HP to knights on turns 50-99 +0.06 +- 0.25, from turn 100 -3.28 +- 1.32; dealt from turn 50 (biased) -6.56 +- 1.51; deaths: control 14, arm 4 (only the control 13, only the arm 3)
+    of them against the giant users (208): the queen's HP at the script's end +5.42 +- 2.52; HP to knights on turns 50-99 -0.03 +- 0.46, from turn 100 -5.42 +- 2.41; dealt from turn 50 (biased) -5.55 +- 2.31; deaths: control 12, arm 3 (only the control 11, only the arm 2)
+
+== current?ARCHERS=1;ARCHER_HOLD=1;ARCHER_SITE=1 less v21: 2245 scripts, 427 changed (19.0 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.96 %; deaths: control 40, arm 36; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (427): the queen's HP at the script's end +1.67 +- 1.57; HP to knights on turns 50-99 +0.05 +- 0.22, from turn 100 -2.01 +- 1.48; dealt from turn 50 (biased) -4.01 +- 1.47; deaths: control 14, arm 10 (only the control 12, only the arm 8)
+    of them against the giant users (209): the queen's HP at the script's end +4.17 +- 2.66; HP to knights on turns 50-99 -0.13 +- 0.37, from turn 100 -4.29 +- 2.55; dealt from turn 50 (biased) -2.65 +- 2.25; deaths: control 12, arm 6 (only the control 11, only the arm 5)
+
+== current?ARCHERS=1;ARCHER_HOLD=1;ARCHER_HOLD_TURNS=40 less current?ARCHERS=1;ARCHER_HOLD=1: 2245 scripts, 73 changed (3.3 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: second arm 99.95 %, arm 99.95 %; deaths: second arm 32, arm 32; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (73): the queen's HP at the script's end +0.33 +- 0.66; HP to knights on turns 50-99 +0.00 +- 0.00, from turn 100 -0.07 +- 0.60; dealt from turn 50 (biased) +6.56 +- 3.31; deaths: second arm 0, arm 0 (only the second arm 0, only the arm 0)
+    of them against the giant users (22): the queen's HP at the script's end +0.05 +- 0.85; HP to knights on turns 50-99 +0.00 +- 0.00, from turn 100 -0.05 +- 0.85; dealt from turn 50 (biased) -0.86 +- 4.29; deaths: second arm 0, arm 0 (only the second arm 0, only the arm 0)
+
+== current?ARCHERS=1 less current?ARCHERS=1;ARCHER_HOLD=1: 2245 scripts, 310 changed (13.8 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: second arm 99.95 %, arm 99.96 %; deaths: second arm 32, arm 37; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (310): the queen's HP at the script's end -2.78 +- 1.46; HP to knights on turns 50-99 +0.01 +- 0.13, from turn 100 +2.78 +- 1.42; dealt from turn 50 (biased) +0.95 +- 1.58; deaths: second arm 3, arm 8 (only the second arm 2, only the arm 7)
+    of them against the giant users (142): the queen's HP at the script's end -4.23 +- 2.22; HP to knights on turns 50-99 -0.08 +- 0.20, from turn 100 +4.19 +- 2.22; dealt from turn 50 (biased) -1.08 +- 2.55; deaths: second arm 1, arm 6 (only the second arm 1, only the arm 6)
+
+== current?ARCHERS=1;ARCHER_HOLD=1;ARCHER_PER_GIANT=2 less current?ARCHERS=1;ARCHER_HOLD=1: 2245 scripts, 164 changed (7.3 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: second arm 99.95 %, arm 99.95 %; deaths: second arm 32, arm 30; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (164): the queen's HP at the script's end +0.38 +- 1.28; HP to knights on turns 50-99 -0.09 +- 0.09, from turn 100 -0.57 +- 1.20; dealt from turn 50 (biased) -5.22 +- 1.88; deaths: second arm 2, arm 0 (only the second arm 2, only the arm 0)
+    of them against the giant users (97): the queen's HP at the script's end -0.10 +- 1.54; HP to knights on turns 50-99 -0.10 +- 0.12, from turn 100 +0.20 +- 1.55; dealt from turn 50 (biased) -5.60 +- 2.70; deaths: second arm 1, arm 0 (only the second arm 1, only the arm 0)
+
+== current?ARCHERS=1;ARCHER_HOLD=1;ARCHER_SITE=1 less current?ARCHERS=1;ARCHER_HOLD=1: 2245 scripts, 238 changed (10.6 %)
+  all scripts: HP to knights on turns 0-49 +0.00 +- 0.00; contact turns of turns 0-99 under an own tower: second arm 99.95 %, arm 99.96 %; deaths: second arm 32, arm 36; the opponent's script off the record before turn 50 with the arm: 363 (16.2 %)
+  the changed scripts (238): the queen's HP at the script's end -2.03 +- 1.54; HP to knights on turns 50-99 -0.07 +- 0.30, from turn 100 +1.91 +- 1.47; dealt from turn 50 (biased) +1.03 +- 1.51; deaths: second arm 2, arm 6 (only the second arm 2, only the arm 6)
+    of them against the giant users (122): the queen's HP at the script's end -2.18 +- 2.51; HP to knights on turns 50-99 -0.25 +- 0.56, from turn 100 +2.05 +- 2.42; dealt from turn 50 (biased) +0.48 +- 2.51; deaths: second arm 2, arm 4 (only the second arm 2, only the arm 4)
