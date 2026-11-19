@@ -1,0 +1,269 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index c043b03..fd66b17 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -200,10 +200,47 @@ public final class MainBot implements Bot {
+                 cmd = walkTo(s, Command.build(m, "MINE"), false, hx, hy, barracks, income, towers);
+             }
+         }
++        // SAFE_STAND: with no threat, no stand at the own tower she touches inside an enemy tower's range; a step to the
++        // nearest point of its touch ring outside every enemy range, from where the top-up goes on.
++        if (p.SAFE_STAND > 0 && threat == 0 && touched >= 0 && cmd.queen == Command.BUILD && cmd.site == touched
++            && s.stType[touched] == Const.TOWER && s.stOwner[touched] == 0 && underEnemyTowerAt(s, qx, qy)) {
++            Command m = safeStand(s, qx, qy, touched);
++            if (m != null) cmd = m;
++        }
+ 
+         return cmd.train(train(s));
+     }
+ 
++    /** SAFE_STAND: the margin outside every enemy tower's range that a stand point keeps. */
++    private static final int SAFE_MARGIN = 30;
++
++    /**
++     * SAFE_STAND: of 72 points of the touch ring of the own tower t (its radius + QUEEN_RADIUS + 3 from its centre), the one
++     * nearest the queen within SAFE_STAND steps that lies on the board (30 from its edges), touches no other site and lies
++     * SAFE_MARGIN or more outside every enemy tower's range; null when there is none.
++     */
++    private Command safeStand(GameState s, double qx, double qy, int t) {
++        double rho = s.sr[t] + Const.QUEEN_RADIUS + 3, reach = (double) p.SAFE_STAND * Const.QUEEN_SPEED, best = Double.MAX_VALUE;
++        int bx = -1, by = -1;
++        for (int k = 0; k < 72; k++) {
++            double a = k * Math.PI / 36;
++            int x = (int) Math.round(s.sx[t] + rho * Math.cos(a)), y = (int) Math.round(s.sy[t] + rho * Math.sin(a));
++            if (x < 30 || y < 30 || x > Const.WIDTH - 30 || y > Const.HEIGHT - 30) continue;
++            boolean ok = true;
++            for (int i = 0; i < s.nSites && ok; i++) {
++                if (i != t && Physics.distSq(s.sx[i], s.sy[i], x, y) < (double) (s.sr[i] + 35) * (s.sr[i] + 35)) ok = false;
++                if (s.stType[i] == Const.TOWER && s.stOwner[i] == 1) {
++                    double r = s.towerRange[i] + SAFE_MARGIN;
++                    if (Physics.distSq(s.sx[i], s.sy[i], x, y) < r * r) ok = false;
++                }
++            }
++            if (!ok) continue;
++            double d = Physics.distSq(qx, qy, x, y);
++            if (d <= reach * reach && d < best) { best = d; bx = x; by = y; }
++        }
++        return bx < 0 ? null : Command.move(bx, by);
++    }
++
+     /**
+      * PRESS_TOWER: BUILD TOWER on the free site nearest the queen within PRESS_TOWER of her whose centre an own tower's
+      * range covers, outside the enemy towers' ranges, while the opponent holds PRESS_MINES mines or more and fewer than
+@@ -608,7 +645,8 @@ public final class MainBot implements Bot {
+             }
+         }
+         // Off the towers: where she stands, then a heading that beats it.
+-        int open = cover(s, qx, qy), openSteps = 0;
++        // SAFE_STAND: where she stands inside an enemy tower's range is no spot to keep.
++        int open = p.SAFE_STAND > 0 && underEnemyTowerAt(s, qx, qy) ? -1 : cover(s, qx, qy), openSteps = 0;
+         double openDepth = 0;
+         Command openMove = null;
+         double a0 = Math.atan2(qy - Const.HEIGHT / 2.0, qx - Const.WIDTH / 2.0);
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index 607b1d8..e70010c 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -163,6 +163,14 @@ public final class Params {
+      * out, and is back once one is. 0: off (v21).
+      */
+     public int ARCHERS = 40;
++    /**
++     * SAFE_STAND = N &gt; 0 (2026-11-19, docs/data/study-2026-11-19-after-v22, findings 7, 11 and 14): with no enemy knight
++     * within THREAT_RANGE of her, a BUILD on the own tower the queen touches while she stands inside an enemy tower's range
++     * becomes a MOVE to the nearest point of that tower's touch ring (its radius + QUEEN_RADIUS + 3) within N steps that
++     * touches no other site and lies 30 or more outside every enemy tower's range; and the overlap spot (HOLD_OVERLAP,
++     * IDLE_OVERLAP) does not keep her where she stands inside an enemy tower's range. 0: off (v22).
++     */
++    public int SAFE_STAND = 0;
+ 
+     public Params copy() {
+         Params p = new Params();
+diff --git a/src/main/java/cr/bot/field/FieldBot.java b/src/main/java/cr/bot/field/FieldBot.java
+index fd194a0..c6c5488 100644
+--- a/src/main/java/cr/bot/field/FieldBot.java
++++ b/src/main/java/cr/bot/field/FieldBot.java
+@@ -195,6 +195,11 @@ public final class FieldBot implements Bot {
+ 
+     /** A giant barracks is wanted: GIANTS=1, none stands, the enemy holds GIANT_TOWERS towers, from GIANT_TURN on, and GIANTS_MAX not reached. */
+     private boolean wantsGiantBarracks(GameState s, int gBarracks, int enemyTowers) {
++        return giantBarracksDue(s, gBarracks, enemyTowers) && (p.GIANT_SAVE == 0 || s.gold[0] >= Const.CREEP_COST[Const.GIANT]);
++    }
++
++    /** The giant barracks' conditions without GIANT_SAVE's gold: GIANTS=1, none stands, GIANT_TOWERS enemy towers, from GIANT_TURN on, GIANTS_MAX not reached. */
++    private boolean giantBarracksDue(GameState s, int gBarracks, int enemyTowers) {
+         return p.GIANTS == 1 && gBarracks < 1 && enemyTowers >= p.GIANT_TOWERS && s.turn >= p.GIANT_TURN && (p.GIANTS_MAX == 0 || giantsTrained < p.GIANTS_MAX);
+     }
+ 
+@@ -262,11 +267,21 @@ public final class FieldBot implements Bot {
+     private boolean giantsLeft() { return p.GIANTS_MAX == 0 || giantsTrained < p.GIANTS_MAX; }
+ 
+     private int[] train(GameState s, int enemyTowers) {
+-        int gold = s.gold[0], units = 0;
+-        for (int i = 0; i < s.nCreeps; i++) if (s.cOwner[i] == 0) units++;
++        int gold = s.gold[0], units = 0, gBarracks = 0;
++        boolean giantBusy = false;
++        for (int i = 0; i < s.nCreeps; i++) {
++            if (s.cOwner[i] == 0) units++;
++            if (s.cOwner[i] == 0 && s.cType[i] == Const.GIANT) giantBusy = true;
++        }
++        for (int i = 0; i < s.nSites; i++)
++            if (s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && s.barrType[i] == Const.GIANT) { gBarracks++; if (s.barrTraining[i]) giantBusy = true; }
++        // GIANT_WAIT: the next giant only once no own giant is on the board or in training.
++        final boolean giantOk = p.GIANT_WAIT == 0 || !giantBusy;
+         boolean saveForGiant = false;
+         for (int i = 0; i < s.nSites; i++)
+-            if (s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && !s.barrTraining[i] && s.barrType[i] == Const.GIANT && enemyTowers > 0 && gold < Const.CREEP_COST[Const.GIANT] && giantsLeft()) saveForGiant = true;
++            if (s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && !s.barrTraining[i] && s.barrType[i] == Const.GIANT && enemyTowers > 0 && gold < Const.CREEP_COST[Const.GIANT] && giantsLeft() && giantOk) saveForGiant = true;
++        // GIANT_SAVE: while the giant barracks is due but its 140 gold is not in hand, the knights wait.
++        if (p.GIANT_SAVE == 1 && giantBarracksDue(s, gBarracks, enemyTowers) && gold < Const.CREEP_COST[Const.GIANT]) saveForGiant = true;
+         int[] train = new int[s.nSites];
+         int n = 0;
+         for (int pass = 0; pass < 2; pass++) {
+@@ -277,7 +292,7 @@ public final class FieldBot implements Bot {
+             for (int k = 0, count = order == null ? s.nSites : order.length; k < count; k++) {
+                 int i = order == null ? k : order[k];
+                 if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrTraining[i] || s.barrType[i] != type) continue;
+-                if (type == Const.GIANT && (enemyTowers == 0 || !giantsLeft())) continue;
++                if (type == Const.GIANT && (enemyTowers == 0 || !giantsLeft() || !giantOk)) continue;
+                 int c = Const.CREEP_COST[type], u = Const.CREEP_COUNT[type];
+                 if (gold < c || units + u > Const.CREEP_LIMIT) continue;
+                 gold -= c;
+diff --git a/src/main/java/cr/bot/field/FieldParams.java b/src/main/java/cr/bot/field/FieldParams.java
+index ff40433..b51a011 100644
+--- a/src/main/java/cr/bot/field/FieldParams.java
++++ b/src/main/java/cr/bot/field/FieldParams.java
+@@ -68,6 +68,16 @@ public final class FieldParams {
+      * Same experiment (our own v10 builds its second barracks at the centre).
+      */
+     public int BARRACKS_SECOND = 0;
++    /**
++     * Knobs of the study of 2026-11-19 (docs/data/study-2026-11-19-after-v22, calib.txt), off by default: giant users as
++     * the Gold players play them against archers. GIANT_WAIT=1: a giant is trained only while no own giant is on the
++     * board and no own giant barracks trains, and the knights wait for the giant's 140 gold only then (the Gold players
++     * train their next giant once the last one is gone and their gold is back at 140). GIANT_SAVE=1: the giant barracks
++     * is wanted only with 140 gold in hand, and while it is otherwise wanted the knights wait, so the first giant trains on
++     * the barracks' next turn (a fifth to a quarter of the Gold giant games).
++     */
++    public int GIANT_WAIT = 0;
++    public int GIANT_SAVE = 0;
+     public long SEED = 1;
+ 
+     public FieldParams apply(String spec) {
+diff --git a/src/test/java/cr/bot/BotFactoryTest.java b/src/test/java/cr/bot/BotFactoryTest.java
+index fe10c24..0dafa75 100644
+--- a/src/test/java/cr/bot/BotFactoryTest.java
++++ b/src/test/java/cr/bot/BotFactoryTest.java
+@@ -58,7 +58,8 @@ class BotFactoryTest {
+         assertEquals(restricted(BotFactory.params("v20"), BotFactory.params("v21"), java.util.Map.of("RUSH_TOWERS", "0")).replace("RUSH_TOWERS=0", "RUSH_TOWERS=2"), BotFactory.params("v21"));
+         // ARCHERS (experiment 2026-11-18, off) came after v21's snapshot: the live defaults are v21's with it at 0
+         assertEquals(restricted(BotFactory.params("v21"), BotFactory.params("v22"), java.util.Map.of("ARCHERS", "0")).replace("ARCHERS=0", "ARCHERS=40"), BotFactory.params("v22"));
+-        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v22"), "the live defaults are v22's until the next champion");
++        // SAFE_STAND (experiment 2026-11-19, off) came after v22's snapshot: the live defaults are v22's with it at 0
++        assertEquals(new cr.bot.current.Params().toString(), BotFactory.params("v22") + ",SAFE_STAND=0", "the live defaults are v22's until the next champion");
+         // every field of the shared class must be present in each snapshot of v01-v16, so new live defaults cannot leak in silently
+         for (String version : new String[]{"v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16"})
+             assertEquals(fieldsOf(Params.class), keysOf(BotFactory.params(version)), version);
+diff --git a/src/test/java/cr/bot/current/StrategyParamsTest.java b/src/test/java/cr/bot/current/StrategyParamsTest.java
+index 1d86b25..8ea9ebc 100644
+--- a/src/test/java/cr/bot/current/StrategyParamsTest.java
++++ b/src/test/java/cr/bot/current/StrategyParamsTest.java
+@@ -1022,6 +1022,50 @@ class StrategyParamsTest {
+      * A and B at their full 700 HP, the queen between them, the covered free site D 141 from her, the covered free site E 316
+      * from her, the gold site C, four enemy mines) with an enemy giant barracks far away (site 9).
+      */
++    /**
++     * SAFE_STAND (2026-11-19, docs/data/study-2026-11-19-after-v22): the queen touches her own tower A (at 350,350, 300 HP,
++     * so the touch rule tops it up) from 452,350, 198 from an enemy tower at 650,350 whose range is 250. v22 (SAFE_STAND=0)
++     * tops up where she stands; SAFE_STAND=3 steps to the nearest point of A's touch ring that lies 30 or more outside the
++     * enemy range and touches no other site, and tops up from there. Nothing changes where she stands outside the range,
++     * with a knight within THREAT_RANGE, or when no ring point within reach is safe.
++     */
++    @Test
++    void safeStandStepsOffAnEnemyTowersRangeBeforeTheTopUp() {
++        String off = PRESS_BASE + ",SAFE_STAND=0", on = PRESS_BASE + ",SAFE_STAND=3";
++        for (int side = 0; side < 2; side++) {
++            GameState base = position();
++            base.turn = 60;
++            base.stType[0] = Const.TOWER; base.stOwner[0] = 0; base.towerHp[0] = 300; base.towerRange[0] = 300;
++            site(base, 3, 650, 350, 0, 0);
++            base.stType[3] = Const.TOWER; base.stOwner[3] = 1; base.towerHp[3] = 500; base.towerRange[3] = 250;
++            base.qx[0] = 350 + 70 + Const.QUEEN_RADIUS + 2; base.qy[0] = 350;
++            GameState s = side == 0 ? base : mirrored(base);
++            assertEquals(0, Protocol.touchedSite(s, 0));
++            assertEquals("BUILD 0 TOWER", queen(s, off), "v22: the top-up where she stands, under the enemy tower");
++            String step = queen(s, on);
++            assertTrue(step.startsWith("MOVE "), "the step off the range: " + step);
++            String[] xy = step.split(" ");
++            double x = Double.parseDouble(xy[1]), y = Double.parseDouble(xy[2]);
++            double ring = Math.sqrt(cr.core.Physics.distSq(s.sx[0], s.sy[0], x, y));
++            assertTrue(Math.abs(ring - (70 + Const.QUEEN_RADIUS + 3)) <= 1, "on A's touch ring: " + ring);
++            assertTrue(Math.sqrt(cr.core.Physics.distSq(s.sx[3], s.sy[3], x, y)) >= 250 + 30, "30 or more outside the enemy range");
++            assertTrue(Math.sqrt(cr.core.Physics.distSq(s.qx[0], s.qy[0], x, y)) <= 3 * Const.QUEEN_SPEED, "within three steps");
++            GameState there = s.copy();
++            there.qx[0] = x; there.qy[0] = y;
++            assertEquals(0, Protocol.touchedSite(there, 0), "she still touches A there");
++            assertEquals("BUILD 0 TOWER", queen(there, on), "the top-up goes on from the safe point");
++            GameState far = s.copy();
++            far.towerRange[3] = 150;
++            assertEquals(queen(far, off), queen(far, on), "outside the enemy range: v22's command");
++            GameState knight = s.copy();
++            knight(knight, (int) s.qx[0] + (side == 0 ? -150 : 150), (int) s.qy[0] + (side == 0 ? 120 : -120));
++            assertEquals(queen(knight, off), queen(knight, on), "a knight within THREAT_RANGE: v22's command");
++            GameState wide = s.copy();
++            wide.towerRange[3] = 700;
++            assertEquals(queen(wide, off), queen(wide, on), "no safe ring point within reach: v22's command");
++        }
++    }
++
+     private static GameState giantPosition() {
+         GameState s = pressPosition();
+         site(s, 9, 1500, 450, 0, 0);
+diff --git a/src/test/java/cr/bot/field/FieldBotTest.java b/src/test/java/cr/bot/field/FieldBotTest.java
+index 9e9d733..e34069d 100644
+--- a/src/test/java/cr/bot/field/FieldBotTest.java
++++ b/src/test/java/cr/bot/field/FieldBotTest.java
+@@ -93,6 +93,43 @@ class FieldBotTest {
+         assertArrayEquals(new int[]{1}, capped.play(s, -1, Long.MAX_VALUE).train, "the cap reached: knights, not a second giant");
+     }
+ 
++    /**
++     * The knobs of the study of 2026-11-19 (docs/data/study-2026-11-19-after-v22, calib.txt): GIANT_SAVE=1 wants the giant
++     * barracks only with a giant's 140 gold in hand and keeps the knights' gold back while it is otherwise wanted, so the
++     * first giant trains on the barracks' next turn; GIANT_WAIT=1 trains a giant only while no own giant is out or in
++     * training, and the knights train meanwhile (the Gold giant users' next giant once the last one is gone).
++     */
++    @Test
++    void giantSaveAndGiantWait() {
++        GameState s = position();
++        s.stType[0] = Const.MINE; s.stOwner[0] = 0; s.mineRate[0] = 3;   // a full mine at A
++        s.stType[1] = Const.BARRACKS; s.stOwner[1] = 0; s.barrType[1] = Const.KNIGHT;
++        s.stType[2] = Const.TOWER; s.stOwner[2] = 0; s.towerHp[2] = 500; s.towerRange[2] = 300;
++        s.stType[3] = Const.TOWER; s.stOwner[3] = 1; s.towerHp[3] = 400; s.towerRange[3] = 300;
++        site(s, 4, 900, 300, 0, 0); s.stType[4] = Const.TOWER; s.stOwner[4] = 1; s.towerHp[4] = 400; s.towerRange[4] = 300;
++        site(s, 5, 500, 550, 0, 0);
++        String small = "TOWERS=1,MINES=1,GIANTS=1,INCOME=3";
++        s.turn = 50;
++        s.gold[0] = 100;
++        Command plain = new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE);
++        assertEquals("BUILD 5 BARRACKS-GIANT", plain.queenLine(), "default: the giant barracks with 100 gold");
++        Command saving = new FieldBot(new FieldParams().apply(small + ",GIANT_SAVE=1")).play(s, -1, Long.MAX_VALUE);
++        assertNotEquals("BUILD 5 BARRACKS-GIANT", saving.queenLine(), "GIANT_SAVE, 100 gold: not yet");
++        assertArrayEquals(new int[0], saving.train, "GIANT_SAVE: the knights keep the giant's gold");
++        s.gold[0] = 140;
++        assertEquals("BUILD 5 BARRACKS-GIANT", new FieldBot(new FieldParams().apply(small + ",GIANT_SAVE=1")).play(s, -1, Long.MAX_VALUE).queenLine(), "140 gold: the barracks");
++        // the giant barracks stands and an own giant is out
++        s.stType[5] = Const.BARRACKS; s.stOwner[5] = 0; s.barrType[5] = Const.GIANT;
++        s.nCreeps = 1; s.cOwner[0] = 0; s.cType[0] = Const.GIANT; s.cHp[0] = 200; s.cx[0] = 800; s.cy[0] = 500;
++        s.gold[0] = 140;
++        assertArrayEquals(new int[]{5}, new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE).train, "default: the next giant as the gold comes");
++        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "GIANT_WAIT: a giant is out, the knights instead");
++        s.nCreeps = 0;
++        assertArrayEquals(new int[]{5}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "no own giant out: the next giant");
++        s.barrTraining[5] = true; s.barrProgress[5] = 3;
++        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "a giant in training: the knights");
++    }
++
+     /**
+      * The rival R1's knobs (2026-11-13): BARRACKS_FORWARD puts the knight barracks on the free site nearest the point F %
+      * of the way to the enemy's corner (50: the centre, 960,500, so D) instead of the plan's B, and the touch rule builds

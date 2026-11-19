@@ -1,0 +1,16 @@
+What our gold buys (docs/data/study-2026-11-19-after-v22/agents/economy/value.py): the play's 696 games.
+
+== 1. the enemy queen's HP to knights per release of ours (releases from 10 turns before the phase to 10 before its end), by phase
+  all             0-24 1.53 (685 releases); 25-49 6.06 (1133 releases); 50-99 1.58 (1538 releases); 100-149 1.72 (1180 releases); 150-199 1.78 (1176 releases); 200-249 1.53 (940 releases)
+  booming         0-24 2.21 (171 releases); 25-49 6.10 (252 releases); 50-99 1.84 (378 releases); 100-149 2.49 (261 releases); 150-199 2.70 (245 releases); 200-249 2.63 (209 releases)
+  giant barracks  0-24 1.73 (92 releases); 25-49 8.99 (150 releases); 50-99 3.84 (149 releases); 100-149 3.56 (110 releases); 150-199 3.40 (72 releases); 200-249 1.80 (55 releases)
+  neither         0-24 1.20 (422 releases); 25-49 5.44 (731 releases); 50-99 1.15 (1011 releases); 100-149 1.21 (809 releases); 150-199 1.38 (859 releases); 200-249 1.17 (676 releases)
+
+== 2. the races: margins (our final HP less theirs) of the lost ones, and the won ones within a few HP
+  lost races by 1 HP or less (an equal score as player 1 counts as 0): 29 of 530 races (4.2 % of the games); won by 1 or less: 28
+  lost races by 2 HP or less (an equal score as player 1 counts as 0): 44 of 530 races (6.3 % of the games); won by 2 or less: 54
+  lost races by 3 HP or less (an equal score as player 1 counts as 0): 49 of 530 races (7.0 % of the games); won by 3 or less: 64
+  lost races by 5 HP or less (an equal score as player 1 counts as 0): 65 of 530 races (9.3 % of the games); won by 5 or less: 91
+    booming         lost races  37: within 2 HP 6, within 5 HP 9
+    giant barracks  lost races  15: within 2 HP 1, within 5 HP 3
+    neither         lost races 117: within 2 HP 37, within 5 HP 53

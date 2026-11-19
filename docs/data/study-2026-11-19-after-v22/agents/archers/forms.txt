@@ -1,0 +1,44 @@
+Question 3: the forms of the archer rule replayed along v22's recorded Gold games (docs/data/study-2026-11-19-after-v22/agents/archers/forms.py).
+v22's games with an enemy giant barracks: 91.
+
+== 1. the replica of v22's train() against the recorded TRAIN lines (recorded gold and barracks): 18950 turns the same, 0 differ (0.00 %) in 0 games
+  the ledger replay of v22's own form: knight releases 7.03 a game (recorded 7.02), archer releases 1.75 (recorded 1.75); games where the counts match: 90 of 91
+
+== 2. each form's releases along the recorded positions (the opponent's play fixed): a game's knight releases by phase (0-49, 50-99, 100-149, 150-199, 200-249), all, archer releases; the form less v22 (mean +- 1.96 SD / sqrt n, paired by game)
+  v21      knights 3.19 2.27 1.66 1.30 0.88, all 9.30; archers 0.00 | less v22: knights +2.26 +- 0.25 (turns 50-99 +0.93 +- 0.14), archers -1.75 +- 0.20; games changed 88
+  v22      knights 3.12 1.34 1.27 0.67 0.63, all 7.03; archers 1.75 | less v22: knights +0.00 +- 0.00 (turns 50-99 +0.00 +- 0.00), archers +0.00 +- 0.00; games changed 0
+  cap1     knights 3.12 1.37 1.51 1.24 0.89, all 8.13; archers 0.93 | less v22: knights +1.10 +- 0.24 (turns 50-99 +0.03 +- 0.04), archers -0.81 +- 0.18; games changed 59
+  cap2     knights 3.12 1.34 1.30 0.79 0.86, all 7.41; archers 1.51 | less v22: knights +0.37 +- 0.15 (turns 50-99 +0.00 +- 0.00), archers -0.24 +- 0.11; games changed 26
+  nohold   knights 3.15 1.96 1.35 0.79 0.73, all 7.98; archers 1.05 | less v22: knights +0.95 +- 0.21 (turns 50-99 +0.62 +- 0.14), archers -0.69 +- 0.16; games changed 64
+  hold20   knights 3.12 1.49 1.16 0.74 0.63, all 7.14; archers 1.65 | less v22: knights +0.11 +- 0.08 (turns 50-99 +0.15 +- 0.08), archers -0.10 +- 0.06; games changed 26
+  noblock  knights 3.15 1.57 1.42 1.19 0.89, all 8.22; archers 0.80 | less v22: knights +1.19 +- 0.24 (turns 50-99 +0.23 +- 0.11), archers -0.95 +- 0.17; games changed 73
+  towers4  knights 3.19 1.69 1.38 0.90 0.69, all 7.86; archers 1.09 | less v22: knights +0.82 +- 0.20 (turns 50-99 +0.35 +- 0.13), archers -0.66 +- 0.15; games changed 64
+  outnear  knights 3.19 2.15 1.48 1.11 0.78, all 8.71; archers 0.47 | less v22: knights +1.68 +- 0.26 (turns 50-99 +0.81 +- 0.15), archers -1.27 +- 0.20; games changed 79
+  ontime2  knights 3.12 1.89 1.70 1.23 0.88, all 8.82; archers 0.36 | less v22: knights +1.79 +- 0.26 (turns 50-99 +0.55 +- 0.15), archers -1.38 +- 0.20; games changed 79
+  ontime5  knights 3.12 1.85 1.70 1.20 0.90, all 8.77; archers 0.41 | less v22: knights +1.74 +- 0.26 (turns 50-99 +0.51 +- 0.15), archers -1.34 +- 0.20; games changed 76
+  first2   knights 3.12 1.89 1.70 1.23 0.88, all 8.82; archers 0.36 | less v22: knights +1.79 +- 0.26 (turns 50-99 +0.55 +- 0.15), archers -1.38 +- 0.20; games changed 79
+  first5   knights 3.12 1.85 1.70 1.20 0.90, all 8.77; archers 0.41 | less v22: knights +1.74 +- 0.26 (turns 50-99 +0.51 +- 0.15), archers -1.34 +- 0.20; games changed 76
+
+== 3. the first archer release under each form, after the first giant's training (games with a giant trained and a release)
+  v21       0 games: - turns after (quartiles); within 5 turns 0
+  v22      85 games: 1 / 7 / 13 turns after (quartiles); within 5 turns 37
+  cap1     85 games: 1 / 7 / 13 turns after (quartiles); within 5 turns 37
+  cap2     85 games: 1 / 7 / 13 turns after (quartiles); within 5 turns 37
+  nohold   63 games: 17 / 45 / 85 turns after (quartiles); within 5 turns 1
+  hold20   81 games: 6 / 12 / 22 turns after (quartiles); within 5 turns 19
+  noblock  73 games: 1 / 6 / 27 turns after (quartiles); within 5 turns 34
+  towers4  65 games: 7 / 19 / 37 turns after (quartiles); within 5 turns 14
+  outnear  38 games: 28 / 68 / 101 turns after (quartiles); within 5 turns 0
+  ontime2  33 games: 1 / 1 / 1 turns after (quartiles); within 5 turns 33
+  ontime5  37 games: 1 / 1 / 1 turns after (quartiles); within 5 turns 37
+  first2   33 games: 1 / 1 / 1 turns after (quartiles); within 5 turns 33
+  first5   37 games: 1 / 1 / 1 turns after (quartiles); within 5 turns 37
+
+== 4. the gold kept: v22's mean gold over the turns from the sighting of the giant barracks to its first archers, against v21's form on the same turns
+  v21      85 games: gold 37.7297 / 41.5 / 45 (mean 41.2)
+  v22      85 games: gold 66 / 82.5 / 95.2632 (mean 82.7)
+  nohold   85 games: gold 40.0909 / 44.6744 / 50.6667 (mean 47.5)
+
+== 5. the knight releases in the 30 turns from the first giant's training s (s .. s+29) and from the giant barracks to s, by v22's class of game (on time: v22's first archers within 5 turns of s; late: later or never); each form, mean a game
+  on time  37 games (before s / s..s+29 / archer releases): v21 1.30/1.19/0.00; v22 0.22/0.97/1.97; cap1 0.22/1.05/1.00; cap2 0.22/0.97/1.68; nohold 1.30/1.11/0.81; hold20 0.78/0.57/1.73; noblock 0.22/1.05/0.97; towers4 0.89/0.59/1.32; outnear 1.30/1.14/0.43; ontime2 0.22/1.22/0.89; ontime5 0.22/1.05/1.00; first2 0.22/1.22/0.89; first5 0.22/1.05/1.00
+  late     51 games (before s / s..s+29 / archer releases): v21 0.59/1.37/0.00; v22 0.35/0.41/1.69; cap1 0.35/0.43/0.94; cap2 0.35/0.41/1.47; nohold 0.59/0.75/1.29; hold20 0.39/0.39/1.69; noblock 0.35/0.92/0.73; towers4 0.47/0.75/0.98; outnear 0.59/1.14/0.53; ontime2 0.35/1.61/0.00; ontime5 0.35/1.59/0.00; first2 0.35/1.61/0.00; first5 0.35/1.59/0.00

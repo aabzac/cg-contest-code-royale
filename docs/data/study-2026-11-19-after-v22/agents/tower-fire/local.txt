@@ -1,0 +1,77 @@
+The enemy towers' fire in the local probe games (docs/data/study-2026-11-19-after-v22/agents/tower-fire/local.py); our rows (us=1).
+  v21 vs gboom (rival1?TOWERS=2,INCOME=15,GIANT_TURN=50)                      200 games (won 65.0 %): fire in 13 games (6.5 %),  79 HP (0.40 a game); turns in range 157; lost fire games 5, races lost by less than the towers took 0
+      not standing: B-TOWER                                                    25 HP on  21 turns in  8 games
+      standing, no knight within 500, tower at 700+: a dead top-up (the idle tower or the hold)   21 HP on  21 turns in  1 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up   14 HP on  14 turns in  3 games
+      not standing: B-BARRACKS-KNIGHT                                          10 HP on  10 turns in  4 games
+      standing, a knight within 250, tower below 700: the touch rule's top-up    5 HP on   3 turns in  1 games
+      not standing: B-MINE                                                      2 HP on   2 turns in  2 games
+      not standing: M                                                           2 HP on   1 turns in  1 games
+  v21 vs rival1?TOWERS=3,INCOME=15,GIANT_TURN=50                              200 games (won 79.5 %): fire in  9 games (4.5 %),  42 HP (0.21 a game); turns in range 123; lost fire games 3, races lost by less than the towers took 1
+      not standing: B-TOWER                                                    14 HP on  12 turns in  4 games
+      not standing: B-BARRACKS-KNIGHT                                           7 HP on   7 turns in  3 games
+      not standing: B-MINE                                                      6 HP on   6 turns in  2 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up    6 HP on   6 turns in  2 games
+      standing, a knight within 250, tower at 700+: a dead top-up (the flight)    5 HP on   5 turns in  1 games
+      standing, a knight within 500, tower below 700: the touch rule's top-up    2 HP on   2 turns in  1 games
+      standing, a knight within 250, tower below 700: the touch rule's top-up    2 HP on   1 turns in  1 games
+  v21 vs rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=3                 200 games (won 69.5 %): fire in 12 games (6.0 %),  86 HP (0.43 a game); turns in range 176; lost fire games 5, races lost by less than the towers took 0
+      not standing: B-TOWER                                                    29 HP on  28 turns in  8 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up   22 HP on  22 turns in  3 games
+      standing, no knight within 500, tower at 700+: a dead top-up (the idle tower or the hold)   21 HP on  21 turns in  1 games
+      not standing: B-BARRACKS-KNIGHT                                          11 HP on  11 turns in  5 games
+      not standing: B-MINE                                                      2 HP on   2 turns in  2 games
+      not standing: M                                                           1 HP on   1 turns in  1 games
+  v21 vs rival1?TOWERS=2,INCOME=10,GIANT_TURN=50                              200 games (won 70.0 %): fire in 12 games (6.0 %),  69 HP (0.34 a game); turns in range 129; lost fire games 3, races lost by less than the towers took 0
+      standing, no knight within 500, tower at 700+: a dead top-up (the idle tower or the hold)   21 HP on  21 turns in  1 games
+      not standing: B-TOWER                                                    19 HP on  18 turns in  7 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up   13 HP on  13 turns in  3 games
+      not standing: B-BARRACKS-KNIGHT                                          10 HP on  10 turns in  4 games
+      not standing: B-MINE                                                      4 HP on   4 turns in  3 games
+      standing, a knight within 500, tower below 700: the touch rule's top-up    2 HP on   2 turns in  1 games
+  v21 vs rival1?TOWERS=3,INCOME=15,GIANT_TURN=50,GIANTS_MAX=3,MINES=4         200 games (won 72.0 %): fire in  5 games (2.5 %),  46 HP (0.23 a game); turns in range 64; lost fire games 3, races lost by less than the towers took 0
+      not standing: B-TOWER                                                    39 HP on  28 turns in  4 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up    3 HP on   3 turns in  2 games
+      not standing: B-BARRACKS-KNIGHT                                           3 HP on   3 turns in  1 games
+      not standing: B-MINE                                                      1 HP on   1 turns in  1 games
+  v21 vs flood (rival1?GIANTS=0,TOWERS=2,INCOME=15)                           200 games (won 83.0 %): fire in  0 games (0.0 %),   0 HP (0.00 a game); turns in range 3; lost fire games 0, races lost by less than the towers took 0
+  v21 vs rival1                                                               200 games (won 83.5 %): fire in  1 games (0.5 %),   3 HP (0.01 a game); turns in range 7; lost fire games 0, races lost by less than the towers took 0
+      not standing: B-TOWER                                                     2 HP on   2 turns in  1 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up    1 HP on   1 turns in  1 games
+  v21 vs turtle (field?MINES_FIRST=1,KITE=1,TOWER_HP=700,MINES=2,TOWERS=6)    200 games (won 92.5 %): fire in  8 games (4.0 %),  31 HP (0.15 a game); turns in range 84; lost fire games 3, races lost by less than the towers took 0
+      not standing: B-BARRACKS-KNIGHT                                          25 HP on  24 turns in  7 games
+      not standing: B-TOWER                                                     3 HP on   3 turns in  2 games
+      not standing: B-MINE                                                      1 HP on   1 turns in  1 games
+      standing, a knight within 500, tower below 700: the touch rule's top-up    1 HP on   1 turns in  1 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up    1 HP on   1 turns in  1 games
+  v21 vs rush6                                                                200 games (won 93.0 %): fire in  4 games (2.0 %),  12 HP (0.06 a game); turns in range 47; lost fire games 0, races lost by less than the towers took 0
+      not standing: B-TOWER                                                     7 HP on   7 turns in  3 games
+      not standing: B-BARRACKS-KNIGHT                                           4 HP on   4 turns in  1 games
+      standing, a knight within 500, tower at 700+: a dead top-up (the idle tower or the hold)    1 HP on   1 turns in  1 games
+  v21 vs gboom (seeds 5 + 397 k)                                              400 games (won 63.5 %): fire in  9 games (2.2 %),  33 HP (0.08 a game); turns in range 109; lost fire games 5, races lost by less than the towers took 0
+      not standing: B-TOWER                                                    19 HP on  19 turns in  4 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up    8 HP on   8 turns in  4 games
+      not standing: B-BARRACKS-KNIGHT                                           5 HP on   5 turns in  1 games
+      not standing: M                                                           1 HP on   1 turns in  1 games
+  v21 vs gboom4 (seeds 5 + 397 k)                                             400 games (won 70.0 %): fire in 13 games (3.2 %),  64 HP (0.16 a game); turns in range 167; lost fire games 5, races lost by less than the towers took 0
+      not standing: B-TOWER                                                    28 HP on  28 turns in  8 games
+      standing, a knight within 250, tower below 700: the touch rule's top-up   18 HP on  10 turns in  1 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up   10 HP on  10 turns in  5 games
+      not standing: B-BARRACKS-KNIGHT                                           6 HP on   6 turns in  2 games
+      not standing: B-MINE                                                      2 HP on   2 turns in  1 games
+  v22's rule (ARCHERS=40) vs gboom (seeds 5 + 397 k)                          400 games (won 72.8 %): fire in 12 games (3.0 %),  77 HP (0.19 a game); turns in range 147; lost fire games 5, races lost by less than the towers took 0
+      not standing: B-TOWER                                                    21 HP on  21 turns in  7 games
+      not standing: B-BARRACKS-KNIGHT                                          20 HP on  20 turns in  4 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up   16 HP on  16 turns in  4 games
+      not standing: B-MINE                                                     11 HP on  11 turns in  2 games
+      not standing: B-BARRACKS-ARCHER                                           6 HP on   6 turns in  2 games
+      standing, a knight within 250, tower below 700: the touch rule's top-up    3 HP on   3 turns in  1 games
+  v22's rule vs gboom4 (seeds 5 + 397 k)                                      400 games (won 75.5 %): fire in 12 games (3.0 %),  81 HP (0.20 a game); turns in range 143; lost fire games 4, races lost by less than the towers took 1
+      not standing: B-BARRACKS-KNIGHT                                          20 HP on  20 turns in  4 games
+      not standing: B-TOWER                                                    17 HP on  16 turns in  5 games
+      standing, no knight within 500, tower below 700: the touch rule's top-up   16 HP on  16 turns in  4 games
+      standing, a knight within 250, tower at 700+: a dead top-up (the flight)   10 HP on   7 turns in  2 games
+      not standing: B-MINE                                                      8 HP on   6 turns in  3 games
+      not standing: B-BARRACKS-ARCHER                                           6 HP on   6 turns in  2 games
+      standing, a knight within 500, tower at 700+: a dead top-up (the idle tower or the hold)    3 HP on   2 turns in  2 games
+      standing, a knight within 500, tower below 700: the touch rule's top-up    1 HP on   1 turns in  1 games

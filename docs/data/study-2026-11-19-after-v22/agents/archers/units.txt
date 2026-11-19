@@ -1,0 +1,54 @@
+The giants and the archer releases one by one (docs/data/study-2026-11-19-after-v22/agents/archers/units.py).
+Giant games (a giant trained): the play 190, v22 88.
+
+== 1. by the giant's place in the game (1st, 2nd, 3rd, 4th or later): giants; life (died before the end); towers it took; busted none; the archers' share of its HP; the first bust after its training; our archers alive at its birth; own towers at its birth
+  1  the play 186 giants; life 33 / 41 / 52 (mean 43.1); took 2.12 towers (none in 16, 3 or more in 52); archers' share 0.00; first bust 19 / 24 / 29 turns after its training; our archers at birth 0.00; own towers at birth 4.22
+  1  v22       86 giants; life 15 / 24 / 39 (mean 29.0); took 1.53 towers (none in 36, 3 or more in 20); archers' share 0.44; first bust 18 / 22 / 26 turns after its training; our archers at birth 0.74; own towers at birth 3.74
+  2  the play 130 giants; life 37 / 44 / 53 (mean 45.2); took 2.04 towers (none in 20, 3 or more in 35); archers' share 0.00; first bust 21 / 28 / 36 turns after its training; our archers at birth 0.00; own towers at birth 4.04
+  2  v22       70 giants; life 16 / 24 / 39 (mean 29.3); took 1.59 towers (none in 30, 3 or more in 14); archers' share 0.33; first bust 19 / 24 / 31 turns after its training; our archers at birth 1.03; own towers at birth 3.81
+  3  the play  48 giants; life 32 / 41 / 50 (mean 41.3); took 1.54 towers (none in 15, 3 or more in 10); archers' share 0.00; first bust 20 / 27 / 30 turns after its training; our archers at birth 0.00; own towers at birth 3.79
+  3  v22       39 giants; life 17 / 26 / 32 (mean 27.4); took 0.85 towers (none in 17, 3 or more in 2); archers' share 0.38; first bust 23 / 26 / 30 turns after its training; our archers at birth 1.10; own towers at birth 4.13
+  4+ the play  14 giants; life 22 / 27 / 77 (mean 42.0); took 1.29 towers (none in 9, 3 or more in 2); archers' share 0.00; first bust 24 / 27 / 37 turns after its training; our archers at birth 0.00; own towers at birth 3.79
+  4+ v22       32 giants; life 15 / 26 / 36 (mean 25.9); took 0.75 towers (none in 15, 3 or more in 1); archers' share 0.32; first bust 23 / 26 / 33 turns after its training; our archers at birth 0.91; own towers at birth 4.28
+
+== 2. the towers lost to giants a giant game: by the first giant and by the later ones; per 100 turns from the first training
+  by the first giant                                         play   2.08, v22   1.50, v22 less the play  -0.58 (-1.06..-0.07)
+  the first giant took one or more, share                    play   0.89, v22   0.57, v22 less the play  -0.33 (-0.44..-0.22)
+  later giants, a game                                       play   1.08, v22   1.74, v22 less the play  +0.66 (+0.36..+0.97)
+  by the later giants                                        play   1.88, v22   1.91, v22 less the play  +0.03 (-0.57..+0.64)
+  by all the giants                                          play   3.96, v22   3.41, v22 less the play  -0.55 (-1.30..+0.21)
+  all, per 100 turns from the first training                 play   3.23, v22   2.83, v22 less the play  -0.40 (-1.03..+0.30)
+  later giants', per 100 turns from the first training       play   1.30, v22   1.33, v22 less the play  +0.03 (-0.39..+0.47)
+
+== 3. v22's archer releases one by one (by their place in the game): releases; the release after the first giant's training; the archers' turns hitting a giant / a knight / nothing in reach (a pair's mean); the turns from birth to the first giant hit; releases whose archers never hit a giant; HP dealt to giants (a pair)
+  release 1   85 releases; 1 / 6 / 13 turns after the giant trained last before it; a pair's turns: giant 13.1, knight 31.0, nothing 21.7; the first giant hit 2 / 5 / 9 turns after birth; never a giant 11 (13 %); HP dealt to giants 131
+  release 2   52 releases; 14 / 21 / 34 turns after the giant trained last before it; a pair's turns: giant 10.1, knight 27.8, nothing 22.0; the first giant hit 1 / 5 / 10 turns after birth; never a giant 13 (25 %); HP dealt to giants 101
+  release 3+  22 releases; 15 / 25 / 29 turns after the giant trained last before it; a pair's turns: giant 6.5, knight 16.6, nothing 16.6; the first giant hit 1 / 2 / 6 turns after birth; never a giant 5 (23 %); HP dealt to giants 65
+  (an archer lives 45 turns at most; it walks to the enemy creep nearest it, whatever its kind, and hits the nearest within 200)
+  the 29 releases whose archers never hit a giant: their turns hitting knights 35.3 a pair, nothing 3.9; with an enemy giant on the board at their birth in 22
+
+== 4. the first giant in v22's games by what the archers did to it
+  the archers dealt half its HP or more    39 games: its life 13 / 15 / 20, towers it took 0.31 (none in 30); won 24 (62 %), deaths 8; giants a game 3.31; our first archers 1 / 1 / 7 turns after its training
+  some (1-99)                              33 games: its life 27 / 35 / 45, towers it took 2.03 (none in 4); won 15 (45 %), deaths 14; giants a game 2.45; our first archers 6 / 13 / 19 turns after its training
+  none                                     14 games: its life 27 / 51 / 69, towers it took 3.79 (none in 2); won 3 (21 %), deaths 8; giants a game 2.07; our first archers 8 / 14 / 19 turns after its training
+  the play's first giants (no archers)     186 games: its life 32 / 41 / 52, towers it took 2.12 (none in 16); won 101 (54 %), deaths 53; giants a game 2.10
+
+== 5. the archers against the enemy knights: v22's archer releases by the enemy knights on the board at the archers' birth
+  enemy knights  0-0   68 releases: a pair's turns hitting a giant 15.8, a knight 21.4, nothing 27.7; never a giant 3
+  enemy knights  1-3   17 releases: a pair's turns hitting a giant 9.9, a knight 32.8, nothing 24.8; never a giant 1
+  enemy knights  4-7   54 releases: a pair's turns hitting a giant 9.1, a knight 35.0, nothing 17.6; never a giant 11
+  enemy knights  8-98  18 releases: a pair's turns hitting a giant 2.9, a knight 30.3, nothing 5.5; never a giant 12
+
+== 6. each v22 giant by the start of the archer release that served it (the first of ours from 2 turns before its training to the next giant's training), in turns after its training: giants; towers it took (none); life (died before the end); the archers' share of its HP; our archers alive at its birth; its first bust after its training
+  0-2    the first  32 giants: took 0.66 (none in 20), life 13 / 15 / 24, archers' share 0.63, our archers at its birth 2.00, first bust 16 / 21 / 24
+  0-2    a later     3 giants: took 0.33 (none in 2), life 12 / 24 / 24, archers' share 0.73, our archers at its birth 2.00, first bust 30 / 30 / 30
+  3-5    the first   4 giants: took 1.75 (none in 2), life 14 / 20 / 70, archers' share 0.58, our archers at its birth 0.00, first bust 17 / 21 / 22
+  3-5    a later     4 giants: took 0.25 (none in 3), life 12 / 13 / 17, archers' share 0.63, our archers at its birth 0.00, first bust 19 / 23 / 23
+  6-10   the first  17 giants: took 1.82 (none in 8), life 15 / 27 / 43, archers' share 0.41, our archers at its birth 0.00, first bust 18 / 23 / 28
+  6-10   a later    11 giants: took 0.27 (none in 9), life 16 / 18 / 23, archers' share 0.53, our archers at its birth 0.55, first bust 21 / 22 / 25
+  11-15  the first  11 giants: took 2.27 (none in 3), life 21 / 29 / 38, archers' share 0.35, our archers at its birth 0.00, first bust 17 / 23 / 25
+  11-15  a later     8 giants: took 0.88 (none in 3), life 21 / 30 / 44, archers' share 0.50, our archers at its birth 0.00, first bust 26 / 26 / 38
+  16+    the first  17 giants: took 2.12 (none in 1), life 29 / 31 / 45, archers' share 0.26, our archers at its birth 0.00, first bust 20 / 23 / 28
+  16+    a later    48 giants: took 2.15 (none in 5), life 27 / 32 / 40, archers' share 0.24, our archers at its birth 0.83, first bust 19 / 25 / 31
+  none   the first   5 giants: took 2.40 (none in 2), life 24 / 39 / 60, archers' share 0.12, our archers at its birth 0.00, first bust 18 / 19 / 22
+  none   a later    67 giants: took 0.79 (none in 40), life 12 / 17 / 26, archers' share 0.33, our archers at its birth 1.37, first bust 19 / 26 / 31

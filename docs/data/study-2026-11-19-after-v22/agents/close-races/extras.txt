@@ -1,0 +1,25 @@
+Side tables of the close-races study (docs/data/study-2026-11-19-after-v22/agents/close-races/extras.py): 696 games.
+
+== 1. the HP the lost races needed to win (the ceiling of a rule that adds damage late)
+  the play: 169 lost races; needed 1 HP 25, 2 12, 3 8, 4-5 16, 6-10 40, more 68; needed 2 or less by opponent: NitMpez 16, 40R15T3 7, (boss) 3, Tabaxi3K 1, Donrico79 1, Neumann 1; by version: v20 10 of 183 games, v21 18 of 243 games, v22 9 of 270 games
+  class neither: 117 lost races; needed 1 HP 21, 2 11, 3 6, 4-5 12, 6-10 22, more 45; needed 2 or less by opponent: NitMpez 16, 40R15T3 6, Donrico79 1, Neumann 1, jft63 1, remi2257 1; by version: v20 9 of 183 games, v21 16 of 243 games, v22 7 of 270 games
+
+== 2. the enemy's first knight barracks and our towers at the first contact (class neither)
+  its first knight barracks by turn 6   86 games, won 61.6 %, lost races 33 (within 5 HP 23), deaths 0; our openings MMK 75, MKT 11; our first tower at 12.7, the second at 20.6, our first release at 8.8; opponents NitMpez 68, Neumann 4, gpoussel_ 2, RafaelSan 2
+    the first contact with one own tower or none:  26 games, won  42.3 % (+- 19.4), HP to knights on turns 0-49 4.38 +- 1.59 (theirs 1.31), the contact at turn 19.9, our second tower at 22.2; lost within 5 HP 8
+    the first contact with two or more:           59 games, won  69.5 % (+- 11.8), HP to knights on turns 0-49 0.29 +- 0.14 (theirs 0.41), the contact at turn 23.8, our second tower at 19.9; lost within 5 HP 15
+  on turns 7-15                        212 games, won 70.8 %, lost races 55 (within 5 HP 22), deaths 7; our openings MMK 212; our first tower at 13.8, the second at 22.9, our first release at 9.4; opponents (boss) 44, 40R15T3 21, Petras 11, sayelr 11
+    the first contact with one own tower or none:  14 games, won  42.9 % (+- 26.9), HP to knights on turns 0-49 12.64 +- 3.74 (theirs 8.50), the contact at turn 23.2, our second tower at 24.6; lost within 5 HP 1
+    the first contact with two or more:          198 games, won  72.7 % (+- 6.2), HP to knights on turns 0-49 4.03 +- 0.70 (theirs 9.03), the contact at turn 25.3, our second tower at 22.8; lost within 5 HP 21
+  later or none                        134 games, won 74.6 %, lost races 29 (within 5 HP 8), deaths 5; our openings MMK 127, M 5,  2; our first tower at 14.1, the second at 24.9, our first release at 9.9; opponents 40R15T3 38, TetraktysPhi 12, YALOKGAR 12, ChuOkupai 7
+    the first contact with one own tower or none:   1 games, won   0.0 % (+- nan), HP to knights on turns 0-49 nan +- nan (theirs 14.00), the contact at turn 28.0, our second tower at 39.0; lost within 5 HP 0
+    the first contact with two or more:          124 games, won  73.4 % (+- 7.8), HP to knights on turns 0-49 7.32 +- 1.75 (theirs 19.69), the contact at turn 34.0, our second tower at 24.8; lost within 5 HP 8
+
+== 3. the enemy towers' fire on our queen
+  the play: 29 games with HP to enemy towers, 275 HP; lost races among them 12, decided by it 7 (923894773 NitMpez -2 td 3, 924528047 NitMpez +0 td 1, 924553701 NitMpez -11 td 14, 924573151 daaskare -6 td 11, 923098345 Magus -16 td 27, 923202836 NitMpez -2 td 4, 923580059 Inferno_dragon -3 td 23); deaths among them 5
+  class neither: 18 games with HP to enemy towers, 174 HP; lost races among them 10, decided by it 6 (923894773 NitMpez -2 td 3, 924528047 NitMpez +0 td 1, 924553701 NitMpez -11 td 14, 923098345 Magus -16 td 27, 923202836 NitMpez -2 td 4, 923580059 Inferno_dragon -3 td 23); deaths among them 0
+  v22's games: 15 games with HP to enemy towers, 114 HP; lost races among them 3, decided by it 0 (); deaths among them 5
+  our turns inside an enemy tower's range (the play): 457, 269 HP; from turn 200 104, of them in LATE_HOLD's hold 59; what she did: top-up (touching) 197, top-up (walking) 105, barracks (walking) 59, move 47, mine (walking) 27, new tower (walking) 16, new tower (touching) 3, barracks (touching) 2
+
+== 4. the queen's late turns when the score does not win (turns 200-249, class neither races): the top-ups by the touched tower's HP
+  6233 turns: top-up, the tower at 700 or more (no effect beyond 800) 26.2 %, move 20.7 %, other 19.1 %, mine (an errand or an upgrade) 18.0 %, top-up, the tower below 700 16.0 %

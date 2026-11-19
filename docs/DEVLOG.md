@@ -6559,3 +6559,235 @@ The user's decision. `tools/freeze.py v22 "ARCHERS=40" --block 15` (experiment d
   identical to current, 60 wins, 0 timeouts, max first turn 130.1 ms, later 8.2 ms; playsAs v22: 6 of 6 games the
   same, told from 20 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/46c7de78/Player.java`.
+
+## 2026-11-19 — After the v22 freeze: the checks in the main checkout
+
+The freeze is commit 37b866b (78 files: the study of 2026-11-18, the experiment, the version, the two tests' pins), and
+the tool fast-forwarded master in the main checkout to it (its tracked files were clean). The run took 161 s (the
+targeted tests 27 s, the identity 10 s, the artifact with `procCheck` and `playsAs` 114 s, the export and the commit
+8 s) and needed no second attempt. From the worktree, with nothing else running:
+- `./gradlew -p <main checkout> test --rerun`: 180 tests, 0 failures, 0 skipped (5 min 40 s). `python -B -I -m unittest
+  discover -s tools/tests`: 92 OK. The visualizer's tests: 18 pass.
+- `./gradlew -p <main checkout> submit` rebuilt the artifact there: the main checkout's `build/submit/Player.java`, the
+  worktree's and the kept copy `artifacts/46c7de78/Player.java` are the same bytes (sha256 `46c7de78…729a`, 95,054
+  characters, build `6bceaef2`, config `01a6fa18`, `PARAMS = ""`).
+- **`playsAs` does not tell v22 from v21 or v20.** `./gradlew playsAs -Pfile=artifacts/46c7de78/Player.java -Pas=v22`:
+  6 of 6 games the same, told from 20 other versions, `notToldFrom: ["v20", "v21"]`; v21's kept copy (`51884f98`) plays
+  as v22 in 6 of 6 games as well. No map among the 150 it scans tells them apart: the rule acts only against an enemy
+  giant barracks or giant, which none of the versions builds. `tools/arena.py follow v22` prints a warning for that and
+  goes on; it passes over v21's and v20's files because those bytes are registered to them, and the build marker of
+  the first finished game (`6bceaef2` for v22, `d8e9656f` for v21) tells the builds apart. No network tool was run
+  here.
+- The tool's line "Previous local champion: v21 (2026-11-18 to 2026-11-19)" in `docs/STATUS.md` carries the date (the
+  pattern corrected after v21's freeze). Its DEVLOG entry came with LF into the CRLF file; the working copy is
+  normalized (the same blob for Git).
+- These follow-ups (this entry and the lines of `docs/STATUS.md` about the checks) are not in the freeze commit: a
+  commit of their own waits for the user's request.
+- For the upload the file to paste is the kept copy, `artifacts/46c7de78/Player.java` (the main checkout's
+  `build/submit/Player.java` holds the same bytes), after `python -B -I tools/arena.py follow v22 --selected v21` from
+  the main checkout.
+
+## 2026-11-19 — v22's Gold uploads (23.41, 25.65, 22.93; P1: v22 selected, no gain shown), the forward check and what the archers did on the arena
+
+The user pasted v22's artifact `46c7de78` three times on 2026-11-19 ("Есть 3 загрузки"), each after `python -B -I
+tools/arena.py follow v22 --selected v21` in the main checkout: agents 6906593 (02:30), 6906628 (03:00) and 6908887
+(08:38), three whole placements of 90 games, the code SAME 90/90 in each. The tool's data files were copied into the
+worktree byte for byte (the registry, the three manifests and placements, v21 upload 5's manifest fetched again with
+the same 90 games); nothing in the main checkout was edited.
+
+- **P1** (`python -B -I tools/arena_compare.py --candidate v22 --selected v21` in the worktree repeats the tool's last
+  report): placements 23.41, 25.65 and 22.93 (ranks 7, 2 and 9 of 347), mean 24.00 (SD 1.45) against v21's 25.52;
+  performance 24.20 ± 0.48 against 25.86 ± 0.42, −1.66 ± 0.64 (Gold's scale refitted at 3.67 on thirty-five uploads).
+  −1.52 against −M −2.46 and −1.66 against −2 SE −1.28: the performance condition of a rollback holds and the mean's
+  does not, and P1 rolls back on both. **Not clearly worse: v22 is the selected version, with no gain shown.** Gold's
+  own M is 1.78 on 22 df (1.63 on 20); by it the placement means differ by −1.52 ± 0.68 (t −2.23, p 0.036), and
+  against the play's seven placements (v20's and v21's, mean 25.10) by −1.10 ± 0.62 (p 0.087). The next candidate's
+  first placement rolls back early below 19.07.
+- **The data of the round** (`bash docs/data/exp-2026-11-18-archers/arena.sh`, 1 min: `cgCounter` with v21 and v22 on
+  v22's games, the v13 study's probe on the 270 games, `cgAttribute -Pbot=v21` on them) and its analysis
+  (`arena.py` → `arena.txt`, on the loaders of the earlier rounds; the play is v21's 371 games and the 266 of v20 the
+  rule of the early barracks would not change).
+- **The forward check (PV7) agrees**: +0.000 HP to knights on turns 0-49 on v22's 267 scripts against G6's +0.005
+  (−0.005..+0.016); `forward.json`. The rule's first command differs at turn 69 (the median), so the check, like G6,
+  says only that the opening is untouched.
+- **The rule acted in 89 of the 270 games** (v21 would print another line: the archer barracks where it builds a
+  tower, or the TRAIN line with the gold kept); an enemy giant barracks stood in 91.
+  - In those 89: 44 won (49.4 %) and 30 deaths (33.7 %); the play's 211 games with a giant barracks: 122 won (57.8 %)
+    and 53 deaths (25.1 %). Ratings fitted on the classes: 23.30 ± 0.79 against 24.72 ± 0.53, −1.41 ± 0.95.
+  - In the other 181, where v22's commands are v21's: 117 won (64.6 %) against the play's 296 of 426 (69.5 %); 24.72 ±
+    0.61 against 26.06 ± 0.41, −1.33 ± 0.74. The same gap with no rule in it: the day's field and chance (against
+    the thirteen opponents both met five times or more, at v22's mix, 58 won of 110 where the play's rates expect
+    70.3).
+  - The rule's own part is the difference: **−0.08 ± 1.21 rating points in its games, −0.03 ± 0.40 over all games.**
+    Neither the expected +0.1..+0.3 nor a loss is resolved.
+- **What the archers did**: an archer barracks in all 88 giant games, the first training 1 / 7 / 13 turns after the
+  first giant's (the local probe: 1 / 5 / 12); a giant lives 27.7 turns for 40.2 and takes 1.24 own towers for 1.90.
+  **What the opponents did**: 2.74 giants a giant game for 2.08, three or more in 50 % of the giant games for 28 %,
+  every giant user more than against the play. So the towers lost a giant game are 3.41 for 3.96; our knight releases
+  a game with a giant barracks fall by 2.80 (the local probe: 1.6); the opponent's income at turn 100 is 8.6 for 6.0;
+  our queen's deaths do not fall. With two towers or fewer lost to giants v22 wins 68 % of 40 games where the play
+  won 85 % of 60: the study's "83 % won with one or two towers lost" was a marker as much as a cause.
+- **Local against arena**: the two-giant `gboom` (+6.3 pp on the sets, +6.26 pp on the block) was calibrated on the
+  Gold players' games against a bot without archers and did not hold their answer; the same ladder with four giants
+  at most (+1.0 pp, −1.4..+3.4) and with no limit (+0.6 pp), run after the bar as a check, is what the arena looks
+  like.
+- **Other facts of the round**: seven equal scores (two ranked wins as player 0, five losses as player 1; the
+  sixty-ninth to seventy-fifth known, both positions 0 in every saved battle list); three opponents removed by the
+  referee on the first turn; the Gold boss met 17 times, seven won (90 games in all, 36 won); 25.65 is the third best
+  Gold placement so far and 22.93 the lowest since v17's 22.84; the marker `6bceaef2` in all 270 games; the tool's
+  warning before the first paste that `playsAs` does not tell v22 from v20 and v21, as expected.
+- **Records**: `docs/arena-uploads.md` (Twentieth candidate), `docs/BOTS.md` (v22's version row, v21's and `current`'s
+  rows, three upload rows, the artifact row), `docs/rules/inferred.md` (seventy-five equal scores), `docs/local-screen.md`
+  (v22's row), `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment's README (On the arena),
+  `docs/bot-architecture.html` (v22's rules; the page's diagrams checked in the browser). The registry and the
+  manifests are the tool's, copied; `replays/study/gold-v22-2026-11-19/` is copied to the main checkout.
+- **Not committed**: this round's records and data files, and the two follow-ups after the freeze (the entry above
+  and its lines of `docs/STATUS.md`). The main checkout holds the tool's own uncommitted data files (the registry,
+  the manifests, the placements), the same bytes as the worktree's copies.
+- Next: the user's word on the archers (keep v22 and decide their form in the next experiment, or return to v21) and
+  the go-ahead for the next candidate.
+
+## 2026-11-19 — The next candidate after v22: the archers retired, v21's play against the giant users (`docs/data/study-2026-11-19-after-v22/`)
+
+The user's "Да, выбирай" after v22's upload records (uncommitted; the worktree `next-bot-improvement-candidate-47c3d5`
+on 37b866b). A study, no P2 block; v22's own 267 scripts were read by no pilot arm; the bot's code in the tree is v22's
+(the pilot's flags and two `FieldBot` knobs are in the study's `pilot.patch`). Its README has the method, the tables
+and the limits; here the course of the work.
+
+- **The play** (`play.py`): v22's 270 Gold games, v21's 243 and v20's 183 that the later rules would not change (696);
+  `inventory.py` → `inventory.txt`: 239 losses, 70 deaths and 169 lost races; the giant class (v22's 91 games) the
+  weakest, rated 23.47 ± 0.79 against 25.10 (booming) and 25.87 (neither).
+- **Six analyses and a critic** (a workflow of seven agents, Python only; journal `wf_eef6b398-78d` in the session's
+  subagents folder; scripts and outputs in `agents/<topic>/`): the archers' form, the close races and the end, the
+  knights' damage, the economy, the queen under enemy towers' fire, the seat and the ties. The critic re-computed the
+  key numbers; six claims did not reproduce or overclaimed (the archers "only within 2 turns" rests on one giant; the
+  ledger's forms are counterfactuals; half of the 1-2 HP late deficits are level scores as player 1, mostly against
+  NitMpez; a double release ×2.4 a knight, not ×4.7; the pair multiplier ×1.84 under a phase control; `SITE_RATE`
+  not implementable as written). Its ranking: pilot the archers' form against a calibrated giant user, a late press,
+  a safe stand.
+- **The instrument**: `gboom` re-trains on the gold clock (a giant alive at a later training 94 %), the Gold giant
+  users once the last giant is gone (29-32 %). Two knobs of `FieldBot` (`GIANT_WAIT`: a giant only while no own
+  giant is out or in training; `GIANT_SAVE`: the giant barracks only with 140 gold in hand), probes of v21 and v22
+  (`docs/data/study-2026-11-18-after-v21/probe.sh`, 200 maps from seed 5, step 397) and `calib.py` → `calib.txt`:
+  `gboomR` (`gboom` without a cap and with `GIANT_WAIT=1`) re-trains as Gold does and v22's archers do against it
+  what they did on the arena (giants 1.92 → 2.48, a giant's life 49 → 34, knights 9.0 → 6.6, the opponent's income
+  at turn 100 6.6 → 8.7, deaths in the giant games 29.5 → 33.2 %; won 0.642 → 0.578).
+- **The pilot** (`sweep.sh`, `tables.py` → `sweep.txt`, `late.py` → `late.txt`; 500 maps a set, sets 1 and 2):
+  - `current` with no flag is v22 (`LATE_GAIN=200`: 0 of 500 mirror maps, 0 games against `gboomR`); `ARCHERS=0` is
+    v21's play (v21 against `gboomR` on set 1: 0 of 1,000 games differ).
+  - No archers against v22: `gboomR` +9.25 and +11.85 (+10.55, +8.15..+12.95 over both sets), `gboomI` +1.65, `gboom`
+    −4.97, `gboom4` +0.57, `rival1` −0.83; the mirror unchanged.
+  - The lighter forms (`ARCHER_ONTIME` 5 and 10, `ARCHER_MAX=1`, `ARCHER_HOLD_MODE` 1 and 2, `ARCHER_STACK=1`): level
+    with v22 or below against `gboomR`, most of them below against `gboom`, `gboom4` and `rival1` (the spare-gold form
+    −16.7 against `gboom`); the stack trigger repeats no archers against `gboomR` and is below it elsewhere (sets 1-2).
+  - The late press: `LATE_PRESS=175,LATE_SYNC=1` 0.4760 against v22, `LATE_FWD=1` 0.4945 (+0.20 pp as CG ranks a
+    level score), both 0.4670, from turn 150 0.4715; below v22 against `rival1`, the flood and `gboomR`.
+  - `SAFE_STAND=3`: 15 of 500 mirror maps, S 0.5005; no game changed against `rival1`, the flood or `field`.
+  - Mid-sweep the knobs changed the opponents' description in the reports, and `tools/bench_pair.py` refused to pair
+    the new arms with the older controls ("the opponent plays differently"). The older reports went to `pre-knobs/`
+    (with their judged `sweep.txt`), the controls and `ARCHERS=0` were run again (the same games: `ctrl-gboom` 0 of
+    1,000 differ) and every arm was judged afresh.
+  - The commands, with `S=docs/data/study-2026-11-19-after-v22/sweep.sh` and `D=replays/bench/study-2026-11-19-after-v22`:
+    set 1 `OUT=$D/dev-1 BASE=1 ORDER="v22 gboomR" bash $S LATE_GAIN=200`, `ORDER="v22 gboomR gboomI gboom gboom4
+    rival1"` with `ARCHERS=0 ARCHER_ONTIME=5 ARCHER_ONTIME=10 ARCHER_MAX=1 ARCHER_HOLD_MODE=1 ARCHER_HOLD_MODE=2
+    ARCHER_STACK=1`, `ORDER="v22 rival1 flood gboomR field"` with `LATE_PRESS=175,LATE_SYNC=1 LATE_PRESS=175,LATE_FWD=1
+    LATE_PRESS=175,LATE_SYNC=1,LATE_FWD=1 LATE_PRESS=150,LATE_SYNC=1,LATE_FWD=1 SAFE_STAND=3`; set 2 the same with
+    `OUT=$D/dev-2 BASE=2` for `ARCHERS=0 ARCHER_STACK=1` and `SAFE_STAND=3`; v21's identity `./gradlew bench -Pbot1=v21
+    "-Pbot2=rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=0,GIANT_WAIT=1" -Pmaps=500 -Pthreads=8 -PturnMs=50
+    -PseedBase=1 -PseedStride=397 -Pout=$D/dev-1/v21-gboomR-1.json`; then `python -B -I
+    docs/data/study-2026-11-19-after-v22/tables.py docs/data/study-2026-11-19-after-v22/sweep.txt "set 1 (seeds 1 +
+    397 k)=$D/dev-1/sweep.txt" "set 2 (seeds 2 + 397 k)=$D/dev-2/sweep.txt"` and `late.py` for `late.txt`. About 18 s
+    a 500-map series at 8 threads; no other Java ran meanwhile (short Python reads did).
+- **The Gold stacks** (`stack.py` → `stack.txt`): a giant alive at the next training in 45 of the play's 190 giant
+  games (24 %), first on turn 111 / 143 / 181; `gboom` in 90 %, first on turn 93 / 102 / 121; `gboomR` never.
+- **The proxy** (`OUT=replays/study/after-v22-2026-11-19/proxy-dev.csv bash docs/data/study-2026-11-19-after-v22/proxy.sh
+  ARCHERS=0 SAFE_STAND=3`: `cgCounter` with v22 and the two arms on the 2,245 third-party scripts of v11-v19, 105 s;
+  sha256 `2a2b073e…`): no archers changes 428 scripts, none before turn 50, −2.85 ± 1.49 HP at the script's end and 14
+  deaths against 6 (the archers experiment's reading reversed; the recorded opponents do not re-train sooner); the safe
+  stand changes 66 scripts, +6.76 ± 2.96 HP at their end, deaths 1 and 1.
+- **Three reviewers** (a workflow: the instrument, the numbers and the code, the decision) were stopped unfinished when the session's usage limit was reached; the choice is not independently reviewed yet.
+- **The choice**: the archers retired (`ARCHERS=0`), which is v21's play; either another upload of v21's `51884f98`
+  or (recommended) a v23 = v22 with `ARCHERS=0`, the safe stand riding (`SAFE_STAND=3`), through P2 as a targeted fix
+  and P1 (the user's call). Expected (inferred) 0..+0.4 rating points, between the arena's split of the rule's part
+  (−0.08 ± 1.21 in its games) and `gboomR`. Not chosen: a lighter archer rule, the late press, the safe stand on its
+  own, paired barracks, the economy's small levers, a tie rule.
+- **Records**: the study's README, `docs/STATUS.md` (Next step, Waiting on the user), `docs/SUMMARY.md`,
+  `docs/PLAN.md`. The bot's sources are v22's (`git status` clean for `src`; `git apply --check` passes for
+  `pilot.patch`); the raw reports, probes and the csv are in `replays/bench/study-2026-11-19-after-v22/` and
+  `replays/study/after-v22-2026-11-19/` (gitignored; copied to the main checkout). Nothing is committed.
+- Next: the user's choice between the two ways to the retired archers (and of the rider).
+
+## 2026-11-19 — The archers retired with the safe stand riding: P2 as a targeted fix, the stand corrected by a code review (`docs/data/exp-2026-11-19-retire-archers/`)
+
+The user's "v23 с уходом от башен" (2026-11-19) on the study after v22: v22 with `ARCHERS=0` and the safe stand,
+through P2 as a targeted fix and then P1. Revision 37b866b with uncommitted changes (the records of v22's uploads, the
+study, this experiment); `candidate.patch` is the code block 17 played (sha256 `ebb5a0c7…`), `candidate-block-16.patch`
+the first form's (`32e3d83f…`). The bars were in the README before block 16's run; what a missed bar means was added
+before block 17's.
+
+- **The code**: `SAFE_STAND` (new, 0 = off) in `cr.bot.current.Params` and `MainBot`; `ARCHERS` unchanged (40 by
+  default; the candidate sets 0). The field ladder's `GIANT_WAIT` and `GIANT_SAVE` from the study's `pilot.patch` (0
+  by default), so that `gboomR` is in the code. `BotFactoryTest`'s live defaults read v22's snapshot with `SAFE_STAND=0`.
+- **The first form on block 16** (the study's pilot rule as it ran; `K=16 bash docs/data/exp-2026-11-19-retire-archers/screen.sh`,
+  993 s): direct S 0.5010 with 53 of 2,000 maps changed (56 games, net +4, our queen's final HP +2.45 a changed game);
+  `boss` no game differs; `field` +0.03 pp; `rival1` −0.29 pp (−1.48..+0.90); G6 on v22's 267 scripts +0.000 HP on
+  turns 0-49; beside the gates `gboomR` +8.46 pp (+6.78..+10.15), `gboom` −4.51 (−6.11..−2.91), the flood opponent
+  +0.03. The Python tools' tests ran beside the candidate's `boss` series for 25 s (it repeats the control's games
+  exactly). G0's quiet repeats were started and stopped when the review changed the rule; TaskStop left the repeats'
+  Gradle client, bench JVM and loop shell running, stopped by hand.
+- **The code review** (a workflow of three read-only reviewers beside block 16: the stand's geometry and physics, its
+  interplay with the other rules, the tests and the bars; journal `wf_4586f120-632`): the overlap clause acted in the
+  flight under a threat; the redirect acted on top-ups below `TOWER_HP` (a giant at the tower); the reach was a straight
+  chord while the engine slides her along the ring (so the study's 103 HP is an upper bound); a narrow cycle in the
+  hold; half the rule untested and the threat case passing whatever the gate; `GIANT_SAVE` does not keep the giant's
+  gold (described as it is now; not in these series); the `gboomR` bar read on the mean in `screen.sh`.
+- **The corrected stand**: the redirect at `TOWER_HP` or more; the reach and the nearest point along the ring, ties to
+  the point farther outside the nearest range, the landing ring and the touch distance from the constants; the
+  overlap clause (her spot and the base walk's end) in `LADDER_CLEAR`'s hold only. Tests:
+  `safeStandStepsAlongTheRingOffAnEnemyTowersRange` (a realistic position, the walk played: she touches the tower at
+  every stop and tops up from the first stop outside the range) and `safeStandTakesTheHoldOutOfAnEnemyRange`; seven
+  mutants of the rule each fail one of them (`mutate.py` in the session's scratchpad). The first test's earlier
+  position put the tower 100 from the board's edges, where the engine's clamp moves the site itself.
+- **Development checks of the corrected form**: set 3 (500 maps): S 0.4990 with 6 maps changed, `gboomR` +9.80 pp,
+  `rival1` −3.85 (−5.99..−1.71), `field` +0.10; the proxy's 2,245 third-party scripts: the stand alone changes 39
+  (+9.51 ± 3.13 HP at their end; the first form 66, +6.76 ± 2.96), with the archers retired 450 (−1.89 ± 1.45).
+- **The corrected form on block 17** (`K=17 bash docs/data/exp-2026-11-19-retire-archers/screen.sh`, 970 s; then the
+  wave-lead experiment's `quiet.sh` on five reports), as a targeted fix:
+  - direct: S 0.5015 (0.5003..0.5027), 23 of 2,000 maps changed (1.1 %); 24 games of 4,000 differ from v22's mirror,
+    net +6 games, our queen's final HP +3.04 a changed game;
+  - G2 `boss`: no game differs; G4 `field`: Δ 0.0000 (26 maps changed); G5 `rival1`: −0.41 pp (−1.57..+0.75), our
+    deaths 6.0 % for 3.5 %, the kills 20.6 % for 15.2 %;
+  - G6 on v22's 267 Gold scripts: +0.000 HP to knights on turns 0-49 against the limit +0.5; 0-99 +0.030; the cover
+    100.00 % against 99.98 %; no script off the record before turn 50; expected rating step −0.02 as context;
+  - G0: no error, timeout or extra line in 25,000 games; the slow turns at 8 threads (`field` 4, `rival1` 6,
+    `gboomR` 15, `gboom` 17, flood 9) repeated at 2 threads: the same 20,000 games, no slow turn;
+  - beside the gates: `gboomR` 0.6910 against 0.5976, **+9.34 pp (+7.68..+11.00)**, the bar on the lower bound holds;
+    deaths 24.9 % for 29.9 %, kills 39.2 % for 25.4 %; `gboom` −5.35 pp (−7.01..−3.69), deaths 24.1 % for 15.4 %; the
+    flood opponent 0.0000 (10 maps changed).
+  **Pass; the local champion by P2.** One arm on the block, so no final evaluation; the 0.60 recommendation does not
+  apply to a fix that leaves the mirror almost alone.
+- **Checks**: `./gradlew test` 183 tests, 0 failures; `python -B -I -m unittest discover -s tools/tests` 92 OK; the
+  visualizer's tests 18 pass; `./gradlew procCheck -Pparams=ARCHERS=0,SAFE_STAND=3` on 30 maps against v01, `boss`
+  and `rival1`: 60/60, 60/60 and 50/60 wins, `sameAsCurrent` 180/180, no timeout or SLOW line (the artifact
+  `c8a70a03…`, 97,327 characters of 100,000, build `534436f9`; the retired archers' code is still in it).
+- **Records**: the experiment's README, `docs/data/seed-ledger.json` (blocks 16 and 17; the next is 18), the study's
+  README (finding 3 on `GIANT_SAVE`), `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`. The raw reports are in
+  `replays/bench/exp-2026-11-19-retire-archers/` (gitignored; copied to the main checkout). Nothing is committed;
+  `current`'s defaults are v22's (`ARCHERS=40`, `SAFE_STAND=0`).
+- Next: the user's word on the freeze (v23) and the uploads.
+
+## 2026-11-19 — Freeze v23: the archers retired and the safe stand (v22's archer rule off, v21's play against the giant users; with no enemy knight near, the queen tops up an own tower at 700 HP or more from the nearest point of its touch ring outside every enemy tower's range, and LADDER_CLEAR's hold keeps no spot inside one) (ARCHERS=0, SAFE_STAND=3); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v23 "ARCHERS=0,SAFE_STAND=3" --block 17` (experiment
+  docs/data/exp-2026-11-19-retire-archers): the defaults in `cr.bot.current.Params`, the copy `cr.bot.v23` (GreedyBot,
+  RoutePlanner, Params, the diff against `current` that every frozen copy has), `versions/v23.properties` (the fields
+  of the new Params with their defaults; v22's chain through restricted()), `BotFactory`, `LocalGames` with the
+  visualizer's fallback and docs, the version ranges of `.ai/project.md` (`AGENTS.md` regenerated from
+  `.ai/project.md` by the kit's synchronizer), the version-chain tests (`withDefaultsCurrentPlaysAsV23`, v22's test
+  renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`).
+  the targeted tests pass. current at its defaults repeats v23's mirror game for game on the 100 development maps 1 +
+  397 k (0 of 200 games differ). `./gradlew submit`: 97304 characters of 100000, build `9c243aa5`, config `6828023e`,
+  sha256 `db9904cbd3b9b0c986b4a211618a6c85a8a6d65f1338f4ff168b93af447dc9e0`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 176.1 ms, later 9.1 ms; playsAs v23: 8 of 8 games the
+  same, told from 23 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/db9904cb/Player.java`.

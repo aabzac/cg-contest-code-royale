@@ -9,7 +9,7 @@
   "evaluation": "closed 2026-11-05 by PV3 (as the screen pool); was block k = seeds 400000 + 2000 k .. + 1999; its verdicts stand"
  },
  "next": {
-  "screen-pv3": 16,
+  "screen-pv3": 18,
   "evaluation-pv3": 6,
   "screen": null,
   "evaluation": null
@@ -454,6 +454,28 @@
    "control": "v21 (the local champion and the selected version)",
    "series": "direct and mirror on 2000 maps; candidate and v21 against boss on the first 500 maps (3 threads, 200 ms); candidate and v21 against field and rival1 (R1) on 2000 maps (G4 and G5, run as for a strategy candidate); G6 by cgCounter on v21's Gold games (not a block); beside the gates, candidate and v21 on 2000 maps each against the giant boomer rival1?TOWERS=2,INCOME=15,GIANT_TURN=50 (gboom), the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15 and the barracks-first opponent field?MINES_FIRST=0,KITE=1,TOWER_HP=700,MINES=1,TOWERS=6 (rush6)",
    "verdict": "pass as a targeted fix: S 0.5000 against v21, 0 of 2000 maps changed; G2 boss delta 0.0000 (1.0000 against 1.0000, no game differs); G4 field delta 0.0000 (no game differs); G5 rival1 delta +0.0112 (CI -0.0010..+0.0235), 0.8217 against 0.8105; G6 on v21's 367 Gold scripts: the HP to knights on turns 0-49 +0.005 (CI -0.005..+0.016) against the limit +0.5, the cover 99.99 % against 99.99 %, the opponent diverged by turn 50 in 0.0 % of the scripts; the regression tests StrategyParamsTest.archersBuildTheirBarracksOnceAGiantBarracksIsSeen and archersTrainBeforeTheKnightsAndTheirGoldIsKeptFromTheSighting; G0: no error, timeout or extra line in 25000 games, the slow turns at 8 threads (field 1, rival1 18, gboom 15, flood 16) repeated at 2 threads with the same 16000 games and none; G3 skipped (no old). Beside the gates: gboom delta +0.0626 (CI +0.0465..+0.0788), 0.7664 against 0.7037; the flood opponent and rush6 delta 0.0000 (no game differs). One arm on the block: no final evaluation; the 0.60 upload recommendation does not apply to a fix that leaves the mirror alone. The block's number was read from this ledger before the run and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 16,
+   "seeds": "1016000000 + 397 i, i < 2000",
+   "date": "2026-11-19",
+   "experiment": "docs/data/exp-2026-11-19-retire-archers",
+   "candidate": "current?ARCHERS=0,SAFE_STAND=3 (v22's archer rule off, v21's play against the giant users; with no knight near, the queen steps along the touched own tower's ring off an enemy tower's range before its top-up), its first form: the study's pilot rule (the redirect at any tower HP, the reach as a straight line, the overlap clause in the flight too), screened as a targeted fix",
+   "control": "v22 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v22 against boss on the first 500 maps (3 threads, 200 ms); candidate and v22 against field and rival1 (R1) on 2000 maps (G4 and G5, run as for a strategy candidate); G6 by cgCounter on v22's Gold games (not a block); beside the gates, candidate and v22 on 2000 maps each against the giant user that re-trains when its giant dies rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=0,GIANT_WAIT=1 (gboomR), the giant boomer rival1?TOWERS=2,INCOME=15,GIANT_TURN=50 (gboom) and the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15",
+   "verdict": "superseded by the code review that ran beside it, so not a verdict on the candidate: the gates it was judged on passed (S 0.5010 against v22, 53 of 2000 maps changed, all the stand's; G2 boss delta 0.0000, no game differs; G4 field delta +0.0003; G5 rival1 delta -0.0029 (CI -0.0148..+0.0090); G6 on v22's 267 Gold scripts: the HP to knights on turns 0-49 +0.000 against the limit +0.5, the cover 100.00 % against 99.98 %, no script off the record before turn 50; the regression test StrategyParamsTest.safeStandStepsOffAnEnemyTowersRangeBeforeTheTopUp), G0's quiet repeats of the slow turns at 8 threads (direct 8, rival1 17, gboomR 22, gboom 14, flood 12) were stopped when the review changed the rule and not judged; beside the gates gboomR delta +0.0846 (CI +0.0678..+0.1015), gboom -0.0451 (CI -0.0611..-0.0291), the flood opponent +0.0003. The Python tools' tests ran beside the candidate's boss series for 25 s; it repeats the control's games exactly. The block's number was read from this ledger before the run and the entry written after it"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 17,
+   "seeds": "1017000000 + 397 i, i < 2000",
+   "date": "2026-11-19",
+   "experiment": "docs/data/exp-2026-11-19-retire-archers",
+   "candidate": "current?ARCHERS=0,SAFE_STAND=3 (v22's archer rule off, v21's play against the giant users; with no knight near, the queen steps along the touched own tower's ring off an enemy tower's range before its top-up), the corrected form after the code review (the redirect at TOWER_HP or more, the reach along the ring, the overlap clause in LADDER_CLEAR's hold only), screened as a targeted fix",
+   "control": "v22 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v22 against boss on the first 500 maps (3 threads, 200 ms); candidate and v22 against field and rival1 (R1) on 2000 maps (G4 and G5, run as for a strategy candidate); G6 by cgCounter on v22's Gold games (not a block); beside the gates, candidate and v22 on 2000 maps each against the giant user that re-trains when its giant dies rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=0,GIANT_WAIT=1 (gboomR), the giant boomer rival1?TOWERS=2,INCOME=15,GIANT_TURN=50 (gboom) and the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15",
+   "verdict": "pass as a targeted fix: S 0.5015 (CI 0.5003..0.5027) against v22, 23 of 2000 maps changed (1.1 %), all the stand's; G2 boss delta 0.0000, no game differs; G4 field delta 0.0000 (26 maps changed, the same score); G5 rival1 delta -0.0041 (CI -0.0157..+0.0075); G6 on v22's 267 Gold scripts: the HP to knights on turns 0-49 +0.000 (CI +0.000..+0.000) against the limit +0.5, the cover 100.00 % against 99.98 %, no script off the record before turn 50; the regression tests StrategyParamsTest.safeStandStepsAlongTheRingOffAnEnemyTowersRange, safeStandTakesTheHoldOutOfAnEnemyRange, archersBuildTheirBarracksOnceAGiantBarracksIsSeen and archersTrainBeforeTheKnightsAndTheirGoldIsKeptFromTheSighting; G0: no error, timeout or extra line in 25000 games, the slow turns at 8 threads (field 4, rival1 6, gboomR 15, gboom 17, flood 9) repeated at 2 threads with the same 20000 games and none; G3 skipped (no old). Beside the gates: gboomR delta +0.0934 (CI +0.0768..+0.1100), 0.6910 against 0.5976, the bar on its lower bound (above +0.03) holds; gboom delta -0.0535 (CI -0.0701..-0.0369), 0.7085 against 0.7620; the flood opponent delta 0.0000 (10 maps changed). One arm on the block: no final evaluation; the 0.60 upload recommendation does not apply to a fix that leaves the mirror almost alone. The block's number was read from this ledger before the run (block 16 held the candidate's first form) and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
   }
  ]
 }

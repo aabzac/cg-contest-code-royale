@@ -14,33 +14,35 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class MainBotTest {
     /** v08's values of the fields v09-v16 changed: no late hold, the usual barracks site, any ladder site, no anchor, no gate, no overlap, no sites rule, no errand. */
-    static final String V08 = "LATE_HOLD=0,BARRACKS_FORWARD=0,SAFE_LADDER=0,WAVE_ANCHOR=0,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V08 = "LATE_HOLD=0,BARRACKS_FORWARD=0,SAFE_LADDER=0,WAVE_ANCHOR=0,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v09's values of the fields v10-v16 changed: the second barracks at the ladder's usual site, any ladder site, no anchor. */
-    static final String V09 = "BARRACKS_FORWARD=0,SAFE_LADDER=0,WAVE_ANCHOR=0,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V09 = "BARRACKS_FORWARD=0,SAFE_LADDER=0,WAVE_ANCHOR=0,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v10's values of the fields v11-v16 changed: a ladder site on the enemy half whatever the walk to it, no anchor. */
-    static final String V10 = "SAFE_LADDER=0,WAVE_ANCHOR=0,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V10 = "SAFE_LADDER=0,WAVE_ANCHOR=0,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v11's values of the fields v12-v16 changed: the ladder's tower targets toward the home corner in the first wave too. */
-    static final String V11 = "WAVE_ANCHOR=0,WAVE_UNTIL=50,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V11 = "WAVE_ANCHOR=0,WAVE_UNTIL=50,LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v12's values of the fields v13-v16 changed: the ladder walks whatever knights are within 500. */
-    static final String V12 = "LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V12 = "LADDER_CLEAR=0,HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v13's values of the fields v14-v16 changed: the hold at her nearest own tower, the idle queen at the tower nearest home. */
-    static final String V13 = "HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V13 = "HOLD_OVERLAP=0,IDLE_OVERLAP=0,SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v14's values of the fields v15 and v16 changed: the ladder's tower target nearest its point, whatever towers stand. */
-    static final String V14 = "SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V14 = "SITE_NEAR=0,DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v15's values of the fields v16 changed: no errand off a full tower's top-up. */
-    static final String V15 = "DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V15 = "DEAD_MINE=0,DEAD_CLEAR_HP=0,KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v16's values of the fields v17 changed: v16 with the kiting step chosen by a 3-turn rollout through Rules (the 8 headings best by v08's static score and standing still played out with the knights moving and the towers firing; v08's binding kept). */
-    static final String V16 = "KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V16 = "KITE_SIM=0,WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v17's values of the fields v18 changed: the second tower before the first wave (while one own tower stands, its top-ups end from 400 HP when the visible knight wave's straight-line ETA to the next tower site is below the walk and the build plus 2 turns; the ladder's third mine waits for turn 30 and two own towers). */
-    static final String V17 = "WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V17 = "WAVE_LEAD=0,WAVE_TOWER_HP=0,MINE_WAIT=0,TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v18's values of the fields v19 changed: the nearest barracks training alone (once two own knight barracks stand, only the one nearest the enemy queen trains, as soon as it is idle and has its 80 gold; the defence rule's radius is 700 instead of 500). */
-    static final String V18 = "TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V18 = "TRAIN_NEAR=0,THREAT_RADIUS=500,SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v19's values of the fields v20 changed: the towers in the gaps on tighter sites (against an opponent holding four mines or more the queen takes the free site within 220 of her under an own tower's cover, where LADDER_CLEAR would hold her at her towers and before the ladder's own tower site; the tower-site choice weighs the distance to the second-nearest own tower at 100 instead of 50). */
-    static final String V19 = "SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V19 = "SITE_NEAR=50,PRESS_TOWER=0,RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v20's values of the fields v21 changed: the towers before the second mine against an early barracks (once an enemy knight barracks has been seen by turn 30, the second mine waits until two own towers stand: mine, barracks, tower, tower, mine). */
-    static final String V20 = "RUSH_TOWERS=0,ARCHERS=0,";
+    static final String V20 = "RUSH_TOWERS=0,ARCHERS=0,SAFE_STAND=0,";
     /** v21's values of the fields v22 changed: the archers against the enemy's giants (once an enemy giant barracks stands or an enemy giant is out, an archer barracks on the covered free site nearest the queen and one release of archers a giant before the knights; the knights leave the archers' 100 gold unspent from the sighting until the first archers train, for 40 turns while no giant has been trained). */
-    static final String V21 = "ARCHERS=0,";
+    static final String V21 = "ARCHERS=0,SAFE_STAND=0,";
+    /** v22's values of the fields v23 changed: the archers retired and the safe stand (v22's archer rule off, v21's play against the giant users; with no enemy knight near, the queen tops up an own tower at 700 HP or more from the nearest point of its touch ring outside every enemy tower's range, and LADDER_CLEAR's hold keeps no spot inside one). */
+    static final String V22 = "ARCHERS=40,SAFE_STAND=0,";
 
     /** With v08's parameters (no late hold), current plays the frozen v08's games command for command (fixture seeds, screened and evaluated maps). */
     @Test
@@ -126,10 +128,16 @@ class MainBotTest {
         assertSamePlay("current?" + V21, "v21", new long[]{100000, 110135, 10394, 10477, 1014000000, 1014000397, 1014000794});
     }
 
-    /** With its defaults (the defaults since v22), current plays the frozen v22's games command for command (fixture seeds and PV3 screen block 15's maps). */
+    /** With v22's parameters (the fields v23 changed: ARCHERS=40,SAFE_STAND=0), current plays the frozen v22's games command for command (fixture seeds and PV3 screen block 15's maps). */
     @Test
-    void withDefaultsCurrentPlaysAsV22() {
-        assertSamePlay("current", "v22", new long[]{100000, 110135, 10394, 10477, 1015000000, 1015000397, 1015000794});
+    void withV22ParamsCurrentPlaysAsV22() {
+        assertSamePlay("current?" + V22, "v22", new long[]{100000, 110135, 10394, 10477, 1015000000, 1015000397, 1015000794});
+    }
+
+    /** With its defaults (the defaults since v23), current plays the frozen v23's games command for command (fixture seeds and PV3 screen block 17's maps). */
+    @Test
+    void withDefaultsCurrentPlaysAsV23() {
+        assertSamePlay("current", "v23", new long[]{100000, 110135, 10394, 10477, 1017000000, 1017000397, 1017000794});
     }
 
     /** bot and frozen play the same commands on both seats against v01 and v02. */

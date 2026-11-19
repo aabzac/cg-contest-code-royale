@@ -195,6 +195,11 @@ public final class FieldBot implements Bot {
 
     /** A giant barracks is wanted: GIANTS=1, none stands, the enemy holds GIANT_TOWERS towers, from GIANT_TURN on, and GIANTS_MAX not reached. */
     private boolean wantsGiantBarracks(GameState s, int gBarracks, int enemyTowers) {
+        return giantBarracksDue(s, gBarracks, enemyTowers) && (p.GIANT_SAVE == 0 || s.gold[0] >= Const.CREEP_COST[Const.GIANT]);
+    }
+
+    /** The giant barracks' conditions without GIANT_SAVE's gold: GIANTS=1, none stands, GIANT_TOWERS enemy towers, from GIANT_TURN on, GIANTS_MAX not reached. */
+    private boolean giantBarracksDue(GameState s, int gBarracks, int enemyTowers) {
         return p.GIANTS == 1 && gBarracks < 1 && enemyTowers >= p.GIANT_TOWERS && s.turn >= p.GIANT_TURN && (p.GIANTS_MAX == 0 || giantsTrained < p.GIANTS_MAX);
     }
 
@@ -262,11 +267,21 @@ public final class FieldBot implements Bot {
     private boolean giantsLeft() { return p.GIANTS_MAX == 0 || giantsTrained < p.GIANTS_MAX; }
 
     private int[] train(GameState s, int enemyTowers) {
-        int gold = s.gold[0], units = 0;
-        for (int i = 0; i < s.nCreeps; i++) if (s.cOwner[i] == 0) units++;
+        int gold = s.gold[0], units = 0, gBarracks = 0;
+        boolean giantBusy = false;
+        for (int i = 0; i < s.nCreeps; i++) {
+            if (s.cOwner[i] == 0) units++;
+            if (s.cOwner[i] == 0 && s.cType[i] == Const.GIANT) giantBusy = true;
+        }
+        for (int i = 0; i < s.nSites; i++)
+            if (s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && s.barrType[i] == Const.GIANT) { gBarracks++; if (s.barrTraining[i]) giantBusy = true; }
+        // GIANT_WAIT: the next giant only once no own giant is on the board or in training.
+        final boolean giantOk = p.GIANT_WAIT == 0 || !giantBusy;
         boolean saveForGiant = false;
         for (int i = 0; i < s.nSites; i++)
-            if (s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && !s.barrTraining[i] && s.barrType[i] == Const.GIANT && enemyTowers > 0 && gold < Const.CREEP_COST[Const.GIANT] && giantsLeft()) saveForGiant = true;
+            if (s.stType[i] == Const.BARRACKS && s.stOwner[i] == 0 && !s.barrTraining[i] && s.barrType[i] == Const.GIANT && enemyTowers > 0 && gold < Const.CREEP_COST[Const.GIANT] && giantsLeft() && giantOk) saveForGiant = true;
+        // GIANT_SAVE: while the giant barracks is due but its 140 gold is not in hand, the knights wait.
+        if (p.GIANT_SAVE == 1 && giantBarracksDue(s, gBarracks, enemyTowers) && gold < Const.CREEP_COST[Const.GIANT]) saveForGiant = true;
         int[] train = new int[s.nSites];
         int n = 0;
         for (int pass = 0; pass < 2; pass++) {
@@ -277,7 +292,7 @@ public final class FieldBot implements Bot {
             for (int k = 0, count = order == null ? s.nSites : order.length; k < count; k++) {
                 int i = order == null ? k : order[k];
                 if (s.stType[i] != Const.BARRACKS || s.stOwner[i] != 0 || s.barrTraining[i] || s.barrType[i] != type) continue;
-                if (type == Const.GIANT && (enemyTowers == 0 || !giantsLeft())) continue;
+                if (type == Const.GIANT && (enemyTowers == 0 || !giantsLeft() || !giantOk)) continue;
                 int c = Const.CREEP_COST[type], u = Const.CREEP_COUNT[type];
                 if (gold < c || units + u > Const.CREEP_LIMIT) continue;
                 gold -= c;

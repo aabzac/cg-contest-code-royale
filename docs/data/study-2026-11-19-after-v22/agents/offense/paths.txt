@@ -1,0 +1,20 @@
+The enemy towers on our knights' way (docs/data/study-2026-11-19-after-v22/agents/offense/paths.py): the play's 696 games, 6741 releases, 524 games with a forward barracks.
+
+== 1. a release's damage by the path towers (the straight line barracks -> her at the spawn; the towers covering her left out) and her cover at the spawn
+   spawn from turn 50; per release (4 knights): mean damage, releases
+   cover 0 : path 0 10.34 (n  119) | 1  6.19 (n   32) | 2+  2.59 (n   22)
+   cover 1 : path 0  4.51 (n  327) | 1  2.06 (n  217) | 2+  1.17 (n  116)
+   cover 2 : path 0  2.07 (n  769) | 1  0.85 (n  349) | 2+  0.29 (n  106)
+   cover 3+: path 0  0.84 (n 2149) | 1  0.31 (n  479) | 2+  0.10 (n  169)
+   home barracks, from turn 50: 2342 releases, path towers 0.38 (none in 71 %), cover 2.35, damage 1.33
+   forward barracks, from turn 50: 2512 releases, path towers 0.45 (none in 68 %), cover 3.02, damage 1.72
+
+== 2. the forward barracks' releases: path towers from the site the bot took and from the rule's site (FLANK, inferred)
+   radius 300: 2512 releases in 484 games; path towers 0.45 -> 0.46; the rule takes another site in 62 games (343 releases); fewer path towers on 32 releases, more on 39
+      cover 0-1: damage with no path tower 8.94 (n 152), with one or more 3.72 (n 115); releases the rule clears of path towers 4
+      cover 2-2: damage with no path tower 3.62 (n 284), with one or more 0.85 (n 225); releases the rule clears of path towers 5
+      cover 3-9: damage with no path tower 0.94 (n 1270), with one or more 0.24 (n 466); releases the rule clears of path towers 12
+   radius 450: 2512 releases in 484 games; path towers 0.45 -> 0.46; the rule takes another site in 106 games (577 releases); fewer path towers on 71 releases, more on 68
+      cover 0-1: damage with no path tower 8.94 (n 152), with one or more 3.72 (n 115); releases the rule clears of path towers 13
+      cover 2-2: damage with no path tower 3.62 (n 284), with one or more 0.85 (n 225); releases the rule clears of path towers 12
+      cover 3-9: damage with no path tower 0.94 (n 1270), with one or more 0.24 (n 466); releases the rule clears of path towers 25

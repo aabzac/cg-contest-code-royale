@@ -1,0 +1,192 @@
+The seat and the equal scores in v22's play (docs/data/study-2026-11-19-after-v22/agents/seat-ties/ties.py): 696 games (v20 183, v21 243, v22 270).
+
+== 1. the seat as the bot sees it: our queen's x on turn 0 by our seat (the probe's state before turn 0, as cgValidate matches it)
+  seat 0: x < 960 in 354, x > 960 in 0; seat 1: x < 960 in 0, x > 960 in 342 (MainBot.homeLeft reads exactly this on its first turn)
+  the scan of every recorded replay (seat.py, seat.txt): player 0's queen starts top-left and player 1's bottom-right in all of them
+
+== 2. the results by seat (performance: tools/arena_compare.py's model, Gold's scale 3.671; an equal score counts as CG ranks it)
+  as player 0: 354 games, won 243 (68.6 %), deaths 35, kills 50; races 263 won 187; races within 2 HP 49 won 31; equal scores 11 (all won); the opponents' rating 22.36; performance 25.99 +- 0.45
+    final margins of the races within 3 HP: -3: 1, -2: 8, -1: 10, +0: 11, +1: 8, +2: 12, +3: 3
+  as player 1: 342 games, won 214 (62.6 %), deaths 35, kills 37; races 267 won 174; races within 2 HP 49 won 23; equal scores 15 (all lost); the opponents' rating 22.14; performance 24.58 +- 0.44
+    final margins of the races within 3 HP: -3: 4, -2: 7, -1: 4, +0: 15, +1: 9, +2: 14, +3: 7
+  won as player 0 less as player 1: +6.1 pp (-1.1..+12.9); without the equal scores (343 and 327 games): +2.2 pp (-5.0..+9.8)
+  as player 0, races within 2 HP without the equal scores: 38, won 20 (52.6 %)
+  as player 1, races within 2 HP without the equal scores: 34, won 23 (67.6 %)
+
+== 3. the 26 equal scores: 11 as player 0 (CG ranks us first), 15 as player 1 (CG ranks the opponent first)
+  pure standoffs (neither queen lost an HP all game): as player 0 5, as player 1 8; by opponent: NitMpez 13, 40R15T3 4, Donrico79 1, Neumann 1, jft63 1, sayelr 1, YALOKGAR 1, (boss) 1, Apofils 1, Yizhi1026 1, yanonymous 1
+  924591763 v21 seat 0 (boss)         70:70; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 11, after 200 3 (useful 2, damage 0,0,0); our knights within 250 of her on 6 turns, the closest 229; her towers at 200 6; our income at 200/249 4/3; our gold at 249: 23
+  923207574 v20 seat 0 40R15T3        70:70; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 13, after 200 3 (useful 2, damage 0,0,0); our knights within 250 of her on 16 turns, the closest 187; her towers at 200 4; our income at 200/249 5/2; our gold at 249: 9
+  923095279 v20 seat 0 Apofils        48:48; HP lost ours  7 (towers 0), theirs  7 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn 72; our releases 11, after 200 1 (useful 1, damage 0); our knights within 250 of her on 35 turns, the closest 51; her towers at 200 4; our income at 200/249 3/5; our gold at 249: 63
+  923895120 v21 seat 0 NitMpez        60:60; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 10, after 200 0 (useful 0, damage -); our knights within 250 of her on 26 turns, the closest 146; her towers at 200 8; our income at 200/249 4/0; our gold at 249: 48
+  924429765 v21 seat 0 NitMpez        65:65; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 10, after 200 2 (useful 2, damage 0,0); our knights within 250 of her on 31 turns, the closest 176; her towers at 200 8; our income at 200/249 3/3; our gold at 249: 56
+  924529140 v21 seat 0 NitMpez        92:92; HP lost ours  3 (towers 0), theirs  3 (towers 0); margin at 150/200/225/240: +1/+0/+0/+0; last HP change on turn 181; our releases 7, after 200 1 (useful 1, damage 0); our knights within 250 of her on 24 turns, the closest 51; her towers at 200 7; our income at 200/249 1/0; our gold at 249: 58
+  924584022 v21 seat 0 NitMpez        60:60; HP lost ours  5 (towers 0), theirs  5 (towers 0); margin at 150/200/225/240: -5/-5/-5/-3; last HP change on turn 242; our releases 14, after 200 2 (useful 2, damage 5,5); our knights within 250 of her on 37 turns, the closest 52; her towers at 200 6; our income at 200/249 5/3; our gold at 249: 59
+  925177973 v22 seat 0 NitMpez        45:45; HP lost ours 15 (towers 0), theirs 15 (towers 0); margin at 150/200/225/240: -1/+0/+0/+0; last HP change on turn 182; our releases 13, after 200 2 (useful 2, damage 0,0); our knights within 250 of her on 44 turns, the closest 46; her towers at 200 7; our income at 200/249 4/5; our gold at 249: 75
+  925187802 v22 seat 0 NitMpez        90:90; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 17, after 200 4 (useful 4, damage 0,0,0,0); our knights within 250 of her on 29 turns, the closest 151; her towers at 200 6; our income at 200/249 7/0; our gold at 249: 47
+  924567163 v21 seat 0 YALOKGAR       42:42; HP lost ours 13 (towers 0), theirs 13 (towers 0); margin at 150/200/225/240: -7/-4/-4/+0; last HP change on turn 235; our releases 18, after 200 4 (useful 3, damage 4,4,1,0); our knights within 250 of her on 48 turns, the closest 51; her towers at 200 3; our income at 200/249 4/5; our gold at 249: 84
+  923193823 v20 seat 0 Yizhi1026      56:56; HP lost ours 14 (towers 0), theirs 14 (towers 0); margin at 150/200/225/240: +6/+2/+2/+0; last HP change on turn 236; our releases 8, after 200 2 (useful 1, damage 0,0); our knights within 250 of her on 26 turns, the closest 51; her towers at 200 6; our income at 200/249 1/3; our gold at 249: 25
+  923601994 v20 seat 1 40R15T3        55:55; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 7, after 200 1 (useful 1, damage 0); our knights within 250 of her on 7 turns, the closest 194; her towers at 200 5; our income at 200/249 1/0; our gold at 249: 44
+  923895461 v21 seat 1 40R15T3        61:61; HP lost ours 34 (towers 0), theirs 34 (towers 0); margin at 150/200/225/240: +4/+0/+0/+0; last HP change on turn 186; our releases 14, after 200 2 (useful 1, damage 0,0); our knights within 250 of her on 36 turns, the closest 45; her towers at 200 4; our income at 200/249 2/4; our gold at 249: 26
+  925181260 v22 seat 1 40R15T3        80:80; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 16, after 200 4 (useful 3, damage 0,0,0,0); our knights within 250 of her on 30 turns, the closest 129; her towers at 200 4; our income at 200/249 6/3; our gold at 249: 22
+  925184614 v22 seat 1 Donrico79      25:25; HP lost ours 10 (towers 0), theirs 10 (towers 0); margin at 150/200/225/240: -4/-2/-2/-2; last HP change on turn 241; our releases 12, after 200 2 (useful 2, damage 1,2); our knights within 250 of her on 47 turns, the closest 42; her towers at 200 2; our income at 200/249 4/3; our gold at 249: 76
+  925185719 v22 seat 1 Neumann        90:90; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 7, after 200 0 (useful 0, damage -); our knights within 250 of her on 15 turns, the closest 105; her towers at 200 4; our income at 200/249 0/0; our gold at 249: 53
+  923189995 v20 seat 1 NitMpez        90:90; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 16, after 200 4 (useful 3, damage 0,0,0,0); our knights within 250 of her on 19 turns, the closest 177; her towers at 200 8; our income at 200/249 6/6; our gold at 249: 39
+  923194757 v20 seat 1 NitMpez        70:70; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 10, after 200 1 (useful 1, damage 0); our knights within 250 of her on 31 turns, the closest 101; her towers at 200 8; our income at 200/249 1/0; our gold at 249: 8
+  923895685 v21 seat 1 NitMpez        50:50; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 8, after 200 1 (useful 1, damage 0); our knights within 250 of her on 16 turns, the closest 177; her towers at 200 8; our income at 200/249 1/0; our gold at 249: 27
+  924297937 v21 seat 1 NitMpez        55:55; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 10, after 200 1 (useful 1, damage 0); our knights within 250 of her on 19 turns, the closest 140; her towers at 200 9; our income at 200/249 3/0; our gold at 249: 77
+  924512500 v21 seat 1 NitMpez        94:94; HP lost ours  1 (towers 0), theirs  1 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn 42; our releases 12, after 200 2 (useful 2, damage 0,0); our knights within 250 of her on 36 turns, the closest 72; her towers at 200 6; our income at 200/249 6/0; our gold at 249: 41
+  924528047 v21 seat 1 NitMpez        82:82; HP lost ours  3 (towers 1), theirs  3 (towers 0); margin at 150/200/225/240: -1/+0/+0/+0; last HP change on turn 155; our releases 10, after 200 1 (useful 1, damage 0); our knights within 250 of her on 24 turns, the closest 65; her towers at 200 8; our income at 200/249 2/0; our gold at 249: 9
+  924605226 v21 seat 1 NitMpez        29:29; HP lost ours  1 (towers 0), theirs  1 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn 128; our releases 8, after 200 0 (useful 0, damage -); our knights within 250 of her on 21 turns, the closest 106; her towers at 200 7; our income at 200/249 1/0; our gold at 249: 77
+  925416182 v22 seat 1 jft63          65:65; HP lost ours  0 (towers 0), theirs  0 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn none; our releases 13, after 200 2 (useful 2, damage 0,0); our knights within 250 of her on 4 turns, the closest 170; her towers at 200 4; our income at 200/249 5/3; our gold at 249: 59
+  925433145 v22 seat 1 sayelr         30:30; HP lost ours 20 (towers 0), theirs 20 (towers 0); margin at 150/200/225/240: +0/-1/-1/-1; last HP change on turn 249; our releases 10, after 200 1 (useful 1, damage 1); our knights within 250 of her on 35 turns, the closest 49; her towers at 200 2; our income at 200/249 5/2; our gold at 249: 30
+  923584990 v20 seat 1 yanonymous     31:31; HP lost ours  4 (towers 0), theirs  4 (towers 0); margin at 150/200/225/240: +0/+0/+0/+0; last HP change on turn 88; our releases 12, after 200 2 (useful 2, damage 0,0); our knights within 250 of her on 31 turns, the closest 74; her towers at 200 4; our income at 200/249 5/1; our gold at 249: 29
+
+== 4. the races (530): lead = margin - need (need 0 as player 0, 1 as player 1) at a turn, and how they end
+  at turn 150:
+    player 0: <=-3: 63 (won 7); -2: 4 (won 1); -1: 15 (won 6); +0: 18 (won 16); +1: 10 (won 9); +2: 15 (won 14); >=+3: 138 (won 134)
+    player 1: <=-3: 66 (won 12); -2: 12 (won 3); -1: 26 (won 10); +0: 16 (won 14); +1: 8 (won 7); +2: 8 (won 6); >=+3: 131 (won 122)
+    lead -1 at turn 150: 41 games (player 0 15, player 1 26); won 16; the final lead: <=-3 4, -2 2, -1 19, +0 1, +1 3, +2 3, >=+3 9
+    lead +0 at turn 150: 34 games (player 0 18, player 1 16); won 30; the final lead: <=-3 2, -1 2, +0 12, +1 6, +2 1, >=+3 11
+  at turn 200:
+    player 0: <=-3: 62 (won 4); -2: 4 (won 0); -1: 12 (won 2); +0: 14 (won 12); +1: 8 (won 8); +2: 13 (won 13); >=+3: 150 (won 148)
+    player 1: <=-3: 71 (won 7); -2: 6 (won 0); -1: 21 (won 4); +0: 10 (won 10); +1: 10 (won 8); +2: 7 (won 6); >=+3: 142 (won 139)
+    lead -1 at turn 200: 33 games (player 0 12, player 1 21); won 6; the final lead: <=-3 3, -2 3, -1 21, +0 1, +1 1, +2 2, >=+3 2
+    lead +0 at turn 200: 24 games (player 0 14, player 1 10); won 22; the final lead: <=-3 1, -1 1, +0 14, +1 5, >=+3 3
+  at turn 225:
+    player 0: <=-3: 60 (won 3); -2: 7 (won 0); -1: 13 (won 4); +0: 12 (won 10); +1: 6 (won 6); +2: 13 (won 13); >=+3: 152 (won 151)
+    player 1: <=-3: 71 (won 5); -2: 7 (won 0); -1: 19 (won 3); +0: 10 (won 10); +1: 10 (won 9); +2: 10 (won 8); >=+3: 140 (won 139)
+    lead -1 at turn 225: 32 games (player 0 13, player 1 19); won 7; the final lead: <=-3 3, -1 22, +1 1, +2 2, >=+3 4
+    lead +0 at turn 225: 22 games (player 0 12, player 1 10); won 20; the final lead: <=-3 2, +0 16, +1 3, >=+3 1
+  at turn 240:
+    player 0: <=-3: 61 (won 1); -2: 7 (won 0); -1: 10 (won 1); +0: 10 (won 10); +1: 7 (won 7); +2: 12 (won 12); >=+3: 156 (won 156)
+    player 1: <=-3: 72 (won 1); -2: 6 (won 0); -1: 18 (won 3); +0: 10 (won 10); +1: 10 (won 10); +2: 8 (won 7); >=+3: 143 (won 143)
+    lead -1 at turn 240: 28 games (player 0 10, player 1 18); won 4; the final lead: <=-3 2, -1 22, +1 2, >=+3 2
+    lead +0 at turn 240: 20 games (player 0 10, player 1 10); won 20; the final lead: +0 19, +1 1
+
+== 5. the HP the queens lose on turns 200-249 and 225-249, by the lead at turn 200 (races)
+  lead -1 at 200 (one HP short)      player 0   12 games: ours lost HP in  3 (0.25 a game, towers 0.00; 225-249: in  1, 0.08), theirs in  2 (0.58, towers 0.00; 225-249: in  2, 0.58); won 2
+  lead -1 at 200 (one HP short)      player 1   21 games: ours lost HP in  4 (0.43 a game, towers 0.00; 225-249: in  3, 0.33), theirs in  4 (0.57, towers 0.00; 225-249: in  3, 0.52); won 4
+  lead -1 at 200 (one HP short)      both       33 games: ours lost HP in  7 (0.36 a game, towers 0.00; 225-249: in  4, 0.24), theirs in  6 (0.58, towers 0.00; 225-249: in  5, 0.55); won 6
+  lead 0 at 200 (the thinnest win)   player 0   14 games: ours lost HP in  2 (0.43 a game, towers 0.00; 225-249: in  1, 0.36), theirs in  4 (2.50, towers 0.00; 225-249: in  4, 1.29); won 12
+  lead 0 at 200 (the thinnest win)   player 1   10 games: ours lost HP in  1 (0.40 a game, towers 0.10; 225-249: in  1, 0.40), theirs in  4 (0.80, towers 0.10; 225-249: in  2, 0.60); won 10
+  lead 0 at 200 (the thinnest win)   both       24 games: ours lost HP in  3 (0.42 a game, towers 0.04; 225-249: in  2, 0.38), theirs in  8 (1.79, towers 0.04; 225-249: in  6, 1.00); won 22
+  lead -2 or +1 at 200               player 0   12 games: ours lost HP in  0 (0.00 a game, towers 0.00; 225-249: in  0, 0.00), theirs in  3 (0.92, towers 0.00; 225-249: in  2, 0.17); won 8
+  lead -2 or +1 at 200               player 1   16 games: ours lost HP in  5 (1.88 a game, towers 0.00; 225-249: in  3, 0.50), theirs in  3 (0.69, towers 0.00; 225-249: in  1, 0.06); won 8
+  lead -2 or +1 at 200               both       28 games: ours lost HP in  5 (1.07 a game, towers 0.00; 225-249: in  3, 0.29), theirs in  6 (0.79, towers 0.00; 225-249: in  3, 0.11); won 16
+  lead within 2 at 200               player 0   51 games: ours lost HP in  6 (0.22 a game, towers 0.00; 225-249: in  3, 0.16), theirs in 14 (1.20, towers 0.00; 225-249: in 11, 0.63); won 35
+  lead within 2 at 200               player 1   54 games: ours lost HP in 12 (1.02 a game, towers 0.22; 225-249: in  9, 0.57), theirs in 13 (0.67, towers 0.06; 225-249: in  8, 0.43); won 28
+  lead within 2 at 200               both      105 games: ours lost HP in 18 (0.63 a game, towers 0.11; 225-249: in 12, 0.37), theirs in 27 (0.92, towers 0.03; 225-249: in 19, 0.52); won 63
+  all races                          player 0  263 games: ours lost HP in 65 (1.40 a game, towers 0.14; 225-249: in 44, 0.75), theirs in 111 (2.30, towers 0.06; 225-249: in 75, 1.09); won 187
+  all races                          player 1  267 games: ours lost HP in 75 (1.72 a game, towers 0.12; 225-249: in 52, 0.86), theirs in 97 (2.67, towers 0.23; 225-249: in 68, 1.45); won 174
+  all races                          both      530 games: ours lost HP in 140 (1.56 a game, towers 0.13; 225-249: in 96, 0.80), theirs in 208 (2.49, towers 0.15; 225-249: in 143, 1.27); won 361
+
+== 6. turns 200-249 of the races by the HP state of the turn (LATE_HOLD holds when ours is above theirs): our HP lost per 100 turns, her commands
+  player 0 ahead   8620 turns: our HP lost 2.49 per 100 turns (towers 0.30), dealt 5.85; a knight within 250 on 13 %; commands B-F 5 %, B-T 74 %, B-M 2 %, M 20 %; the turns she lost HP: B-F 2, B-T 59, M 109
+  player 0 tied     563 turns: our HP lost 1.07 per 100 turns (towers 0.18), dealt 1.78; a knight within 250 on 6 %; commands B-F 21 %, B-T 65 %, B-M 3 %, M 11 %; the turns she lost HP: B-F 1, B-T 3, M 2
+  player 0 behind  3967 turns: our HP lost 3.71 per 100 turns (towers 0.25), dealt 2.32; a knight within 250 on 14 %; commands B-F 21 %, B-T 52 %, B-M 3 %, M 24 %; the turns she lost HP: B-F 7, B-T 32, M 90
+  player 1 ahead   8535 turns: our HP lost 2.19 per 100 turns (towers 0.06), dealt 7.01; a knight within 250 on 13 %; commands B-F 4 %, B-T 73 %, B-M 2 %, M 21 %; the turns she lost HP: B-T 30, M 119
+  player 1 tied     956 turns: our HP lost 1.05 per 100 turns (towers 0.10), dealt 1.26; a knight within 250 on 8 %; commands B-F 16 %, B-T 63 %, B-M 1 %, M 19 %; the turns she lost HP: B-T 2, M 8
+  player 1 behind  3859 turns: our HP lost 6.82 per 100 turns (towers 0.65), dealt 2.67; a knight within 250 on 18 %; commands B-F 21 %, B-T 50 %, B-M 3 %, M 27 %; the turns she lost HP: B-F 6, B-T 40, M 157
+
+== 6b. player 0 tied on a turn from 200 (today no hold; '>=' would hold): the games, and every HP she lost on such a turn or after it
+  24 games of player 0 tied on some turn 200-249; won 19; the tied turns 563: commands B-T 366, B-F 121, M 61, B-M 15; a knight within 250 on 35
+    925179232 v22 Donrico79      won , final margin +13; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(201, 1.0, 0.0, 'M', 4.0, 4.0), (202, 1.0, 0.0, 'M', 2.0, 3.0), (203, 1.0, 0.0, 'M', 2.0, 2.0), (210, 1.0, 0.0, 'M', 2.0, 1.0), (211, 1.0, 0.0, 'B-T', 3.0, 0.0), (249, 1.0, 0.0, 'M', 1.0, 14.0)]
+    925437452 v22 yoyo_305       LOST, final margin -23; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(209, 1.0, 0.0, 'M', 2.0, 35.0), (213, 1.0, 0.0, 'M', 5.0, 34.0), (214, 1.0, 0.0, 'B-F', 6.0, 33.0), (215, 1.0, 0.0, 'M', 6.0, 32.0), (216, 1.0, 0.0, 'M', 7.0, 31.0), (217, 1.0, 0.0, 'M', 7.0, 30.0), (218, 2.0, 0.0, 'B-F', 6.0, 29.0), (219, 3.0, 0.0, 'M', 6.0, 27.0), (220, 3.0, 0.0, 'M', 6.0, 24.0), (221, 2.0, 0.0, 'M', 3.0, 21.0), (222, 1.0, 0.0, 'M', 4.0, 19.0), (223, 2.0, 0.0, 'M', 6.0, 18.0), (224, 2.0, 0.0, 'M', 6.0, 16.0), (225, 2.0, 0.0, 'M', 7.0, 14.0), (226, 1.0, 0.0, 'M', 8.0, 12.0), (227, 3.0, 0.0, 'M', 7.0, 11.0), (228, 3.0, 0.0, 'M', 5.0, 8.0), (229, 2.0, 0.0, 'M', 5.0, 5.0), (230, 3.0, 0.0, 'M', 6.0, 3.0), (231, 1.0, 0.0, 'B-F', 6.0, 0.0), (232, 2.0, 0.0, 'B-F', 5.0, -1.0), (233, 3.0, 0.0, 'B-F', 5.0, -3.0), (234, 4.0, 0.0, 'B-F', 4.0, -6.0), (235, 3.0, 0.0, 'M', 4.0, -10.0), (236, 2.0, 0.0, 'M', 4.0, -13.0), (237, 1.0, 0.0, 'M', 5.0, -15.0), (238, 1.0, 0.0, 'M', 4.0, -16.0), (239, 1.0, 0.0, 'M', 3.0, -17.0), (240, 2.0, 0.0, 'B-F', 2.0, -18.0), (241, 1.0, 0.0, 'B-F', 1.0, -20.0), (246, 1.0, 0.0, 'M', 3.0, -21.0), (249, 1.0, 0.0, 'M', 3.0, -22.0)]
+    925438239 v22 ChuOkupai      LOST, final margin -5; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(231, 1.0, 0.0, 'M', 3.0, 0.0), (232, 1.0, 0.0, 'M', 3.0, -1.0), (233, 1.0, 0.0, 'M', 3.0, -2.0), (234, 1.0, 0.0, 'M', 1.0, -3.0), (248, 1.0, 0.0, 'B-T', 1.0, -4.0)]
+    924553701 v21 NitMpez        LOST, final margin -11; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(209, 0.0, 1.0, 'B-T', 0.0, 3.0), (210, 0.0, 1.0, 'B-T', 0.0, 2.0), (211, 0.0, 1.0, 'B-T', 0.0, 1.0), (212, 0.0, 1.0, 'B-T', 0.0, 0.0), (213, 0.0, 1.0, 'B-T', 0.0, -1.0), (214, 0.0, 1.0, 'B-T', 0.0, -2.0), (215, 0.0, 1.0, 'B-T', 0.0, -3.0), (216, 0.0, 1.0, 'B-T', 0.0, -4.0), (217, 0.0, 1.0, 'B-T', 0.0, -5.0), (218, 0.0, 1.0, 'B-T', 0.0, -6.0), (219, 0.0, 1.0, 'B-T', 0.0, -7.0), (220, 0.0, 1.0, 'B-T', 0.0, -8.0), (221, 0.0, 1.0, 'B-T', 0.0, -9.0), (222, 0.0, 1.0, 'B-T', 0.0, -10.0)]
+    924556744 v21 (boss)         LOST, final margin -6; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(222, 1.0, 0.0, 'M', 4.0, -1.0), (225, 1.0, 0.0, 'M', 2.0, 0.0), (226, 1.0, 0.0, 'M', 1.0, -1.0), (227, 1.0, 0.0, 'M', 1.0, -2.0), (242, 1.0, 0.0, 'M', 4.0, -3.0), (245, 1.0, 0.0, 'M', 2.0, -4.0), (246, 1.0, 0.0, 'M', 1.0, -5.0)]
+    924567163 v21 YALOKGAR       won , final margin +0; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(203, 1.0, 0.0, 'M', 2.0, -4.0)]
+    924605725 v21 NitMpez        LOST, final margin -1; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(206, 1.0, 0.0, 'B-T', 1.0, 0.0)]
+    923087461 v20 Inferno_dragon won , final margin +1; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(200, 1.0, 0.0, 'M', 2.0, 4.0), (201, 1.0, 0.0, 'M', 2.0, 3.0), (202, 1.0, 0.0, 'M', 1.0, 2.0), (209, 1.0, 0.0, 'M', 1.0, 1.0), (228, 1.0, 0.0, 'M', 3.0, 9.0), (229, 1.0, 0.0, 'M', 3.0, 8.0), (230, 1.0, 0.0, 'M', 2.0, 7.0), (231, 1.0, 0.0, 'M', 2.0, 6.0), (232, 1.0, 0.0, 'M', 2.0, 5.0), (233, 1.0, 0.0, 'M', 2.0, 4.0), (236, 1.0, 0.0, 'M', 2.0, 3.0), (237, 1.0, 0.0, 'M', 3.0, 2.0)]
+    923193823 v20 Yizhi1026      won , final margin +0; our HP losses from 200 (turn, knights, towers, command, knights within 250, margin before): [(231, 1.0, 0.0, 'B-T', 1.0, 2.0), (236, 1.0, 0.0, 'B-T', 4.0, 1.0)]
+  player 0, turns 200-249: tied 563 turns, BUILD on a free site with no knight within 250 on 120 (21 %); ahead (in the hold) 8620 turns, 424 (4.9 %)
+  tied turns from 200 with no knight within 250, by her command: HP lost on that turn and the next five (turns; HP a turn; share with a loss): player 0 B-F 120, 0.000, 0.0 %; player 0 B-M 15, 0.000, 0.0 %; player 0 B-T 359, 0.031, 1.7 %; player 0 M 34, 0.000, 0.0 %; player 1 B-F 156, 0.019, 1.3 %; player 1 B-M 12, 0.333, 25.0 %; player 1 B-T 590, 0.025, 1.2 %; player 1 M 117, 0.043, 3.4 %
+  player 0 tied at 200 and lost: 925438239 v22 ChuOkupai      final -5; our HP losses (turn, knights, towers, command, touching, knights within 250, margin before): [(231, 1.0, 0.0, 'M', 'T', 3.0, 0.0), (232, 1.0, 0.0, 'M', 'T', 3.0, -1.0), (233, 1.0, 0.0, 'M', 'T', 3.0, -2.0), (234, 1.0, 0.0, 'M', 'T', 1.0, -3.0), (248, 1.0, 0.0, 'B-T', 'T', 1.0, -4.0)]
+  player 0 tied at 200 and lost: 924605725 v21 NitMpez        final -1; our HP losses (turn, knights, towers, command, touching, knights within 250, margin before): [(206, 1.0, 0.0, 'B-T', 'T', 1.0, 0.0)]
+
+== 7. one HP short (lead -1) at turn 200, 225 or 240: our knights in the last turns
+  lead -1 at turn 200: 33 games (player 0 12, player 1 21), won 6
+    won       6: our releases from 200 2.33 a game (useful 1.67; their 35-turn damage 2.07 a release); our knights within 250 of her on 9.7 turns, the closest 52.0 (median; 9999 none out); HP dealt 3.17, taken 0.17; our gold at 249 27 (80 or more in 0); her towers 5.3
+    not won  27: our releases from 200 1.85 a game (useful 1.48; their 35-turn damage 0.00 a release); our knights within 250 of her on 3.0 turns, the closest 212.0 (median; 9999 none out); HP dealt 0.00, taken 0.41; our gold at 249 43 (80 or more in 1); her towers 5.9
+  lead -1 at turn 225: 32 games (player 0 13, player 1 19), won 7
+    won       7: our releases from 225 1.14 a game (useful 0.57; their 35-turn damage 3.38 a release); our knights within 250 of her on 7.6 turns, the closest 50.0 (median; 9999 none out); HP dealt 6.00, taken 0.29; our gold at 249 26 (80 or more in 0); her towers 4.9
+    not won  25: our releases from 225 0.64 a game (useful 0.28; their 35-turn damage 0.00 a release); our knights within 250 of her on 1.2 turns, the closest 341.0 (median; 9999 none out); HP dealt 0.00, taken 0.64; our gold at 249 43 (80 or more in 1); her towers 6.1
+  lead -1 at turn 240: 28 games (player 0 10, player 1 18), won 4
+    won       4: our releases from 240 0.50 a game (useful 0.00; their 35-turn damage 0.50 a release); our knights within 250 of her on 6.2 turns, the closest 56.0 (median; 9999 none out); HP dealt 3.25, taken 0.00; our gold at 249 33 (80 or more in 0); her towers 4.2
+    not won  24: our releases from 240 0.33 a game (useful 0.00; their 35-turn damage 0.00 a release); our knights within 250 of her on 0.3 turns, the closest 9999 (median; 9999 none out); HP dealt 0.00, taken 0.50; our gold at 249 44 (80 or more in 1); her towers 6.1
+  the 27 not won from lead -1 at 200, one by one (gid, seat, opponent, final margin; our releases from 200: turn/dist/damage/useful; gold at 230, 240, 249; the closest our knights came to her from 200; her towers at 200):
+    924449256 v21 seat 0 (boss)         -1; 205/842/0/u 222/1034/0/u 242/968/0/late; gold 32/72/25; closest 147; towers 3
+    924530890 v21 seat 0 (boss)         -2; 224/910/0/u; gold 12/26/35; closest 438; towers 7
+    924334760 v21 seat 0 40R15T3        -1; 203/711/0/u 229/672/0/u; gold 3/25/44; closest 159; towers 4
+    924559941 v21 seat 0 40R15T3        -1; 213/956/0/u 241/824/0/late; gold 49/79/17; closest 357; towers 6
+    924571721 v21 seat 0 Icebox         -1; 200/946/0/u 212/961/0/u 222/751/0/u 232/780/0/u 242/906/0/late; gold 66/66/58; closest 151; towers 9
+    925178147 v22 seat 0 NitMpez        -1; 208/786/0/u 231/638/0/u 245/742/0/late; gold 79/53/27; closest 127; towers 5
+    924307673 v21 seat 0 NitMpez        -1; 223/574/0/u; gold 36/46/55; closest 191; towers 7
+    923603884 v20 seat 0 NitMpez        -2; 223/613/0/u 234/625/0/u 246/823/0/late; gold 52/42/25; closest 187; towers 6
+    925184332 v22 seat 0 Tabaxi3K       -1; 201/1319/0/u 226/1156/0/u 249/1176/0/late; gold 25/42/80; closest 250; towers 5
+    924570294 v21 seat 0 remi2257       -1; 224/487/0/u; gold 19/49/76; closest 182; towers 6
+    923608964 v20 seat 1 (boss)         -1; no release; gold 46/46/46; closest none out; towers 7
+    925181260 v22 seat 1 40R15T3        +0; 200/895/0/u 213/845/0/u 227/893/0/u 242/912/0/late; gold 22/75/22; closest 151; towers 4
+    923895461 v21 seat 1 40R15T3        +0; 223/725/0/u 243/969/0/late; gold 30/70/26; closest 163; towers 4
+    923601994 v20 seat 1 40R15T3        +0; 201/1598/0/u; gold 29/39/44; closest 637; towers 5
+    925185719 v22 seat 1 Neumann        +0; no release; gold 53/53/53; closest none out; towers 4
+    923895685 v21 seat 1 NitMpez        +0; 204/668/0/u; gold 26/27/27; closest 230; towers 8
+    924297937 v21 seat 1 NitMpez        +0; 215/649/0/u; gold 45/70/77; closest 162; towers 9
+    924512500 v21 seat 1 NitMpez        +0; 204/800/0/u 217/795/0/u; gold 41/41/41; closest 205; towers 6
+    924528047 v21 seat 1 NitMpez        +0; 223/580/0/u; gold 9/9/9; closest 421; towers 8
+    924605226 v21 seat 1 NitMpez        +0; no release; gold 77/77/77; closest none out; towers 7
+    923189995 v20 seat 1 NitMpez        +0; 203/1141/0/u 216/1142/0/u 230/1304/0/u 243/1258/0/late; gold 85/65/39; closest 265; towers 8
+    923194757 v20 seat 1 NitMpez        +0; 200/520/0/u; gold 8/8/8; closest 212; towers 8
+    923202836 v20 seat 1 NitMpez        -2; 203/586/0/u; gold 42/44/44; closest 380; towers 5
+    923198627 v20 seat 1 YALOKGAR       -2; 220/825/0/u; gold 21/41/59; closest 376; towers 6
+    925416182 v22 seat 1 jft63          +0; 203/1095/0/u 230/799/0/u; gold 82/32/59; closest 312; towers 4
+    923173227 v20 seat 1 k4ng0u         -4; 201/964/0/u 217/1161/0/u 235/1140/0/late; gold 63/29/65; closest 123; towers 5
+    923584990 v20 seat 1 yanonymous     +0; 206/676/0/u 223/835/0/u; gold 10/20/29; closest 125; towers 4
+
+== 8. our knight releases on turns 180-249 of the races, by the turn: damage in 35 turns, and the share that cannot arrive before the limit
+  turns 180-199:  399 releases, damage 1.81 a release, any damage in 36 %, from 845 away; cannot arrive in time 0
+  turns 200-214:  293 releases, damage 1.79 a release, any damage in 35 %, from 834 away; cannot arrive in time 0
+  turns 215-229:  289 releases, damage 1.58 a release, any damage in 34 %, from 811 away; cannot arrive in time 0
+  turns 230-239:  126 releases, damage 1.38 a release, any damage in 35 %, from 781 away; cannot arrive in time 27
+  turns 240-249:  156 releases, damage 0.03 a release, any damage in 3 %, from 814 away; cannot arrive in time 156
+  in the 26 equal-score races: releases after turn 200 48, damage 0.48 a release; useless (too late) 7
+
+== 8b. a release on turns 150-237 by the enemy towers at its start: HP it takes in 35 turns, the share that takes any (the chance one more release would gain the one HP)
+  enemy towers 0-3   all races             448 releases: 3.31 HP a release; any HP in 50.7 % (+- 4.6)
+  enemy towers 0-3   one HP short at 200    14 releases: 0.93 HP a release; any HP in 21.4 % (+- 21.5)
+  enemy towers 0-3   equal scores           12 releases: 1.92 HP a release; any HP in 75.0 % (+- 24.5)
+  enemy towers 4-5   all races             829 releases: 1.55 HP a release; any HP in 33.1 % (+- 3.2)
+  enemy towers 4-5   one HP short at 200    55 releases: 0.58 HP a release; any HP in 20.0 % (+- 10.6)
+  enemy towers 4-5   equal scores           34 releases: 0.26 HP a release; any HP in  8.8 % (+- 9.5)
+  enemy towers 6-7   all races             345 releases: 1.10 HP a release; any HP in 26.7 % (+- 4.7)
+  enemy towers 6-7   one HP short at 200    35 releases: 0.11 HP a release; any HP in  8.6 % (+- 9.3)
+  enemy towers 6-7   equal scores           31 releases: 0.32 HP a release; any HP in  6.5 % (+- 8.6)
+  enemy towers 8+    all races             137 releases: 0.76 HP a release; any HP in 20.4 % (+- 6.8)
+  enemy towers 8+    one HP short at 200    20 releases: 0.15 HP a release; any HP in  5.0 % (+- 9.6)
+  enemy towers 8+    equal scores           18 releases: 0.00 HP a release; any HP in  0.0 % (+- 0.0)
+  NitMpez (72 games): HP dealt by our knights by phase 0-49 0.43 50-99 0.39 100-149 1.03 150-199 1.03 200-249 0.72; games with any HP dealt after turn 150: 38
+  the equal scores (26 games): HP dealt by our knights by phase 0-49 2.27 50-99 0.65 100-149 0.85 150-199 0.42 200-249 0.81; games with any HP dealt after turn 150: 6
+
+== 8c. turns 150-249 with our income 0 and under 80 gold (no release can start for want of gold); a free gold site under our towers' cover on them (covFreeGold)
+  equal scores as player 1        15 games: starved in   9 (60 %), 16.7 turns a game (27.8 in those games); a covered free gold site on 64 % of those turns; income at 200 3.20, at 249 1.47 (0 in 8)
+  equal scores as player 0        11 games: starved in   4 (36 %), 5.3 turns a game (14.5 in those games); a covered free gold site on 33 % of those turns; income at 200 3.73, at 249 2.64 (0 in 3)
+  one HP short at 200, not won    27 games: starved in  11 (41 %), 13.3 turns a game (32.6 in those games); a covered free gold site on 49 % of those turns; income at 200 3.07, at 249 2.26 (0 in 10)
+  lost races                     169 games: starved in  73 (43 %), 11.7 turns a game (27.2 in those games); a covered free gold site on 68 % of those turns; income at 200 2.99, at 249 2.44 (0 in 47)
+  all races                      530 games: starved in 251 (47 %), 11.7 turns a game (24.6 in those games); a covered free gold site on 71 % of those turns; income at 200 3.12, at 249 2.10 (0 in 180)
+
+== 9. the opponents of the ties by seat (games, won, equal scores, HP dealt and taken a game)
+  NitMpez    as player 0: 40 games, won 26, equal scores 6, pure standoffs 3; HP dealt 3.9, taken 3.9; races 40
+  NitMpez    as player 1: 32 games, won 18, equal scores 7, pure standoffs 4; HP dealt 3.4, taken 2.4; races 32
+  40R15T3    as player 0: 40 games, won 22, equal scores 1, pure standoffs 1; HP dealt 16.8, taken 14.2; races 37
+  40R15T3    as player 1: 34 games, won 15, equal scores 3, pure standoffs 2; HP dealt 14.8, taken 16.2; races 32
+  (boss)     as player 0: 34 games, won 17, equal scores 1, pure standoffs 1; HP dealt 15.1, taken 14.7; races 31
+  (boss)     as player 1: 34 games, won 15, equal scores 0, pure standoffs 0; HP dealt 10.3, taken 13.2; races 32
+
+== 10. size: the games where a seat rule could act, and the upper bounds
+  equal scores lost as player 1: 15 (2.16 % of the games); every one turned into a win: +0.35 rating points (at 6.2 % a point); +0.17 if CG's rating counts an equal score as the draw its battle list shows (docs/rules/inferred.md: which one the rating uses is not known)
+  of them pure standoffs (no HP lost by either queen): 8; with HP dealt by our knights after turn 200: 2
+  lead -1 at 200: 33 games (4.74 %), 27 not won; lead 0 at 200: 24 games, 2 lost
+  lead -1 at 225: 32 games (4.60 %), 25 not won; lead 0 at 225: 22 games, 2 lost
+  lead -1 at 240: 28 games (4.02 %), 24 not won; lead 0 at 240: 20 games, 0 lost
+  player 0 tied at 200 and lost: 2 (0.29 %): the most a '>=' hold could save is +0.05 rating points

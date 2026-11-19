@@ -1,0 +1,174 @@
+Where our income goes flat (docs/data/study-2026-11-19-after-v22/agents/economy/anatomy.py): the play's 696 games.
+
+== 1. the income's parts by turn (the state before the turn; sides that reach it)
+  ours, all games, 696 games (us)
+    turn  25 (689 games): mines 1.98, maximum 3.94, income 3.94, upgrades not made 0.00; gold in the mines  357; free gold on the half 1860, of it covered 1030 (3.90 sites)
+    turn  50 (673 games): mines 2.12, maximum 4.22, income 4.21, upgrades not made 0.01; gold in the mines  290; free gold on the half 1582, of it covered 1061 (3.93 sites)
+    turn  75 (661 games): mines 2.00, maximum 3.78, income 3.77, upgrades not made 0.02; gold in the mines  215; free gold on the half 1238, of it covered 1018 (3.72 sites)
+    turn 100 (645 games): mines 1.98, maximum 3.57, income 3.50, upgrades not made 0.07; gold in the mines  228; free gold on the half  942, of it covered  802 (2.94 sites)
+    turn 125 (626 games): mines 1.64, maximum 3.03, income 2.95, upgrades not made 0.08; gold in the mines  215; free gold on the half  741, of it covered  673 (2.49 sites)
+    turn 150 (614 games): mines 1.77, maximum 3.35, income 3.28, upgrades not made 0.07; gold in the mines  219; free gold on the half  600, of it covered  535 (1.99 sites)
+    turn 200 (571 games): mines 1.72, maximum 3.12, income 3.03, upgrades not made 0.09; gold in the mines  149; free gold on the half  420, of it covered  401 (1.50 sites)
+  theirs, all games, 696 games (them)
+    turn  25 (689 games): mines 1.94, maximum 3.96, income 3.88, upgrades not made 0.07; gold in the mines  354; free gold on the half 1933, of it covered  796 (3.07 sites)
+    turn  50 (673 games): mines 2.30, maximum 4.64, income 4.50, upgrades not made 0.14; gold in the mines  349; free gold on the half 1417, of it covered  781 (3.00 sites)
+    turn  75 (661 games): mines 2.45, maximum 4.80, income 4.65, upgrades not made 0.15; gold in the mines  317; free gold on the half 1064, of it covered  674 (2.57 sites)
+    turn 100 (645 games): mines 2.63, maximum 4.95, income 4.78, upgrades not made 0.18; gold in the mines  343; free gold on the half  868, of it covered  572 (2.16 sites)
+    turn 125 (626 games): mines 2.52, maximum 4.82, income 4.62, upgrades not made 0.19; gold in the mines  346; free gold on the half  726, of it covered  511 (1.93 sites)
+    turn 150 (614 games): mines 2.61, maximum 5.06, income 4.85, upgrades not made 0.21; gold in the mines  334; free gold on the half  638, of it covered  477 (1.81 sites)
+    turn 200 (571 games): mines 2.44, maximum 4.64, income 4.45, upgrades not made 0.19; gold in the mines  250; free gold on the half  521, of it covered  407 (1.57 sites)
+  ours, giant barracks, 91 games (us)
+    turn  25 ( 91 games): mines 2.00, maximum 4.02, income 4.02, upgrades not made 0.00; gold in the mines  362; free gold on the half 1865, of it covered 1037 (3.90 sites)
+    turn  50 ( 91 games): mines 2.08, maximum 4.21, income 4.21, upgrades not made 0.00; gold in the mines  280; free gold on the half 1585, of it covered 1024 (3.78 sites)
+    turn  75 ( 90 games): mines 2.03, maximum 4.00, income 3.97, upgrades not made 0.03; gold in the mines  214; free gold on the half 1166, of it covered  933 (3.39 sites)
+    turn 100 ( 87 games): mines 1.97, maximum 3.60, income 3.53, upgrades not made 0.07; gold in the mines  230; free gold on the half  757, of it covered  580 (2.11 sites)
+    turn 125 ( 80 games): mines 1.54, maximum 2.80, income 2.73, upgrades not made 0.07; gold in the mines  188; free gold on the half  740, of it covered  586 (2.19 sites)
+    turn 150 ( 75 games): mines 1.55, maximum 2.83, income 2.77, upgrades not made 0.05; gold in the mines  179; free gold on the half  714, of it covered  489 (1.83 sites)
+    turn 200 ( 58 games): mines 1.55, maximum 2.76, income 2.72, upgrades not made 0.03; gold in the mines  126; free gold on the half  569, of it covered  393 (1.50 sites)
+  theirs, giant barracks, 91 games (them)
+    turn  25 ( 91 games): mines 2.02, maximum 4.03, income 3.97, upgrades not made 0.07; gold in the mines  373; free gold on the half 2014, of it covered  788 (3.02 sites)
+    turn  50 ( 91 games): mines 2.62, maximum 5.16, income 4.97, upgrades not made 0.20; gold in the mines  424; free gold on the half 1379, of it covered  818 (3.12 sites)
+    turn  75 ( 90 games): mines 3.31, maximum 6.77, income 6.49, upgrades not made 0.28; gold in the mines  482; free gold on the half  873, of it covered  584 (2.19 sites)
+    turn 100 ( 87 games): mines 4.20, maximum 8.87, income 8.54, upgrades not made 0.33; gold in the mines  646; free gold on the half  564, of it covered  380 (1.39 sites)
+    turn 125 ( 80 games): mines 4.20, maximum 9.09, income 8.81, upgrades not made 0.28; gold in the mines  583; free gold on the half  447, of it covered  329 (1.26 sites)
+    turn 150 ( 75 games): mines 4.15, maximum 9.00, income 8.72, upgrades not made 0.28; gold in the mines  501; free gold on the half  401, of it covered  306 (1.15 sites)
+    turn 200 ( 58 games): mines 3.55, maximum 7.69, income 7.36, upgrades not made 0.33; gold in the mines  380; free gold on the half  266, of it covered  210 (0.78 sites)
+  ours, booming, 173 games (us)
+    turn  25 (173 games): mines 1.98, maximum 3.45, income 3.45, upgrades not made 0.00; gold in the mines  366; free gold on the half 1828, of it covered  988 (3.77 sites)
+    turn  50 (173 games): mines 2.15, maximum 3.83, income 3.82, upgrades not made 0.01; gold in the mines  317; free gold on the half 1571, of it covered 1008 (3.75 sites)
+    turn  75 (170 games): mines 2.06, maximum 3.53, income 3.52, upgrades not made 0.01; gold in the mines  237; free gold on the half 1309, of it covered  989 (3.64 sites)
+    turn 100 (167 games): mines 2.00, maximum 3.26, income 3.18, upgrades not made 0.08; gold in the mines  210; free gold on the half 1105, of it covered  854 (3.14 sites)
+    turn 125 (159 games): mines 1.53, maximum 2.36, income 2.31, upgrades not made 0.05; gold in the mines  181; free gold on the half  908, of it covered  738 (2.74 sites)
+    turn 150 (157 games): mines 1.66, maximum 2.66, income 2.57, upgrades not made 0.08; gold in the mines  194; free gold on the half  733, of it covered  583 (2.18 sites)
+    turn 200 (143 games): mines 1.70, maximum 2.71, income 2.59, upgrades not made 0.12; gold in the mines  129; free gold on the half  561, of it covered  448 (1.71 sites)
+  theirs, booming, 173 games (them)
+    turn  25 (173 games): mines 2.00, maximum 3.71, income 3.63, upgrades not made 0.08; gold in the mines  377; free gold on the half 1866, of it covered  762 (2.95 sites)
+    turn  50 (173 games): mines 2.86, maximum 5.38, income 5.17, upgrades not made 0.21; gold in the mines  471; free gold on the half 1333, of it covered  705 (2.71 sites)
+    turn  75 (170 games): mines 3.47, maximum 6.60, income 6.39, upgrades not made 0.21; gold in the mines  504; free gold on the half 1012, of it covered  590 (2.25 sites)
+    turn 100 (167 games): mines 3.83, maximum 7.11, income 6.86, upgrades not made 0.26; gold in the mines  503; free gold on the half  807, of it covered  465 (1.74 sites)
+    turn 125 (159 games): mines 3.70, maximum 7.03, income 6.76, upgrades not made 0.26; gold in the mines  492; free gold on the half  660, of it covered  410 (1.53 sites)
+    turn 150 (157 games): mines 3.84, maximum 7.48, income 7.18, upgrades not made 0.31; gold in the mines  487; free gold on the half  549, of it covered  380 (1.44 sites)
+    turn 200 (143 games): mines 3.66, maximum 7.09, income 6.79, upgrades not made 0.30; gold in the mines  377; free gold on the half  409, of it covered  315 (1.24 sites)
+  ours, neither, 432 games (us)
+    turn  25 (425 games): mines 1.97, maximum 4.12, income 4.12, upgrades not made 0.00; gold in the mines  351; free gold on the half 1872, of it covered 1045 (3.95 sites)
+    turn  50 (409 games): mines 2.11, maximum 4.39, income 4.38, upgrades not made 0.00; gold in the mines  281; free gold on the half 1586, of it covered 1092 (4.04 sites)
+    turn  75 (401 games): mines 1.97, maximum 3.84, income 3.83, upgrades not made 0.01; gold in the mines  206; free gold on the half 1224, of it covered 1049 (3.83 sites)
+    turn 100 (391 games): mines 1.97, maximum 3.69, income 3.62, upgrades not made 0.07; gold in the mines  236; free gold on the half  913, of it covered  830 (3.04 sites)
+    turn 125 (387 games): mines 1.70, maximum 3.35, income 3.25, upgrades not made 0.10; gold in the mines  235; free gold on the half  673, of it covered  664 (2.44 sites)
+    turn 150 (382 games): mines 1.85, maximum 3.73, income 3.67, upgrades not made 0.06; gold in the mines  238; free gold on the half  523, of it covered  524 (1.95 sites)
+    turn 200 (370 games): mines 1.76, maximum 3.33, income 3.24, upgrades not made 0.09; gold in the mines  161; free gold on the half  342, of it covered  384 (1.42 sites)
+  theirs, neither, 432 games (them)
+    turn  25 (425 games): mines 1.89, maximum 4.04, income 3.97, upgrades not made 0.07; gold in the mines  341; free gold on the half 1943, of it covered  811 (3.12 sites)
+    turn  50 (409 games): mines 2.00, maximum 4.22, income 4.12, upgrades not made 0.10; gold in the mines  280; free gold on the half 1462, of it covered  805 (3.10 sites)
+    turn  75 (401 games): mines 1.83, maximum 3.60, income 3.50, upgrades not made 0.10; gold in the mines  202; free gold on the half 1129, of it covered  730 (2.79 sites)
+    turn 100 (391 games): mines 1.76, maximum 3.16, income 3.05, upgrades not made 0.11; gold in the mines  207; free gold on the half  961, of it covered  660 (2.51 sites)
+    turn 125 (387 games): mines 1.69, maximum 3.03, income 2.88, upgrades not made 0.15; gold in the mines  237; free gold on the half  810, of it covered  590 (2.23 sites)
+    turn 150 (382 games): mines 1.80, maximum 3.30, income 3.13, upgrades not made 0.16; gold in the mines  239; free gold on the half  721, of it covered  550 (2.09 sites)
+    turn 200 (370 games): mines 1.79, maximum 3.22, income 3.09, upgrades not made 0.13; gold in the mines  180; free gold on the half  604, of it covered  473 (1.83 sites)
+
+== 2. the mines in build order
+  ours, all games, 696 sides (us): the mines in the order they are built
+    mine 1: built by 694 sides on turn 0 / 0 / 0; maximum rate 2.01, gold 225; at its maximum 0 / 1 / 2 turns after the build (never in 3); lived 77 / 109 / 204 turns; paid 214, left  11; its end: exhausted 609, end 78, creep 6, queen 1
+    mine 2: built by 689 sides on turn 3 / 4 / 5; maximum rate 1.98, gold 226; at its maximum 0 / 1 / 2 turns after the build (never in 0); lived 77 / 111 / 206 turns; paid 211, left  14; its end: exhausted 565, end 80, creep 43, queen 1
+    mine 3: built by 609 sides on turn 61 / 89 / 108; maximum rate 2.58, gold 250; at its maximum 1 / 2 / 2 turns after the build (never in 37); lived 25 / 75 / 109 turns; paid 164, left  86; its end: exhausted 300, creep 188, end 116, at once 3, queen 2
+    mine 4: built by 509 sides on turn 108 / 131 / 162; maximum rate 2.69, gold 249; at its maximum 1 / 2 / 2 turns after the build (never in 21); lived 13 / 65 / 90 turns; paid 139, left 109; its end: exhausted 183, creep 162, end 157, at once 5, queen 2
+    mine 5: built by 332 sides on turn 143 / 173 / 208; maximum rate 2.82, gold 246; at its maximum 1 / 2 / 3 turns after the build (never in 27); lived 7 / 32 / 71 turns; paid 106, left 140; its end: end 146, creep 117, exhausted 66, at once 3
+    mine 6: built by 170 sides on turn 169 / 195 / 225; maximum rate 2.75, gold 231; at its maximum 1 / 2 / 2 turns after the build (never in 14); lived 7 / 19 / 49 turns; paid  76, left 155; its end: end 85, creep 64, exhausted 19, queen 1, at once 1
+    mines a side 4.55; ended by: exhausted 2.52, end 1.05, creep 0.94, at once 0.02, queen 0.01 (a side); gold paid by the mines a side 749
+  theirs, all games, 696 sides (them): the mines in the order they are built
+    mine 1: built by 688 sides on turn 0 / 0 / 0; maximum rate 2.03, gold 225; at its maximum 0 / 1 / 2 turns after the build (never in 4); lived 74 / 107 / 201 turns; paid 206, left  19; its end: exhausted 556, end 73, rebuilt 32, creep 27
+    mine 2: built by 683 sides on turn 3 / 4 / 6; maximum rate 2.05, gold 228; at its maximum 0 / 1 / 2 turns after the build (never in 27); lived 68 / 100 / 155 turns; paid 181, left  47; its end: exhausted 431, creep 94, end 92, rebuilt 66
+    mine 3: built by 627 sides on turn 36 / 49 / 89; maximum rate 2.17, gold 233; at its maximum 0 / 1 / 2 turns after the build (never in 46); lived 32 / 79 / 118 turns; paid 154, left  79; its end: exhausted 274, creep 148, end 142, rebuilt 61, at once 1, giant 1
+    mine 4: built by 569 sides on turn 56 / 87 / 119; maximum rate 2.21, gold 232; at its maximum 0 / 1 / 2 turns after the build (never in 47); lived 16 / 72 / 107 turns; paid 132, left 101; its end: exhausted 179, end 177, creep 134, rebuilt 71, at once 8
+    mine 5: built by 503 sides on turn 76 / 106 / 148; maximum rate 2.42, gold 234; at its maximum 1 / 1 / 2 turns after the build (never in 52); lived 12 / 44 / 84 turns; paid 112, left 121; its end: end 153, creep 150, exhausted 139, rebuilt 47, at once 12, giant 2
+    mine 6: built by 436 sides on turn 89 / 123 / 172; maximum rate 2.50, gold 237; at its maximum 1 / 1 / 2 turns after the build (never in 49); lived 13 / 44 / 80 turns; paid 113, left 124; its end: end 159, creep 121, exhausted 101, rebuilt 38, at once 15, giant 2
+    mines a side 7.56; ended by: exhausted 2.77, end 2.24, creep 1.41, rebuilt 0.59, at once 0.55, giant 0.01, queen 0.00 (a side); gold paid by the mines a side 984
+  ours, giant barracks, 91 sides (us): the mines in the order they are built
+    mine 1: built by  91 sides on turn 0 / 0 / 0; maximum rate 1.98, gold 225; at its maximum 0 / 1 / 2 turns after the build (never in 0); lived 80 / 111 / 199 turns; paid 214, left  11; its end: exhausted 72, end 17, creep 2
+    mine 2: built by  91 sides on turn 3 / 4 / 5; maximum rate 2.04, gold 227; at its maximum 0 / 1 / 2 turns after the build (never in 0); lived 81 / 111 / 158 turns; paid 219, left   8; its end: exhausted 76, end 12, creep 3
+    mine 3: built by  76 sides on turn 66 / 89 / 107; maximum rate 2.57, gold 249; at its maximum 1 / 1 / 2 turns after the build (never in 5); lived 36 / 72 / 96 turns; paid 160, left  88; its end: exhausted 37, creep 20, end 16, queen 2, at once 1
+    mine 4: built by  54 sides on turn 117 / 142 / 168; maximum rate 2.78, gold 252; at its maximum 1 / 2 / 3 turns after the build (never in 4); lived 14 / 42 / 75 turns; paid 124, left 128; its end: creep 18, end 17, exhausted 15, at once 3, queen 1
+    mines a side 4.12; ended by: exhausted 2.25, end 0.96, creep 0.81, at once 0.07, queen 0.03 (a side); gold paid by the mines a side 688
+  theirs, giant barracks, 91 sides (them): the mines in the order they are built
+    mine 1: built by  91 sides on turn 0 / 0 / 0; maximum rate 1.98, gold 226; at its maximum 0 / 1 / 2 turns after the build (never in 0); lived 77 / 108 / 195 turns; paid 199, left  27; its end: exhausted 64, end 17, creep 6, rebuilt 4
+    mine 2: built by  91 sides on turn 3 / 4 / 5; maximum rate 1.99, gold 227; at its maximum 0 / 1 / 2 turns after the build (never in 4); lived 71 / 103 / 172 turns; paid 177, left  50; its end: exhausted 57, creep 14, end 10, rebuilt 10
+    mine 3: built by  91 sides on turn 33 / 42 / 51; maximum rate 2.09, gold 238; at its maximum 1 / 1 / 2 turns after the build (never in 6); lived 58 / 87 / 124 turns; paid 165, left  73; its end: exhausted 44, end 24, creep 18, rebuilt 5
+    mine 4: built by  89 sides on turn 49 / 62 / 84; maximum rate 2.28, gold 245; at its maximum 1 / 1 / 2 turns after the build (never in 4); lived 35 / 79 / 112 turns; paid 165, left  80; its end: exhausted 40, end 28, creep 18, rebuilt 3
+    mine 5: built by  88 sides on turn 64 / 85 / 101; maximum rate 2.58, gold 250; at its maximum 1 / 2 / 2 turns after the build (never in 4); lived 24 / 71 / 105 turns; paid 150, left 100; its end: exhausted 33, end 29, creep 21, rebuilt 5
+    mines a side 9.34; ended by: end 3.63, exhausted 3.60, creep 1.53, rebuilt 0.44, at once 0.14 (a side); gold paid by the mines a side 1409
+  ours, booming, 173 sides (us): the mines in the order they are built
+    mine 1: built by 173 sides on turn 0 / 0 / 0; maximum rate 1.70, gold 224; at its maximum 0 / 1 / 1 turns after the build (never in 0); lived 100 / 118 / 215 turns; paid 214, left  10; its end: exhausted 152, end 18, creep 3
+    mine 2: built by 173 sides on turn 3 / 3 / 4; maximum rate 1.81, gold 225; at its maximum 0 / 1 / 1 turns after the build (never in 0); lived 80 / 116 / 212 turns; paid 209, left  15; its end: exhausted 136, end 22, creep 14, queen 1
+    mine 3: built by 147 sides on turn 53 / 91 / 128; maximum rate 2.64, gold 250; at its maximum 1 / 2 / 2 turns after the build (never in 17); lived 7 / 73 / 104 turns; paid 136, left 114; its end: creep 59, exhausted 52, end 35, at once 1
+    mine 4: built by 117 sides on turn 111 / 137 / 178; maximum rate 2.69, gold 238; at its maximum 1 / 2 / 2 turns after the build (never in 8); lived 5 / 23 / 80 turns; paid 103, left 136; its end: creep 49, end 37, exhausted 29, queen 1, at once 1
+    mines a side 4.32; ended by: exhausted 2.21, creep 1.13, end 0.94, at once 0.04, queen 0.01 (a side); gold paid by the mines a side 656
+  theirs, booming, 173 sides (them): the mines in the order they are built
+    mine 1: built by 173 sides on turn 0 / 0 / 0; maximum rate 1.69, gold 225; at its maximum 0 / 0 / 1 turns after the build (never in 2); lived 101 / 118 / 215 turns; paid 211, left  14; its end: exhausted 144, end 20, rebuilt 9
+    mine 2: built by 173 sides on turn 3 / 4 / 6; maximum rate 1.97, gold 228; at its maximum 0 / 1 / 2 turns after the build (never in 2); lived 73 / 108 / 204 turns; paid 200, left  28; its end: exhausted 124, end 22, creep 17, rebuilt 10
+    mine 3: built by 173 sides on turn 34 / 42 / 53; maximum rate 2.08, gold 232; at its maximum 0 / 1 / 2 turns after the build (never in 11); lived 48 / 83 / 124 turns; paid 162, left  71; its end: exhausted 72, end 45, creep 38, rebuilt 18
+    mine 4: built by 173 sides on turn 48 / 57 / 77; maximum rate 2.12, gold 231; at its maximum 0 / 1 / 2 turns after the build (never in 9); lived 31 / 73 / 119 turns; paid 143, left  88; its end: exhausted 67, end 44, rebuilt 34, creep 26, at once 2
+    mine 5: built by 162 sides on turn 62 / 77 / 101; maximum rate 2.30, gold 236; at its maximum 0 / 1 / 2 turns after the build (never in 15); lived 13 / 45 / 102 turns; paid 116, left 120; its end: exhausted 54, creep 46, end 35, rebuilt 21, at once 6
+    mines a side 10.25; ended by: exhausted 3.76, end 3.11, creep 1.83, rebuilt 0.97, at once 0.58 (a side); gold paid by the mines a side 1363
+  ours, neither, 432 sides (us): the mines in the order they are built
+    mine 1: built by 430 sides on turn 0 / 0 / 0; maximum rate 2.14, gold 225; at its maximum 0 / 1 / 2 turns after the build (never in 3); lived 74 / 102 / 200 turns; paid 214, left  11; its end: exhausted 385, end 43, queen 1, creep 1
+    mine 2: built by 425 sides on turn 3 / 4 / 5; maximum rate 2.04, gold 226; at its maximum 0 / 1 / 2 turns after the build (never in 0); lived 76 / 109 / 204 turns; paid 211, left  15; its end: exhausted 353, end 46, creep 26
+    mine 3: built by 386 sides on turn 64 / 88 / 105; maximum rate 2.55, gold 251; at its maximum 1 / 2 / 2 turns after the build (never in 15); lived 36 / 79 / 112 turns; paid 176, left  75; its end: exhausted 211, creep 109, end 65, at once 1
+    mine 4: built by 338 sides on turn 107 / 129 / 154; maximum rate 2.67, gold 251; at its maximum 1 / 2 / 2 turns after the build (never in 9); lived 20 / 71 / 94 turns; paid 154, left  97; its end: exhausted 139, end 103, creep 95, at once 1
+    mines a side 4.73; ended by: exhausted 2.70, end 1.12, creep 0.89, at once 0.01, queen 0.00 (a side); gold paid by the mines a side 798
+  theirs, neither, 432 sides (them): the mines in the order they are built
+    mine 1: built by 424 sides on turn 0 / 0 / 0; maximum rate 2.18, gold 224; at its maximum 0 / 1 / 2 turns after the build (never in 2); lived 71 / 92 / 124 turns; paid 205, left  19; its end: exhausted 348, end 36, creep 21, rebuilt 19
+    mine 2: built by 419 sides on turn 4 / 5 / 8; maximum rate 2.10, gold 228; at its maximum 0 / 1 / 2 turns after the build (never in 21); lived 62 / 83 / 135 turns; paid 173, left  55; its end: exhausted 250, creep 63, end 60, rebuilt 46
+    mine 3: built by 363 sides on turn 39 / 76 / 107; maximum rate 2.23, gold 231; at its maximum 0 / 1 / 2 turns after the build (never in 29); lived 23 / 76 / 115 turns; paid 147, left  84; its end: exhausted 158, creep 92, end 73, rebuilt 38, at once 1, giant 1
+    mine 4: built by 307 sides on turn 88 / 115 / 154; maximum rate 2.25, gold 230; at its maximum 0 / 1 / 2 turns after the build (never in 34); lived 11 / 64 / 98 turns; paid 116, left 114; its end: end 105, creep 90, exhausted 72, rebuilt 34, at once 6
+    mine 5: built by 253 sides on turn 112 / 141 / 185; maximum rate 2.44, gold 226; at its maximum 1 / 1 / 2 turns after the build (never in 33); lived 10 / 33 / 72 turns; paid  97, left 130; its end: end 89, creep 83, exhausted 52, rebuilt 21, at once 6, giant 2
+    mines a side 6.11; ended by: exhausted 2.20, end 1.59, creep 1.21, at once 0.62, rebuilt 0.47, giant 0.01, queen 0.00 (a side); gold paid by the mines a side 742
+
+== 3. the income after an own mine is lost
+    ours (creep): 661 losses, on turn 112 / 150 / 193; the income back at its level 11 / 17 / 25 turns later (272 of them never before the end); rate-turns missing 132 a loss (125 a side); the lost mine's last rate 2.53
+    ours (exhausted): 1737 losses, on turn 101 / 133 / 215; the income back at its level 12 / 20 / 32 turns later (939 of them never before the end); rate-turns missing 130 a loss (325 a side); the lost mine's last rate 2.34
+    theirs (creep): 975 losses, on turn 90 / 137 / 185; the income back at its level 9 / 15 / 32 turns later (307 of them never before the end); rate-turns missing 138 a loss (194 a side); the lost mine's last rate 2.23
+    theirs (exhausted): 1913 losses, on turn 109 / 157 / 211; the income back at its level 6 / 17 / 35 turns later (893 of them never before the end); rate-turns missing 148 a loss (407 a side); the lost mine's last rate 2.43
+    ours, giant barracks (creep): 77 losses, on turn 126 / 173 / 212; the income back at its level 12 / 19 / 27 turns later (40 of them never before the end); rate-turns missing 102 a loss (86 a side); the lost mine's last rate 2.75
+    ours, giant barracks (exhausted): 203 losses, on turn 84 / 123 / 206; the income back at its level 12 / 22 / 38 turns later (114 of them never before the end); rate-turns missing 138 a loss (308 a side); the lost mine's last rate 2.37
+    ours, booming (creep): 197 losses, on turn 104 / 147 / 192; the income back at its level 13 / 18 / 28 turns later (91 of them never before the end); rate-turns missing 149 a loss (169 a side); the lost mine's last rate 2.51
+    ours, booming (exhausted): 378 losses, on turn 106 / 135 / 218; the income back at its level 13 / 22 / 36 turns later (222 of them never before the end); rate-turns missing 138 a loss (301 a side); the lost mine's last rate 2.08
+    ours, neither (creep): 387 losses, on turn 112 / 150 / 188; the income back at its level 11 / 16 / 22 turns later (141 of them never before the end); rate-turns missing 129 a loss (116 a side); the lost mine's last rate 2.49
+    ours, neither (exhausted): 1156 losses, on turn 100 / 144 / 215; the income back at its level 12 / 19 / 30 turns later (603 of them never before the end); rate-turns missing 126 a loss (337 a side); the lost mine's last rate 2.42
+
+== 4. the upgrades not made and the gold mined
+    ours: the upgrades not made, rate-turns a side by phase: 0-49 2.9 +- 0.1; 50-99 1.6 +- 0.3; 100-149 3.2 +- 0.6; 150-249 7.6 +- 2.3
+    theirs: the upgrades not made, rate-turns a side by phase: 0-49 7.0 +- 1.1; 50-99 7.5 +- 1.5; 100-149 9.4 +- 1.7; 150-249 18.7 +- 3.8
+    ours: gold mined by phase (sides that reach the phase's end): 0-49 189 (673); 50-99 188 (645); 100-149 160 (614); 150-199 164 (572); 200-249 131 (530)
+    theirs: gold mined by phase (sides that reach the phase's end): 0-49 184 (673); 50-99 233 (645); 100-149 235 (614); 150-199 232 (572); 200-249 189 (530)
+    ours, giant barracks: gold mined by phase (sides that reach the phase's end): 0-49 192 (91); 50-99 191 (87); 100-149 148 (75); 150-199 150 (58); 200-249 132 (47)
+    theirs, giant barracks: gold mined by phase (sides that reach the phase's end): 0-49 192 (91); 50-99 328 (87); 100-149 440 (75); 150-199 374 (58); 200-249 298 (47)
+    ours, booming: gold mined by phase (sides that reach the phase's end): 0-49 169 (173); 50-99 174 (167); 100-149 129 (157); 150-199 131 (144); 200-249 111 (127)
+    theirs, booming: gold mined by phase (sides that reach the phase's end): 0-49 184 (173); 50-99 315 (167); 100-149 345 (157); 150-199 354 (144); 200-249 267 (127)
+    ours, neither: gold mined by phase (sides that reach the phase's end): 0-49 197 (409); 50-99 193 (391); 100-149 175 (382); 150-199 178 (370); 200-249 138 (356)
+    theirs, neither: gold mined by phase (sides that reach the phase's end): 0-49 182 (409); 50-99 176 (391); 100-149 149 (382); 150-199 162 (370); 200-249 146 (356)
+    ours, won: gold mined by phase (sides that reach the phase's end): 0-49 190 (435); 50-99 194 (410); 100-149 169 (394); 150-199 171 (377); 200-249 129 (361)
+    ours, lost races: gold mined by phase (sides that reach the phase's end): 0-49 188 (169); 50-99 178 (169); 100-149 159 (169); 150-199 164 (169); 200-249 136 (169)
+    ours, deaths: gold mined by phase (sides that reach the phase's end): 0-49 187 (69); 50-99 174 (66); 100-149 87 (51); 150-199 56 (26); 200-249 nan (0)
+
+== 5. the gold left: in the mines, on the half, under cover
+    ours at turn 100 (645 sides): gold in the own mines 228; free gold on the half 942, covered 802 (2.94 sites); mined so far 375; the gap's rate-turns so far 5
+    ours at turn 150 (614 sides): gold in the own mines 219; free gold on the half 600, covered 535 (1.99 sites); mined so far 535; the gap's rate-turns so far 8
+    ours at the end (696 sides): gold in the own mines 123; free gold on the half 506, covered 388 (1.49 sites); mined so far 749; the gap's rate-turns so far 14
+    theirs at turn 100 (645 sides): gold in the own mines 343; free gold on the half 868, covered 572 (2.16 sites); mined so far 415; the gap's rate-turns so far 15
+    theirs at turn 150 (614 sides): gold in the own mines 334; free gold on the half 638, covered 477 (1.81 sites); mined so far 642; the gap's rate-turns so far 24
+    theirs at the end (696 sides): gold in the own mines 279; free gold on the half 536, covered 372 (1.44 sites); mined so far 984; the gap's rate-turns so far 40
+    ours, giant barracks at turn 100 (87 sides): gold in the own mines 230; free gold on the half 757, covered 580 (2.11 sites); mined so far 380; the gap's rate-turns so far 4
+    ours, giant barracks at turn 150 (75 sides): gold in the own mines 179; free gold on the half 714, covered 489 (1.83 sites); mined so far 526; the gap's rate-turns so far 7
+    ours, giant barracks at the end (91 sides): gold in the own mines 106; free gold on the half 656, covered 377 (1.49 sites); mined so far 688; the gap's rate-turns so far 9
+    ours, booming at turn 100 (167 sides): gold in the own mines 210; free gold on the half 1105, covered 854 (3.14 sites); mined so far 342; the gap's rate-turns so far 4
+    ours, booming at turn 150 (157 sides): gold in the own mines 194; free gold on the half 733, covered 583 (2.18 sites); mined so far 473; the gap's rate-turns so far 7
+    ours, booming at the end (173 sides): gold in the own mines 109; free gold on the half 585, covered 436 (1.70 sites); mined so far 656; the gap's rate-turns so far 16
+    ours, neither at turn 100 (391 sides): gold in the own mines 236; free gold on the half 913, covered 830 (3.04 sites); mined so far 389; the gap's rate-turns so far 5
+    ours, neither at turn 150 (382 sides): gold in the own mines 238; free gold on the half 523, covered 524 (1.95 sites); mined so far 563; the gap's rate-turns so far 8
+    ours, neither at the end (432 sides): gold in the own mines 133; free gold on the half 444, covered 371 (1.40 sites); mined so far 798; the gap's rate-turns so far 14
+
+== 6. our third mine: when, at what income, under cover (the probe's built event), a knight near
+  609 of 696 games have a third mine; built on turn 61 / 89 / 108; the income at its build 1 / 2 / 2 (3 or more in 151: not the ladder's mine phase); covered 554; an enemy knight within 500 of the queen 73; mines standing at its build: {2: 211, 1: 319, 0: 79}
+    giant barracks   76 of  91 games, on turn 66 / 89 / 107
+    booming         147 of 173 games, on turn 53 / 91 / 128
+    neither         386 of 432 games, on turn 64 / 88 / 105

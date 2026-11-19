@@ -1,0 +1,150 @@
+The HP our knights deal (docs/data/study-2026-11-19-after-v22/agents/offense/offense.py): every knight of both sides in the play's Gold games and the top of Legend, traced through the recorded viewer frames (extract.py).
+
+== 0. the data and the check
+  the play: 696 games, 689 with a knight of ours (the other 7: the opponent removed on turn 0); our knights 26920, theirs 33252; Legend 8216 knights (88 games, both sides)
+  our knights' contacts 15760 against the probe's HP to knights dealt 15894 (-0.8 %); games off by more than 2 HP: 15; our releases 6741 against the probe's 6811 knight trainings (a training whose knights never spawned is not a release here)
+
+== 1. where a knight's 25 HP goes (a knight's means): turns walking before it first stands within 250 of the enemy queen and the fire it takes then; the share that arrives and its HP; turns near her (within 250, not touching), in contact (= HP dealt), away again; the fire after the arrival; how it ended; the contact turns with her inside her towers' range; the distance it spawned from her
+  ours, the play                  26920 knights: walk  8.4 turns + fire  7.1 | arrive  68 % with 13.3 HP | near 1.9, contact 0.59, away 0.1, fire  6.4 | died: fire 81 %, aged 16 %, within 250 of her 67 % | contact turns with her covered 94 % | from  943
+  theirs (against us)             33252 knights: walk  7.1 turns + fire  5.7 | arrive  80 % with 14.2 HP | near 2.5, contact 0.32, away 0.1, fire  8.4 | died: fire 81 %, aged 14 %, within 250 of her 82 % | contact turns with her covered 98 % | from  857
+  the top of Legend                8216 knights: walk  7.3 turns + fire  7.0 | arrive  73 % with 13.4 HP | near 2.7, contact 0.95, away 0.1, fire  5.7 | died: fire 67 %, aged 24 %, within 250 of her 75 % | contact turns with her covered 93 % | from  801
+  ours, won races (363)           15860 knights: walk  8.0 turns + fire  7.0 | arrive  71 % with 13.6 HP | near 2.0, contact 0.55, away 0.1, fire  7.1 | died: fire 82 %, aged 16 %, within 250 of her 70 % | contact turns with her covered 95 % | from  908
+  theirs, won races               17600 knights: walk  7.3 turns + fire  6.5 | arrive  78 % with 13.7 HP | near 2.1, contact 0.13, away 0.1, fire  8.2 | died: fire 85 %, aged 12 %, within 250 of her 78 % | contact turns with her covered 99 % | from  876
+  ours, lost races (169)           7244 knights: walk  9.2 turns + fire  8.9 | arrive  54 % with 11.9 HP | near 1.3, contact 0.21, away 0.1, fire  4.9 | died: fire 84 %, aged 14 %, within 250 of her 54 % | contact turns with her covered 98 % | from 1001
+  theirs, lost races               8712 knights: walk  6.7 turns + fire  5.6 | arrive  81 % with 14.8 HP | near 2.6, contact 0.37, away 0.1, fire  8.9 | died: fire 82 %, aged 14 %, within 250 of her 82 % | contact turns with her covered 100 % | from  831
+  ours, our deaths (70)            1584 knights: walk  9.4 turns + fire  5.0 | arrive  78 % with 13.3 HP | near 2.4, contact 1.12, away 0.1, fire  6.8 | died: fire 78 %, aged 20 %, within 250 of her 78 % | contact turns with her covered 96 % | from 1001
+  theirs, our deaths               4732 knights: walk  6.9 turns + fire  3.7 | arrive  88 % with 15.0 HP | near 3.5, contact 0.89, away 0.1, fire  7.9 | died: fire 64 %, aged 21 %, within 250 of her 91 % | contact turns with her covered 97 % | from  839
+  ours, our kills (87)             2232 knights: walk  8.5 turns + fire  3.9 | arrive  85 % with 14.4 HP | near 2.8, contact 1.65, away 0.1, fire  7.0 | died: fire 68 %, aged 22 %, within 250 of her 84 % | contact turns with her covered 90 % | from  961
+  theirs, our kills                2208 knights: walk  7.0 turns + fire  4.7 | arrive  82 % with 14.4 HP | near 2.6, contact 0.34, away 0.1, fire  8.5 | died: fire 76 %, aged 14 %, within 250 of her 86 % | contact turns with her covered 100 % | from  856
+  ours vs 40R15T3 (74)             3284 knights: walk  9.1 turns + fire  9.4 | arrive  52 % with 11.5 HP | near 1.3, contact 0.35, away 0.0, fire  4.3 | died: fire 82 %, aged 15 %, within 250 of her 51 % | contact turns with her covered 99 % | from  977
+  theirs: 40R15T3                  3080 knights: walk  5.4 turns + fire  5.5 | arrive  87 % with 15.9 HP | near 2.9, contact 0.36, away 0.1, fire 10.3 | died: fire 84 %, aged 13 %, within 250 of her 86 % | contact turns with her covered 100 % | from  707
+  ours vs the boss (68)            2780 knights: walk  9.7 turns + fire  9.1 | arrive  49 % with 11.7 HP | near 1.3, contact 0.31, away 0.0, fire  4.0 | died: fire 82 %, aged 15 %, within 250 of her 48 % | contact turns with her covered 95 % | from 1015
+  theirs: the boss                 4028 knights: walk  7.0 turns + fire  5.7 | arrive  82 % with 14.3 HP | near 2.5, contact 0.24, away 0.1, fire  8.8 | died: fire 84 %, aged 12 %, within 250 of her 83 % | contact turns with her covered 99 % | from  853
+  ours vs NitMpez (72)             3240 knights: walk  6.6 turns + fire  8.3 | arrive  67 % with 14.6 HP | near 1.8, contact 0.08, away 0.1, fire  7.8 | died: fire 86 %, aged 12 %, within 250 of her 64 % | contact turns with her covered 100 % | from  845
+  theirs: NitMpez                  2516 knights: walk 10.0 turns + fire  7.6 | arrive  58 % with 11.4 HP | near 1.3, contact 0.05, away 0.0, fire  5.3 | died: fire 85 %, aged 10 %, within 250 of her 60 % | contact turns with her covered 100 % | from 1137
+  ours vs TetraktysPhi (26)        1064 knights: walk  7.5 turns + fire  5.9 | arrive  77 % with 14.5 HP | near 2.3, contact 0.61, away 0.1, fire  8.2 | died: fire 83 %, aged 14 %, within 250 of her 77 % | contact turns with her covered 98 % | from  901
+  theirs: TetraktysPhi             1308 knights: walk  4.4 turns + fire  5.6 | arrive  85 % with 16.7 HP | near 3.2, contact 0.46, away 0.1, fire 10.4 | died: fire 82 %, aged 13 %, within 250 of her 86 % | contact turns with her covered 100 % | from  615
+  ours: of the 25 HP, 8.4 age on the walk, 7.1 burn on the walk, 1.9 age near her, 0.59 go into her, 6.4 burn near her, 0.4 left at the end of the game
+
+== 2. a release's damage (4 knights), exact
+  by the enemy queen's cover at the spawn:
+    ours    0:  9.43 +- 0.62 (n 677) | 1:  3.27 +- 0.27 (n 1441) | 2:  1.49 +- 0.15 (n 1688) | 3+:  0.73 +- 0.07 (n 2935)
+    theirs  0:  2.70 +- 0.68 (n 155) | 1:  2.80 +- 0.25 (n 1156) | 2:  1.88 +- 0.13 (n 2687) | 3+:  0.42 +- 0.05 (n 4319)
+    Legend  0: 10.73 +- 1.53 (n 132) | 1:  6.41 +- 0.81 (n 331) | 2:  3.51 +- 0.39 (n 545) | 3+:  2.23 +- 0.22 (n 1046)
+  by the enemy towers standing at the spawn:
+    ours    0: 10.18 +- 0.70 (n 523) | 1:  4.36 +- 0.45 (n 698) | 2:  2.13 +- 0.25 (n 888) | 3:  1.45 +- 0.15 (n 1833) | 4:  1.18 +- 0.18 (n 1218) | 5-6:  0.95 +- 0.14 (n 1175) | 7+:  0.72 +- 0.19 (n 406)
+    theirs  0:  2.06 +- 0.62 (n 124) | 1:  2.22 +- 0.29 (n 603) | 2:  2.31 +- 0.17 (n 2014) | 3:  1.04 +- 0.14 (n 1424) | 4:  0.89 +- 0.10 (n 2127) | 5-6:  0.45 +- 0.07 (n 2025) | 7+:   nan +- nan (n 0)
+    Legend  0: 13.99 +- 1.89 (n 87) | 1:  8.66 +- 1.33 (n 154) | 2:  5.36 +- 0.81 (n 215) | 3:  3.43 +- 0.44 (n 365) | 4:  2.98 +- 0.35 (n 492) | 5-6:  2.18 +- 0.34 (n 503) | 7+:  1.09 +- 0.31 (n 238)
+  by the spawn's turn:
+    ours    0-29:  5.81 +- 0.40 (n 1293) | 30-49:  1.39 +- 0.24 (n 594) | 50-99:  1.39 +- 0.16 (n 1564) | 100-149:  1.75 +- 0.22 (n 1243) | 150-199:  1.72 +- 0.23 (n 1143) | 200-249:  1.24 +- 0.20 (n 904)
+    theirs  0-29:  2.21 +- 0.20 (n 1172) | 30-49:  1.50 +- 0.22 (n 638) | 50-99:  0.85 +- 0.11 (n 1779) | 100-149:  1.30 +- 0.16 (n 1699) | 150-199:  1.36 +- 0.16 (n 1697) | 200-249:  0.72 +- 0.11 (n 1332)
+    Legend  0-29: 10.05 +- 0.99 (n 296) | 30-49:  4.10 +- 0.85 (n 134) | 50-99:  3.52 +- 0.33 (n 724) | 100-149:  2.47 +- 0.35 (n 492) | 150-199:  1.36 +- 0.31 (n 247) | 200-249:  0.99 +- 0.40 (n 161)
+  by the distance to the enemy queen at the spawn:
+    ours    <500:  4.53 +- 0.51 (n 511) | 500-699:  1.98 +- 0.25 (n 1113) | 700-899:  3.35 +- 0.32 (n 1351) | 900-1099:  2.95 +- 0.27 (n 1514) | 1100-1299:  1.30 +- 0.18 (n 1345) | 1300+:  0.57 +- 0.11 (n 907)
+    theirs  <500:  3.03 +- 0.32 (n 637) | 500-699:  1.85 +- 0.18 (n 1516) | 700-899:  1.27 +- 0.11 (n 2560) | 900-1099:  0.84 +- 0.10 (n 2278) | 1100-1299:  0.56 +- 0.14 (n 1002) | 1300+:  0.22 +- 0.13 (n 324)
+    Legend  <500:  8.08 +- 1.14 (n 229) | 500-699:  4.54 +- 0.52 (n 481) | 700-899:  3.12 +- 0.31 (n 708) | 900-1099:  2.33 +- 0.39 (n 406) | 1100-1299:  2.27 +- 0.76 (n 162) | 1300+:  3.29 +- 1.76 (n 68)
+  OLS, our 6741 releases, SE clustered by game: intercept +14.90 (0.43); per 100 of distance -0.52 (0.02); cover 1 (vs 0) -4.79 (0.34); cover 2 -6.23 (0.35); cover 3+ -7.13 (0.35); per enemy tower -0.34 (0.04); spawn 30-99 (vs 0-29) -0.57 (0.24); spawn 100+ -1.29 (0.27); per own knight alive -0.07 (0.05)
+  our first release of the game (n 689): by its distance <900: 14.05 +- 1.24 (n 166) | 900-1049:  8.30 +- 0.97 (n 241) | 1050-1199:  5.01 +- 1.04 (n 188) | 1200+:  2.13 +- 0.84 (n 94)
+  the first release (n 689): damage -2.23 (0.31) per 100 of our barracks' distance to the enemy corner, +2.08 (0.23) per 100 of her distance from her corner, -3.30 (0.53) per enemy tower at the spawn; our barracks 1522-1759 from her corner (10th-90th), she 508-800 from it
+    won races: the first release  7.29 +- 0.76 (n 363) from 1029; the later ones  1.58 +- 0.12 (n 3292)
+    lost races: the first release  4.89 +- 0.99 (n 169) from 1062; the later ones  0.36 +- 0.07 (n 1502)
+
+== 3. saturating her towers: a knight's contact by the own knights around her at its arrival, and pairs against singles
+  ours, knights arrived from turn 30 (13963), contact by her cover at the arrival (rows) and the pack (1 | 2-4 | 5-8 | 9+):
+    cover 0   3.78 +- 2.14 (n 9) |  4.11 +- 0.51 (n 197) |  7.00 +- 4.08 (n 3) |   nan +- nan (n 0)
+    cover 1   0.29 +- 0.08 (n 475) |  1.45 +- 0.10 (n 1746) |  2.94 +- 1.27 (n 18) |   nan +- nan (n 0)
+    cover 2   0.11 +- 0.03 (n 883) |  0.95 +- 0.06 (n 2428) |  1.83 +- 1.71 (n 6) |   nan +- nan (n 0)
+    cover 3+  0.06 +- 0.01 (n 1907) |  0.45 +- 0.03 (n 4785) |   nan +- nan (n 0) |   nan +- nan (n 0)
+  theirs, knights arrived from turn 30 (22385), contact by her cover at the arrival (rows) and the pack (1 | 2-4 | 5-8 | 9+):
+    cover 0    nan +- nan (n 0) |  2.23 +- 0.76 (n 40) |  2.28 +- 1.17 (n 25) |  3.50 +- 2.25 (n 8)
+    cover 1   0.27 +- 0.17 (n 108) |  1.27 +- 0.12 (n 1062) |  2.26 +- 0.27 (n 364) |  2.34 +- 0.65 (n 70)
+    cover 2   0.06 +- 0.02 (n 889) |  0.51 +- 0.04 (n 4382) |  1.67 +- 0.17 (n 704) |  0.91 +- 0.28 (n 129)
+    cover 3+  0.01 +- 0.00 (n 3397) |  0.13 +- 0.01 (n 8913) |  1.04 +- 0.15 (n 500) |  1.11 +- 0.58 (n 44)
+  Legend, knights arrived from turn 30 (4913), contact by her cover at the arrival (rows) and the pack (1 | 2-4 | 5-8 | 9+):
+    cover 0   0.50 +- 0.98 (n 2) |  2.85 +- 0.97 (n 41) |  2.15 +- 0.70 (n 54) |  1.47 +- 0.39 (n 124)
+    cover 1   1.07 +- 0.55 (n 58) |  1.66 +- 0.30 (n 230) |  1.36 +- 0.30 (n 181) |  1.57 +- 0.34 (n 136)
+    cover 2   0.35 +- 0.11 (n 193) |  1.26 +- 0.14 (n 705) |  1.29 +- 0.21 (n 322) |  1.77 +- 0.36 (n 183)
+    cover 3+  0.14 +- 0.04 (n 433) |  0.71 +- 0.07 (n 1275) |  1.25 +- 0.19 (n 444) |  1.03 +- 0.21 (n 261)
+  theirs (against us), groups from turn 30: single 6545, apart 149, pair 134, other 12
+    cover at the spawn 0-1 single 0.91 +- 0.11 a knight (n 574, from 881, walk fire 4.0, arrive 84 %); pair 1.28 +- 0.50 a knight (n 8, from 800, walk fire 2.5, arrive 94 %); apart 1.23 +- 0.34 a knight (n 18, from 720, walk fire 2.8, arrive 92 %)
+    cover at the spawn 2   single 0.41 +- 0.04 a knight (n 2043, from 868, walk fire 4.8, arrive 86 %); pair 0.89 +- 0.19 a knight (n 39, from 679, walk fire 3.3, arrive 88 %); apart 0.54 +- 0.22 a knight (n 40, from 753, walk fire 3.5, arrive 79 %)
+    cover at the spawn 3+  single 0.09 +- 0.01 a knight (n 3928, from 849, walk fire 7.3, arrive 73 %); pair 0.43 +- 0.11 a knight (n 87, from 695, walk fire 5.8, arrive 79 %); apart 0.18 +- 0.08 a knight (n 91, from 779, walk fire 6.8, arrive 76 %)
+    within player and cover (pairs weighted): 101 pairs in 29 cells, 32 players with pairs; a knight of a pair 0.636 against 0.283 in a single: x2.25 (1.47..3.05), +0.353 (+0.175..+0.489; bootstrap over players)
+      the same with both from below 750: 50 pairs in 16 cells; 0.780 against 0.461: x1.69 (pairs from 564, singles from 586)
+        cover 0-1   1 pairs, 3 players: 2.375 against 2.000 a knight (x1.19)
+        cover 2    17 pairs, 10 players: 1.147 against 0.818 a knight (x1.40)
+        cover 3+   32 pairs, 19 players: 0.535 against 0.223 a knight (x2.40)
+      the same with both from 750 or more: 36 pairs in 12 cells; 0.524 against 0.139: x3.78 (pairs from 870, singles from 991)
+        cover 0-1   4 pairs, 2 players: 1.344 against 0.592 a knight (x2.27)
+        cover 2    10 pairs, 7 players: 0.863 against 0.217 a knight (x3.97)
+        cover 3+   22 pairs, 18 players: 0.222 against 0.020 a knight (x10.83)
+  Legend, groups from turn 30: single 1456, pair 84, apart 44, other 15
+    cover at the spawn 0-1 single 0.92 +- 0.18 a knight (n 198, from 882, walk fire 6.6, arrive 68 %); pair 1.48 +- 0.76 a knight (n 8, from 775, walk fire 7.6, arrive 75 %); apart 1.02 +- 0.65 a knight (n 7, from 794, walk fire 5.3, arrive 71 %)
+    cover at the spawn 2   single 0.76 +- 0.11 a knight (n 413, from 861, walk fire 7.3, arrive 70 %); pair 1.25 +- 0.27 a knight (n 18, from 756, walk fire 7.5, arrive 74 %); apart 1.08 +- 0.50 a knight (n 13, from 654, walk fire 5.6, arrive 82 %)
+    cover at the spawn 3+  single 0.49 +- 0.06 a knight (n 845, from 802, walk fire 8.4, arrive 68 %); pair 0.77 +- 0.21 a knight (n 58, from 682, walk fire 7.4, arrive 74 %); apart 0.85 +- 0.33 a knight (n 24, from 637, walk fire 6.7, arrive 86 %)
+    within player and cover (pairs weighted): 84 pairs in 3 cells, 1 players with pairs; a knight of a pair 0.943 against 0.634 in a single: x1.49 (1.49..1.49), +0.310 (+0.310..+0.310; bootstrap over players)
+      the same with both from below 750: 53 pairs in 3 cells; 0.934 against 0.825: x1.13 (pairs from 609, singles from 586)
+        cover 0-1   3 pairs, 1 players: 1.292 against 1.597 a knight (x0.81)
+        cover 2     9 pairs, 1 players: 1.181 against 1.325 a knight (x0.89)
+        cover 3+   41 pairs, 1 players: 0.854 against 0.658 a knight (x1.30)
+      the same with both from 750 or more: 31 pairs in 3 cells; 0.960 against 0.487: x1.97 (pairs from 873, singles from 967)
+        cover 0-1   5 pairs, 1 players: 1.600 against 0.582 a knight (x2.75)
+        cover 2     9 pairs, 1 players: 1.319 against 0.492 a knight (x2.68)
+        cover 3+   17 pairs, 1 players: 0.581 against 0.458 a knight (x1.27)
+  ours, groups from turn 30: single 5426, other 11
+    cover at the spawn 0-1 single 0.92 +- 0.09 a knight (n 1057, from 1036, walk fire 5.4, arrive 77 %)
+    cover at the spawn 2   single 0.38 +- 0.04 a knight (n 1470, from 993, walk fire 7.1, arrive 67 %)
+    cover at the spawn 3+  single 0.18 +- 0.02 a knight (n 2899, from 841, walk fire 9.3, arrive 58 %)
+  the opponents' pairs against us by player (from turn 30): TetraktysPhi 40, (boss) 10, Cadmiom 9, Taohbi 7, TheMagicShop 7, BMarcius 6, Guan-Ying 5, Cartosses 4, Tyir 4, Kristijonas 3, vondermanzen 3, Konstanta 3, MichaelPu 3, AlienOGman 3
+
+== 4. our releases from the forward barracks (fwd 0.35 or more) and from home, from turn 50
+  home     1.31 +- 0.13 (n 2457) a release, 0.33 a knight; from 1110; cover 2.38; towers 3.55; by cover: 0-1  3.08 +- 0.40 (n 587) | 2  0.98 +- 0.17 (n 737) | 3+  0.60 +- 0.11 (n 1133)
+  forward  1.76 +- 0.16 (n 2397) a release, 0.44 a knight; from 652; cover 3.03; towers 4.52; by cover: 0-1  7.05 +- 0.97 (n 246) | 2  2.45 +- 0.36 (n 487) | 3+  0.77 +- 0.09 (n 1664)
+  games with forward releases from turn 50: 455 of 689 (66 %); 5.27 forward releases a game there, 9.26 HP a game from them
+    the same knights as pairs at x1.50 a knight (inferred): 13.89 HP a game there (+4.63), +3.06 over all games
+    the same knights as pairs at x2.00 a knight (inferred): 18.52 HP a game there (+9.26), +6.11 over all games
+    the same knights as pairs at x2.25 a knight (inferred): 20.83 HP a game there (+11.57), +7.64 over all games
+  by class (from turn 50): the forward barracks' share of the games, its turn (median), our releases a game, the forward share of them, a forward and a home release's damage
+    all              689 games: forward barracks in  76 % (turn 101); 7.04 releases a game, 49 % forward; forward  1.76 +- 0.16 (n 2397), home  1.31 +- 0.13 (n 2457)
+    won races        363 games: forward barracks in  86 % (turn 98); 8.21 releases a game, 55 % forward; forward  1.91 +- 0.19 (n 1643), home  1.21 +- 0.16 (n 1336)
+    lost races       169 games: forward barracks in  84 % (turn 113); 8.02 releases a game, 47 % forward; forward  0.35 +- 0.11 (n 633), home  0.38 +- 0.10 (n 722)
+    our deaths        70 games: forward barracks in  34 % (turn 92); 2.93 releases a game, 11 % forward; forward  5.86 +- 3.81 (n 22), home  3.03 +- 0.69 (n 183)
+    vs 40R15T3        74 games: forward barracks in  88 % (turn 112); 8.51 releases a game, 56 % forward; forward  0.63 +- 0.22 (n 353), home  0.24 +- 0.12 (n 277)
+    vs the boss       68 games: forward barracks in  63 % (turn 141); 7.41 releases a game, 35 % forward; forward  1.68 +- 0.63 (n 174), home  0.12 +- 0.08 (n 330)
+    vs NitMpez        72 games: forward barracks in  99 % (turn 72); 8.61 releases a game, 73 % forward; forward  0.44 +- 0.11 (n 453), home  0.14 +- 0.11 (n 167)
+    vs TetraktysPhi   26 games: forward barracks in  81 % (turn 101); 7.69 releases a game, 58 % forward; forward  1.63 +- 0.52 (n 116), home  0.83 +- 0.40 (n 84)
+  the futility persists: a release from turn 50 by what the two releases before it took (ours)
+    the two before took 0     0.63 +- 0.09 (n 2062) a release; of those, in lost races 40 %, in won races 56 %; from the forward barracks 62 %
+    the two before took 1-2   1.48 +- 0.29 (n 517) a release; of those, in lost races 19 %, in won races 74 %; from the forward barracks 68 %
+    the two before took 3-6   2.45 +- 0.40 (n 464) a release; of those, in lost races 12 %, in won races 78 %; from the forward barracks 70 %
+    the two before took 7+    4.25 +- 0.49 (n 497) a release; of those, in lost races  6 %, in won races 73 %; from the forward barracks 66 %
+    releases after two that took nothing: 2.99 a game over all games; from the forward barracks 1.86 a game,  0.70 +- 0.12 (n 1283) a release
+
+== 5. the opponents who beat us in races: our releases against them and theirs against us (from turn 30)
+  40R15T3      74 games, lost races 34: ours  0.44 +- 0.12 (n 692) a release from 971, cover 2.62, towers 3.64 | theirs  1.07 +- 0.17 (n 646) from 696, cover 2.86, towers 3.88; their groups: single 646
+  the boss     68 games, lost races 32: ours  0.63 +- 0.21 (n 565) a release from 1008, cover 2.55, towers 4.00 | theirs  0.73 +- 0.13 (n 879) from 847, cover 2.72, towers 3.55; their groups: single 807, apart 25, pair 10, other 1
+  NitMpez      72 games, lost races 28: ours  0.33 +- 0.08 (n 680) a release from 780, cover 3.42, towers 5.41 | theirs  0.05 +- 0.03 (n 533) from 1110, cover 3.67, towers 5.06; their groups: single 533
+  TetraktysPhi 26 games, lost races 10: ours  1.21 +- 0.32 (n 219) a release from 893, cover 2.66, towers 3.21 | theirs  1.62 +- 0.34 (n 284) from 608, cover 3.07, towers 4.29; their groups: single 172, pair 40, apart 16
+
+== 6. the other levers (the probe's rows of the play's games)
+  the enemy queen outside all her towers' ranges, share of turns: 0-29 54 %, 30-49 3 %, 50-99 4 %, 100-149 5 %, 150-199 5 %, 200-249 4 %
+    vs 40R15T3      from turn 30: 0.3 %
+    vs the boss     from turn 30: 0.7 %
+    vs NitMpez      from turn 30: 0.0 %
+    vs TetraktysPhi from turn 30: 0.6 %
+  our gold from turn 30: 80 or more on 5.6 % of the turns, 160 or more on 0.1 % (a barracks more adds no release)
+  enemy mines our creeps tore down: 1.42 a game (0.144 a release); in won races 1.63, lost races 1.27
+  our barracks lost: BARRACKS-K by queen 45, BARRACKS-A by queen 16 in 689 games
+  a release from turn 30 by the enemy towers and their mean HP at the spawn (ours):
+    2   towers: HP 0-450  3.25 +- 0.54 (n 271) | HP 450-600  1.88 +- 0.57 (n 175) | HP 600-700  1.88 +- 0.56 (n 112) | HP 700-900  0.80 +- 0.33 (n 93)
+    3   towers: HP 0-450  1.74 +- 0.32 (n 604) | HP 450-600  1.52 +- 0.27 (n 528) | HP 600-700  1.16 +- 0.29 (n 398) | HP 700-900  1.10 +- 0.30 (n 259)
+    4   towers: HP 0-450  2.46 +- 0.62 (n 252) | HP 450-600  1.22 +- 0.27 (n 468) | HP 600-700  0.49 +- 0.13 (n 379) | HP 700-900  0.46 +- 0.24 (n 117)
+    5-6 towers: HP 0-450  1.90 +- 0.49 (n 242) | HP 450-600  0.86 +- 0.18 (n 594) | HP 600-700  0.46 +- 0.14 (n 305) | HP 700-900  0.29 +- 0.23 (n 34)
+
+== 7. our releases from turn 100, the probe's damage (35-turn window), by the enemy towers: Gold (the play) and v21's local probes of the study after v21
+  Gold          689 games: 4.71 releases a game, 2.28 a release; by towers 0: 11.33 (n 27), 1: 9.31 (n 65), 2: 5.85 (n 181), 3: 2.51 (n 764), 4: 2.11 (n 846), 5: 1.59 (n 632), 6: 0.99 (n 733)
+  v21-rival1    200 games: 5.36 releases a game, 4.86 a release; by towers 2: 3.65 (n 23), 3: 3.94 (n 121), 4: 4.81 (n 859), 5: 7.08 (n 49), 6: 8.68 (n 19) [rival1]
+  v21-turtle    200 games: 5.62 releases a game, 3.23 a release; by towers 2: 7.93 (n 14), 3: 5.30 (n 47), 4: 5.58 (n 138), 5: 2.85 (n 245), 6: 2.64 (n 680) [field?MINES_FIRST=1,KITE=1,TOWER_HP=700,MINES=2,TOWERS=6]
+  v21-rush6     200 games: 5.72 releases a game, 2.60 a release; by towers 3: 3.50 (n 6), 4: 2.59 (n 41), 5: 1.99 (n 147), 6: 2.69 (n 950) [rush6]
+  v21-flood     200 games: 2.75 releases a game, 5.20 a release; by towers 2: 5.58 (n 218), 3: 5.42 (n 220), 4: 4.05 (n 107), 5: 4.40 (n 5) [flood]
+  v21-g1        200 games: 3.38 releases a game, 8.28 a release; by towers 2: 8.74 (n 253), 3: 8.26 (n 260), 4: 7.72 (n 147), 5: 5.69 (n 13) [gboom]

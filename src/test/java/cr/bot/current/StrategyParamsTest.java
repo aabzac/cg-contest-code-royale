@@ -1018,6 +1018,117 @@ class StrategyParamsTest {
     }
 
     /**
+     * SAFE_STAND's position (2026-11-19, docs/data/exp-2026-11-19-retire-archers): the ladder complete (an own full mine A at
+     * 300,650, an own knight barracks B at 700,600, the home tower D at 300,300 with 700 HP; a free gold site C at 1000,700
+     * outside D's cover), the queen touching D from 402,300, so the idle rule tops D up there, and an enemy tower E at
+     * 620,320 with 181 HP (range 250), 219 from her. Every site lies 160 or more from the board's edges, as on a real map.
+     */
+    private static GameState standPosition() {
+        GameState s = new GameState();
+        site(s, 0, 300, 650, 300, 3); s.stType[0] = Const.MINE; s.stOwner[0] = 0; s.mineRate[0] = 3;
+        site(s, 1, 700, 600, 0, 0); s.stType[1] = Const.BARRACKS; s.stOwner[1] = 0; s.barrType[1] = Const.KNIGHT;
+        site(s, 2, 1000, 700, 300, 3);
+        site(s, 3, 300, 300, 0, 0); s.stType[3] = Const.TOWER; s.stOwner[3] = 0; s.towerHp[3] = 700; s.towerRange[3] = 400;
+        site(s, 4, 620, 320, 0, 0); s.stType[4] = Const.TOWER; s.stOwner[4] = 1; s.towerHp[4] = 181; s.towerRange[4] = 250;
+        s.qx[0] = 300 + 70 + Const.QUEEN_RADIUS + 2; s.qy[0] = 300;
+        s.qx[1] = 1700; s.qy[1] = 800;
+        for (int p = 0; p < 2; p++) { s.active[p] = true; s.hp[p] = s.score[p] = 100; }
+        s.gold[0] = 0; s.gold[1] = 100;
+        return s;
+    }
+
+    /**
+     * SAFE_STAND on {@link #standPosition()}: v22 (SAFE_STAND=0) tops D up where she stands, under E. SAFE_STAND=3 sends her
+     * along D's touch ring to its nearest point 30 or more outside E's range; the walk, pushed out of D on the way, keeps her
+     * touching D, and the top-up goes on from the first stop outside the range. Nothing changes when D is below TOWER_HP (the
+     * touch rule's top-up, as it may be needed now), outside E's range, with a knight within THREAT_RANGE, or when the safe
+     * point lies beyond the reach (one step); a site beside the nearest point moves the target on.
+     */
+    @Test
+    void safeStandStepsAlongTheRingOffAnEnemyTowersRange() {
+        String off = LADDER_DONE + ",SAFE_STAND=0", on = LADDER_DONE + ",SAFE_STAND=3";
+        for (int side = 0; side < 2; side++) {
+            GameState s = side == 0 ? standPosition() : mirror(standPosition());
+            assertEquals(3, Protocol.touchedSite(s, 0));
+            assertEquals("BUILD 3 TOWER", queen(s, off), "v22: the idle top-up of D where she stands, under E");
+            double[] t = target(queen(s, on));
+            assertTrue(Math.abs(dist(s.sx[3], s.sy[3], t) - (70 + Const.QUEEN_RADIUS + 3)) <= 1, "on D's touch ring: " + t[0] + "," + t[1]);
+            assertTrue(dist(s.sx[4], s.sy[4], t) >= 250 + 30, "30 or more outside E's range");
+            double da = Math.abs(Math.atan2(t[1] - s.sy[3], t[0] - s.sx[3]) - Math.atan2(s.qy[0] - s.sy[3], s.qx[0] - s.sx[3])) % (2 * Math.PI);
+            assertTrue(103 * Math.min(da, 2 * Math.PI - da) <= 3 * Const.QUEEN_SPEED, "within three steps along the ring");
+            // the walk: every stop touches D, and she ends outside E's range with the top-up going on
+            GameState w = s;
+            boolean out = false;
+            for (int turn = 0; turn < 4 && !out; turn++) {
+                w = follow(w, on, 1);
+                assertEquals(3, Protocol.touchedSite(w, 0), "turn " + turn + ": she still touches D at " + w.qx[0] + "," + w.qy[0]);
+                out = dist(w.sx[4], w.sy[4], new double[]{w.qx[0], w.qy[0]}) >= 250;
+            }
+            assertTrue(out, "outside E's range within four turns");
+            assertEquals("BUILD 3 TOWER", queen(w, on), "the top-up from the first stop outside the range");
+            GameState low = s.copy();
+            low.towerHp[3] = 600;
+            assertEquals("BUILD 3 TOWER", queen(low, on), "D below TOWER_HP: the touch rule's top-up where she stands");
+            GameState far = s.copy();
+            far.towerHp[4] = 55; far.towerRange[4] = 150;
+            assertEquals(queen(far, off), queen(far, on), "outside E's range: v22's command");
+            GameState threat = s.copy();
+            knight(threat, (int) s.qx[0], (int) s.qy[0] + (side == 0 ? 190 : -190));
+            String flight = ",KITE_RANGE=150,HOLD_OVERLAP=0";
+            assertEquals("BUILD 3 TOWER", queen(threat, off + flight), "a knight within THREAT_RANGE, beyond the kiting's: the flight to D, touched");
+            assertEquals("BUILD 3 TOWER", queen(threat, on + flight), "under a threat the top-up stays");
+            assertEquals(queen(s, off), queen(s, LADDER_DONE + ",SAFE_STAND=1"), "the safe point beyond one step: v22's command");
+            GameState beside = s.copy();
+            site(beside, 5, side == 0 ? 430 : Const.WIDTH - 430, side == 0 ? 170 : Const.HEIGHT - 170, 0, 0);
+            double[] b = target(queen(beside, on));
+            assertTrue(dist(beside.sx[5], beside.sy[5], b) >= 70 + Const.QUEEN_RADIUS + Const.TOUCHING_DELTA, "the target touches no other site: " + b[0] + "," + b[1]);
+            assertTrue(dist(s.sx[4], s.sy[4], b) >= 250 + 30, "and lies outside E's range");
+            assertNotEquals(t[0] + "," + t[1], b[0] + "," + b[1], "the site beside the nearest point moves the target on");
+        }
+    }
+
+    /** The point of a "MOVE x y" queen line. */
+    private static double[] target(String line) {
+        assertTrue(line.startsWith("MOVE "), "a MOVE: " + line);
+        String[] xy = line.split(" ");
+        return new double[]{Double.parseDouble(xy[1]), Double.parseDouble(xy[2])};
+    }
+
+    private static double dist(double x, double y, double[] p) {
+        return Math.sqrt(cr.core.Physics.distSq(x, y, p[0], p[1]));
+    }
+
+    /**
+     * SAFE_STAND in LADDER_CLEAR's hold with HOLD_OVERLAP (the position of {@link #holdOverlapStandsWhereTheTowersOverlap()}:
+     * own towers A and B at 700 HP, an enemy knight 449 from the queen at turn 60, which is the hold): after the hold's walk to
+     * where both towers cover her, an enemy tower E at 160,160 (181 HP, range 250) covers her spot but neither tower's centre,
+     * so the hold's base is still A and her spot beats A's touch point. Over the next four turns v22 keeps her inside E's
+     * range; SAFE_STAND=3 takes her out of it. Under a threat the flight is v22's.
+     */
+    @Test
+    void safeStandTakesTheHoldOutOfAnEnemyRange() {
+        String plain = "ROUTE=0,IDLE_OVERLAP=0,HOLD_OVERLAP=180";
+        GameState s = position();
+        s.turn = 60;
+        for (int i : new int[]{0, 1}) { s.stType[i] = Const.TOWER; s.stOwner[i] = 0; s.towerHp[i] = 700; }
+        s.towerRange[0] = 300; s.towerRange[1] = 350;
+        s.qx[0] = 350 - 70 - Const.QUEEN_RADIUS - 2; s.qy[0] = 350;
+        s.nCreeps = 1; s.cOwner[0] = 1; s.cType[0] = Const.KNIGHT; s.cHp[0] = 25; s.cx[0] = 650; s.cy[0] = 550;
+        GameState after = follow(s, plain, 3);   // the hold's walk to the overlap of A and B
+        assertEquals(2, MainBot.cover(after, after.qx[0], after.qy[0]));
+        GameState shot = after.copy();
+        site(shot, 3, 160, 160, 0, 0);
+        shot.stType[3] = Const.TOWER; shot.stOwner[3] = 1; shot.towerHp[3] = 181; shot.towerRange[3] = 250;
+        assertTrue(dist(160, 160, new double[]{after.qx[0], after.qy[0]}) < 250, "E covers her spot");
+        GameState v22 = follow(shot, plain + ",SAFE_STAND=0", 4), safe = follow(shot, plain + ",SAFE_STAND=3", 4);
+        assertTrue(dist(shot.sx[3], shot.sy[3], new double[]{v22.qx[0], v22.qy[0]}) < 250, "v22 holds inside E's range: " + v22.qx[0] + "," + v22.qy[0]);
+        assertTrue(dist(shot.sx[3], shot.sy[3], new double[]{safe.qx[0], safe.qy[0]}) >= 250, "SAFE_STAND: the hold leaves it: " + safe.qx[0] + "," + safe.qy[0]);
+        GameState threat = shot.copy();
+        threat.cx[0] = after.qx[0] + 200; threat.cy[0] = after.qy[0];   // 200 from her: a threat
+        assertEquals(queen(threat, plain + ",SAFE_STAND=0,KITE_RANGE=150"), queen(threat, plain + ",SAFE_STAND=3,KITE_RANGE=150"), "under a threat: v22's flight");
+    }
+
+    /**
      * The position of the experiment of 2026-11-18 (docs/data/exp-2026-11-18-archers): {@link #pressPosition()} (own towers at
      * A and B at their full 700 HP, the queen between them, the covered free site D 141 from her, the covered free site E 316
      * from her, the gold site C, four enemy mines) with an enemy giant barracks far away (site 9).

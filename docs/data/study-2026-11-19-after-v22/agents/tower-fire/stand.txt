@@ -1,0 +1,33 @@
+The rule SAFE_STAND by its parameters (docs/data/study-2026-11-19-after-v22/agents/tower-fire/stand.py): 49 games scanned (an own turn in range in the probe).
+stands in range with no knight within 250: 23 in 18 games, 148 turns, 103 HP; the tower at 700 HP or more on 120 turns (91 HP), below on 28 (12 HP)
+by the rule that chose the stand: idle tower (IDLE_OVERLAP) 94 turns (70 HP), touch rule's top-up (below 700) 28 turns (12 HP), LADDER_CLEAR's hold 26 turns (21 HP)
+
+margin, reach: stands acted on (of 23), their turns, HP saved (the fire from the arrival on), games with HP saved, lost races turned
+  margin 0    reach 1: 21 stands, 145 turns, 103 HP saved in 11 games; races turned 1 [924553701]
+  margin 0    reach 2: 23 stands, 148 turns, 103 HP saved in 11 games; races turned 1 [924553701]
+  margin 0    reach 3: 23 stands, 148 turns, 103 HP saved in 11 games; races turned 1 [924553701]
+  margin 0    reach 5: 23 stands, 148 turns, 103 HP saved in 11 games; races turned 1 [924553701]
+  margin 30   reach 1: 11 stands,  92 turns,  67 HP saved in  7 games; races turned 1 [924553701]
+  margin 30   reach 2: 22 stands, 146 turns,  97 HP saved in 11 games; races turned 1 [924553701]
+  margin 30   reach 3: 23 stands, 148 turns,  97 HP saved in 11 games; races turned 1 [924553701]
+  margin 30   reach 5: 23 stands, 148 turns,  97 HP saved in 11 games; races turned 1 [924553701]
+  margin 60   reach 1:  0 stands,   0 turns,   0 HP saved in  0 games; races turned 0 []
+  margin 60   reach 2: 20 stands, 143 turns,  89 HP saved in  9 games; races turned 1 [924553701]
+  margin 60   reach 3: 23 stands, 148 turns,  89 HP saved in  9 games; races turned 1 [924553701]
+  margin 60   reach 5: 23 stands, 148 turns,  89 HP saved in  9 games; races turned 1 [924553701]
+  margin max  reach 1:  9 stands,  56 turns,  45 HP saved in  4 games; races turned 1 [924553701]
+  margin max  reach 2: 16 stands, 124 turns,  89 HP saved in  9 games; races turned 1 [924553701]
+  margin max  reach 3: 21 stands, 146 turns,  92 HP saved in 10 games; races turned 1 [924553701]
+  margin max  reach 5: 22 stands, 147 turns,  92 HP saved in 10 games; races turned 1 [924553701]
+
+replayed turn by turn with the recorded ranges (simulate(): she moves again whenever the range grows over her): HP taken on the stands (of 103), turns moved, HP saved by game, lost races turned
+  margin 0    reach 2: HP taken   0 (saved 103 in 11 games), turns moved  30; races turned 1 [924553701]
+  margin 0    reach 3: HP taken   0 (saved 103 in 11 games), turns moved  30; races turned 1 [924553701]
+  margin 30   reach 2: HP taken   0 (saved 103 in 11 games), turns moved  24; races turned 1 [924553701]
+  margin 30   reach 3: HP taken   0 (saved 103 in 11 games), turns moved  26; races turned 1 [924553701]
+  margin 60   reach 2: HP taken   4 (saved  99 in 11 games), turns moved  21; races turned 1 [924553701]
+  margin 60   reach 3: HP taken   0 (saved 103 in 11 games), turns moved  25; races turned 1 [924553701]
+  margin max  reach 2: HP taken  10 (saved  93 in  9 games), turns moved  17; races turned 1 [924553701]
+  margin max  reach 3: HP taken   0 (saved 103 in 11 games), turns moved  23; races turned 1 [924553701]
+
+the steps to the nearest safe point of the stand's tower at the stand's first turn, by margin: 0: {1: 21, 2: 2}; 30: {1: 11, 2: 11, 3: 1}; 60: {2: 20, 3: 3}; max: {-1: 1, 1: 9, 2: 7, 3: 5, 4: 1}

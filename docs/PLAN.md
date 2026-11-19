@@ -396,7 +396,26 @@
   G4-G6), `gboom` +6.26 pp and `rival1` +1.12 pp on the block
 - [x] `ARCHERS=40` the `current` default and frozen as v22 (2026-11-19, the user's "Да, v22"; `tools/freeze.py`;
   two tests that assumed a bot without the rule pin it; the bot's code is the screened one)
-- [ ] The user's decision on the upload of v22; then P1 against v21 and the proxy's forward check
+- [x] v22 in Gold, three uploads (2026-11-19, the user's "Есть 3 загрузки"): 23.41, 25.65 and 22.93, mean 24.00
+  against v21's 25.52; P1 not clearly worse by its rule (the mean inside M, the performance 2.6 SE below): **v22
+  selected, no gain shown**; the rule acted in 89 of the 270 games, and the 181 games with v21's commands fell as far
+  below the play's as the rule's games did, so the rule's own part is about zero (−0.08 ± 1.21 rating points in its
+  games); on the arena the opponents answer the archers with more giants and our knights pay 2.8 releases a game;
+  the proxy's forward check agrees (`docs/arena-uploads.md`, `docs/data/exp-2026-11-18-archers/`); BOTS' version row
+  and the architecture page written for v22
+- [x] The next candidate after v22 (2026-11-19, the user's "Да, выбирай"; `docs/data/study-2026-11-19-after-v22/`):
+  the play's 696 Gold games read by six analyses and a critic; a giant user that re-trains when its giant dies, as
+  Gold's do (`gboomR`, a pilot knob of `FieldBot`); 15 pilot arms on set 1, the leading ones on set 2; chosen: the
+  archers retired (`ARCHERS=0`, v21's play; +10.55 pp against `gboomR`, −4.97 against `gboom`, the mirror unchanged);
+  a lighter archer rule, a late press and a safe stand do not pay
+- [x] The way to the retired archers: a v23 = v22 with `ARCHERS=0` and the safe stand (2026-11-19, the user's "v23 с
+  уходом от башен"; `docs/data/exp-2026-11-19-retire-archers/`): a code review of three reviewers corrected the stand
+  (at `TOWER_HP` or more, no threat, the reach along the ring, the overlap clause in the hold only); P2 as a targeted fix
+  on PV3 block 17 (block 16 held the first form): S 0.5015 with 1.1 % of the mirror's maps changed, `boss`, `field`
+  and the flood opponent level, `rival1` −0.41 pp, G6 +0.000; `gboomR` +9.34 pp, `gboom` −5.35 pp
+- [x] `ARCHERS=0,SAFE_STAND=3` the `current` defaults and frozen as v23 (2026-11-19, the user's "Да, v23";
+  `tools/freeze.py`; `CgAttributeTest`'s v16 artifact spells out `SAFE_STAND=0`)
+- [ ] v23 in Gold: two uploads under P1 against v22's three placements (the user's)
 - [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the
   rule does not answer it; one opponent's games, decided by a point or by the seat; the standoffs of the study of
   2026-11-18 have no lever and no local opponent), the second mine's wait after the two towers stand
@@ -406,7 +425,7 @@
 - [ ] From v20's Gold games (`docs/data/exp-2026-11-17-press-towers/`, On the arena): the queen under an enemy tower's
   fire (no rule moves her out of an enemy tower's range while she tops up or waits: four races lost by less than the
   towers took, and v19 commands the same there); the equal scores as player 1 (ranked losses: seven of v20's eleven;
-  CG ranks player 0 first in all 68 known games; v21 has seven more such losses) and the close races (25 won and 37
+  CG ranks player 0 first in all 75 known games; v21 has seven more such losses and v22 five) and the close races (25 won and 37
   lost within 5 HP for v20; 51 and 27 for v21 with the same play, so that turn was chance)
 - [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence;
   the giant boomer of 2026-11-18 beside it

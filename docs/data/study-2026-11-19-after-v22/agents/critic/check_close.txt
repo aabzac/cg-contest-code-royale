@@ -1,0 +1,35 @@
+The critic's check of the close-races report (check_close.py)
+
+== C1. class neither: 432 games, 356 races, 117 lost races (within 5 HP 53, within 2 37, level as player 1 13)
+  after turn 149: ahead 196/204; level P0 14/15; level P1 8/20; -1..-2 8/24; -3..-5 8/25; -6..-10 5/36; -11- 0/32
+    margin >= 0 after 149: won 218 of 239; margin > 0: won 196 of 204
+  after turn 199: ahead 216/218; level P0 10/11; level P1 4/20; -1..-2 1/19; -3..-5 5/23; -6..-10 3/22; -11- 0/43
+    margin >= 0 after 199: won 230 of 249; margin > 0: won 216 of 218
+  margin unchanged over turns 200-249: 182 of 356 races
+  seat-aware deficit after turn 149: 0 210/219; 1-2 15/42; 3-5 9/25; 6-10 5/35; 11+ 0/35
+  seat-aware deficit after turn 199: 0 226/229; 1-2 5/37; 3-5 3/20; 6-10 5/25; 11+ 0/45
+  lost races at a seat-aware deficit of 1-2 after 199: 32, of them level as player 1 after 199: 16; HP dealt on 200-249 0.000 +- 0.000 (n 32) (games with any: 0); our releases 200-249 1.750 +- 0.422 (n 32); NitMpez 15
+
+== C2. races lost behind 1-2 HP (raw margin) after turn 199: 18
+  our releases on 200-249 1.944 +- 0.513 (n 18); HP dealt on 200-249 (their kd) 0.111 +- 0.218 (n 18); HP taken (our kd) 0.667 +- 1.086 (n 18); our gold before turn 200 46.167 +- 11.975 (n 18)
+  their towers at 200 5.889 +- 0.895 (n 18); HP dealt after 199 in any of them: 1 games
+  the same rows for the play's all races lost behind 1-2 after 199: 25 races, dealt 0.520 +- 0.726 (n 25)
+
+== C3. our knight releases from turn 150, class neither, by enemy towers at the release and distance to the enemy queen: damage a release (probe window)
+  towers 4-5: 0-700 2.554 +- 0.511 (n 222); 700-900 1.197 +- 0.403 (n 244); 900-1200 1.448 +- 0.688 (n 174); 1200-9999 0.942 +- 0.735 (n 69)
+  towers 6+ : 0-700 1.569 +- 0.466 (n 188); 700-900 0.158 +- 0.098 (n 120); 900-1200 0.543 +- 0.431 (n 105); 1200-9999 0.061 +- 0.083 (n 33)
+
+== C4. the opponents' knight releases against our 5+ towers on turns 150-249 by barracks released together (damage a release; a knight)
+  the play       barracks 1: a release 0.532 +- 0.125 (n 1249); a knight 0.133
+  the play       barracks 2: a release 2.511 +- 1.008 (n 88); a knight 0.314
+  the play       barracks 3: a release 6.000 +- 8.802 (n 4); a knight 0.500
+  class neither  barracks 1: a release 0.363 +- 0.112 (n 864); a knight 0.091
+  class neither  barracks 2: a release 2.458 +- 1.668 (n 48); a knight 0.307
+  our knight wave rows by barracks together (the play): {1: 6811}
+
+== C5. class neither, an enemy knight barracks built by turn 6 (obar <= 6): our towers at the first contact
+  86 games (NitMpez 68); first contact known 85
+  0-1 towers 26 games: won 0.423 +- 0.194 (n 26); HP to knights 0-49 4.385 +- 1.587 (n 26); contact turn 19.9; NitMpez 21
+  2+ towers  59 games: won 0.695 +- 0.118 (n 59); HP to knights 0-49 0.288 +- 0.143 (n 59); contact turn 23.8; NitMpez 46
+  NitMpez only 0-1 towers 21 games: won 0.381 +- 0.213 (n 21)
+  NitMpez only 2+ towers  46 games: won 0.674 +- 0.137 (n 46)

@@ -1,0 +1,18 @@
+The critic's extra checks (check_extra.py)
+
+== X1. the v19 mirror (400 games): races by our margin after turn 199 (the score: a draw counts a half)
+  ahead  163 races: score 0.96; our releases on 200-249 1.75, their window damage 1.17 a release; HP dealt on 200-249 1.90, taken 0.33
+  level   70 races: score 0.50; our releases on 200-249 1.77, their window damage 0.90 a release; HP dealt on 200-249 1.60, taken 1.60
+  1-2     68 races: score 0.08; our releases on 200-249 1.75, their window damage 0.05 a release; HP dealt on 200-249 0.32, taken 1.03
+  3-5     48 races: score 0.03; our releases on 200-249 1.81, their window damage 0.03 a release; HP dealt on 200-249 0.25, taken 1.98
+  6-10    29 races: score 0.00; our releases on 200-249 1.79, their window damage 0.21 a release; HP dealt on 200-249 0.59, taken 3.21
+  11+     18 races: score 0.00; our releases on 200-249 1.78, their window damage 0.03 a release; HP dealt on 200-249 0.11, taken 2.83
+
+== X2. the opponents' pairs and singles inside the offense report's cells (player x our cover, a pair and 3 singles or more), means weighted by the cell's pairs
+  spawn  pairs 157.410, singles 116.766
+  d0     pairs 664.120, singles 705.319
+  thp    pairs 565.579, singles 584.086
+  etw    pairs 4.530, singles 3.794
+  fwd    pairs 0.459, singles 0.420
+  dmg    pairs 0.642, singles 0.282
+  100 pairs in 29 cells; pairs whose farther barracks stands at fwd >= 0.35 (both forward of the 35 % line is not known): 96; from below 750 both: 59

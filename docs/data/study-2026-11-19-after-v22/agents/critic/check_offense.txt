@@ -1,0 +1,29 @@
+The critic's check of the offense report (check_offense.py)
+
+== O0. the probe's totals over the play: HP dealt to the enemy queen by knights 15894; our knight wave rows 6811, with 2+ barracks together 0
+
+== O1. the probe: the opponents' releases against us from turn 30, pairs (2 barracks on one turn) against singles
+  pairs 288, singles 6594
+  probe window, all distances                  player x cover: 224 pairs in 48 cells (46 players with pairs); a knight 0.665 in a pair against 0.633 single: x1.05 (0.87..1.25)
+  probe window, all distances                  player x cover x phase: 143 pairs in 35 cells (46 players with pairs); a knight 0.787 in a pair against 0.496 single: x1.59 (1.01..2.46)
+    pooled, our cover 0-1: pair 1.870 +- 0.733 (n 25), single 3.172 +- 0.342 (n 582) a knight
+    pooled, our cover 2  : pair 0.865 +- 0.227 (n 78), single 1.551 +- 0.128 (n 2093) a knight
+    pooled, our cover 3+ : pair 0.466 +- 0.105 (n 185), single 0.446 +- 0.053 (n 3919) a knight
+
+== O2. the analyst's releases.csv (exact contacts), the critic's grouping: pairs = two 4-knight releases on one view whose distances differ by < 200
+  contacts, all distances                      player x cover: 100 pairs in 29 cells (32 players with pairs); a knight 0.642 in a pair against 0.282 single: x2.28 (1.55..3.02)
+  contacts, all distances                      player x cover x phase: 68 pairs in 23 cells (32 players with pairs); a knight 0.704 in a pair against 0.382 single: x1.84 (0.95..2.41)
+  contacts, both from below 750                player x cover: 46 pairs in 15 cells (21 players with pairs); a knight 0.812 in a pair against 0.424 single: x1.91 (0.96..2.74)
+  contacts, both from below 750                player x cover x phase: 35 pairs in 13 cells (21 players with pairs); a knight 0.836 in a pair against 0.353 single: x2.37 (0.96..3.40)
+    pooled, our cover 0-1: pair 1.281 +- 0.505 (n 8), single 0.912 +- 0.109 (n 574) a knight
+    pooled, our cover 2  : pair 0.914 +- 0.194 (n 38), single 0.405 +- 0.035 (n 2043) a knight
+    pooled, our cover 3+ : pair 0.425 +- 0.115 (n 87), single 0.086 +- 0.011 (n 3928) a knight
+  pairs by player (top): TetraktysPhi 40, (boss) 10, Cadmiom 9, Taohbi 7, TheMagicShop 7, BMarcius 6, Guan-Ying 5, Cartosses 4, Tyir 4, Kristijonas 3
+  without TetraktysPhi (40 pairs): x2.10 on 60 pairs
+  without (boss) (10 pairs): x2.15 on 90 pairs
+  without Cadmiom (9 pairs): x2.41 on 95 pairs
+
+== O3. our releases from turn 50 (releases.csv, our side): forward (fwd >= 0.35) and home, by the enemy queen's cover at the spawn
+  forward 1.758 +- 0.158 (n 2397) a release; cover 3+ 0.773 +- 0.092 (n 1664); share at cover 3+ 0.69
+  home    1.309 +- 0.126 (n 2457) a release; cover 3+ 0.603 +- 0.109 (n 1133); share at cover 3+ 0.46
+  all our releases by cover at the spawn: 0 9.430 +- 0.619 (n 677) | 1 3.273 +- 0.267 (n 1441) | 2 1.485 +- 0.147 (n 1688) | 3+ 0.734 +- 0.071 (n 2935)

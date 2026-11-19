@@ -1,0 +1,48 @@
+How many games a late rule could change (docs/data/study-2026-11-19-after-v22/agents/close-races/reach.py).
+
+== 1. the play's races by the deficit after turn T: races (won); the lost ones are the rule's targets, the won ones behind are its price set
+  all classes (696 games, 530 races)
+    after turn 124: 0 339 (310 won); 1-2 71 (28 won); 3-5 33 (11 won); 6-10 48 (10 won); 11+ 39 (2 won); behind and lost 140, behind and won 51
+    after turn 149: 0 344 (322 won); 1-2 57 (20 won); 3-5 34 (12 won); 6-10 49 (7 won); 11+ 46 (0 won); behind and lost 147, behind and won 39
+    after turn 174: 0 350 (335 won); 1-2 48 (11 won); 3-5 31 (8 won); 6-10 46 (7 won); 11+ 55 (0 won); behind and lost 154, behind and won 26
+    after turn 199: 0 354 (344 won); 1-2 43 (6 won); 3-5 30 (4 won); 6-10 40 (7 won); 11+ 63 (0 won); behind and lost 159, behind and won 17
+    after turn 224: 0 353 (346 won); 1-2 46 (7 won); 3-5 27 (7 won); 6-10 40 (1 won); 11+ 64 (0 won); behind and lost 162, behind and won 15
+    the lost races within reach after turn 199 (deficit 1-5): 63, of them equal at the end as player 1 15; after turn 149: 59
+  class neither (356 races)
+    after turn 124: 0 213 (201 won); 1-2 53 (22 won); 3-5 22 (7 won); 6-10 37 (7 won); 11+ 31 (2 won); behind and lost 105, behind and won 38
+    after turn 149: 0 219 (210 won); 1-2 42 (15 won); 3-5 25 (9 won); 6-10 35 (5 won); 11+ 35 (0 won); behind and lost 108, behind and won 29
+    after turn 174: 0 226 (218 won); 1-2 38 (10 won); 3-5 22 (6 won); 6-10 30 (5 won); 11+ 40 (0 won); behind and lost 109, behind and won 21
+    after turn 199: 0 229 (226 won); 1-2 37 (5 won); 3-5 20 (3 won); 6-10 25 (5 won); 11+ 45 (0 won); behind and lost 114, behind and won 13
+    after turn 224: 0 230 (229 won); 1-2 38 (4 won); 3-5 21 (5 won); 6-10 24 (1 won); 11+ 43 (0 won); behind and lost 116, behind and won 10
+    the lost races within reach after turn 199 (deficit 1-5): 49, of them equal at the end as player 1 13; after turn 149: 43
+
+== 2. gold for a synchronized double release (160) in the lost races behind 1-5 after turn T (class neither)
+  from turn 150: 43 races; gold 45, income over the rest 3.2; 160 gold first held (no other training) at turn 173 / 185 / 227; own knight barracks 1.84; their towers 5.37
+  from turn 175: 44 races; gold 41, income over the rest 2.9; 160 gold first held (no other training) at turn 202 / 218 / 308; own knight barracks 1.91; their towers 5.64
+  from turn 200: 49 races; gold 45, income over the rest 2.8; 160 gold first held (no other training) at turn 229 / 244 / 296; own knight barracks 1.94; their towers 5.84
+
+== 3. a concentrated release against a full tower line
+  the opponents' releases against our five or more towers, 1 barracks together, turns 0-149: 483 releases, 1.23 +- 0.33 HP a release
+  the opponents' releases against our five or more towers, 1 barracks together, turns 150-249: 1249 releases, 0.53 +- 0.12 HP a release
+  the opponents' releases against our five or more towers, 2 barracks together, turns 0-149: 28 releases, 3.29 +- 1.88 HP a release
+  the opponents' releases against our five or more towers, 2 barracks together, turns 150-249: 88 releases, 2.51 +- 1.01 HP a release
+  ours (one barracks a release, TRAIN_NEAR) against five or more enemy towers, turns 0-149: 570 releases, 1.32 +- 0.26 HP a release
+  ours (one barracks a release, TRAIN_NEAR) against five or more enemy towers, turns 150-249: 991 releases, 1.24 +- 0.19 HP a release
+  the top of Legend (88 games, both sides), against five or more towers: 1 barracks together 551 releases, 9.29 +- 1.14 HP; 2 barracks together 61 releases, 19.72 +- 4.64 HP; 3 barracks together 7 releases, 10.43 +- 6.75 HP
+
+== 4. the local mirrors: races by the deficit after turn T, and their score (an equal score is a draw locally)
+  v19 mirror (200 maps 1 + 397 k, both seats): 400 games, 396 races
+    after turn 149: ahead 140 (score 0.86); level 116 (score 0.50); 1-2 78 (score 0.22); 3-5 30 (score 0.07); 6-10 23 (score 0.00); 11+ 9 (score 0.00)
+    after turn 174: ahead 157 (score 0.89); level 82 (score 0.50); 1-2 75 (score 0.17); 3-5 44 (score 0.10); 6-10 25 (score 0.00); 11+ 13 (score 0.00)
+    after turn 199: ahead 163 (score 0.96); level 70 (score 0.50); 1-2 68 (score 0.08); 3-5 48 (score 0.03); 6-10 29 (score 0.00); 11+ 18 (score 0.00)
+  v18 mirror (the same maps): 400 games, 390 races
+    after turn 149: ahead 122 (score 0.88); level 146 (score 0.50); 1-2 67 (score 0.18); 3-5 31 (score 0.10); 6-10 18 (score 0.00); 11+ 6 (score 0.00)
+    after turn 174: ahead 138 (score 0.91); level 114 (score 0.50); 1-2 63 (score 0.14); 3-5 33 (score 0.09); 6-10 30 (score 0.00); 11+ 12 (score 0.00)
+    after turn 199: ahead 141 (score 0.96); level 108 (score 0.50); 1-2 60 (score 0.07); 3-5 28 (score 0.04); 6-10 36 (score 0.00); 11+ 17 (score 0.00)
+
+== 5. the last 50 turns of the v19 mirror by the margin after turn 199 (beside late.py's section 1 for the arena)
+    ahead       163 races, score 0.96: HP dealt on turns 200-249 1.90, taken 0.33; our releases 1.75 (1.17 HP a release); the opponent's towers 5.02, its queen's cover 3.34; our queen: top-up 74 %, move 18 %, mine 7 %, other 0 %
+    level        70 races, score 0.50: HP dealt on turns 200-249 1.60, taken 1.66; our releases 1.77 (0.90 HP a release); the opponent's towers 5.31, its queen's cover 3.61; our queen: top-up 53 %, move 24 %, mine 18 %, other 5 %
+    behind 1-2   68 races, score 0.08: HP dealt on turns 200-249 0.32, taken 1.03; our releases 1.75 (0.05 HP a release); the opponent's towers 5.63, its queen's cover 3.96; our queen: top-up 46 %, move 30 %, mine 21 %, other 4 %
+    behind 3-5   48 races, score 0.03: HP dealt on turns 200-249 0.25, taken 1.98; our releases 1.81 (0.03 HP a release); the opponent's towers 5.60, its queen's cover 3.95; our queen: top-up 40 %, move 30 %, mine 21 %, other 8 %
+    behind 6+    47 races, score 0.00: HP dealt on turns 200-249 0.40, taken 3.06; our releases 1.79 (0.14 HP a release); the opponent's towers 5.70, its queen's cover 3.87; our queen: top-up 39 %, move 32 %, mine 20 %, other 9 %

@@ -162,7 +162,18 @@ public final class Params {
      * archers' 100 gold unspent; that hold ends N turns after the sighting while no enemy giant has been seen in training or
      * out, and is back once one is. 0: off (v21).
      */
-    public int ARCHERS = 40;
+    public int ARCHERS = 0;
+    /**
+     * SAFE_STAND = N &gt; 0 (2026-11-19, docs/data/study-2026-11-19-after-v22, findings 7, 11 and 14;
+     * docs/data/exp-2026-11-19-retire-archers): with no enemy knight within THREAT_RANGE of her, a BUILD on the own tower
+     * the queen touches, at TOWER_HP or more, while she stands inside an enemy tower's range becomes a MOVE to the nearest
+     * point of that tower's touch ring (RoutePlanner's landing ring) within N steps along the ring that touches no other
+     * site and lies 30 or more outside every enemy tower's range (the margin belongs to that point; she tops up from the
+     * first stop outside the range); a top-up below TOWER_HP stays where she stands. In LADDER_CLEAR's hold with
+     * HOLD_OVERLAP, the spot where she stands and the end of the walk to the base tower count for nothing when they lie
+     * inside an enemy tower's range; the flight under a threat is v22's. 0: off (v22).
+     */
+    public int SAFE_STAND = 3;
 
     public Params copy() {
         Params p = new Params();

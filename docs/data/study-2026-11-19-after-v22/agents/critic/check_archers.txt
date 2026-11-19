@@ -1,0 +1,41 @@
+The critic's check of the archers report (docs/data/study-2026-11-19-after-v22/agents/critic/check_archers.py)
+
+== A1. giant games: the earlier play 190 of 211 giant-barracks games, v22 88 of 91
+  giants a giant game: play 2.08, v22 2.74, difference +0.66 (+0.37..+0.95)
+  game length (turns) of giant games: play 219.0, v22 209.9; the first giant's training turn: play 68 / 84 / 113, v22 68 / 82 / 100
+  later trainings per 100 turns after the first: play 0.87, v22 1.44, difference +0.57 (+0.37..+0.77)
+  interval between trainings: play 60.6 (205 pairs), v22 42.8 (153 pairs), difference -17.8 (-23.8..-11.8)
+
+== A2. the first giant's towers by our first archers' start (arel[0] - s); towers by the probe's 'lost TOWER giant' events up to the second giant's emergence
+  none    3 first giants: towers 2.333 +- 4.573 (n 3); won 0.67
+  0-2    33 first giants: towers 0.636 +- 0.380 (n 33); won 0.58
+  3-5     4 first giants: towers 1.750 +- 2.815 (n 4); won 0.25
+  6-10   18 first giants: towers 1.056 +- 0.582 (n 18); won 0.50
+  11-15  12 first giants: towers 2.083 +- 1.496 (n 12); won 0.42
+  16+    18 first giants: towers 2.000 +- 0.760 (n 18); won 0.39
+  the play's first giants: 190, towers 1.911 +- 0.239 (n 190)
+  v22 games whose first archers came before the first giant's training: 0
+
+== A3. on time (first archers within 5 turns of s) 37 games, late 51; v22 less the same opponents' earlier giant-barracks games
+  on time  won                    v22 0.54, reference 0.55, difference -0.01 (-0.19..+0.17) on 37 games
+  on time  deaths                 v22 0.27, reference 0.30, difference -0.03 (-0.17..+0.12) on 37 games
+  on time  first giant's towers   v22 0.76, reference 1.90, difference -1.14 (-1.67..-0.57) on 37 games
+  on time  later giants' towers   v22 1.97, reference 2.10, difference -0.13 (-1.08..+0.85) on 37 games
+  on time  giants                 v22 2.73, reference 1.95, difference +0.78 (+0.32..+1.23) on 37 games
+  on time  our knight releases    v22 7.54, reference 9.36, difference -1.82 (-2.67..-0.91) on 37 games
+  on time  games with no reference (left out): 0; opponents: []
+  late     won                    v22 0.45, reference 0.56, difference -0.11 (-0.28..+0.07) on 51 games
+  late     deaths                 v22 0.39, reference 0.38, difference +0.01 (-0.17..+0.18) on 51 games
+  late     first giant's towers   v22 1.71, reference 1.84, difference -0.14 (-0.79..+0.46) on 51 games
+  late     later giants' towers   v22 2.20, reference 3.04, difference -0.84 (-2.18..+0.54) on 51 games
+  late     giants                 v22 2.75, reference 2.09, difference +0.66 (+0.23..+1.08) on 51 games
+  late     our knight releases    v22 6.39, reference 8.43, difference -2.03 (-2.85..-1.20) on 51 games
+  late     games with no reference (left out): 0; opponents: []
+  late less on time, each game less its opponent's earlier rate: -0.09 (-0.31..+0.12) (bootstrap over v22's games only)
+  raw won: on time 0.54 (37), late 0.45 (51); by opponent on time {'Nagatsuka_Akiya': 11, 'ChuOkupai': 10, 'PACO_SponQy': 9, 'YALOKGAR': 5, 'Temba': 1, 'PACO_Adel-Le-bogoss-du-59': 1}; late {'PACO_SponQy': 9, 'Temba': 9, 'yoyo_305': 9, 'IFleeXyZz': 6, 'Nagatsuka_Akiya': 6, 'YALOKGAR': 3, 'ChuOkupai': 3, 'Cadmiom': 2, 'Maybe his dad': 2, 'PACO_Adel-Le-bogoss-du-59': 1, 'fabianoliver.at': 1}
+  reference games per opponent (earlier giant-barracks games): {'Nagatsuka_Akiya': 52, 'ChuOkupai': 46, 'YALOKGAR': 26, 'yoyo_305': 23, 'PACO_SponQy': 16, 'Yizhi1026': 7, 'Temba': 6, 'IFleeXyZz': 6, 'PACO_Adel-Le-bogoss-du-59': 3, 'Cadmiom': 2, 'LukvarTheCoder': 2, 'J0sh': 2, 'ArgoZ': 1, 'Maximuso2': 1}
+
+== A4. the 30 turns from the first giant's training s: our knight releases in s..s+29, the opponent's income at s and s+30
+  play  190 games: releases 1.321 +- 0.099 (n 190); their income 6.78 -> 6.47 (-0.30; 178 games), change -0.303 +- 0.420 (n 178)
+  v22    88 games: releases 0.636 +- 0.131 (n 88); their income 6.96 -> 9.22 (+2.26; 82 games), change 2.256 +- 0.862 (n 82)
+  income change v22 less play: +2.56 (+1.62..+3.48)

@@ -1,0 +1,54 @@
+The queen's calm turns and the mines within her reach (docs/data/study-2026-11-19-after-v22/agents/economy/safe.py): the play's 696 games.
+
+== 1. our turns by phase: calm (no enemy knight within 500), with a mine site within reach, and the commands (a game; games that reach the phase's start)
+  turns 0-29 (696 games): 29.7 turns a game; threat 3.6, hold 2.9, calm 23.2; calm with a mine site 9.6 (within 400 9.6, at 400-700 0.0); calm with an upgrade to make 0.00
+    calm turns' commands: top-up <500 4.5; top-up 500-699 1.3; new tower 6.5; mine 4.8; barracks 2.3; MOVE 3.8
+    calm turns with a mine site within 400: top-up <500 4.3; top-up 500-699 1.3; new tower 2.9; mine 0.1; MOVE 1.0
+  turns 30-59 (689 games): 29.5 turns a game; threat 10.6, hold 5.1, calm 13.8; calm with a mine site 13.7 (within 400 13.0, at 400-700 0.8); calm with an upgrade to make 0.22
+    calm turns' commands: top-up <500 3.1; top-up 500-699 1.9; new tower 3.7; mine 0.9; barracks 0.4; MOVE 3.7
+    calm turns with a mine site within 400: top-up <500 3.0; top-up 500-699 1.8; new tower 3.5; mine 0.9; barracks 0.4; MOVE 3.4
+  turns 60-99 (669 games): 39.3 turns a game; threat 9.5, hold 7.5, calm 22.3; calm with a mine site 21.5 (within 400 18.0, at 400-700 3.5); calm with an upgrade to make 0.60
+    calm turns' commands: top-up <500 3.3; top-up 500-699 2.4; top-up 700-789 0.0; top-up 790+ 0.1; to a tower 0.3; new tower 4.3; mine 3.8; barracks 2.8; MOVE 5.2
+    calm turns with a mine site within 400: top-up <500 2.6; top-up 500-699 2.0; to a tower 0.1; new tower 3.5; mine 3.2; barracks 2.5; MOVE 4.1
+  turns 100-149 (645 games): 48.7 turns a game; threat 10.0, hold 8.1, calm 30.6; calm with a mine site 27.0 (within 400 16.2, at 400-700 10.1); calm with an upgrade to make 1.20
+    calm turns' commands: top-up <500 3.6; top-up 500-699 3.3; top-up 700-789 0.3; top-up 790+ 2.6; to a tower 1.8; new tower 4.9; mine 6.6; barracks 2.2; MOVE 5.3
+    calm turns with a mine site within 400: top-up <500 1.5; top-up 500-699 1.7; to a tower 0.4; new tower 2.7; mine 4.7; barracks 1.7; MOVE 3.4
+  turns 150-249 (614 games): 93.0 turns a game; threat 16.4, hold 14.6, calm 61.9; calm with a mine site 45.0 (within 400 16.8, at 400-700 26.5); calm with an upgrade to make 2.43
+    calm turns' commands: top-up <500 4.8; top-up 500-699 5.5; top-up 700-789 1.6; top-up 790+ 21.6; to a tower 8.1; new tower 3.5; mine 9.2; barracks 1.1; MOVE 6.7
+    calm turns with a mine site within 400: top-up <500 1.6; top-up 500-699 1.9; top-up 700-789 0.0; top-up 790+ 0.0; to a tower 1.4; new tower 1.8; mine 5.9; barracks 0.6; MOVE 3.6
+
+== 2. the same by class, turns 30-149: calm turns with a mine site within 400 and their commands (a game)
+  giant barracks   91 games: 45.1 turns a game; top-up <500 7.6; top-up 500-699 5.0; to a tower 0.2; new tower 8.9; mine 6.8; barracks 7.4; MOVE 9.2
+  booming         173 games: 37.3 turns a game; top-up <500 5.5; top-up 500-699 4.4; to a tower 0.2; new tower 6.8; mine 6.6; barracks 3.4; MOVE 10.4
+  neither         432 games: 48.2 turns a game; top-up <500 7.2; top-up 500-699 5.6; to a tower 0.7; new tower 10.4; mine 9.3; barracks 4.3; MOVE 10.7
+
+== 3. after a calm turn, the turns until an enemy knight is within 500 of her again (calm turns with a mine site within 400; quartiles; share back within 10 / 20 / 30 turns)
+  turns 0-29: 6694 calm turns; back in 3 / 6 / 9 turns (never in 60); within 10 82 %, 20 94 %, 30 96 %
+  turns 30-59: 8926 calm turns; back in 3 / 7 / 14 turns (never in 205); within 10 64 %, 20 82 %, 30 91 %
+  turns 60-99: 12019 calm turns; back in 3 / 8 / 18 turns (never in 446); within 10 56 %, 20 75 %, 30 84 %
+  turns 100-149: 10428 calm turns; back in 4 / 9 / 22 turns (never in 770); within 10 49 %, 20 68 %, 30 78 %
+  turns 150-249: 10314 calm turns; back in 3 / 8 / 18 turns (never in 2316); within 10 45 %, 20 61 %, 30 69 %
+
+== 4. the mine sites on calm turns (a mine site: covered, free, gold, outside the enemy towers): the nearest one's distance, its maximum rate and gold, the number within 400
+  turns 0-29: the nearest site at 203 / 260 / 295 (a site exists on 6715 of 16144 calm turns); its maximum rate 2.43, gold 248, own towers covering it 1.10; sites within 400 1.07
+  turns 30-59: the nearest site at 179 / 261 / 325 (a site exists on 9447 of 9485 calm turns); its maximum rate 2.62, gold 256, own towers covering it 1.92; sites within 400 1.98
+  turns 60-99: the nearest site at 205 / 286 / 360 (a site exists on 14407 of 14909 calm turns); its maximum rate 2.94, gold 270, own towers covering it 1.98; sites within 400 1.61
+  turns 100-149: the nearest site at 251 / 354 / 483 (a site exists on 17383 of 19747 calm turns); its maximum rate 2.90, gold 266, own towers covering it 1.86; sites within 400 0.86
+  turns 150-249: the nearest site at 330 / 452 / 553 (a site exists on 27602 of 38026 calm turns); its maximum rate 2.99, gold 264, own towers covering it 1.83; sites within 400 0.38
+
+== 5. our mines that ran dry: the 25 turns before, calm turns with a mine site within 400 and the commands; the next own mine's BUILD after it
+  1753 mines ran dry; in the 25 turns before: a knight within 500 on 8.9, calm 16.1, calm with a mine site within 400 7.4: top-up <500 1.1; top-up 500-699 0.9; top-up 790+ 0.0; to a tower 0.3; new tower 1.7; mine 1.1; barracks 0.8; MOVE 1.5
+  the next own mine's BUILD: -1 / 12 / 22 turns after the exhaustion (negative: built in the 25 turns before it), none in 506
+
+== 6. the top-ups of a tower at 700 HP or more on calm turns (a game), by the nearest mine site's distance (DEAD_MINE takes 400)
+  turns 0-29 (696 games): 0.0 a game; the nearest mine site within 400 0.00, 400-600 0.00, 600-800 0.00, farther 0.00, none 0.00; an upgrade to make 0.00
+  turns 30-59 (689 games): 0.0 a game; the nearest mine site within 400 0.00, 400-600 0.00, 600-800 0.00, farther 0.00, none 0.00; an upgrade to make 0.00
+  turns 60-99 (669 games): 0.2 a game; the nearest mine site within 400 0.00, 400-600 0.03, 600-800 0.03, farther 0.00, none 0.12; an upgrade to make 0.00
+  turns 100-149 (645 games): 2.9 a game; the nearest mine site within 400 0.00, 400-600 1.32, 600-800 0.28, farther 0.03, none 1.26; an upgrade to make 0.00
+  turns 150-249 (614 games): 23.2 a game; the nearest mine site within 400 0.02, 400-600 11.42, 600-800 2.67, farther 0.20, none 8.89; an upgrade to make 0.32
+
+== 7. the turns with our income below 3 (the ladder's mine phase after MINE_WAIT), turns 30-249: the commands and the knights near (a game)
+  all             61.0 turns a game (a knight within 500 on 28.4): top-up <500 2.7; top-up 500-699 4.4; top-up 700-789 2.4; top-up 790+ 9.9; to a tower 5.1; new tower 0.8; mine 12.9; barracks 0.4; MOVE 22.4
+  giant barracks  59.7 turns a game (a knight within 500 on 35.2): top-up <500 4.4; top-up 500-699 4.2; top-up 700-789 2.0; top-up 790+ 6.1; to a tower 3.5; new tower 3.7; mine 10.8; barracks 1.4; MOVE 23.6
+  booming         79.6 turns a game (a knight within 500 on 49.2): top-up <500 3.0; top-up 500-699 5.0; top-up 700-789 4.0; top-up 790+ 11.6; to a tower 6.5; new tower 1.0; mine 12.0; barracks 0.4; MOVE 36.0
+  neither         53.8 turns a game (a knight within 500 on 18.6): top-up <500 2.3; top-up 500-699 4.2; top-up 700-789 1.9; top-up 790+ 10.0; to a tower 4.9; new tower 0.1; mine 13.6; barracks 0.1; MOVE 16.7

@@ -1,0 +1,35 @@
+The ported touch rule against the recorded commands (docs/data/study-2026-11-19-after-v22/agents/tower-fire/validate.py): 59 games, turns of ours with no knight within 250
+  agree 3437, disagree 78 (97.8 % agree)
+    BARRACKS-ARCHER on free site       agree    16, disagree   0
+    BARRACKS-KNIGHT on free site       agree   105, disagree   7
+    MINE on free site                  agree   249, disagree   0
+    MINE on own mine                   agree   327, disagree   4
+    TOWER on free site                 agree   305, disagree  14
+    TOWER on own tower                 agree  2352, disagree   0
+    TOWER? on own tower                agree    83, disagree  53
+  the disagreements other than WAVE_TOWER_HP's:
+    925177654 v22 t67: the port says TOWER on free site, recorded [BUILD 16 MINE]
+    925177654 v22 t79: the port says TOWER on free site, recorded [BUILD 16 MINE]
+    925184014 v22 t171: the port says TOWER on free site, recorded [BUILD 9 MINE]
+    925185261 v22 t33: the port says TOWER on free site, recorded [BUILD 2 MINE]
+    925417043 v22 t81: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 12 MINE]
+    925435730 v22 t196: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 19 MINE]
+    924563819 v21 t216: the port says TOWER on free site, recorded [BUILD 11 MINE]
+    924573151 v21 t70: the port says MINE on own mine, recorded [BUILD 2 TOWER]
+    924573151 v21 t87: the port says MINE on own mine, recorded [BUILD 2 TOWER]
+    924573151 v21 t99: the port says MINE on own mine, recorded [BUILD 2 TOWER]
+    924573151 v21 t110: the port says MINE on own mine, recorded [BUILD 9 MINE]
+    923098345 v20 t61: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 10 MINE]
+    923580059 v20 t147: the port says TOWER on free site, recorded [BUILD 19 MINE]
+    923589944 v20 t83: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 5 MINE]
+    924607843 v21 t50: the port says TOWER on free site, recorded [BUILD 21 MINE]
+    924607843 v21 t96: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 23 MINE]
+    924607843 v21 t127: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 9 MINE]
+    924504384 v21 t39: the port says TOWER on free site, recorded [BUILD 19 MINE]
+    925435321 v22 t62: the port says TOWER on free site, recorded [BUILD 22 MINE]
+    925177649 v22 t59: the port says TOWER on free site, recorded [BUILD 23 MINE]
+    923891544 v21 t55: the port says TOWER on free site, recorded [BUILD 0 MINE]
+    923891544 v21 t56: the port says TOWER on free site, recorded [BUILD 0 MINE]
+    925179126 v22 t46: the port says TOWER on free site, recorded [BUILD 4 MINE]
+    923617324 v20 t111: the port says BARRACKS-KNIGHT on free site, recorded [BUILD 20 MINE]
+    923172631 v20 t50: the port says TOWER on free site, recorded [BUILD 3 MINE]

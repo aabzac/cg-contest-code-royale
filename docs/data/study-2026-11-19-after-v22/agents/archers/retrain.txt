@@ -1,0 +1,66 @@
+Question 2: the Gold players' giant trainings against the play (no archers) and against v22 (docs/data/study-2026-11-19-after-v22/agents/archers/retrain.py).
+Games with an enemy giant barracks: the play 211, v22 91; with a giant trained: 190 and 88.
+
+== 1. all the giant games
+  the play: 190 games with a giant trained, 395 giants (2.08 a game; one 55, two 81, three or more 54); the first training at 68 / 84 / 113; the game's turns from the first training on 86 / 133 / 165 (mean 124.6); later trainings per 100 such turns 0.75
+    a giant's life (died before the end; 260 giants): 34 / 41 / 52, mean 43.6; with those alive at the end (378): mean 42.4; towers it took 1.99 a giant (mean); archers' share of its HP 0.00
+    later trainings (k >= 2): 205; the interval from the previous training 41 / 60 / 77 (mean 60.6); with a giant of theirs alive on the board 66 (32 %); with none: 139, of them 10 / 15 / 26 turns after the last one was gone (quartiles; within 3 turns 9, within 10 36)
+    the barracks idle (the previous training + 10) to the training 31 / 50 / 67; its gold on the idle turn 50 / 65 / 85, at the training 141 / 143 / 145; the training 0 / 0 / 0 turns after its gold first reached 140 from the idle turn (205 trainings; 0: at once)
+    the last giant's death with no training after it: 65 games, with 10 / 22 / 49 turns left (quartiles)
+  v22: 88 games with a giant trained, 241 giants (2.74 a game; one 15, two 29, three or more 44); the first training at 68 / 82 / 100; the game's turns from the first training on 87 / 137 / 166 (mean 121.9); later trainings per 100 such turns 1.46
+    a giant's life (died before the end; 175 giants): 15 / 24 / 37, mean 28.5; with those alive at the end (227): mean 29.6; towers it took 1.32 a giant (mean); archers' share of its HP 0.38
+    later trainings (k >= 2): 153; the interval from the previous training 28 / 40 / 53 (mean 42.8); with a giant of theirs alive on the board 44 (29 %); with none: 109, of them 7 / 11 / 16 turns after the last one was gone (quartiles; within 3 turns 10, within 10 53)
+    the barracks idle (the previous training + 10) to the training 18 / 30 / 43; its gold on the idle turn 54 / 74 / 93, at the training 142 / 144 / 147; the training 0 / 0 / 0 turns after its gold first reached 140 from the idle turn (153 trainings; 0: at once)
+    the last giant's death with no training after it: 30 games, with 10 / 19 / 42 turns left (quartiles)
+  v22 less the play (bootstrap over games, 2000 resamples, the 2.5 and 97.5 percentiles):
+    giants a giant game                                                play    2.08, v22    2.74, difference   +0.66 (+0.36..+0.97)
+    later trainings per 100 turns from the first                       play    0.75, v22    1.46, difference   +0.71 (+0.43..+1.02)
+    a giant's life (died before the end)                               play   43.61, v22   28.52, difference  -15.09 (-18.69..-11.31)
+    the interval between trainings                                     play   60.64, v22   42.84, difference  -17.80 (-24.25..-11.48)
+    share of later trainings with a giant alive                        play    0.32, v22    0.29, difference   -0.03 (-0.18..+0.10)
+    turns from the last giant gone to the next training (none alive)   play   21.69, v22   13.00, difference   -8.69 (-13.00..-4.73)
+
+== 2. the giant users met in both sets (the same players): the play | v22
+  games, giants a game, later trainings per 100 turns, a giant's life, the interval, share with a giant alive, turns from the last gone to the next, rating at the fetch, first giant barracks (median), the opponent's opening
+  Nagatsuka_Akiya  51 g, 1.86, 0.57, life  48.4, int  84.6, alive   0 %, gap 14 / 21 / 32, rated 25.10, gbar 54, open M/M/K
+                   17 g, 2.53, 0.92, life  35.3, int  57.0, alive   0 %, gap 7 / 10 / 17, rated 25.96, gbar 59, open M/M/K
+  ChuOkupai        45 g, 2.33, 0.94, life  37.2, int  53.1, alive  47 %, gap 8 / 15 / 26, rated 24.75, gbar 77, open M/M/K
+                   13 g, 3.00, 1.28, life  22.1, int  44.0, alive   4 %, gap 8 / 12 / 17, rated 24.09, gbar 84, open M/M/K
+  yoyo_305         23 g, 2.26, 0.78, life  52.6, int  69.8, alive  14 %, gap 13 / 15 / 17, rated 22.54, gbar 52, open M/M/M
+                    9 g, 2.67, 1.05, life  41.8, int  52.9, alive  20 %, gap 0 / 2 / 20, rated 22.75, gbar 54, open M/M/M
+  YALOKGAR         17 g, 2.35, 1.04, life  41.8, int  32.8, alive  83 %, gap 14 / 15 / 28, rated 23.83, gbar 105, open M/M/K
+                    8 g, 3.25, 1.73, life  21.7, int  21.3, alive 100 %, gap -, rated 23.55, gbar 81, open M/M/K
+  PACO_SponQy      15 g, 2.07, 0.79, life  42.7, int  59.4, alive  19 %, gap 11 / 13 / 24, rated 23.01, gbar 69, open M/M/K
+                   18 g, 2.28, 1.06, life  30.4, int  48.9, alive   4 %, gap 8 / 11 / 14, rated 22.88, gbar 69, open M/M/K
+  Temba             6 g, 2.50, 1.05, life  48.1, int  32.3, alive  78 %, gap 0 / 17 / 17, rated 22.13, gbar 51, open M/K/M
+                   10 g, 3.40, 3.58, life  21.7, int  23.8, alive  67 %, gap 6 / 8 / 15, rated 22.28, gbar 57, open M/M/K
+  IFleeXyZz         6 g, 1.83, 0.68, life  56.5, int  78.8, alive   0 %, gap 9 / 13 / 14, rated 21.91, gbar 69, open M/M/K
+                    6 g, 3.33, 1.66, life  28.5, int  47.9, alive  14 %, gap 11 / 12 / 20, rated 21.96, gbar 67, open M/M/K
+
+  the same players pooled (each player's games in v22 weighted equally with its games in the play by v22's count):
+    giants a giant game                                the play at v22's mix    2.15, v22    2.80, difference +0.65
+    later trainings per 100 turns                      the play at v22's mix    0.81, v22    1.49, difference +0.67
+    a giant's life                                     the play at v22's mix   45.71, v22   29.30, difference -16.41
+    the interval                                       the play at v22's mix   60.30, v22   44.36, difference -15.94
+    share of later trainings with a giant alive        the play at v22's mix    0.31, v22    0.23, difference -0.08
+    turns from the last gone to the next               the play at v22's mix   18.96, v22   11.82, difference -7.14
+
+== 3. what predicts the next training: the interval against the previous giant's life (later trainings with the previous giant matched)
+  the play: 195 pairs; the interval = 23.8 + 0.90 x the previous giant's life (r 0.42); the previous giant's life 34 / 40 / 52; the interval 42 / 62 / 78
+    previous life   0-19    2 pairs: the interval 19 / 61 / 61, a giant alive at the training 1
+    previous life  20-29   29 pairs: the interval 41 / 50 / 60, a giant alive at the training 6
+    previous life  30-44   87 pairs: the interval 41 / 55 / 69, a giant alive at the training 30
+    previous life  45-299  77 pairs: the interval 63 / 78 / 92, a giant alive at the training 19
+  v22: 145 pairs; the interval = 15.2 + 1.06 x the previous giant's life (r 0.69); the previous giant's life 15 / 24 / 35; the interval 30 / 41 / 54
+    previous life   0-19   52 pairs: the interval 21 / 32 / 37, a giant alive at the training 17
+    previous life  20-29   42 pairs: the interval 35 / 43 / 49, a giant alive at the training 11
+    previous life  30-44   33 pairs: the interval 45 / 54 / 63, a giant alive at the training 4
+    previous life  45-299  18 pairs: the interval 63 / 72 / 90, a giant alive at the training 4
+
+== 4. the giant-free gap: the next training less the previous giant's death (trainings after the death), by set and player
+  the play: 139 trainings; 10 / 15 / 26; mean 21.7; trained on the turn the last giant was gone or the next (0-1) 4
+  v22: 109 trainings; 7 / 11 / 16; mean 13.0; trained on the turn the last giant was gone or the next (0-1) 7
+
+== 5. their gold when the giant barracks is idle again and at the next training (later trainings)
+  the play: 205 later trainings; at the idle turn its gold was 140 or more in 23 (11 %): those trained 0 / 33 / 87 turns after the idle turn, with a giant alive in 10; the others (182) 32 / 51 / 67 turns after
+  v22: 153 later trainings; at the idle turn its gold was 140 or more in 21 (14 %): those trained 0 / 18 / 40 turns after the idle turn, with a giant alive in 12; the others (132) 21 / 31 / 44 turns after

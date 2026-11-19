@@ -1,0 +1,207 @@
+Our queen under the enemy towers' fire in the play's Gold games (docs/data/study-2026-11-19-after-v22/agents/tower-fire/fire.py).
+the play: 696 games (v20 183, v21 243, v22 270); games with HP to enemy towers: 29 (v20 7, v21 7, v22 15), 275 HP in all (v20 126, v21 35, v22 114)
+  their results: won 12, deaths 5, lost races 12 (lost by less than the towers took: 7; by as much: 1); HP to towers a game over all games 0.395
+
+== 0. the enemy-range tests of MainBot.play's branches (cr/bot/current/MainBot.java, RoutePlanner.java at 37b866b; read, not run)
+  defence tower (threat, THREAT_TOWERS_NEAR): the free site's centre outside every enemy range; the walk a straight BUILD (no path test)
+  kiting (kite / kiteSim): every candidate step must end outside every enemy range (underEnemyTowerAt); KITE_SIM's rollout counts the towers' fire
+  DEAD_MINE (start, errand, arrival): the mine site's centre outside every enemy range; the walk RoutePlanner's
+  touch rule (top-up, mine, build on the touched site): the touched site's centre outside every enemy range; her own position untested
+  flight (threat > 0): her nearest own tower, NO enemy-range test; overlapSpot may replace it (below), else it stands
+  overlapSpot (HOLD_OVERLAP, flight and hold): a touch point needs its tower's centre and the point outside every range; a heading's points too; the option 'stand where she is' is NOT tested
+  ARCHERS: the archer site's centre outside every enemy range; the walk RoutePlanner's
+  LADDER_CLEAR's hold: her nearest own tower whose centre lies outside every enemy range; the walk a straight BUILD (no path test); overlapSpot as above
+  PRESS_TOWER: the free site's centre outside every enemy range; the walk RoutePlanner's
+  the ladder (nextSite): the site's centre outside every enemy range; SAFE_LADDER=1 adds the straight-walk test for sites on the enemy half only
+  the idle tower (IDLE_OVERLAP): towers whose centre lies in an enemy range only when no other stands; the walk RoutePlanner's; her stand untested
+  RoutePlanner (every walkTo): a plan's steps must stay out of every range (safeSegment), but with no such plan (she starts in a range, or no detour of up to 3 MOVEs then straight clears it) it returns the straight BUILD, through the range
+
+== 1. the fire turns by the rule that printed the command (attrib.py): HP, turns, games
+  idle tower (IDLE_OVERLAP)                      107 HP on  97 turns in 11 games
+      idle tower (standing at it)                               70 HP on  70 turns in  7 games
+      idle tower (walking to it)                                37 HP on  27 turns in  7 games
+  under threat (flight, kiting, defence)          59 HP on  39 turns in 11 games
+      flight: nearest own tower                                 47 HP on  31 turns in 10 games
+      defence tower                                              7 HP on   4 turns in  1 games
+      kiting (or the flight's overlap move)                      3 HP on   2 turns in  1 games
+      flight: overlapSpot's touch point                          2 HP on   2 turns in  1 games
+  ladder's walk to its next site                  48 HP on  38 turns in 12 games
+      ladder: walk to the next site                             48 HP on  38 turns in 12 games
+  LADDER_CLEAR's hold                             36 HP on  35 turns in  9 games
+      LADDER_CLEAR's hold: nearest safe tower                   26 HP on  26 turns in  8 games
+      LADDER_CLEAR's hold: overlapSpot's move                    9 HP on   8 turns in  2 games
+      LADDER_CLEAR's hold: overlapSpot's touch point             1 HP on   1 turns in  1 games
+  touch rule's top-up (below 700)                 16 HP on  12 turns in  7 games
+      touch rule: top-up (tower below 700)                      16 HP on  12 turns in  7 games
+  ARCHERS' barracks                                8 HP on   7 turns in  3 games
+      ARCHERS: the archer barracks' walk                         7 HP on   6 turns in  3 games
+      touch rule: BARRACKS-ARCHER on the free site               1 HP on   1 turns in  1 games
+  other (touch rule: mine upgrade)                 1 HP on   1 turns in  1 games
+      touch rule: mine upgrade                                   1 HP on   1 turns in  1 games
+  standing at an own tower (touching it, BUILD on it): 141 HP on 124 turns; the tower at 700 HP or more on 109 of them (118 HP: a top-up worth nothing); its centre outside every enemy range on 109 (113 HP); no knight within 250 on 101 (103 HP), none within 500 on 80 (82 HP)
+  not standing (walking, moving, building elsewhere): 134 HP on 105 turns; a BUILD walk to another site on 90 (115 HP): to an own tower 45, to a free site 45; the straight walk to the target crosses an enemy range on 89 of them; the target's centre in range on 9; the target has a safe point on 84
+  the fire's damage a turn: 1 HP on 191 turns, 2 on 30, 3 or more on 8; the towers' damage at her position as the board computes it agrees with td on 212 of 229 turns
+
+== 2. the standing turns in range: is there a safe point of the same tower, of another one (margin 30)?
+  all standing fire turns    124 turns, 141 HP: a safe point of the same tower on 111 turns (115 HP; steps {1: 36, 2: 66, 3: 8, 4: 1}; own towers covering it {2: 13, 3: 63, 4: 33, 5: 2}); none, but one of another own tower on 13 (steps {5: 2, 6: 8, 7: 3}); none at all 0
+  no knight within 250       101 turns, 103 HP: a safe point of the same tower on 101 turns (103 HP; steps {1: 36, 2: 65}; own towers covering it {2: 11, 3: 61, 4: 27, 5: 2}); none, but one of another own tower on 0 (steps {}); none at all 0
+  a knight within 250         23 turns,  38 HP: a safe point of the same tower on 10 turns (12 HP; steps {2: 1, 3: 8, 4: 1}; own towers covering it {2: 2, 3: 2, 4: 6}); none, but one of another own tower on 13 (steps {5: 2, 6: 8, 7: 3}); none at all 0
+
+== 3. game by game: result, margin, HP to towers, by rule; the first fire turn's alternative
+  923206262 v20 up2 seat 0 vs NitMpez          lost margin  -55, rating 24.81; towers took 53 HP on 41 turns (99-164); needs 2 more than the towers took
+      by rule: idle tower (IDLE_OVERLAP) 43; touch rule's top-up (below 700) 4; ladder's walk to its next site 3; LADDER_CLEAR's hold 3
+      stand at tower 22, turns 116-117 (2 turns in range, 4 HP), its HP 576 at the start, touch rule's top-up (below 700); a safe point of it 2 step(s) away, covered by 2 own tower(s)
+      stand at tower 4, turns 136-164 (29 turns in range, 29 HP), its HP 796 at the start, idle tower (IDLE_OVERLAP); a safe point of it 1 step(s) away, covered by 4 own tower(s)
+      walks under fire: t99 BUILD 4 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t100 BUILD 4 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t101 BUILD 4 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t102 BUILD 4 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t103 BUILD 4 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t104 BUILD 4 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes) ...
+  925177654 v22 up1 seat 0 vs pivchik          won  margin  +29, rating 15.25; towers took 40 HP on 27 turns (182-222)
+      by rule: under threat (flight, kiting, defence) 15; LADDER_CLEAR's hold 11; ladder's walk to its next site 9; idle tower (IDLE_OVERLAP) 5
+      stand at tower 19, turns 210-222 (13 turns in range, 12 HP), its HP 688 at the start, LADDER_CLEAR's hold; a safe point of it 2 step(s) away, covered by 3 own tower(s)
+      walks under fire: t188 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t189 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t190 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t191 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t192 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t194 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes) ...
+  923098345 v20 up1 seat 1 vs Magus            lost margin  -16, rating 20.20; towers took 27 HP on 27 turns (176-202); the towers' HP would turn it (needs 17)
+      by rule: idle tower (IDLE_OVERLAP) 18; LADDER_CLEAR's hold 6; touch rule's top-up (below 700) 2; under threat (flight, kiting, defence) 1
+      stand at tower 8, turns 176-176 (1 turns in range, 1 HP), its HP 788 at the start, LADDER_CLEAR's hold; a safe point of it 1 step(s) away, covered by 5 own tower(s)
+      stand at tower 5, turns 189-197 (9 turns in range, 9 HP), its HP 584 at the start, idle tower (IDLE_OVERLAP); a safe point of it 2 step(s) away, covered by 3 own tower(s)
+      walks under fire: t183 BUILD 22 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t184 BUILD 5 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t185 BUILD 5 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t186 BUILD 5 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t187 BUILD 5 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t188 BUILD 5 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes) ...
+  923580059 v20 up3 seat 1 vs Inferno_dragon   lost margin   -3, rating 17.18; towers took 23 HP on 14 turns (92-105); the towers' HP would turn it (needs 4)
+      by rule: under threat (flight, kiting, defence) 15; ladder's walk to its next site 8
+      walks under fire: t92 BUILD 10 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t93 BUILD 10 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t94 BUILD 4 TOWER (under threat (flight, kiting, defence) own tower, centre in range yes, safe point yes, straight walk crosses yes); t103 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t104 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t105 BUILD 7 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes)
+  925188114 v22 up2 seat 1 vs NitMpez          lost margin  -29, rating 24.56; towers took 18 HP on 18 turns (198-221); needs 12 more than the towers took
+      by rule: idle tower (IDLE_OVERLAP) 18
+      stand at tower 6, turns 198-221 (24 turns in range, 18 HP), its HP 796 at the start, idle tower (IDLE_OVERLAP); a safe point of it 1 step(s) away, covered by 3 own tower(s)
+  925434001 v22 up3 seat 1 vs Temba            died margin  -53, rating 22.30; towers took 15 HP on  9 turns (78-106)
+      by rule: under threat (flight, kiting, defence) 11; touch rule's top-up (below 700) 4
+      walks under fire: t78 BUILD 5 TOWER (under threat (flight, kiting, defence) own tower, centre in range yes, safe point yes, straight walk crosses yes); t101 BUILD 20 TOWER (under threat (flight, kiting, defence) free, centre in range no, safe point yes, straight walk crosses yes)
+  924553701 v21 up4 seat 0 vs NitMpez          lost margin  -11, rating 24.72; towers took 14 HP on 14 turns (209-222); the towers' HP would turn it (needs 11)
+      by rule: LADDER_CLEAR's hold 9; idle tower (IDLE_OVERLAP) 5
+      stand at tower 9, turns 209-222 (14 turns in range, 14 HP), its HP 776 at the start, LADDER_CLEAR's hold; a safe point of it 1 step(s) away, covered by 4 own tower(s)
+  924573151 v21 up5 seat 1 vs daaskare         lost margin   -6, rating 20.66; towers took 11 HP on  8 turns (241-248); the towers' HP would turn it (needs 7)
+      by rule: ladder's walk to its next site 4; LADDER_CLEAR's hold 3; idle tower (IDLE_OVERLAP) 2; under threat (flight, kiting, defence) 2
+      walks under fire: t241 BUILD 16 TOWER (LADDER_CLEAR's hold own tower, centre in range no, safe point yes, straight walk crosses yes); t242 BUILD 16 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t243 BUILD 16 TOWER (LADDER_CLEAR's hold own tower, centre in range no, safe point yes, straight walk crosses yes); t244 BUILD 16 TOWER (LADDER_CLEAR's hold own tower, centre in range no, safe point yes, straight walk crosses yes); t245 BUILD 6 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range yes, safe point no, straight walk crosses yes); t246 BUILD 22 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes) ...
+  923087461 v20 up1 seat 0 vs Inferno_dragon   won  margin   +1, rating 17.03; towers took 10 HP on 10 turns (88-97)
+      by rule: under threat (flight, kiting, defence) 6; ladder's walk to its next site 3; LADDER_CLEAR's hold 1
+      walks under fire: t88 BUILD 11 TOWER (LADDER_CLEAR's hold own tower, centre in range no, safe point yes, straight walk crosses yes); t95 BUILD 19 TOWER (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t96 BUILD 19 TOWER (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t97 BUILD 19 TOWER (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes)
+  925417043 v22 up3 seat 1 vs fabianoliver.at  lost margin   -9, rating 19.17; towers took  9 HP on  9 turns (101-109); needs 1 more than the towers took
+      by rule: ladder's walk to its next site 8; under threat (flight, kiting, defence) 1
+      walks under fire: t101 BUILD 10 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t102 BUILD 10 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t103 BUILD 10 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t104 BUILD 10 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t105 BUILD 10 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t106 BUILD 10 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes) ...
+  925435730 v22 up3 seat 0 vs yoyo_305         won  margin  +36, rating 22.61; towers took  9 HP on  9 turns (204-223)
+      by rule: idle tower (IDLE_OVERLAP) 8; touch rule's top-up (below 700) 1
+      stand at tower 1, turns 207-223 (17 turns in range, 7 HP), its HP 480 at the start, idle tower (IDLE_OVERLAP); a safe point of it 2 step(s) away, covered by 2 own tower(s)
+      walks under fire: t204 BUILD 20 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t206 BUILD 1 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes)
+  923578586 v20 up3 seat 1 vs NicoDeug         won  margin   +8, rating 15.97; towers took  6 HP on  6 turns (52-57)
+      by rule: under threat (flight, kiting, defence) 4; ladder's walk to its next site 1; LADDER_CLEAR's hold 1
+      walks under fire: t52 BUILD 0 TOWER (under threat (flight, kiting, defence) own tower, centre in range yes, safe point no, straight walk crosses yes); t53 BUILD 0 TOWER (under threat (flight, kiting, defence) own tower, centre in range yes, safe point no, straight walk crosses yes); t54 BUILD 0 TOWER (under threat (flight, kiting, defence) own tower, centre in range yes, safe point no, straight walk crosses yes); t55 BUILD 0 TOWER (under threat (flight, kiting, defence) own tower, centre in range yes, safe point no, straight walk crosses yes); t56 BUILD 4 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t57 BUILD 14 TOWER (LADDER_CLEAR's hold own tower, centre in range no, safe point yes, straight walk crosses yes)
+  925427995 v22 up3 seat 1 vs Temba            won  margin  +14, rating 22.24; towers took  4 HP on  4 turns (103-106)
+      by rule: ARCHERS' barracks 4
+      walks under fire: t103 BUILD 14 BARRACKS-ARCHER (ARCHERS' barracks free, centre in range no, safe point yes, straight walk crosses yes); t104 BUILD 14 BARRACKS-ARCHER (ARCHERS' barracks free, centre in range no, safe point yes, straight walk crosses yes); t105 BUILD 14 BARRACKS-ARCHER (ARCHERS' barracks free, centre in range no, safe point yes, straight walk crosses yes)
+  925437128 v22 up3 seat 1 vs yoyo_305         died margin  -18, rating 22.84; towers took  4 HP on  3 turns (153-164)
+      by rule: ARCHERS' barracks 3; under threat (flight, kiting, defence) 1
+      walks under fire: t153 BUILD 12 BARRACKS-ARCHER (ARCHERS' barracks free, centre in range no, safe point yes, straight walk crosses yes); t154 BUILD 12 BARRACKS-ARCHER (ARCHERS' barracks free, centre in range no, safe point yes, straight walk crosses yes)
+  924563819 v21 up4 seat 0 vs 40R15T3          won  margin  +21, rating 24.25; towers took  4 HP on  4 turns (103-106)
+      by rule: ladder's walk to its next site 4
+      walks under fire: t103 BUILD 11 TOWER (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t104 BUILD 11 TOWER (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t105 BUILD 11 TOWER (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t106 BUILD 17 MINE (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes)
+  923202836 v20 up2 seat 1 vs NitMpez          lost margin   -2, rating 24.70; towers took  4 HP on  3 turns (61-117); the towers' HP would turn it (needs 3)
+      by rule: idle tower (IDLE_OVERLAP) 3; ladder's walk to its next site 1
+      walks under fire: t61 BUILD 8 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t116 BUILD 11 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes); t117 BUILD 11 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes)
+  925182795 v22 up1 seat 1 vs yoyo_305         died margin  -31, rating 22.69; towers took  3 HP on  3 turns (187-189)
+      by rule: touch rule's top-up (below 700) 2; ARCHERS' barracks 1
+      stand at tower 0, turns 188-192 (5 turns in range, 2 HP), its HP 236 at the start, touch rule's top-up (below 700); a safe point of it 2 step(s) away, covered by 2 own tower(s)
+      walks under fire: t187 BUILD 3 BARRACKS-ARCHER (ARCHERS' barracks free, centre in range no, safe point yes, straight walk crosses yes)
+  925185832 v22 up2 seat 0 vs Temba            won  margin  +37, rating 22.37; towers took  3 HP on  2 turns (77-78)
+      by rule: ladder's walk to its next site 3
+      walks under fire: t77 BUILD 19 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t78 BUILD 19 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes)
+  923894773 v21 up2 seat 0 vs NitMpez          lost margin   -2, rating 25.08; towers took  3 HP on  3 turns (97-99); the towers' HP would turn it (needs 2)
+      by rule: ladder's walk to its next site 3
+      walks under fire: t97 BUILD 3 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t98 BUILD 3 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes); t99 BUILD 3 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes)
+  923589944 v20 up3 seat 1 vs NitMpez          lost margin   -8, rating 24.91; towers took  3 HP on  3 turns (115-117); needs 6 more than the towers took
+      by rule: idle tower (IDLE_OVERLAP) 3
+      stand at tower 6, turns 110-121 (12 turns in range, 3 HP), its HP 796 at the start, idle tower (IDLE_OVERLAP); a safe point of it 1 step(s) away, covered by 3 own tower(s)
+  925177903 v22 up1 seat 0 vs NitMpez          lost margin   -4, rating 24.74; towers took  2 HP on  2 turns (135-136); needs 2 more than the towers took
+      by rule: touch rule's top-up (below 700) 2
+      stand at tower 14, turns 135-136 (2 turns in range, 2 HP), its HP 560 at the start, touch rule's top-up (below 700); a safe point of it 2 step(s) away, covered by 4 own tower(s)
+  925180833 v22 up1 seat 1 vs Temba            died margin  -36, rating 22.32; towers took  2 HP on  2 turns (71-72)
+      by rule: under threat (flight, kiting, defence) 2
+      walks under fire: t71 BUILD 3 TOWER (under threat (flight, kiting, defence) own tower, centre in range no, safe point yes, straight walk crosses yes); t72 BUILD 3 TOWER (under threat (flight, kiting, defence) own tower, centre in range no, safe point yes, straight walk crosses yes)
+  925181884 v22 up1 seat 1 vs TetraktysPhi     won  margin  +21, rating 22.09; towers took  2 HP on  2 turns (142-143)
+      by rule: other (touch rule: mine upgrade) 1; idle tower (IDLE_OVERLAP) 1
+      walks under fire: t143 BUILD 1 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes)
+  925182633 v22 up1 seat 1 vs NitMpez          won  margin   +7, rating 24.68; towers took  1 HP on  1 turns (134-134)
+      by rule: LADDER_CLEAR's hold 1
+      stand at tower 7, turns 134-134 (1 turns in range, 1 HP), its HP 796 at the start, LADDER_CLEAR's hold; a safe point of it 1 step(s) away, covered by 5 own tower(s)
+  925184014 v22 up2 seat 0 vs iDxMeG           won  margin   +5, rating 16.32; towers took  1 HP on  1 turns (158-158)
+      by rule: under threat (flight, kiting, defence) 1
+      walks under fire: t158 BUILD 19 TOWER (under threat (flight, kiting, defence) own tower, centre in range no, safe point yes, straight walk crosses yes)
+  925185261 v22 up2 seat 0 vs Temba            died margin  -15, rating 22.45; towers took  1 HP on  1 turns (119-119)
+      by rule: ladder's walk to its next site 1
+      walks under fire: t119 BUILD 2 BARRACKS-KNIGHT (ladder's walk to its next site free, centre in range no, safe point yes, straight walk crosses yes)
+  923891390 v21 up2 seat 1 vs Pask             won  margin   +2, rating 17.06; towers took  1 HP on  1 turns (226-226)
+      by rule: LADDER_CLEAR's hold 1
+      walks under fire: t226 BUILD 18 TOWER (LADDER_CLEAR's hold own tower, centre in range no, safe point yes, straight walk crosses no)
+  924296411 v21 up3 seat 0 vs NitMpez          won  margin   +1, rating 24.85; towers took  1 HP on  1 turns (65-65)
+      by rule: touch rule's top-up (below 700) 1
+      stand at tower 22, turns 65-65 (1 turns in range, 1 HP), its HP 676 at the start, touch rule's top-up (below 700); a safe point of it 1 step(s) away, covered by 4 own tower(s)
+  924528047 v21 up4 seat 1 vs NitMpez          lost margin   +0, rating 24.81; towers took  1 HP on  1 turns (140-140); the towers' HP would turn it (needs 1)
+      by rule: idle tower (IDLE_OVERLAP) 1
+      walks under fire: t140 BUILD 21 TOWER (idle tower (IDLE_OVERLAP) own tower, centre in range no, safe point yes, straight walk crosses yes)
+
+== 4. all the play's games: the turns in an enemy tower's range (the rule's reach)
+  turns in range: 457 in 49 games; with fire 223 (269 HP); a knight within 250 on 121; standing at an own tower on 197 (22 games), with fire 124
+  fire turns that start outside every range (she walks in during the turn): 6 (6 HP)
+    idle tower (IDLE_OVERLAP), standing                            94 turns in   8 games,   70 HP
+    ladder's walk to its next site, not standing                   78 turns in  24 games,   46 HP
+    under threat (flight, kiting, defence), not standing           72 turns in  22 games,   25 HP
+    idle tower (IDLE_OVERLAP), not standing                        54 turns in  11 games,   36 HP
+    under threat (flight, kiting, defence), standing               46 turns in   8 games,   34 HP
+    LADDER_CLEAR's hold, not standing                              35 turns in  17 games,   14 HP
+    touch rule's top-up (below 700), standing                      31 turns in  13 games,   16 HP
+    LADDER_CLEAR's hold, standing                                  26 turns in   8 games,   21 HP
+    ARCHERS' barracks, not standing                                19 turns in   3 games,    6 HP
+    other (touch rule: mine upgrade), not standing                  1 turns in   1 games,    1 HP
+    other (touch rule: BARRACKS-KNIGHT on the free site), not standing    1 turns in   1 games,    0 HP
+
+== 5. the rule "safe stand" (counterfactual, inferred): a stand in range with no knight within 250 -> the nearest safe point of the same tower within 3 steps
+  stands in range with no knight within 250: 23 (148 turns) in 18 games; the rule acts on 23 of them (in 18 games; steps {1: 11, 2: 11, 3: 1})
+  HP saved (the stand's fire after the step): 97 of the 275 HP of all fire, in 11 games
+    923206262 NitMpez          lost margin -55: saved 31; needs 55
+    925188114 NitMpez          lost margin -29: saved 18; needs 30
+    924553701 NitMpez          lost margin -11: saved 14; turns the race
+    925177654 pivchik          won  margin +29: saved 12
+    923098345 Magus            lost margin -16: saved 9; needs 17
+    925435730 yoyo_305         won  margin +36: saved 6
+    923589944 NitMpez          lost margin -8: saved 3; needs 9
+    925177903 NitMpez          lost margin -4: saved 1; needs 4
+    925182633 NitMpez          won  margin +7: saved 1
+    925182795 yoyo_305         died margin -31: saved 1
+    924296411 NitMpez          won  margin +1: saved 1
+
+== 6. the candidate rules over all the play's games: the turns each would change, the fire on them, the HP saved (inferred) and the lost races it turns
+  A. SAFE_STAND: standing at an own tower in range, no knight within 250 -> the nearest safe point of it within 3 steps
+      acts on 148 turns in 18 games (7 with v22's commands, 4 v21's, 7 v20's); with fire on 101 of those turns in 11 games (103 HP); HP saved 97 in 11 games; lost races it turns alone: 1 [924553701]
+      the games it acts in without fire on those turns: 7
+  B. OVERLAP_STAND: overlapSpot's 'stand where she is' not taken in range
+      acts on 21 turns in 3 games (2 with v22's commands, 0 v21's, 1 v20's); with fire on 10 of those turns in 3 games (12 HP); HP saved 12 in 3 games; lost races it turns alone: 0 []
+      the games it acts in without fire on those turns: 0
+  C. IDLE_SAFE: no idle walk whose straight line crosses an enemy range
+      acts on 60 turns in 14 games (4 with v22's commands, 5 v21's, 5 v20's); with fire on 27 of those turns in 7 games (37 HP); HP saved 17 in 1 games; lost races it turns alone: 0 []
+      the games it acts in without fire on those turns: 7
+  D. SAFE_LADDER=3: no ladder target (either half) whose straight walk crosses an enemy range
+      acts on 158 turns in 46 games (19 with v22's commands, 15 v21's, 12 v20's); with fire on 38 of those turns in 12 games (48 HP); HP saved 10 in 2 games; lost races it turns alone: 0 []
+      the games it acts in without fire on those turns: 34
+  E. FLIGHT_SAFE: the flight's tower among those with the centre outside every enemy range
+      acts on 56 turns in 12 games (3 with v22's commands, 2 v21's, 7 v20's); with fire on 16 of those turns in 5 games (22 HP); HP saved 22 in 5 games; lost races it turns alone: 1 [923580059]
+      the games it acts in without fire on those turns: 7
+  together A            HP saved   97 of 275; lost races turned 1 of 7 ([924553701])
+  together A+B          HP saved  109 of 275; lost races turned 1 of 7 ([924553701])
+  together A+B+C        HP saved  126 of 275; lost races turned 1 of 7 ([924553701])
+  together A+B+C+D      HP saved  136 of 275; lost races turned 1 of 7 ([924553701])
+  together A+B+C+D+E    HP saved  158 of 275; lost races turned 2 of 7 ([923580059, 924553701])
+  D's turns by the walk's structure and what SAFE_LADDER=3 takes instead (the walker's straight-walk test on every site): BARRACKS-KNIGHT -> none (idle), she starts in range: 41; MINE -> none (idle), she starts in range: 27; MOVE -> none (idle), she starts out of range: 25; MOVE -> another site, she starts out of range: 16; TOWER -> another site, she starts out of range: 12; TOWER -> none (idle), she starts in range: 10; BARRACKS-KNIGHT -> another site, she starts out of range: 9; MINE -> none (idle), she starts out of range: 7; MINE -> another site, she starts out of range: 6; TOWER -> none (idle), she starts out of range: 3; BARRACKS-KNIGHT -> none (idle), she starts out of range: 2
+  C's turns by what she would do instead: touches no own tower, in range 45; stays at the own tower she touches, her stand in range 9; stays at the own tower she touches, her stand out of range 4; touches no own tower (the walk stands) 2
+  E's turns by the extra walk to the nearest own tower with its centre outside every range (steps beyond the nearest tower's): {1: 4, 2: 5, 3: 2, 4: 8, 5: 16, 6: 5, 7: 16}
+  the lost races the towers' HP could turn (their need: the margin, plus 1 on seat 1), with each rule's saving:
+    923098345 Magus            seat 1 margin -16 needs 17; towers took 27: A 9, B 5, E 1
+    924553701 NitMpez          seat 0 margin -11 needs 11; towers took 14: A 14
+    924573151 daaskare         seat 1 margin -6 needs 7; towers took 11: no rule
+    923580059 Inferno_dragon   seat 1 margin -3 needs 4; towers took 23: E 15
+    923894773 NitMpez          seat 0 margin -2 needs 2; towers took 3: no rule
+    923202836 NitMpez          seat 1 margin -2 needs 3; towers took 4: no rule
+    924528047 NitMpez          seat 1 margin +0 needs 1; towers took 1: no rule

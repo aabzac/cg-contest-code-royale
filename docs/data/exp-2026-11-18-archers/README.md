@@ -449,3 +449,82 @@ The user's "Да, v22" (2026-11-19). Before the freeze:
 - The arm is the `current` default and frozen as v22 by `tools/freeze.py` (the freeze's entry in `docs/DEVLOG.md`;
   `docs/STATUS.md`, the local champion). The upload is the user's decision: P2 passes the version as a targeted fix,
   which needs no upload of its own, and the expected +0.1..+0.3 points are an inference.
+
+## On the arena (2026-11-19)
+
+The user uploaded v22 three times in Gold (agents 6906593, 6906628 and 6908887), three whole placements: **23.41, 25.65
+and 22.93** (ranks 7, 2 and 9 of 347), mean 24.00 against v21's 25.52; performance 24.20 ± 0.48 against 25.86 ± 0.42
+(−1.66 ± 0.64). P1: not clearly worse by its rule (the mean is inside M; the performance is 2.6 SE below), v22
+selected, no gain shown (`docs/arena-uploads.md`, Twentieth candidate). The expectation written above was +0.1..+0.3
+points. **The arena moved −1.5, and as far as the games can tell the rule is not what moved it**: it acted in 89 of the
+270 games, and the 181 games where v21 would print the same commands fell as far below the play's as those 89 did.
+
+`arena.sh` (cgCounter for the forward check, the v13 study's probe on v22's 270 games, `cgAttribute -Pbot=v21` on them),
+`arena.py` → `arena.txt`, `forward.json`.
+
+- **The forward check (PV7) agrees**: on v22's own 267 scripts the recorded v22 less the proxy's v21 is +0.000 HP to
+  knights on turns 0-49 (+0.000..+0.000) against G6's +0.005 (−0.005..+0.016). Neither judges this rule: its first
+  command differs at turn 69 (the median; before turn 50 in 10 games, with the same HP).
+- **The split by the rule** (a class's rating is fitted on its games; the play: v21's 371 games and the 266 of v20 the
+  rule of the early barracks would not change):
+
+  | games | v22 | the play | v22 less the play |
+  | --- | --- | --- | --- |
+  | the rule acted (v22) / a giant barracks in the game (the play) | 89: 44 won (49.4 %), 30 deaths, rated 23.30 ± 0.79 | 211: 122 won (57.8 %), 53 deaths, rated 24.72 ± 0.53 | −1.41 ± 0.95 |
+  | the rule did not act: v21's commands / no giant barracks | 181: 117 won (64.6 %), 12 deaths, rated 24.72 ± 0.61 | 426: 296 won (69.5 %), 28 deaths, rated 26.06 ± 0.41 | −1.33 ± 0.74 |
+  | the rule's own part: the difference of the two | | | −0.08 ± 1.21 in its games, −0.03 ± 0.40 over all games |
+
+  The opponents rated the same in both sets of the first row (23.39 and 23.38). The second row is the day: the same
+  commands against that day's field. Against the thirteen opponents both met five times or more, at v22's mix, the
+  play's rates expect 70.3 wins of the 110 games without a giant barracks (v22: 58; TetraktysPhi 4 of 13 for the
+  play's 10 of 13, 40R15T3 8 of 20 for 29 of 54) and 46.3 of the 84 with one (v22: 42).
+- **The measures named before the upload** (the games with a giant in them: the play's 190, v22's 88):
+
+  | measure | the play | v22 | the local probe against `gboom` (v21 → the arm) |
+  | --- | --- | --- | --- |
+  | the first archers' training after the first giant's (quartiles) | – | 1 / 7 / 13 | 1 / 5 / 12 |
+  | our gold at the first giant's training | 42 | 88 (100 or more in 38 games) | – |
+  | a giant on the board, turns | 40.2 | 27.7 | 45.0 → 27.9 |
+  | own towers lost a giant | 1.90 | 1.24 | 2.18 → 0.89 |
+  | giants a giant game | 2.08 | 2.74 | 1.96 → 1.97 (two at most) |
+  | three giants or more, share of the giant games | 28 % | 50 % | none |
+  | own towers lost to giants a giant game | 3.96 | 3.41 | 4.26 → 1.75 |
+  | our knight releases a game | 9.6 | 6.9 | 8.6 → 7.0 |
+  | the opponent's income at turn 100 | 6.2 | 8.6 | 6.5 → 8.6 |
+  | our queen's deaths in the giant games | 27.9 % | 34.1 % | 29.3 % → 18.1 % |
+  | the kills there | 16.3 % | 14.8 % | 35.8 % → 27.5 % over all games |
+  | won | 55.3 % | 48.9 % | 62.5 % → 72.2 % |
+
+- **What carried over**: the archers' timing (a barracks in all 88 giant games, 6 / 12 / 22 turns after the giant
+  barracks; trained in 85) and what they do to a giant (it lives 28 turns for 40 and takes 1.24 own towers for 1.90).
+- **What did not**: the number of giants. Every giant user trained more of them against the archers (Nagatsuka_Akiya
+  2.53 a game with a giant barracks against 1.83, ChuOkupai 3.00 against 2.28, yoyo_305 2.67 against 2.26, YALOKGAR
+  2.60 against 1.54, PACO_SponQy 2.16 against 1.94, Temba 3.40 against 2.50, IFleeXyZz 3.33 against 1.83), the second
+  43 turns after the first (the median) for 64. Each one costs another 100 gold of archers: 1.87 releases a game, and
+  our knight releases a game with a giant barracks fall by 2.80 (−3.41..−2.20), where the probe against `gboom` read
+  1.6. The opponent's income at turn 100 is 8.6 for 6.0 and its gold over the game 233 more; it loses 3.4 HP less to
+  our knights from turn 100 on and releases 1.6 more waves of its own. The deaths do not fall (30 of 89 games with
+  the rule against the play's 53 of 211: +8.6 points, −2.6..+19.8).
+- **Fewer towers lost no longer means a game won.** The study read the play's games as "83 % won with one or two
+  towers lost to giants, 41.5 % with three or more". With the archers more giant games lose two towers or fewer (45 %
+  against 32 %), and they are won less: 68 % of 40 against 85 % of 60 (three or four lost: 48 % of 27 against 52 % of
+  65; five or more: 14 % of 21 against 31 % of 65). The towers lost were a marker of who was winning as much as its
+  cause; the knights that paid for the archers were part of what won those games.
+- **The local opponent that had it right is the one with more giants.** On the development sets the same ladder with
+  four giants at most gave +1.0 pp (−1.4..+3.4) and with no limit +0.6 pp (section "More giants" above), where the
+  two-giant `gboom`, the one calibrated on the Gold players' games against a bot without archers, gave +6.3 pp on the
+  sets and +6.26 pp on the block. An answer the opponent can out-produce needs an opponent that does: the fingerprint
+  of a player's games against the old play does not hold its reaction to the new one.
+- **The hold**: the archers start within 5 turns of the first giant's training in 37 of the 85 games with archers
+  (54.1 % won, 2.73 towers lost), 6 to 15 turns after it in 30 (46.7 %, 3.97) and later in 18 (38.9 %, 4.06). The gold
+  is 100 or more at that training in 38 of the 88 games: the giant barracks is seen 14 turns before it at the median,
+  which an income of 3.6 does not fill.
+- **The limit's case** came three times: a giant barracks that trained no giant in 3 of the 91 games with one (the
+  play: 21 of 211).
+- **What follows for the rule is the next experiment's question**, not decided here: one release of archers a game
+  instead of one a giant, or the rule retired (the artifact has 4,946 characters left of 100,000, the rule takes about
+  3,000), judged against a giant boomer that trains its next giant when the last one dies.
+- **Files** (gitignored, `replays/study/gold-v22-2026-11-19/`, copied to the main checkout; sha256): `forward.csv`
+  `fc6c2be2…1698`, `probe-v22/events.csv` `5f737eea…c01e`, `turns.csv` `7fcd6057…35fe`, `waves.csv` `6b5d3b99…bd33`,
+  `as-v21-upload-01.txt` to `-03.txt` `9d9c332a…`, `940f8107…` and `b2d659af…`. v21's probe is the one of 2026-11-18
+  (`replays/study/gold-v21-2026-11-18/`) and v20's the one of 2026-11-17.

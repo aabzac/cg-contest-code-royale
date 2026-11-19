@@ -1,0 +1,9 @@
+The queens' starting corners in the recorded CG games (docs/data/study-2026-11-19-after-v22/agents/seat-ties/seat.py).
+files 5153; games 5150, not a game 3, seat by corner 5150
+  bronze    1150 games: red (player 0) top-left and blue (player 1) bottom-right in 1150, otherwise 0; our seat: player 0 603, player 1 547
+  cg          88 games: red (player 0) top-left and blue (player 1) bottom-right in 88, otherwise 0; our seat: player 0 0, player 1 0
+  cg2        138 games: red (player 0) top-left and blue (player 1) bottom-right in 138, otherwise 0; our seat: player 0 0, player 1 0
+  gold      3204 games: red (player 0) top-left and blue (player 1) bottom-right in 3204, otherwise 0; our seat: player 0 1600, player 1 1604
+  silver     570 games: red (player 0) top-left and blue (player 1) bottom-right in 570, otherwise 0; our seat: player 0 297, player 1 273
+  red queen's start: x 104..301, y 114..306; blue queen's start: x 1619..1815, y 693..885 (before the first turn; fixCollisions moves her off a site)
+  red at exactly (200, 200): 903; blue at exactly (1720, 800): 903

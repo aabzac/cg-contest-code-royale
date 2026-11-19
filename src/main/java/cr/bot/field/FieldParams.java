@@ -68,6 +68,18 @@ public final class FieldParams {
      * Same experiment (our own v10 builds its second barracks at the centre).
      */
     public int BARRACKS_SECOND = 0;
+    /**
+     * Knobs of the study of 2026-11-19 (docs/data/study-2026-11-19-after-v22, calib.txt), off by default: giant users as
+     * the Gold players play them against archers. GIANT_WAIT=1: a giant is trained only while no own giant is on the
+     * board and no own giant barracks trains, and the knights wait for the giant's 140 gold only then (the Gold players
+     * train their next giant once the last one is gone and their gold is back at 140). GIANT_SAVE=1: the giant barracks
+     * is wanted only with 140 gold in hand, and while it is otherwise due the knights wait below 140; on the turn the gold
+     * reaches 140 the knights may still spend it, so the barracks comes late (gboomI: turn 102 / 144 / 182 against the Gold
+     * users' 54 / 69 / 94) and the first giant 6 / 8 / 10 turns after it (calib.txt). It was meant to train the first giant
+     * on the barracks' next turn, as a fifth to a quarter of the Gold giant games do; it does not.
+     */
+    public int GIANT_WAIT = 0;
+    public int GIANT_SAVE = 0;
     public long SEED = 1;
 
     public FieldParams apply(String spec) {

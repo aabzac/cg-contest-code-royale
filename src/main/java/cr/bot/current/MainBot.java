@@ -200,8 +200,53 @@ public final class MainBot implements Bot {
                 cmd = walkTo(s, Command.build(m, "MINE"), false, hx, hy, barracks, income, towers);
             }
         }
+        // SAFE_STAND: with no threat, no stand at the own tower she touches inside an enemy tower's range while the tower holds
+        // TOWER_HP or more (a top-up there is worth little); a step along its touch ring to the nearest point outside every
+        // enemy range, from where the top-up goes on. A top-up below TOWER_HP stays where she stands.
+        if (p.SAFE_STAND > 0 && threat == 0 && touched >= 0 && cmd.queen == Command.BUILD && cmd.site == touched
+            && s.stType[touched] == Const.TOWER && s.stOwner[touched] == 0 && s.towerHp[touched] >= p.TOWER_HP
+            && underEnemyTowerAt(s, qx, qy)) {
+            Command m = safeStand(s, qx, qy, touched);
+            if (m != null) cmd = m;
+        }
 
         return cmd.train(train(s));
+    }
+
+    /** SAFE_STAND: the margin outside every enemy tower's range that the target point keeps. */
+    private static final int SAFE_MARGIN = 30;
+
+    /**
+     * SAFE_STAND: of 72 points of the touch ring of the own tower t (RoutePlanner's landing ring, its radius + LANDING_RING
+     * from its centre), the one nearest the queen along the ring within SAFE_STAND steps (the engine pushes her out of the
+     * site on the way, so she slides along the ring rather than walking the chord), that lies on the board, touches no
+     * other site and lies SAFE_MARGIN or more outside every enemy tower's range; of two as near, the one farther outside
+     * the nearest enemy range. Null when there is none.
+     */
+    private Command safeStand(GameState s, double qx, double qy, int t) {
+        double rho = s.sr[t] + RoutePlanner.LANDING_RING, reach = (double) p.SAFE_STAND * Const.QUEEN_SPEED;
+        double aq = Math.atan2(qy - s.sy[t], qx - s.sx[t]), bestArc = Double.MAX_VALUE, bestOut = -Double.MAX_VALUE;
+        int bx = -1, by = -1;
+        for (int k = 0; k < 72; k++) {
+            double a = k * Math.PI / 36;
+            int x = (int) Math.round(s.sx[t] + rho * Math.cos(a)), y = (int) Math.round(s.sy[t] + rho * Math.sin(a));
+            if (x < Const.QUEEN_RADIUS || y < Const.QUEEN_RADIUS || x > Const.WIDTH - Const.QUEEN_RADIUS || y > Const.HEIGHT - Const.QUEEN_RADIUS) continue;
+            double da = Math.abs(a - aq) % (2 * Math.PI), arc = rho * Math.min(da, 2 * Math.PI - da), out = Double.MAX_VALUE;
+            if (arc > reach) continue;
+            boolean ok = true;
+            for (int i = 0; i < s.nSites && ok; i++) {
+                double touch = s.sr[i] + Const.QUEEN_RADIUS + Const.TOUCHING_DELTA;
+                if (i != t && Physics.distSq(s.sx[i], s.sy[i], x, y) < touch * touch) ok = false;
+                if (s.stType[i] == Const.TOWER && s.stOwner[i] == 1) {
+                    double o = Math.sqrt(Physics.distSq(s.sx[i], s.sy[i], x, y)) - s.towerRange[i];
+                    if (o < SAFE_MARGIN) ok = false;
+                    out = Math.min(out, o);
+                }
+            }
+            if (!ok) continue;
+            if (arc < bestArc - 1e-6 || arc <= bestArc + 1e-6 && out > bestOut) { bestArc = arc; bestOut = out; bx = x; by = y; }
+        }
+        return bx < 0 ? null : Command.move(bx, by);
     }
 
     /**
@@ -588,8 +633,10 @@ public final class MainBot implements Bot {
             x = ph.rx;
             y = ph.ry;
         }
-        // At the towers: the end of v13's walk, then the best-covered touch point within reach that beats it.
-        int touch = cover(s, x, y), touchSteps = 0, touchTower = -1;
+        // At the towers: the end of v13's walk, then the best-covered touch point within reach that beats it. SAFE_STAND, in
+        // LADDER_CLEAR's hold: an end inside an enemy tower's range counts for nothing, so the hold does not walk back into it.
+        final boolean safeHold = p.SAFE_STAND > 0 && hold;
+        int touch = safeHold && underEnemyTowerAt(s, x, y) ? -1 : cover(s, x, y), touchSteps = 0, touchTower = -1;
         for (int j = 0; j < s.nSites; j++) {
             if (s.stType[j] != Const.TOWER || s.stOwner[j] != 0 || underEnemyTower(s, j)) continue;
             double tx = qx, ty = qy;
@@ -608,7 +655,8 @@ public final class MainBot implements Bot {
             }
         }
         // Off the towers: where she stands, then a heading that beats it.
-        int open = cover(s, qx, qy), openSteps = 0;
+        // SAFE_STAND, in LADDER_CLEAR's hold (no threat): where she stands inside an enemy tower's range is no spot to keep.
+        int open = safeHold && underEnemyTowerAt(s, qx, qy) ? -1 : cover(s, qx, qy), openSteps = 0;
         double openDepth = 0;
         Command openMove = null;
         double a0 = Math.atan2(qy - Const.HEIGHT / 2.0, qx - Const.WIDTH / 2.0);

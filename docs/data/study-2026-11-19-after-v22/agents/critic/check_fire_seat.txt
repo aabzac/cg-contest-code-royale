@@ -1,0 +1,23 @@
+The critic's check of the tower-fire and seat-ties reports (check_fire_seat.py)
+
+== F1. HP to enemy towers (our td)
+  275 HP in 29 of 696 games; by version: v20 126 HP / 7 games, v21 35 HP / 7 games, v22 114 HP / 15 games
+  fire games: won 12, deaths 5, lost races 12
+  lost races the towers' HP would have won: 7: 923894773 NitMpez seat 0 margin -2 td 3, 924528047 NitMpez seat 1 margin +0 td 1, 924553701 NitMpez seat 0 margin -11 td 14, 924573151 daaskare seat 1 margin -6 td 11, 923098345 Magus seat 1 margin -16 td 27, 923202836 NitMpez seat 1 margin -2 td 4, 923580059 Inferno_dragon seat 1 margin -3 td 23
+  stand turns at a touched own tower with fire: 124 turns, 141 HP, 15 games
+    with no enemy knight within 250: 101 turns, 103 HP, 11 games; the tower at 700+ HP on 91 of them (91 HP)
+    924553701: margin -11, seat 0, td 14, calm stand td 14
+  all fire turns 229 (275 HP); by our command: {'M-N': 10, 'B-F': 49, 'B-T': 45, 'stand-T': 124, 'B-M': 1}
+
+== S1. results by seat
+  player 0: 354 games, won 0.686; without ties 343 games, won 0.676; ties 11 (won 11); deaths 35
+  player 1: 342 games, won 0.626; without ties 327 games, won 0.654; ties 15 (won 0); deaths 35
+  player 0 less player 1: +0.061 (-0.011..+0.130)
+  without ties: +0.022 (-0.051..+0.094)
+  ties 26: player 0 11, player 1 15; no HP lost by either queen: player 0 5, player 1 8; by opponent {'NitMpez': 13, '40R15T3': 4, 'Donrico79': 1}
+  homeLeft at turn 0 against the seat: player 0 with x < 960 354 of 354; player 1 with x > 960 342 of 342
+
+== S2. the lead at turn 200 (after turn 199) in races
+  lead -1: 33 races (player 0 12, player 1 21), won 6
+  lead +0: 24 races (player 0 14, player 1 10), won 22
+  lead -1 and not won: 27 races; our releases on 200-249 1.852 +- 0.487 (n 27); HP dealt on 200-249 0.000 +- 0.000 (n 27); gold before turn 249 43.222 +- 7.924 (n 27) (80+ in 1)

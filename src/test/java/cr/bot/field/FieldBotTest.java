@@ -94,6 +94,51 @@ class FieldBotTest {
     }
 
     /**
+     * The knobs of the study of 2026-11-19 (docs/data/study-2026-11-19-after-v22, calib.txt): GIANT_SAVE=1 wants the giant
+     * barracks only with a giant's 140 gold in hand and keeps the knights' gold back while it is otherwise wanted, so the
+     * first giant trains on the barracks' next turn; GIANT_WAIT=1 trains a giant only while no own giant is out or in
+     * training, and the knights train meanwhile (the Gold giant users' next giant once the last one is gone).
+     */
+    @Test
+    void giantSaveAndGiantWait() {
+        GameState s = position();
+        s.stType[0] = Const.MINE; s.stOwner[0] = 0; s.mineRate[0] = 3;   // a full mine at A
+        s.stType[1] = Const.BARRACKS; s.stOwner[1] = 0; s.barrType[1] = Const.KNIGHT;
+        s.stType[2] = Const.TOWER; s.stOwner[2] = 0; s.towerHp[2] = 500; s.towerRange[2] = 300;
+        s.stType[3] = Const.TOWER; s.stOwner[3] = 1; s.towerHp[3] = 400; s.towerRange[3] = 300;
+        site(s, 4, 900, 300, 0, 0); s.stType[4] = Const.TOWER; s.stOwner[4] = 1; s.towerHp[4] = 400; s.towerRange[4] = 300;
+        site(s, 5, 500, 550, 0, 0);
+        String small = "TOWERS=1,MINES=1,GIANTS=1,INCOME=3";
+        s.turn = 50;
+        s.gold[0] = 100;
+        Command plain = new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE);
+        assertEquals("BUILD 5 BARRACKS-GIANT", plain.queenLine(), "default: the giant barracks with 100 gold");
+        Command saving = new FieldBot(new FieldParams().apply(small + ",GIANT_SAVE=1")).play(s, -1, Long.MAX_VALUE);
+        assertNotEquals("BUILD 5 BARRACKS-GIANT", saving.queenLine(), "GIANT_SAVE, 100 gold: not yet");
+        assertArrayEquals(new int[0], saving.train, "GIANT_SAVE: the knights keep the giant's gold");
+        s.gold[0] = 140;
+        assertEquals("BUILD 5 BARRACKS-GIANT", new FieldBot(new FieldParams().apply(small + ",GIANT_SAVE=1")).play(s, -1, Long.MAX_VALUE).queenLine(), "140 gold: the barracks");
+        // the giant barracks stands and an own giant is out
+        s.stType[5] = Const.BARRACKS; s.stOwner[5] = 0; s.barrType[5] = Const.GIANT;
+        s.nCreeps = 1; s.cOwner[0] = 0; s.cType[0] = Const.GIANT; s.cHp[0] = 200; s.cx[0] = 800; s.cy[0] = 500;
+        s.gold[0] = 140;
+        assertArrayEquals(new int[]{5}, new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE).train, "default: the next giant as the gold comes");
+        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "GIANT_WAIT: a giant is out, the knights instead");
+        s.gold[0] = 100;
+        assertArrayEquals(new int[0], new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE).train, "default, 100 gold: the knights wait for the next giant's 140");
+        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "GIANT_WAIT, 100 gold, a giant out: the knights do not wait");
+        s.nCreeps = 0;
+        assertArrayEquals(new int[0], new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "GIANT_WAIT, 100 gold, no giant out: the knights wait for it");
+        s.gold[0] = 140;
+        assertArrayEquals(new int[]{5}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "no own giant out, 140 gold: the next giant");
+        s.barrTraining[5] = true; s.barrProgress[5] = 3;
+        s.gold[0] = 100;
+        // a giant in training: its barracks is busy, so neither waits (with one giant barracks GIANT_WAIT's training term adds nothing)
+        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small)).play(s, -1, Long.MAX_VALUE).train, "default, a giant in training: the knights");
+        assertArrayEquals(new int[]{1}, new FieldBot(new FieldParams().apply(small + ",GIANT_WAIT=1")).play(s, -1, Long.MAX_VALUE).train, "GIANT_WAIT, a giant in training: the knights");
+    }
+
+    /**
      * The rival R1's knobs (2026-11-13): BARRACKS_FORWARD puts the knight barracks on the free site nearest the point F %
      * of the way to the enemy's corner (50: the centre, 960,500, so D) instead of the plan's B, and the touch rule builds
      * it nowhere else; BARRACKS_SECOND adds a second knight barracks there once the tower line stands, and the knights
