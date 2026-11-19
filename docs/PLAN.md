@@ -415,7 +415,13 @@
   and the flood opponent level, `rival1` −0.41 pp, G6 +0.000; `gboomR` +9.34 pp, `gboom` −5.35 pp
 - [x] `ARCHERS=0,SAFE_STAND=3` the `current` defaults and frozen as v23 (2026-11-19, the user's "Да, v23";
   `tools/freeze.py`; `CgAttributeTest`'s v16 artifact spells out `SAFE_STAND=0`)
-- [ ] v23 in Gold: two uploads under P1 against v22's three placements (the user's)
+- [x] v23 in Gold, three uploads (2026-11-19, the user's "Есть 3 загрузки"): P1 not clearly worse over v22, **v23
+  selected, no gain shown**; v23 printed v21's commands in all but the safe stand's few games, and in the giant games
+  the retirement did no better than v22's archers that morning, though the opponents trained fewer giants; the proxy's
+  forward check agrees (`docs/arena-uploads.md`, `docs/data/exp-2026-11-19-retire-archers/`, On the arena); BOTS'
+  version row and the architecture page written for v23
+- [ ] The next candidate after v23 (the user's go-ahead): neither form of the giant answer shows a gain on the arena,
+  and the local giant users (`gboom`, `gboomR`) misread both; the archer code is still in the artifact
 - [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the
   rule does not answer it; one opponent's games, decided by a point or by the seat; the standoffs of the study of
   2026-11-18 have no lever and no local opponent), the second mine's wait after the two towers stand
@@ -423,9 +429,10 @@
   towers at 600 HP against 480, the income 4.2 against 6.9 at turn 50; `INCOME_TARGET`, `MINES_FIRST`, `DEAD_HP` and
   `TOWER_HP` all lose locally: a design, not a parameter
 - [ ] From v20's Gold games (`docs/data/exp-2026-11-17-press-towers/`, On the arena): the queen under an enemy tower's
-  fire (no rule moves her out of an enemy tower's range while she tops up or waits: four races lost by less than the
-  towers took, and v19 commands the same there); the equal scores as player 1 (ranked losses: seven of v20's eleven;
-  CG ranks player 0 first in all 75 known games; v21 has seven more such losses and v22 five) and the close races (25 won and 37
+  fire (four races lost by less than the towers took, and v19 commands the same there; since v23 the safe stand moves
+  her off a full tower's top-up with no knight near, which acted in few of its Gold games); the equal scores as player
+  1 (ranked losses: seven of v20's eleven; CG ranks player 0 first in all 84 known games; v21 has seven more such
+  losses, v22 five and v23 six) and the close races (25 won and 37
   lost within 5 HP for v20; 51 and 27 for v21 with the same play, so that turn was chance)
 - [ ] The user's decision on the flood opponent in P2's panel (a PV8): a named spec; a gate, or the benefit's evidence;
   the giant boomer of 2026-11-18 beside it

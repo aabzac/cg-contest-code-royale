@@ -1,0 +1,90 @@
+{
+ "mode": "forward",
+ "policy": "P2",
+ "gate": "G6 forward check",
+ "inputs": [
+  {
+   "path": "replays/study/gold-v23-2026-11-19/forward.csv",
+   "sha256": "ba4a2cd5a590c0734eb0e8c48919f5d48709dbb696b013c88b6167d81bd1e9db",
+   "rows": 804
+  }
+ ],
+ "candidate": "v23",
+ "control": "v22",
+ "measure": {
+  "version": "v23",
+  "league": "gold",
+  "scripts": 268
+ },
+ "delta049": {
+  "n": 268,
+  "mean": 0.0,
+  "sd": 0.0,
+  "lower": 0.0,
+  "upper": 0.0
+ },
+ "delta099": {
+  "n": 268,
+  "mean": -0.16791044776119404,
+  "sd": 1.8313172740523405,
+  "lower": -0.3871668412960504,
+  "upper": 0.05134594577366233
+ },
+ "delta5099": {
+  "n": 268,
+  "mean": -0.16791044776119404,
+  "sd": 1.8313172740523405,
+  "lower": -0.3871668412960504,
+  "upper": 0.05134594577366233
+ },
+ "contact099": {
+  "n": 268,
+  "mean": 0.018656716417910446,
+  "sd": 1.8163909522602364,
+  "lower": -0.19881260748611368,
+  "upper": 0.23612604032193457
+ },
+ "level": {
+  "control kd 0-49": 5.335820895522388,
+  "control kd 0-99": 7.667910447761194
+ },
+ "cover": {
+  "control": 100.0,
+  "candidate": 100.0,
+  "drop": 0.0
+ },
+ "diverge": {
+  "candidate": {
+   "by50": 0.0,
+   "by75": 0.0
+  },
+  "control": {
+   "by50": 0.0037313432835820895,
+   "by75": 0.018656716417910446
+  }
+ },
+ "linesDiffer": {
+  "candidate": 0,
+  "control": 97
+ },
+ "context": {},
+ "g6": {
+  "path": "docs/data/exp-2026-11-19-retire-archers/block-17/g6.json",
+  "sha256": "5e350d4e62120e97b134685ddef685441ad626a1065c2c350de76f0387ff8771",
+  "candidate": "current?ARCHERS=0;SAFE_STAND=3",
+  "measure": {
+   "version": "v22",
+   "league": "gold",
+   "scripts": 267
+  },
+  "delta049": {
+   "n": 267,
+   "mean": 0.0,
+   "sd": 0.0,
+   "lower": 0.0,
+   "upper": 0.0
+  }
+ },
+ "agrees": true,
+ "verdict": "agrees"
+}

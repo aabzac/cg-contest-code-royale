@@ -2557,3 +2557,166 @@ thirty-two); at it v21's pooled rating is 25.86 ± 0.42, v20's 24.61 ± 0.48 and
   files for 6906628 and 6908887, the registry's entries; v21 upload 5's manifest re-fetched at 02:29 (90 games,
   unchanged); the probe, the proxy's csv and v21's answers in `replays/study/gold-v22-2026-11-19/` (`arena.sh`, sha256
   in the experiment's README).
+
+## Twenty-first candidate: v23 (the archers retired and the safe stand), three Gold uploads and the P1 verdict (2026-11-19): v23 selected, no gain shown
+
+The user pasted the artifact `db9904cb` (v23, frozen on 2026-11-19 and merged into master) three times on 2026-11-19 and
+reported "Есть 3 загрузки". P2 had passed the version as a targeted fix, which needs no upload of its own; the upload
+was the user's decision. `python -B -I tools/arena.py follow v23 --selected v22` ran in the main checkout before each
+paste (logs `replays/arena/v23/gold/upload-0{1,2,3}/checks/arena.log`; the first run's lines before the registration are
+in v22 upload 3's log).
+- **Upload 1.** At 17:23:04 the tool found the main checkout's `build/submit/Player.java` playing as v23 in 8 of 8
+  games, on maps that tell v23 from each of the 23 other versions (a fourth map told it from those the first three did
+  not; the warning the experiment had expected did not come); it saved v22 upload 3 (90 games, 49 won: none played
+  after its placement) and named the file at 17:23:11. The paste at 17:25:06 (agent 6911039's creation time,
+  submission 41760587); the old agent's battle list empty at 17:25:23; on the leaderboard at 17:25:45 (5 % played),
+  registered at 17:25:50 once game 925925900 showed build `9c243aa5`. Complete at 17:52:04 (the leaderboard's update
+  17:51:24); the report at 17:52:45.
+- **Upload 2.** The tool saved upload 1 (90 games, 55 won) and named the kept copy `artifacts/db9904cb/Player.java` at
+  17:57:18; the paste at 17:57:32 (agent 6911088, submission 41760802); on the leaderboard at 17:58:02 (10 %),
+  registered at 17:58:08 on game 925935666's marker. Complete at 18:20:41 (update 18:19:36); the report at 18:21:32.
+- **Upload 3.** Saved upload 2 (90 games, 54 won) and named the copy at 19:02:03; the paste at 19:04:02 (agent 6911179,
+  submission 41761283); the old agent's battle list empty at 19:04:17; on the leaderboard at 19:04:38 (11 %),
+  registered at 19:04:43 on game 925955689's marker. Complete at 19:27:46 (update 19:26:28); the report at 19:28:35.
+
+| upload | agent | placement score | games | win % | seat 0 | seat 1 | opp. median | performance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v23/upload-1 (Gold) | 6911039 | 24.31, rank 5/349 | 90 | 61.1 ± 5.1 | 26 of 38 | 29 of 52 | 22.59 | 24.21 ± 0.82 |
+| v23/upload-2 (Gold) | 6911088 | 23.14, rank 8/349 | 90 | 60.0 ± 5.2 | 29 of 51 | 25 of 39 | 21.90 | 23.42 ± 0.84 |
+| v23/upload-3 (Gold) | 6911179 | 25.51, rank 2/349 | 90 | 64.4 ± 5.0 | 32 of 43 | 26 of 47 | 23.43 | 25.53 ± 0.84 |
+| v23 in Gold, three uploads | | mean 24.32, SD 1.19 | 270 | | | | | 24.40 ± 0.48 |
+| v22 in Gold, three uploads | | mean 24.00, SD 1.45 | 270 | | | | 22.84-23.04 | 24.18 ± 0.48 |
+| v21 in Gold, four placements | | mean 25.52, SD 0.65 | 371 | | | | 22.93-24.62 | 25.83 ± 0.42 |
+
+The figures come from `arena_compare.py` on the registry after the three uploads (it repeats upload 3's
+`checks/arena-compare.json`). The games counted are every game of each manifest: the three placements' 90 each (55, 54
+and 58 won); no manifest holds a game played after a placement (v22 upload 3's was fetched again before the first
+paste: the same 90 games). Gold's logistic scale is refitted at 3.61 on the thirty-eight Gold uploads (3.67 on
+thirty-five); at it v22's pooled rating is 24.18 ± 0.48, v21's 25.83 ± 0.42 and v20's 24.58 ± 0.47.
+- **Same code:** `cgAttribute` against the kept copy `artifacts/db9904cb/Player.java`: SAME 90/90 at each placement's
+  end (the tool; 19,218, 18,854 and 19,326 turns). The marker `9c243aa5` (`TRAIN 9 12 2 4 3 10 10 5`) is in all 270
+  games.
+- **The placements:** rank 5 of 349, rank 8 of 349 and rank 2 of 349 (global 133, 136 and 130), `eligibleForPromotion`
+  false in each. 25.51 is below v21's 26.09 and 26.03, v22's 25.65, v20's 25.59 and v19's 25.55; 23.14 is above v22's
+  22.93 and below every other placement since v18.
+- **The fields:** the opponents' mean rating is 22.16 over the 270 games against v22's 22.33 (−0.17, −0.79..+0.48) and
+  v21's 23.05 over its 360 placement games; the medians are 22.59, 21.90 and 23.43 (42, 47 and 33 distinct players, 82
+  in all). Thirteen opponents gave 173 of the 270 games (ChuOkupai 22, TetraktysPhi 21, Nagatsuka_Akiya 16, the Gold
+  boss 16, PACO_SponQy 15, 40R15T3 15, YALOKGAR 13, yoyo_305 12, NitMpez 12, Petras 10, Temba 8, sayelr 7, IFleeXyZz 6).
+  Upload 1 met 50 games against players rated 22 or more (24 won), 24 of them at 24 or more (7 won), and 12 below 20
+  (11 won); upload 2 44 (17), 20 (7) and 23 (19); upload 3 69 (39), 37 (18) and 13 (13). 58, 57 and 60 games reached
+  turn 250 (16, 22 and 19 lost races, 11, 11 and 10 of them within 10 HP); 32, 33 and 30 ended before it (12, 18 and
+  17 kills; 19, 14 and 13 deaths: 21, 16 and 14 % of the games; two referee removals).
+- **The referee removed the opponent** in two games, each on the first turn, ordinary wins: 925925910 (R4N4R4M4) of
+  upload 1 and 925935676 (_Azke) of upload 2; we were player 0 in both.
+- **Equal scores:** nine games of v23, all at turn 250 and all ranked for player 0: three wins as player 0 (925928491
+  against Donrico79, 21:21; 925930971 and 925939664 against the Gold boss, 83:83 and 97:97) and six losses as player 1
+  (925925905 against schwarzahl, 89:89; 925929690 against Neumann, 90:90; 925930033 against cdurbin, 50:50; 925934279
+  against the Gold boss, 22:22; 925936936 against Nagatwin, 63:63; 925959235 against NitMpez, 30:30). They are the
+  seventy-sixth to eighty-fourth in `docs/rules/inferred.md`; every saved battle list that holds one of them finished
+  gives both players position 0 (39, 28, 23, 21, 19, 4, 28, 16 and 16 lists, in the order of the game ids).
+- **The Gold boss** (agent 1886843, rated 27.16 to 27.54 at the fetches): met 16 times, **seven wins** (v22: seven in
+  17), all 16 games at turn 250 and no death. Upload 1, one of four: won the 83:83 as player 0; lost 64:78 as player 0
+  and 1:12 and the 22:22 as player 1. Upload 2, two of five: won the 97:97 and 76:59 as player 0; lost 37:71 as player 1
+  and 70:80 and 28:32 as player 0. Upload 3, four of seven: won 90:74 and 96:83 as player 0 and 75:74 and 27:4 as player
+  1; lost 28:40, 2:58 and 50:60 as player 1. In all 106 games against it, 43 won.
+- **By the opponents' rating** (the rating at the fetch):
+
+  | opponents rated | v22, three uploads: games, won | v23, three uploads: games, won |
+  | --- | --- | --- |
+  | below 17 | 14, 93 % | 18, 89 % |
+  | 17-20 | 33, 79 % | 30, 90 % |
+  | 20-22 | 38, 71 % | 59, 75 % |
+  | 22-24 | 104, 51 % | 82, 59 % |
+  | 24 and up | 81, 52 % | 81, 40 % |
+  | all | 270: 161 won, 42 deaths, 67 lost races | 270: 167 won, 46 deaths, 57 lost races |
+
+  v23 won 61.9 % against v22's 59.6 % against a field 0.17 rating points weaker. At v22's rating (24.18) the model
+  expects 163.5 wins from v23's field; v23 won 167. At the rating of the play it returns to (25.53, below) 184.0.
+- **P1 after upload 1** (the report of 17:52:45): 24.31 against v22's mean 24.00, above the early-rollback line 19.07:
+  upload the candidate again.
+- **P1 after upload 2** (the report of 18:21:32): mean 23.73 against 24.00, −0.27 against −M = −2.46; performance −0.36
+  against −2 SE = −1.52. "Not clearly worse": by P1 **v23 is the selected version** (2026-11-19, two placements of the
+  one configuration). Gold's own M was 1.78 on 23 df.
+- **P1 verdict with three placements** (the report of 19:28:35; the table's figures). M is 2.46, borrowed from Bronze.
+  Gold's own M is now **1.84 on 24 df** (pooled SD 0.92 from v11's pair, the threes of v12, v15 to v20, v22 and v23, the
+  pairs of v13 and v14 and v21's four; 1.78 on 22 df before), printed as context.
+  - Mean: 24.32 against 24.00, +0.32 against −M = −2.46.
+  - Performance: 24.40 ± 0.48 against 24.18 ± 0.48, +0.22 ± 0.68 against −2 SE = −1.35.
+  - Neither rollback condition holds: v23 is the selected version. Its artifact `db9904cb` is the rollback artifact
+    for the next candidate, whose first placement rolls back early below 19.39 (24.32 − 2M; 19.07 before).
+  - **No gain is shown**: +0.32 on the means is 0.13 of M and +0.22 on performance 0.3 SE; by Gold's own pooled SD the
+    means differ by +0.32 ± 0.75 (t 0.43 on 24 df, p 0.67). The experiment's 0..+0.4 is inside both.
+  - **v23 is the play again.** v21 would print the same commands in 266 of the 270 games (the safe stand acted in 4),
+    so v20's, v21's and v23's ten placements are one play's: mean 24.87, SD 0.99, from 23.14 to 26.09. v23's mean is
+    −1.20 ± 0.70 below v21's (p 0.10) and −0.78 ± 0.63 below the seven placements of v20 and v21 (p 0.23); as one
+    rating the play's 637 games give 25.53 ± 0.32 and v23's 266 with the play's commands 24.47 ± 0.48. That gap is the
+    day's, with the same commands.
+  - **The giant games show no gain from the retirement.** In the 95 games with an enemy giant barracks v23 won 47
+    (49.5 %) with 34 deaths (35.8 %); v22 the same day won 46 of 91 (50.5 %) with 30 deaths (33.0 %); rated 23.00 ± 0.78
+    against 23.47 ± 0.77, against opponents rated 23.03 and 23.39. In the games without one, where both print v21's
+    commands but for the stand, 25.29 ± 0.63 against 24.61 ± 0.61. The giant class's own part is the difference of the
+    two gaps, **−1.14 ± 1.40 rating points in the giant games for v23 against v22** (−0.40 ± 0.49 over all games); for
+    the same commands against the play's other days the same split gives −0.97 ± 1.20, how far a day moves one class
+    against the other. Neither the local reason (`gboomR` +9.34 pp) nor a loss is resolved.
+  - What P1 leaves open is the user's: another upload of v22's `46c7de78` or v21's `51884f98`, which P1 does not ask
+    for.
+- **Ratings of identical code:** 24.21, 23.42 and 25.53, SD 1.07 against standard errors of about 0.83; v22's three are
+  23.94, 25.58 and 23.13 and v21's four 24.78, 26.39, 25.71 and 26.17 at this scale.
+- **The proxy's forward check (PV7)** (`docs/data/exp-2026-11-19-retire-archers/forward.json`; `cgCounter` with v21,
+  v22 and v23 on v23's own Gold games, 268 scripts after the two referee removals): the recorded v23 less the proxy's
+  v22 loses **+0.000 HP (+0.000..+0.000)** to knights on turns 0-49, against G6's reading +0.000 (+0.000..+0.000): the
+  intervals overlap, so by PV7's rule **the check agrees**. On turns 0-99 −0.17 (−0.39..+0.05); the contact turns +0.02
+  (−0.20..+0.24); the covered share of contact turns 100.00 % for both; v22's lines differ from the record in 97
+  scripts, and the opponent's script is off the record by turn 50 in one of them (by turn 75 in 1.9 %). Neither rule
+  acts in the opening: the archer rule's first command would have differed at turn 74 (the median), the stand's
+  differs at turns 79 to 238. The check says what G6 said, that the opening is untouched; neither judges these rules.
+- **Local against arena:** P2 passed the candidate as a targeted fix (S 0.5015 with 1.1 % of the mirror's maps changed;
+  beside the gates `gboomR` +9.34 pp, `gboom` −5.35 pp and `rival1` −0.41 pp on the block), and the experiment put
+  0..+0.4 points on it, inferred. The arena moved +0.32 on the placement means and +0.22 ± 0.68 on performance against
+  v22, inside the expectation; but the part `gboomR` judged, the giant games, did no better than v22's the same day
+  (above). `gboomR` read the retirement at +9.3 pp as `gboom` had read the archers at +6.3 pp; on the arena each read
+  level: the Gold giant users' answer to either form is not in the local opponents.
+- **What the rules did on the arena** (`docs/data/exp-2026-11-19-retire-archers/arena.txt`: the probe on v23's games
+  beside v22's 270 and the play's 637, v21's and v22's answers on v23's positions; differences with a bootstrap over
+  games):
+  - **the safe stand** acted in 4 games (1.5 %; the study's estimate 11 of 696 of the play's games), first at turns 79,
+    97, 185 and 238, on one or two turns each: two wins (925925900, Kirbiby, 50:35; 925935949, cleanrock, 100:60) and
+    two deaths (925926433, daaskare, at turn 228; 925929359, Temba, a giant user, at turn 185, where the stand stepped
+    off an enemy range at turn 97 instead of a top-up). The proxy (v21 in v23's seat on those scripts) puts v21's HP to
+    enemy towers at 7, 81, 11 and 0 against v23's recorded 0, 87, 23 and 0, and v21's queen alive at the end of
+    925929359 with 18 HP (the opponent's script off the record from turn 179): +11 HP to towers for the stand, against
+    the study's expected saving. Four games cannot judge the rule;
+  - **the archers' games**: v22 would command otherwise in 97 of the 270 (93 not the stand's, all with an enemy giant
+    barracks; 95 had one, and 4 trained no giant), first at turn 74 (the median; quartiles 57 and 100): the archer
+    barracks where v23 builds a tower (32 games) or walks on (19), or the TRAIN line alone, the knights' gold kept (29);
+  - **the opponents trained fewer giants, as the study said they would**: 2.16 a giant game against v22's 2.74 and the
+    play's 2.08; three or more in 30 % of the giant games (50 %, 28 %); the second giant 58 turns after the first (43,
+    64); a giant on the board 39.0 turns (27.7, 40.2) and 1.97 own towers lost a giant (1.24, 1.90);
+  - **and our knights came back**: in the games with a giant barracks 8.88 knight releases a game against 7.02 (+1.86,
+    +1.04..+2.68), the opponent's income at turn 100 7.38 against 8.54 (−1.16, −2.15..−0.10), its gold over the game
+    155 less (−303..−9), the enemy queen's HP to our knights from turn 100 on +3.2 (−0.3..+6.5);
+  - **but the outcome did not follow**: won −1.1 points (−15.2..+13.9), deaths +2.8 (−11.1..+16.7), own towers lost
+    to giants 4.08 a game against 3.30 (+0.79, −0.19..+1.70), HP to knights over the game 33.2 against 29.9, the final
+    margin 0.2 against 2.6. Against the same day's giant users at v23's mix, v22's rates expect 37.1 wins of the 74
+    games with a giant barracks against the thirteen opponents both met five times or more (v23: 32) and 47.4 of the
+    95 without (v23: 53);
+  - against the giant users, the games with a giant barracks (the play | v22 | v23, won of games): Nagatsuka_Akiya 26 of
+    52 | 8 of 17 | 4 of 15 (9 deaths; rated 26.31 at v23's fetches, 25.96 at v22's), ChuOkupai 29 of 46 | 9 of 13 | 8 of
+    17, yoyo_305 15 of 23 | 2 of 9 | 8 of 11, YALOKGAR 13 of 26 | 6 of 10 | 3 of 6, PACO_SponQy 9 of 16 | 8 of 19 | 6 of
+    14, Temba 3 of 6 | 6 of 10 | 3 of 8, IFleeXyZz 3 of 6 | 3 of 6 | 0 of 3, the others 24 of 36 | 4 of 7 | 15 of 21;
+  - our queen's deaths over all games: 46 (17.0 %) against v22's 42 (15.6 %) and v21's 52 (14.4 %): 34 in games with a
+    giant barracks, 12 without; by opponent Nagatsuka_Akiya 9, PACO_SponQy 8, Temba 5, TetraktysPhi 5;
+  - enemy towers: our queen lost HP to them in 4 games (133 HP; v22 15 games, 114 HP; v21 11 of 360, 58 HP), two of
+    them the stand's games; one race was lost by less than the towers took (925958620, NitMpez, 13:16, 4 HP);
+  - the races: 175 reached turn 250, 118 won (67.4 %); the close ones (within 5 HP) 25 won and 21 lost; 47 kills (17.4 %
+    of the games; v22 14.4 %, v21 10.3 %).
+- **Placement speed:** 26, 22 and 22 minutes from the agents' creation to the leaderboard's last update.
+- **The gap to the boss:** its rating at the fetches, 27.16 to 27.54, is 2.8 to 3.2 above v23's mean and 1.65 to 2.03
+  above its best placement (v22: 3.4 to 3.9 and 1.7 to 2.2, against a boss rated 27.38 to 27.87).
+- **The arena entry** is agent 6911179, v23 upload 3: the selected version.
+- **Files:** `replays/arena/v23/gold/upload-0{1,2,3}/{games,snapshots,checks}` (the main checkout),
+  `docs/data/arena-6911039-placement-2026-11-19.json`, `docs/data/arena-6911039-games-2026-11-19.json` and the same two
+  files for 6911088 and 6911179, the registry's entries; v22 upload 3's manifest re-fetched at 17:23 (90 games,
+  unchanged); the probe, the proxy's csv and v21's and v22's answers in `replays/study/gold-v23-2026-11-19/` (`arena.sh`,
+  sha256 in the experiment's README).

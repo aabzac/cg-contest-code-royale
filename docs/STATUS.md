@@ -23,23 +23,25 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **v23's uploads in Gold, two under P1 against v22's three placements (the user's)**: the file to paste is
-  `artifacts/db9904cb/Player.java` (build `9c243aa5`; master is at the freeze, f845fc8), after `python -B -I
-  tools/arena.py follow v23 --selected v22` from the main checkout. v23 = v22 with the
-  archers retired and the safe stand (`ARCHERS=0,SAFE_STAND=3`), frozen on 2026-11-19 on the user's "Да, v23"; it
-  passed P2 as a targeted fix on PV3 screen block 17 (`docs/data/exp-2026-11-19-retire-archers/`, on the user's "v23 с
-  уходом от башен"; the candidate chosen by `docs/data/study-2026-11-19-after-v22/`). At the upload `playsAs` may not
-  tell v23 from v22 or v21 (the stand acts on 1.1 % of the mirror's maps); the build marker and `cgAttribute` tell the
-  builds apart. The screen: S 0.5015 (0.5003..0.5027) against v22 with 23 of 2,000 mirror maps changed;
-  `boss`, `field` and the flood opponent level; `rival1` −0.41 pp (−1.57..+0.75); G6 on v22's 267 Gold scripts +0.000
-  HP to knights on turns 0-49; beside the gates `gboomR` (the giant user that re-trains when its giant dies, as Gold's
-  do; `FieldBot`'s `GIANT_WAIT`, now in the code) +9.34 pp (+7.68..+11.00) and `gboom` −5.35 pp (−7.01..−3.69). A code
-  review of three reviewers corrected the stand before block 17 (the redirect at `TOWER_HP` or more, the reach along
-  the ring, the overlap clause in `LADDER_CLEAR`'s hold only; block 16 held the first form). Expected (inferred) 0..+0.4
-  rating points; the giant games' giants, knights and deaths can show it. v22 = v21 + archers against the enemy's giants placed three
+- Next step: **the user's go-ahead for the next candidate** (P1 requires nothing: v23 is the selected version). v23 = v22
+  with the archers retired and the safe stand (`ARCHERS=0,SAFE_STAND=3`) placed three times in Gold on 2026-11-19, in the
+  evening: 24.31, 23.14 and 25.51, mean 24.32 against v22's 24.00; P1 "not clearly worse" (+0.32 against −M −2.46;
+  performance +0.22 ± 0.68 against −2 SE −1.35), so v23 is the selected version, with no gain shown
+  (`docs/arena-uploads.md`, Twenty-first candidate; `docs/data/exp-2026-11-19-retire-archers/`, On the arena). v23
+  printed v21's commands in 266 of the 270 games (the safe stand acted in 4): its placements are the play's of v20 and
+  v21 on another day (the ten average 24.87, SD 0.99). **The retirement's local reason did not show**: in the 95 games
+  with an enemy giant barracks v23 won 49.5 % with 35.8 % deaths, v22 the same morning 50.5 % with 33.0 %; the
+  opponents trained fewer giants (2.16 a giant game for 2.74) and our knights came back (+1.86 releases a game there),
+  as the study of 2026-11-19 and `gboomR` (+9.34 pp locally) had it, but the own towers lost to giants rose (4.08 a game
+  for 3.30); the class split gives the retirement −1.14 ± 1.40 rating points in the giant games, unresolved. The
+  proxy's forward check agrees (+0.000 HP on turns 0-49 on v23's 268 scripts against G6's +0.000). On record for the
+  next candidate: neither giant answer shows a gain on the arena, and both calibrated local giant users (`gboom` for the
+  archers, `gboomR` against them) read the question by more than the arena does; the safe stand is too rare to judge
+  (4 games; +11 HP to enemy towers there by the proxy); the archer code is still in the artifact (97,304 of 100,000
+  characters). v22 = v21 + archers against the enemy's giants placed three
   times in Gold on 2026-11-19: 23.41, 25.65 and 22.93, mean 24.00 against v21's 25.52; P1 "not clearly worse" by its
-  rule (−1.52 against −M −2.46; performance −1.66 ± 0.64 against −2 SE −1.28, and P1 asks for both), so v22 is the
-  selected version, with no gain shown. The rule's own part on the arena is −0.08 ± 1.21 rating points in its 89
+  rule (−1.52 against −M −2.46; performance −1.66 ± 0.64 against −2 SE −1.28, and P1 asks for both), so v22 was the
+  selected version until v23's placements that evening, with no gain shown. The rule's own part on the arena is −0.08 ± 1.21 rating points in its 89
   games (`docs/data/exp-2026-11-18-archers/`, On the arena): the opponents trained 2.74 giants a giant game for 2.08,
   our knight releases fell by 2.8 a game with a giant barracks, the opponent's income at turn 100 rose from 6.0 to
   8.6, our queen's deaths there were 33.7 % against 25.1 %. From the study of 2026-11-18, still on
@@ -143,7 +145,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v22; the next screen block is 16, the next
+  upload (+1.2, an inference). The next P2 candidates are screened against v23; the next screen block is 18, the next
   evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the
@@ -164,8 +166,11 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   (docs/data/exp-2026-11-19-retire-archers). Artifact `db9904cb…` (97304 chars of 100000, build `9c243aa5`, config
   `6828023e`; the kept copy `artifacts/db9904cb/Player.java`); procCheck against v01 on 30 maps: 60/60 identical to
   current, 60 wins, 0 timeouts, max first turn 176.1 ms, later 9.1 ms; playsAs v23: 8 of 8 games the same, told from
-  23 other versions. Frozen by `tools/freeze.py`; BOTS' version row and the architecture page follow the selection by
-  P1. The next P2 candidates are screened against v23.
+  23 other versions. Frozen by `tools/freeze.py` (commit f845fc8, with `--no-merge`; master fast-forwarded to it and to
+  b3fcfa9 on the user's word; the full suite in the main checkout 184 tests, 0 failures; `submit` there rebuilt the
+  same bytes, so the main checkout's `build/submit/Player.java` is v23's artifact). Uploaded three times on 2026-11-19
+  and selected by P1 (below), with no gain shown, so BOTS' version row and the architecture page are written. The next
+  P2 candidates are screened against v23.
 - Previous local champion: v22 (2026-11-19 to 2026-11-19) = v21 with the archers against the enemy's giants (once an enemy
   giant barracks stands or an enemy giant is out, an archer barracks on the covered free site nearest the queen and
   one release of archers a giant before the knights; the knights leave the archers' 100 gold unspent from the sighting
@@ -180,9 +185,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   8.2 ms; playsAs v22: 6 of 6 games the same, told from 20 other versions (not from v20 and v21: no mirror game
   differs, and v21's own file plays as v22 there too). Frozen by `tools/freeze.py` (commit 37b866b, master
   fast-forwarded; the full suite in the main checkout 180 tests, 0 failures; `submit` there rebuilt the same bytes, so
-  the main checkout's `build/submit/Player.java` is v22's artifact). Uploaded three times on 2026-11-19 and selected by
-  P1 (below), with no gain shown, so BOTS' version row and the architecture page are written. The next P2 candidates
-  are screened against v22.
+  the main checkout's `build/submit/Player.java` was v22's artifact). Uploaded three times on 2026-11-19 and selected by
+  P1 that day until v23's placements (below), with no gain shown. The candidate screened against it on 2026-11-19 is
+  v23.
 - Previous local champion: v21 (2026-11-18 to 2026-11-19) = v20 with the towers before the second mine against an early
   barracks (once an enemy knight barracks has been seen by turn 30, the second mine waits until two own towers stand:
   mine, barracks, tower, tower, mine) (RUSH_TOWERS=2), frozen 2026-11-18 by the user's decision
@@ -346,7 +351,34 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   upload"; `cr.bot.v09.GreedyBot`, `versions/v09.properties`; `MainBotTest.withV09ParamsCurrentPlaysAsV09`). P2
   screen on PV3 block 0: S 0.5269 against v08, +1.46 pp against `field` (`docs/data/exp-2026-11-05-late-hold/`).
   Not uploaded, no final evaluation, no artifact checked.
-- Selected version (the arena's): **v22** since 2026-11-19, by P1 on three Gold placements, 23.41, 25.65 and 22.93
+- Selected version (the arena's): **v23** since 2026-11-19 (the evening), by P1 on three Gold placements, 24.31, 23.14
+  and 25.51 (mean 24.32, SD 1.19; ranks 5, 8 and 2 of 349), against v22's Gold 23.41, 25.65 and 22.93 (mean 24.00): "not
+  clearly worse" (+0.32 against −M −2.46; performance 24.40 ± 0.48 against 24.18 ± 0.48 at Gold's scale refitted at
+  3.61 on thirty-eight uploads, +0.22 against −2 SE −1.35; `docs/arena-uploads.md`). The second placement already gave
+  the verdict (mean 23.73, −0.27; performance −0.36 against −1.52); the third kept it. **No gain is shown**: +0.32 is
+  0.13 of M and +0.22 is 0.3 SE (by Gold's own pooled SD +0.32 ± 0.75, p 0.67). v23 won 167 of its 270 games (61.9 %;
+  v22 59.6 %) against a field rated 22.16 (v22 22.33; thirteen opponents gave 173 of the 270 games): v22's rating
+  expects 163.5 wins from it, the play's 184.0. 57 lost races (21.1 %, 32 within 10 HP), 46 deaths (17.0 %), 47 kills;
+  nine equal scores at turn 250, three ranked wins as player 0 and six losses as player 1; two games the referee ended
+  by removing the opponent on the first turn. A targeted fix by P2 (S 0.5015 with 1.1 % of the mirror's maps changed),
+  uploaded by the user's decision. Artifact `db9904cb…` (97,304 chars, build `9c243aa5`, config `6828023e`; commit
+  f845fc8; kept copy `artifacts/db9904cb/Player.java`). The rollback artifact. The live agent is 6911179 (upload 3; the
+  arena entry, below). Its code was identical to the artifact in all 270 games (`cgAttribute` SAME 90/90 three times).
+  Gold's own M is 1.84 on 24 df; the verdicts keep Bronze's 2.46. The next candidate's first placement rolls back early
+  below 19.39 (24.32 − 2M). The proxy's forward check agrees (+0.000 HP on turns 0-49 against G6's +0.000); neither
+  judges rules that act after turn 50. What the rules did on the arena
+  (`docs/data/exp-2026-11-19-retire-archers/arena.txt`, 2026-11-19): v21 would print the same commands in 266 of the
+  270 games, so v23's placements are the play's of v20 and v21 on another day (the ten average 24.87, SD 0.99; v23's
+  266 such games rate 24.47 ± 0.48 against the play's 637 at 25.53 ± 0.32). The safe stand acted in 4 games (two won,
+  two deaths; +11 HP to enemy towers there by the proxy). v22 would have commanded otherwise in 93 more, all with an
+  enemy giant barracks: there v23 won 47 of 95 (49.5 %) with 34 deaths (35.8 %) where v22 won 46 of 91 (50.5 %) with 30
+  (33.0 %) that morning; rated 23.00 ± 0.78 against 23.47 ± 0.77; with the games without a giant barracks as the day's
+  control (25.29 ± 0.63 against 24.61 ± 0.61) the retirement's own part is −1.14 ± 1.40 rating points in the giant
+  games (the same split against the play's other days gives −0.97 ± 1.20 to the same commands). The opponents trained
+  2.16 giants a giant game (v22 2.74, the play 2.08), a giant lived 39.0 turns (27.7, 40.2), our knight releases in the
+  games with a giant barracks were 8.88 a game against 7.02 and the opponent's income at turn 100 7.38 against 8.54; the
+  own towers lost to giants 4.08 a game against 3.30. HP lost to enemy towers in 4 games (133 HP; v22 15 games, 114 HP).
+- Previous selected version: v22 (2026-11-19, the morning to the evening), by P1 on three Gold placements, 23.41, 25.65 and 22.93
   (mean 24.00, SD 1.45; ranks 7, 2 and 9 of 347), against v21's Gold 24.78, 26.09, 25.16 and 26.03 (mean 25.52): "not
   clearly worse" by the rule (−1.52 against −M −2.46; performance 24.20 ± 0.48 against 25.86 ± 0.42 at Gold's scale
   refitted at 3.67 on thirty-five uploads, −1.66 against −2 SE −1.28: this rollback condition holds, the mean's does
@@ -360,9 +392,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   equal scores at turn 250, two ranked wins as player 0 and five losses as player 1; three games the referee ended
   by removing the opponent on the first turn. A targeted fix by P2 (S 0.5000 with no map of the mirror changed),
   uploaded by the user's decision. Artifact `46c7de78…` (95,054 chars, build `6bceaef2`, config `01a6fa18`; commit
-  37b866b; kept copy `artifacts/46c7de78/Player.java`). The rollback artifact. The live agent is 6908887 (upload 3;
-  the arena entry, below). Its code was identical to the artifact in all 270 games (`cgAttribute` SAME 90/90 three
-  times). Gold's own M is 1.78 on 22 df; the verdicts keep Bronze's 2.46. The next candidate's first placement rolls
+  37b866b; kept copy `artifacts/46c7de78/Player.java`). The rollback artifact until v23's selection; its last agent was
+  6908887 (upload 3). Its code was identical to the artifact in all 270 games (`cgAttribute` SAME 90/90 three
+  times). Gold's own M was 1.78 on 22 df; the verdicts keep Bronze's 2.46. v23's first placement would have rolled
   back early below 19.07 (24.00 − 2M). The proxy's forward check agrees (+0.000 HP on turns 0-49 against G6's
   +0.005, −0.005..+0.016); neither judges a rule that acts after turn 50. What the rule did on the arena
   (`docs/data/exp-2026-11-18-archers/arena.txt`, 2026-11-19): v21 would command otherwise in 89 of the 270 games
@@ -602,22 +634,23 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   `docs/arena-uploads.md`); artifact `13b3ec0c…` (commit 496bcc5, kept in `artifacts/13b3ec0c/`;
   `docs/BOTS.md`, Artifacts). The rollback artifact for the next candidate is `13b3ec0c`. Previous: v04 (the
   `route` configuration, artifact `da914c4c…`), selected 2026-11-02 to 2026-11-03; v03, 2026-10-30 to 2026-11-02.
-- Arena entry: `aabzac`, agent 6908887 = **v22 upload 3**, **Gold**, pasted 2026-11-19 08:38:41 local (the artifact `46c7de78`
-  a third time, the kept copy named by `tools/arena.py follow v22 --selected v21` before the paste; submission 41757311,
-  registered at 08:39:05 at 0 %): **the placement completed at 09:14:11: score 22.93, local rank 9/347 (global 136)**,
-  `eligibleForPromotion` false; 90 games, 49 wins (seat 0 27 of 46, seat 1 22 of 44), opponents' median 22.84, 14 deaths
-  and 27 lost races, two equal scores (both ranked losses as player 1), two referee removals, the Gold boss met four
-  times and beaten twice; every game identical to the artifact (`cgAttribute` SAME 90/90, marker `6bceaef2` in all);
-  performance 23.13 ± 0.82 at Gold's scale 3.67. The selected version's agent (above).
-- Previous arena entries: agent 6906628 = **v22 upload 2** (pasted 03:00:37; complete 03:25:08: **25.65**, rank 2/347,
-  the third best Gold placement so far; 90 games, 62 wins, opponents' median 23.04, three wins in five games against
-  the Gold boss, SAME 90/90; the arena entry 03:00-08:38) and agent 6906593 = **v22 upload 1** (pasted 02:30:36;
-  complete 02:55:14: **23.41**, rank 7/347; 90 games, 50 wins, opponents' median 22.88, two wins in eight games
-  against the Gold boss, SAME 90/90; the arena entry 02:30-03:00). Before them agent 6903833 = **v21 upload 5** (pasted
-  2026-11-18 14:23:04; **26.03**, rank 2/347; the arena entry until 2026-11-19 02:30, 90 games), 6903075 = v21 upload 4
-  (25.16), 6900444 = v21 upload 3 (26.09, rank 1/347, the best Gold placement so far), 6895677 = v21 upload 2 (24.78)
-  and 6895675 = v21 upload 1 (cut short at 11 % by the next paste: 11 games, no placement score). Before them agent
-  6894506 = v20 upload 3 (24.38), 6891820 = v20 upload 2 (25.59) and 6891034 = v20 upload 1 (23.67).
+- Arena entry: `aabzac`, agent 6911179 = **v23 upload 3**, **Gold**, pasted 2026-11-19 19:04:02 local (the artifact `db9904cb`
+  a third time, the kept copy named by `tools/arena.py follow v23 --selected v22` before the paste; submission 41761283,
+  registered at 19:04:43 at 11 %): **the placement completed at 19:27:46: score 25.51, local rank 2/349 (global 130)**,
+  `eligibleForPromotion` false; 90 games, 58 wins (seat 0 32 of 43, seat 1 26 of 47), opponents' median 23.43, 13 deaths
+  and 19 lost races, one equal score (a ranked loss as player 1), no referee removal, the Gold boss met seven times and
+  beaten four times; every game identical to the artifact (`cgAttribute` SAME 90/90, marker `9c243aa5` in all);
+  performance 25.53 ± 0.84 at Gold's scale 3.61. The selected version's agent (above).
+- Previous arena entries: agent 6911088 = **v23 upload 2** (pasted 17:57:32; complete 18:20:41: **23.14**, rank 8/349; 90
+  games, 54 wins, opponents' median 21.90, two wins in five games against the Gold boss, SAME 90/90; the arena entry
+  17:57-19:04) and agent 6911039 = **v23 upload 1** (pasted 17:25:06; complete 17:52:04: **24.31**, rank 5/349; 90 games,
+  55 wins, opponents' median 22.59, one win in four games against the Gold boss, SAME 90/90; the arena entry
+  17:25-17:57). Before them agent 6908887 = **v22 upload 3** (pasted 08:38:41; **22.93**, rank 9/347; the arena entry
+  until 17:25, 90 games), 6906628 = v22 upload 2 (25.65, rank 2/347) and 6906593 = v22 upload 1 (23.41). Before them
+  agent 6903833 = v21 upload 5 (26.03), 6903075 = v21 upload 4 (25.16), 6900444 = v21 upload 3 (26.09, rank 1/347, the
+  best Gold placement so far), 6895677 = v21 upload 2 (24.78) and 6895675 = v21 upload 1 (cut short at 11 % by the next
+  paste: 11 games, no placement score). Before them agent 6894506 = v20 upload 3 (24.38), 6891820 = v20 upload 2 (25.59)
+  and 6891034 = v20 upload 1 (23.67).
 - v11 in Gold (the study of 2026-11-07, `docs/data/study-2026-11-07-gold/`; its README has the numbers):
   - 44 of the 69 losses in 180 games are HP races at turn 250, 25 are deaths (towers 0.4 HP of a death's last 30
     turns);
@@ -628,13 +661,13 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
     limit in 91 % (Gold 59 %); `field` 60 %; `rival`'s giants 85 % of its games.
 - Noise margins: **M = 2.46, borrowed from Bronze** (11 df) in Silver (the user's decision of 2026-11-04) and in
   **Gold** (2026-11-07), until they decide otherwise. The leagues' own M are printed as context: Silver 1.59 on 4 df
-  (v08's, v10's and v11's Silver placements), Gold 1.78 on 22 df (v11's pair, the threes of v12, v15 to v20 and v22, the pairs of v13 and v14, v21's four). See `noiseMargins` in the registry and
-  `docs/arena-uploads.md` (Silver and Gold noise margins). A Gold candidate rolls back early below 19.07 (v22's Gold
-  mean 24.00 less 2M = 4.93).
+  (v08's, v10's and v11's Silver placements), Gold 1.84 on 24 df (v11's pair, the threes of v12, v15 to v20, v22 and v23, the pairs of v13 and v14, v21's four). See `noiseMargins` in the registry and
+  `docs/arena-uploads.md` (Silver and Gold noise margins). A Gold candidate rolls back early below 19.39 (v23's Gold
+  mean 24.32 less 2M = 4.93).
 - Gold boss: agent 1886843, "Empress Boss" in the replay's `arenaboss` record (the manifests carry it without a
   pseudo), score **27.37** on 2026-11-11 20:31, rated 26.96 at the fetch of 2026-11-14 21:37, 26.87 to 27.95 at those
   of the night of 2026-11-16, 27.43 to 27.91 at those of its evening, 27.34 to 28.84 at those of 2026-11-17, 27.28 to 27.73 at those of
-  2026-11-18 and 27.38 to 27.87 at those of 2026-11-19. Met 90 times, won 36. In v15 upload 3 (920054964), lost 29:55 at turn 250 as player 1 (24 of our 26 HP went in the first
+  2026-11-18, 27.38 to 27.87 at those of 2026-11-19's morning and 27.16 to 27.54 at those of its evening. Met 106 times, won 43. In v15 upload 3 (920054964), lost 29:55 at turn 250 as player 1 (24 of our 26 HP went in the first
   wave before turn 50, the boss's queen lost none); in v17 upload 3 (921624976), lost 83:86 as player 0; in v18's
   uploads five times, **won 84:69** as player 0 (922194146, the first win against it), then lost 73:80 and 41:49 as
   player 0 (922198037, 922199854) and 86:91 and 84:89 as player 1 (922240214, 922242654); in v19's uploads fifteen
@@ -648,9 +681,12 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   and four of six in upload 5 (one of them the equal score 70:70 as player 0); lost twelve races at turn 250, three
   of them by 2 HP or less, and died twice, at turns 188 and 191 (924300716, 924611815); in v22's uploads 17
   times (2026-11-19), **won seven**: two of eight in upload 1, three of five in upload 2 and two of four in upload 3;
-  lost nine races at turn 250, three of them by 5 HP or less, and died once, at turn 121 (925181736). v22's mean is
-  3.4 below the score of 2026-11-11 and 3.4 to 3.9 below the ratings of 2026-11-19, its best placement 1.7 and 1.7 to
-  2.2 (v21: 1.9 and 1.8 to 2.2 below the ratings of its day, its best placement 1.3 and 1.2 to 1.6).
+  lost nine races at turn 250, three of them by 5 HP or less, and died once, at turn 121 (925181736); in v23's uploads
+  16 times (2026-11-19, the evening), **won seven**: one of four in upload 1, two of five in upload 2 and four of seven
+  in upload 3 (two of the seven the equal scores 83:83 and 97:97 as player 0); lost nine races at turn 250 (one of them
+  the 22:22 as player 1) and never died. v23's mean is 3.05 below the score of 2026-11-11 and 2.8 to 3.2 below the
+  ratings of its evening, its best placement 1.9 and 1.65 to 2.03 (v22: 3.4 and 3.4 to 3.9 below the ratings of its
+  morning, its best placement 1.7 and 1.7 to 2.2).
 - Silver boss: agent 1876720 (no pseudo), rating **21.87-21.99** during the fetches of 2026-11-04 00:05-23:24
   (the games manifests of v08 uploads 3-5), 21.84 falling to 21.54 during v10's second placement (2026-11-07
   01:05-01:22), 21.96 when the user looked on 2026-11-07. v08 won 6 of its 16 games against it, v10 all 4 (and
@@ -672,7 +708,14 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - v09's screen (P2, 2026-11-05, `current?LATE_HOLD=200` before the freeze): S 0.5269 (CI 0.5208-0.5329)
   against v08, Δ 0.0000 against `boss`, Δ +0.0146 against `field`, G0 by quiet repeats (`-Pthreads=2` for the
   in-process repeats on this laptop's hybrid cores), G3 skipped. S < 0.60, so no upload recommendation.
-- Candidate judged under P1 (2026-11-19): v22. Placements 23.41, 25.65 and 22.93 (mean 24.00, SD 1.45) against v21's
+- Candidate judged under P1 (2026-11-19, the evening): v23. Placements 24.31, 23.14 and 25.51 (mean 24.32, SD 1.19)
+  against v22's 24.00 (three placements); performance 24.40 ± 0.48 against 24.18 ± 0.48 (scale 3.61, thirty-eight Gold
+  uploads); M 2.46 (borrowed). Neither rollback condition holds (+0.32 against −2.46; +0.22 against −1.35), so v23 is
+  the selected version, with no gain shown. The arena moved +0.3 points where the experiment had put 0..+0.4 on the
+  change; v23 printed v21's commands in 266 of the 270 games, and in the giant games, where the retirement acts, it did
+  as v22 had done that morning (the class split −1.14 ± 1.40 rating points there). The proxy's forward check agrees with
+  G6 (`docs/arena-uploads.md`).
+- Candidate judged under P1 (2026-11-19, the morning): v22. Placements 23.41, 25.65 and 22.93 (mean 24.00, SD 1.45) against v21's
   25.52 (four placements); performance 24.20 ± 0.48 against 25.86 ± 0.42 (scale 3.67, thirty-five Gold uploads); M
   2.46 (borrowed). One rollback condition holds (the performance: −1.66 against −1.28) and one does not (the mean:
   −1.52 against −2.46); P1 rolls back on both, so v22 is the selected version, with no gain shown. The arena moved
@@ -972,10 +1015,11 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   - `SITE_COVER` left `current` with the retirement of 2026-11-14 (its record stays in `cr.bot.Params`). The next screen block is 10, the
     next evaluation block 6 (`docs/data/seed-ledger.json`).
 - Waiting on the user:
-  - nothing P1 requires: v22 is the selected version (three placements, mean 24.00 against v21's 25.52: not clearly
-    worse by the rule, −1.52 where the line is −M −2.46), with no gain shown and both measures below v21's;
-  - v23's uploads (Next step above);
-    whether `gboomR` joins the panel beside the gates (its `FieldBot` knob is in the code with this experiment); and
+  - nothing P1 requires: v23 is the selected version (three placements, mean 24.32 against v22's 24.00: not clearly
+    worse, +0.32), with no gain shown;
+  - the go-ahead for the next candidate (Next step above);
+    whether `gboomR` joins the panel beside the gates (its `FieldBot` knob is in the code; it read the retirement at
+    +9.34 pp, which the arena did not show); and
     whether the flood opponent joins
     P2's panel as a named spec (a PV8: a gate, or the benefit's evidence beside the gates), the barracks-first
     opponents `rush6` and `rushF` and the giant boomer of 2026-11-18 now beside it. On record: the queen under

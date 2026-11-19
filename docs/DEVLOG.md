@@ -6818,3 +6818,60 @@ Fable 5.2", hardcoded in `tools/freeze.py`); the message was amended to this ses
 - This entry is not in the freeze commit: a commit of its own waits for the user's request.
 - For the upload the file to paste is `artifacts/db9904cb/Player.java`, after `python -B -I tools/arena.py follow v23
   --selected v22` from the main checkout.
+
+## 2026-11-19 — v23's Gold uploads (24.31, 23.14, 25.51; P1: v23 selected, no gain shown), the forward check and what the retirement did on the arena
+
+The user pasted v23's artifact `db9904cb` three times on 2026-11-19 ("Есть 3 загрузки"), each after `python -B -I
+tools/arena.py follow v23 --selected v22` in the main checkout: agents 6911039 (17:25), 6911088 (17:57) and 6911179
+(19:04), three whole placements of 90 games, the code SAME 90/90 in each. The tool's data files were copied into the
+worktree byte for byte (the registry, the three manifests and placements, v22 upload 3's manifest fetched again with
+the same 90 games); nothing in the main checkout was edited. Before the first paste the tool found the main checkout's
+`build/submit/Player.java` playing as v23 in 8 of 8 games, told from each of the 23 other versions (the warning the
+experiment had expected did not come).
+
+- **P1** (`python -B -I tools/arena_compare.py --candidate v23 --selected v22` in the worktree repeats the tool's last
+  report): placements 24.31, 23.14 and 25.51 (ranks 5, 8 and 2 of 349), mean 24.32 (SD 1.19) against v22's 24.00;
+  performance 24.40 ± 0.48 against 24.18 ± 0.48, +0.22 ± 0.68 (Gold's scale refitted at 3.61 on thirty-eight
+  uploads). +0.32 against −M −2.46 and +0.22 against −2 SE −1.35: neither rollback condition holds. **Not clearly
+  worse: v23 is the selected version, with no gain shown** (0.13 of M; 0.3 SE). Gold's own M is 1.84 on 24 df (1.78 on
+  22); by it the placement means differ by +0.32 ± 0.75 (p 0.67) from v22's and by −1.20 ± 0.70 (p 0.10) from v21's.
+  The next candidate's first placement rolls back early below 19.39.
+- **The data of the round** (`bash docs/data/exp-2026-11-19-retire-archers/arena.sh`, 100 s: `cgCounter` with v21, v22
+  and v23 on v23's games, the v13 study's probe on the 270 games, `cgAttribute -Pbot=v21` and `-Pbot=v22` on them) and
+  its analysis (`arena.py` → `arena.txt`, on v22's round's loaders, which it loads by path).
+- **The forward check (PV7) agrees**: +0.000 HP to knights on turns 0-49 on v23's 268 scripts against G6's +0.000;
+  `forward.json`. Neither rule acts in the opening (the archers' first command would have differed at turn 74, the
+  median; the stand's differs at turns 79 to 238).
+- **v23 printed v21's commands in 266 of the 270 games**: the safe stand acted in 4 (two won, two deaths). The ten
+  placements of the play (v20's, v21's and v23's) average 24.87 (SD 0.99); v23's distance to v21 is the day's.
+- **The retirement, the same day** (v22 would have commanded otherwise in 93 more games, all with an enemy giant
+  barracks; 95 of v23's games had one):
+  - in the 95: 47 won (49.5 %) and 34 deaths (35.8 %); v22's 91 that morning: 46 won (50.5 %) and 30 deaths (33.0 %).
+    Ratings fitted on the classes: 23.00 ± 0.78 against 23.47 ± 0.77; in the games without a giant barracks (the same
+    commands but for the stand) 25.29 ± 0.63 against 24.61 ± 0.61. **The retirement's own part, the difference of the
+    two gaps: −1.14 ± 1.40 rating points in the giant games** (−0.40 ± 0.49 over all games). The same split of v23
+    against the play's other days, with the same commands, gives −0.97 ± 1.20: a day's swing between the classes is
+    that large.
+  - **The mechanism moved as the study said**: 2.16 giants a giant game against 2.74 (the play 2.08), a giant on the
+    board 39.0 turns against 27.7, our knight releases in the giant-barracks games 8.88 against 7.02 (+1.86,
+    +1.04..+2.68), the opponent's income at turn 100 7.38 against 8.54 and its gold 155 less. **The outcome did not
+    follow**: own towers lost to giants 4.08 a game against 3.30 (+0.79, −0.19..+1.70), won −1.1 points, deaths +2.8.
+  - **Local against arena**: `gboomR` (+9.34 pp on block 17) did not carry over, as `gboom` (+6.26 pp for the archers)
+    had not: two calibrated giant users read the same question by 6-9 pp in opposite directions, and the arena reads
+    level both times.
+- **The safe stand**: 4 games (the study's estimate 1.6 % of the games, here 1.5 %); the proxy puts v21's HP to enemy
+  towers on those scripts 11 below v23's record (one game, 925929359: the step at turn 97, a death at turn 185 where the
+  proxy's v21 ends with 18 HP). Too few to judge.
+- **Other facts of the round**: nine equal scores (three ranked wins as player 0, two of them against the Gold boss;
+  six losses as player 1; the seventy-sixth to eighty-fourth known, both positions 0 in every saved battle list); two
+  opponents removed by the referee on the first turn; the Gold boss met 16 times, seven won, no death (106 games in
+  all, 43 won); 47 kills (17.4 % of the games; v22 14.4 %, v21 10.3 %), 46 deaths (17.0 %); the marker
+  `9c243aa5` in all 270 games.
+- **Records**: `docs/arena-uploads.md` (Twenty-first candidate), `docs/BOTS.md` (v23's version row, v22's and
+  `current`'s rows, v22 upload 3's row, three upload rows, both artifact rows), `docs/rules/inferred.md` (eighty-four
+  equal scores), `docs/local-screen.md` (v23's row), `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the
+  experiment's README (On the arena), `docs/bot-architecture.html` (v23's rules). The registry and the manifests are
+  the tool's, copied; `replays/study/gold-v23-2026-11-19/` is copied to the main checkout.
+- **Not committed**: this round's records and data files. The main checkout holds the tool's own uncommitted data
+  files (the registry, the manifests, the placements), the same bytes as the worktree's copies.
+- Next: the user's go-ahead for the next candidate.

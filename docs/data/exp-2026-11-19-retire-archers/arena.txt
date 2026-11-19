@@ -1,0 +1,365 @@
+v23's Gold games beside v22's and the play's (docs/data/exp-2026-11-19-retire-archers/arena.py).
+v21: 371 games; by upload: 1: 11 games, 11 won, 3 kills, 0 deaths, 0 lost races, 2: 90 games, 58 won, 8 kills, 15 deaths, 17 lost races, 3: 90 games, 59 won, 5 kills, 11 deaths, 20 lost races, 4: 90 games, 54 won, 9 kills, 13 deaths, 23 lost races, 5: 90 games, 63 won, 15 kills, 13 deaths, 14 lost races; removed players 4, equal scores 13
+v22: 270 games; by upload: 1: 90 games, 50 won, 10 kills, 20 deaths, 20 lost races, 2: 90 games, 62 won, 16 kills, 8 deaths, 20 lost races, 3: 90 games, 49 won, 13 kills, 14 deaths, 27 lost races; removed players 3, equal scores 7
+v23: 270 games; by upload: 1: 90 games, 55 won, 12 kills, 19 deaths, 16 lost races, 2: 90 games, 54 won, 18 kills, 14 deaths, 22 lost races, 3: 90 games, 58 won, 17 kills, 13 deaths, 19 lost races; removed players 2, equal scores 9
+the play: 637 games (v21's 371 and the 266 of v20 the rule of the early barracks would not change); v21 in the tables: its four whole placements (360 games)
+
+== 1. the ratings (tools/arena_compare.py's model, Gold's scale 3.614)
+  v19: placements 24.86 25.55 24.86, mean 25.090, SD 0.40; performance 25.60 +- 0.45 on 304 games
+  v20: placements 23.67 25.59 24.38, mean 24.547, SD 0.97; performance 24.58 +- 0.47 on 295 games
+  v21: placements 24.78 26.09 25.16 26.03, mean 25.515, SD 0.65; performance 25.83 +- 0.42 on 371 games
+  v22: placements 23.41 25.65 22.93, mean 23.997, SD 1.45; performance 24.18 +- 0.48 on 270 games
+  v23: placements 24.31 23.14 25.51, mean 24.320, SD 1.19; performance 24.40 +- 0.48 on 270 games
+  P1: not clearly worse (mean +0.32 vs -M = -2.46; performance +0.22 vs -2 SE = -1.35); the difference of the performances 0.22 +- 0.68 (0.3 SE)
+  Gold's own noise: pooled SD 0.920 on 24 df, M 1.84; the verdicts use M 2.46
+  the placement means by Gold's own pooled SD: v23 less v22 +0.32 +- 0.75 (SE), t 0.43 on 24 df, two-sided p 0.671
+  the placement means by Gold's own pooled SD: v23 less v21 -1.20 +- 0.70 (SE), t -1.70 on 24 df, two-sided p 0.102
+  the play's placements: v20's and v21's seven, mean 25.10; with v23's three, ten placements of the play, mean 24.87, SD 0.99, from 23.14 to 26.09
+  v22 less the play's seven placements -1.10 +- 0.63 (SE by the pooled SD), t -1.74, p 0.095
+  v23 less the play's seven placements -0.78 +- 0.63 (SE by the pooled SD), t -1.23, p 0.231
+  the play's 637 games as one rating 25.53 +- 0.32; v22's 270: 24.18 +- 0.48; less the play -1.35 +- 0.57 (-2.4 SE)
+  the play's 637 games as one rating 25.53 +- 0.32; v23's 270: 24.40 +- 0.48; less the play -1.12 +- 0.58 (-1.9 SE)
+  the play's 637 games as one rating 25.53 +- 0.32; v23, the play's commands (not the stand's games)'s 266: 24.47 +- 0.48; less the play -1.06 +- 0.58 (-1.8 SE)
+  v23 less v22, one rating each: +0.22 +- 0.68
+  the early rollback line for the next candidate if v23 is the selected version (its mean less 2 M): 19.39
+
+== 2. the answers on v23's positions
+  v21's (the stand's games): 266 games the same, 4 differ, 0 not compared
+    925925900 upload 1 seat 0 vs Kirbiby: 1 differing turns, the first at turn 79 (a BUILD of another site): v23 [BUILD 4 TOWER | TRAIN], v21 [BUILD 20 TOWER | TRAIN]; won, 250 turns, scores [50.0, 35.0]; HP to enemy towers 0, HP to knights 0; a giant barracks no
+    925926433 upload 1 seat 1 vs daaskare: 2 differing turns, the first at turn 185 (a BUILD of another site): v23 [BUILD 22 TOWER | TRAIN], v21 [BUILD 16 TOWER | TRAIN]; lost, 228 turns, scores [80.0, 0.0]; HP to enemy towers 87, HP to knights 8; a giant barracks no
+    925929359 upload 1 seat 1 vs Temba: 1 differing turns, the first at turn 97 (a BUILD against a MOVE): v23 [MOVE 1623 730 | TRAIN], v21 [BUILD 17 TOWER | TRAIN]; lost, 185 turns, scores [26.0, 0.0]; HP to enemy towers 23, HP to knights 68; a giant barracks yes
+    925935949 upload 2 seat 1 vs cleanrock: 1 differing turns, the first at turn 238 (a BUILD against a MOVE): v23 [BUILD 20 TOWER | TRAIN], v21 [MOVE 1638 330 | TRAIN]; won, 250 turns, scores [60.0, 100.0]; HP to enemy towers 0, HP to knights 0; a giant barracks no
+  v22's: 173 games the same, 97 differ (the stand's 4 among them), 0 not compared
+  the archers' games (v22 differs, not the stand's): 93; the first difference's turn: median 74, quartiles 57 / 100, from 39 to 235; before turn 50 in 8 games; its kind: the TRAIN line alone 29, a BUILD against a MOVE 25, a BUILD of another site 22, another building on the site 14, another MOVE 3
+  the first differing commands (v23's | v22's): BUILD N TOWER | TRAIN  <>  BUILD N BARRACKS-ARCHER | TRAIN: 32; BUILD N TOWER | TRAIN N  <>  BUILD N TOWER | TRAIN: 19; MOVE N N | TRAIN  <>  BUILD N BARRACKS-ARCHER | TRAIN: 19; MOVE N N | TRAIN N  <>  MOVE N N | TRAIN: 4; BUILD N BARRACKS-KNIGHT | TRAIN N  <>  BUILD N BARRACKS-KNIGHT | TRAIN: 4; BUILD N MINE | TRAIN N  <>  BUILD N MINE | TRAIN: 3
+  an enemy giant barracks in v23's games: 95; v22's archers would have acted in 93 of them; without one in 0; a giant barracks and no giant trained: 4 games
+  v22's games: an enemy giant barracks in 91; v22's rule acted in 89 (89 of them with a giant barracks)
+
+== 3. the classes: games with an enemy giant barracks and without
+  the play                 giant barracks: 211 games, won 122 ( 57.8 %), deaths 53 (25.1 %), lost races 36, kills 37; rated 23.38, rating 24.70 +- 0.52
+                           none:           426 games, won 296 ( 69.5 %), deaths 28 ( 6.6 %), lost races 102, kills 48; rated 22.20, rating 26.02 +- 0.41
+  v21 (whole placements)   giant barracks: 125 games, won  71 ( 56.8 %), deaths 34 (27.2 %), lost races 20, kills 21; rated 23.73, rating 24.84 +- 0.67
+                           none:           235 games, won 163 ( 69.4 %), deaths 18 ( 7.7 %), lost races 54, kills 16; rated 22.69, rating 26.35 +- 0.54
+  v22                      giant barracks:  91 games, won  46 ( 50.5 %), deaths 30 (33.0 %), lost races 15, kills 14; rated 23.39, rating 23.47 +- 0.77
+                           none:           179 games, won 115 ( 64.2 %), deaths 12 ( 6.7 %), lost races 52, kills 25; rated 21.79, rating 24.61 +- 0.61
+  v23                      giant barracks:  95 games, won  47 ( 49.5 %), deaths 34 (35.8 %), lost races 14, kills 16; rated 23.03, rating 23.00 +- 0.78
+                           none:           175 games, won 120 ( 68.6 %), deaths 12 ( 6.9 %), lost races 43, kills 31; rated 21.69, rating 25.29 +- 0.63
+  differences of the class ratings (a less b, then the giant class's gap less the other class's):
+    v23 less v22: giant barracks -0.46 +- 1.10, none +0.68 +- 0.87; the giant class's own part -1.14 +- 1.40 rating points in its games, -0.40 +- 0.49 over all games at their share (35.2 %)
+    v23 less the play: giant barracks -1.70 +- 0.93, none -0.73 +- 0.75; the giant class's own part -0.97 +- 1.20 rating points in its games, -0.34 +- 0.42 over all games at their share (35.2 %)
+    v23 less v21 (whole placements): giant barracks -1.84 +- 1.02, none -1.06 +- 0.83; the giant class's own part -0.78 +- 1.32 rating points in its games, -0.27 +- 0.46 over all games at their share (35.2 %)
+    v22 less the play: giant barracks -1.24 +- 0.93, none -1.40 +- 0.73; the giant class's own part +0.17 +- 1.18 rating points in its games, +0.06 +- 0.40 over all games at their share (33.7 %)
+  expected wins at v22's class ratings: v23's giant games 47 won, expected 49.8; the other games 120 won, expected 113.6
+  expected wins at the play's class ratings: v23's giant games 47 won, expected 57.1; the other games 120 won, expected 126.5
+  the games with a giant barracks, v23 less v22 (the archers retired, the same day):
+measure                                                           v22        v23    v23-v22   95 % (bootstrap)
+won, share of games                                             0.505      0.495     -0.011   -0.152..+0.139
+kills of the enemy queen, share                                 0.154      0.168     +0.015   -0.093..+0.120
+won races, share                                                0.352      0.326     -0.025   -0.166..+0.113
+lost races, share                                               0.165      0.147     -0.017   -0.115..+0.089
+our queen's deaths, share                                       0.330      0.358     +0.028   -0.111..+0.167
+game length, turns                                            209.242    209.874     +0.632   -14.846..+15.995
+opponent's rating                                              23.389     23.028     -0.361   -0.931..+0.188
+HP to knights, turns 50-99                                      2.637      2.232     -0.406   -2.172..+1.164
+HP to knights, turns 100-149                                    7.868      9.474     +1.606   -2.748..+6.060
+HP to knights, turns 150-199                                   10.890      9.116     -1.774   -7.365..+3.447
+HP to knights, turns 200-249                                    4.363      7.189     +2.827   -1.138..+6.907
+HP to knights, the game                                        29.890     33.200     +3.310   -5.157..+11.859
+HP to enemy towers, the game                                    0.549      0.442     -0.107   -0.835..+0.729
+the same, turns 50-99                                           6.286      7.979     +1.693   -0.869..+4.329
+the same, turns 100-249                                         8.088     11.263     +3.175   -0.312..+6.501
+the same, the game                                             30.934     32.989     +2.055   -4.217..+8.111
+the final margin, our HP less theirs                            2.560      0.242     -2.318   -12.243..+7.553
+our knight releases, turns 50-99                                1.330      1.926     +0.597   +0.374..+0.824
+our knight releases, turns 100-249                              2.571      3.674     +1.102   +0.403..+1.782
+their knight releases, turns 100-249                            8.198      6.916     -1.282   -2.762..+0.233
+gold mined in the game, ours                                  682.385    647.632    -34.753   -101.017..+35.136
+gold mined in the game, theirs                               1393.418   1238.537   -154.881   -303.240..-8.633
+own towers at turn 100                                          3.632      3.957     +0.324   +0.022..+0.613
+own towers at turn 150                                          3.493      3.603     +0.109   -0.378..+0.601
+enemy giants trained, a game                                    2.648      2.074     -0.575   -0.925..-0.221
+own towers lost to giants, a game                               3.297      4.084     +0.788   -0.186..+1.697
+our knight releases, the game                                   7.022      8.884     +1.862   +1.038..+2.682
+their income at turn 100                                        8.540      7.380     -1.160   -2.152..-0.104
+own towers built, a game                                        6.802      7.726     +0.924   +0.185..+1.647
+our archer releases, a game                                     1.747      0.000     -1.747   -1.956..-1.549
+  the games with a giant barracks, v23 less the play's (the same commands, another day):
+measure                                                          play        v23   v23-play   95 % (bootstrap)
+won, share of games                                             0.578      0.495     -0.083   -0.199..+0.034
+kills of the enemy queen, share                                 0.175      0.168     -0.007   -0.092..+0.091
+won races, share                                                0.403      0.326     -0.077   -0.193..+0.037
+lost races, share                                               0.171      0.147     -0.023   -0.107..+0.066
+our queen's deaths, share                                       0.251      0.358     +0.107   -0.002..+0.217
+game length, turns                                            219.171    209.874     -9.297   -21.673..+2.881
+opponent's rating                                              23.381     23.028     -0.353   -0.927..+0.174
+HP to knights, turns 50-99                                      2.014      2.232     +0.217   -0.977..+1.408
+HP to knights, turns 100-149                                    7.853      9.474     +1.621   -2.366..+5.822
+HP to knights, turns 150-199                                    7.422      9.116     +1.694   -2.209..+5.850
+HP to knights, turns 200-249                                    5.090      7.189     +2.099   -1.151..+6.069
+HP to knights, the game                                        27.450     33.200     +5.750   -1.298..+13.298
+HP to enemy towers, the game                                    0.275      0.442     +0.167   -0.464..+0.909
+the same, turns 50-99                                           5.550      7.979     +2.429   +0.366..+4.824
+the same, turns 100-249                                        11.393     11.263     -0.130   -3.163..+2.956
+the same, the game                                             30.801     32.989     +2.189   -2.806..+7.688
+the final margin, our HP less theirs                            3.398      0.242     -3.156   -11.006..+5.006
+our knight releases, turns 50-99                                2.171      1.926     -0.244   -0.432..-0.067
+our knight releases, turns 100-249                              4.246      3.674     -0.573   -1.217..+0.080
+their knight releases, turns 100-249                            6.697      6.916     +0.219   -0.918..+1.393
+gold mined in the game, ours                                  706.697    647.632    -59.065   -116.377..-0.157
+gold mined in the game, theirs                               1181.246   1238.537    +57.290   -53.651..+171.154
+own towers at turn 100                                          3.921      3.957     +0.035   -0.216..+0.293
+own towers at turn 150                                          3.801      3.603     -0.199   -0.627..+0.220
+enemy giants trained, a game                                    1.872      2.074     +0.202   -0.055..+0.481
+own towers lost to giants, a game                               3.564      4.084     +0.520   -0.210..+1.316
+our knight releases, the game                                   9.649      8.884     -0.765   -1.486..-0.011
+their income at turn 100                                        6.034      7.380     +1.346   +0.535..+2.093
+own towers built, a game                                        7.232      7.726     +0.494   -0.082..+1.124
+our archer releases, a game                                     0.000      0.000     +0.000   +0.000..+0.000
+  the games without a giant barracks, v23 less v22 (the same commands but for the stand: the hours' field and chance):
+measure                                                           v22        v23    v23-v22   95 % (bootstrap)
+won, share of games                                             0.642      0.686     +0.043   -0.053..+0.139
+kills of the enemy queen, share                                 0.140      0.177     +0.037   -0.041..+0.111
+lost races, share                                               0.291      0.246     -0.045   -0.135..+0.046
+our queen's deaths, share                                       0.067      0.069     +0.002   -0.050..+0.053
+game length, turns                                            222.229    214.057     -8.172   -22.853..+5.787
+opponent's rating                                              21.791     21.690     -0.100   -1.029..+0.799
+a booming opponent (four mines before turn 120), share          0.263      0.320     +0.057   -0.039..+0.149
+HP to knights, turns 0-24                                       0.263      0.303     +0.040   -0.237..+0.344
+HP to knights, turns 25-49                                      5.117      5.051     -0.066   -1.719..+1.626
+HP to knights, the game                                        13.039     12.897     -0.142   -3.734..+3.500
+HP to enemy towers, the game                                    0.358      0.520     +0.162   -0.693..+1.392
+the same, the game                                             21.670     23.880     +2.210   -1.633..+6.150
+the final margin, our HP less theirs                            8.899     11.263     +2.363   -2.777..+7.484
+our knight releases, the game                                  10.531      9.789     -0.742   -1.542..+0.010
+their knight releases, the game                                11.721     10.874     -0.846   -2.133..+0.392
+
+== 4. all games: v22 270, v23 270; then v21's four whole placements (360) against v23
+measure                                                           v22        v23    v23-v22   95 % (bootstrap)
+won, share of games                                             0.596      0.619     +0.022   -0.059..+0.107
+kills of the enemy queen, share                                 0.144      0.174     +0.030   -0.030..+0.093
+won races, share                                                0.452      0.444     -0.007   -0.093..+0.074
+lost races, share                                               0.248      0.211     -0.037   -0.111..+0.037
+our queen's deaths, share                                       0.156      0.170     +0.015   -0.048..+0.074
+game length, turns                                            217.852    212.585     -5.267   -15.644..+5.174
+opponent's rating                                              22.329     22.161     -0.168   -0.787..+0.479
+the opponent's first knight barracks on turns 0-5, share        0.104      0.107     +0.004   -0.048..+0.056
+enemy giants in the game, share                                 0.326      0.337     +0.011   -0.070..+0.089
+a booming opponent (four mines before turn 120), share          0.452      0.470     +0.019   -0.063..+0.104
+first contact with one own tower or none, share                 0.056      0.085     +0.030   -0.011..+0.074
+the first contact's turn                                       26.389     26.708     +0.319   -0.787..+1.435
+our first tower's turn                                         13.468     13.396     -0.073   -0.428..+0.284
+our second tower's turn                                        23.101     23.093     -0.008   -0.496..+0.482
+our second mine's turn                                          4.461      5.377     +0.916   +0.013..+1.894
+our first release's turn                                        9.296      9.183     -0.113   -0.450..+0.190
+HP to knights, turns 0-24                                       0.196      0.230     +0.033   -0.167..+0.244
+HP to knights, turns 25-49                                      4.763      5.067     +0.304   -1.007..+1.615
+HP to knights, turns 50-99                                      2.096      2.148     +0.052   -0.815..+0.885
+HP to knights, turns 100-149                                    3.470      4.600     +1.130   -0.548..+2.819
+HP to knights, turns 150-199                                    5.478      4.793     -0.685   -2.919..+1.404
+HP to knights, turns 200-249                                    2.715      3.204     +0.489   -1.074..+1.985
+HP to knights, the game                                        18.719     20.041     +1.322   -2.856..+5.363
+HP to enemy towers, the game                                    0.422      0.493     +0.070   -0.563..+0.937
+the enemy queen's HP to our knights, turns 0-49                12.952     13.148     +0.196   -2.007..+2.419
+the same, turns 50-99                                           3.859      4.863     +1.004   -0.200..+2.178
+the same, turns 100-249                                         7.981      9.074     +1.093   -0.948..+3.156
+the same, the game                                             24.793     27.085     +2.293   -0.978..+5.574
+the final margin, our HP less theirs                            6.763      7.385     +0.622   -4.148..+5.863
+our knight releases, turns 0-49                                 3.178      3.189     +0.011   -0.107..+0.137
+our knight releases, turns 50-99                                1.874      1.963     +0.089   -0.074..+0.248
+our knight releases, turns 100-249                              4.296      4.319     +0.022   -0.470..+0.537
+their knight releases, turns 0-99                               5.296      5.241     -0.056   -0.367..+0.248
+their knight releases, turns 100-249                            6.993      6.167     -0.826   -1.722..+0.004
+gold mined by turn 50, ours                                   188.778    183.726     -5.052   -13.748..+4.093
+gold mined by turn 100, ours                                  370.963    352.774    -18.189   -33.307..-3.237
+gold mined in the game, ours                                  745.396    693.141    -52.256   -97.919..-5.352
+gold mined in the game, theirs                               1059.711    964.907    -94.804   -187.085..-4.326
+own towers at turn 50                                           2.609      2.623     +0.013   -0.099..+0.126
+own towers at turn 100                                          3.802      3.931     +0.129   -0.047..+0.312
+own towers at turn 150                                          4.319      4.379     +0.060   -0.200..+0.320
+the second barracks built, share                                0.737      0.756     +0.019   -0.056..+0.093
+its turn (games that built it)                                109.518    102.750     -6.768   -14.491..+0.358
+an enemy giant barracks in the game, share                      0.337      0.352     +0.015   -0.063..+0.093
+enemy giants trained, a game                                    0.893      0.730     -0.163   -0.389..+0.063
+own towers lost to giants, a game                               1.111      1.437     +0.326   -0.104..+0.778
+our knight releases, the game                                   9.348      9.470     +0.122   -0.507..+0.733
+their knight releases, the game                                12.289     11.407     -0.881   -1.907..+0.141
+their income at turn 100                                        5.648      5.269     -0.378   -0.974..+0.258
+own towers built, a game                                        5.696      6.059     +0.363   -0.015..+0.767
+our archer releases, a game                                     0.589      0.000     -0.589   -0.711..-0.470
+  against v21's four whole placements:
+measure                                                           v21        v23    v23-v21   95 % (bootstrap)
+won, share of games                                             0.650      0.619     -0.031   -0.106..+0.044
+kills of the enemy queen, share                                 0.103      0.174     +0.071   +0.018..+0.128
+won races, share                                                0.547      0.444     -0.103   -0.177..-0.019
+lost races, share                                               0.206      0.211     +0.006   -0.059..+0.068
+our queen's deaths, share                                       0.144      0.170     +0.026   -0.031..+0.083
+game length, turns                                            229.003    212.585    -16.418   -25.614..-7.079
+opponent's rating                                              23.049     22.161     -0.888   -1.468..-0.328
+enemy giants in the game, share                                 0.325      0.337     +0.012   -0.063..+0.083
+a booming opponent (four mines before turn 120), share          0.442      0.470     +0.029   -0.050..+0.107
+HP to knights, turns 0-24                                       0.122      0.230     +0.107   -0.044..+0.286
+HP to knights, turns 25-49                                      4.175      5.067     +0.892   -0.263..+2.011
+HP to knights, the game                                        17.922     20.041     +2.119   -1.893..+5.971
+HP to enemy towers, the game                                    0.161      0.493     +0.331   -0.167..+1.118
+the same, the game                                             23.669     27.085     +3.416   +0.403..+6.550
+the final margin, our HP less theirs                            5.994      7.385     +1.391   -3.102..+5.902
+own towers at turn 100                                          3.954      3.931     -0.023   -0.190..+0.145
+own towers at turn 150                                          4.473      4.379     -0.093   -0.334..+0.149
+an enemy giant barracks in the game, share                      0.347      0.352     +0.005   -0.071..+0.074
+own towers lost to giants, a game                               1.283      1.437     +0.154   -0.256..+0.547
+our knight releases, the game                                  10.103      9.470     -0.632   -1.183..-0.096
+their knight releases, the game                                12.283     11.407     -0.876   -1.768..+0.045
+their income at turn 100                                        4.782      5.269     +0.488   -0.036..+1.032
+
+== 5. the giants
+  the play (637 games)                               190 giant games of 637 (29.8 %), won 105 ( 55.3 %), deaths 53 (27.9 %), kills 31 (16.3 %), lost races 32; giants 2.08 a game; a giant on the board 40.2 turns; own towers lost to giants 3.96 a giant game, 1.90 a giant; no tower lost in 14 games; the first own tower lost 26 / 32 / 38 turns after the first giant's training (176 games); our gold at that training 42 (100 or more in 0 games); our knight releases 9.6, theirs 12.2; their income at turn 100 6.2, 150 6.7; HP to knights from turn 100 22.3, dealt from turn 100 11.8; own towers built 7.4; rating 23.48
+  the play                                           by the own towers lost to giants: 0: 14 games, won 93 %, deaths 0; 1-2: 46 games, won 83 %, deaths 3; 3-4: 65 games, won 52 %, deaths 16; 5-6: 35 games, won 46 %, deaths 14; 7+: 30 games, won 13 %, deaths 20
+  v21, the four whole placements                     117 giant games of 360 (32.5 %), won  65 ( 55.6 %), deaths 34 (29.1 %), kills 20 (17.1 %), lost races 18; giants 2.09 a game; a giant on the board 40.8 turns; own towers lost to giants 3.95 a giant game, 1.89 a giant; no tower lost in 8 games; the first own tower lost 27 / 32 / 38 turns after the first giant's training (109 games); our gold at that training 41 (100 or more in 0 games); our knight releases 9.4, theirs 11.9; their income at turn 100 6.0, 150 6.8; HP to knights from turn 100 21.8, dealt from turn 100 11.8; own towers built 7.5; rating 23.76
+  v22                                                 88 giant games of 270 (32.6 %), won  43 ( 48.9 %), deaths 30 (34.1 %), kills 13 (14.8 %), lost races 15; giants 2.74 a game; a giant on the board 27.7 turns; own towers lost to giants 3.41 a giant game, 1.24 a giant; no tower lost in 13 games; the first own tower lost 26 / 36 / 62 turns after the first giant's training (75 games); our gold at that training 88 (100 or more in 38 games); our knight releases 6.9, theirs 13.7; their income at turn 100 8.6, 150 8.9; HP to knights from turn 100 23.9, dealt from turn 100 8.1; own towers built 6.9; rating 23.40
+                                                     our archers: a barracks in 88 of the giant games (built 6 / 12 / 22 turns after the giant barracks; at turn 66 / 78 / 96), trained in 85 (1.87 releases a game with one); the first archers' training 1 / 7 / 13 turns after the first giant's
+  v22                                                by the own towers lost to giants: 0: 13 games, won 77 %, deaths 0; 1-2: 27 games, won 63 %, deaths 4; 3-4: 27 games, won 48 %, deaths 11; 5-6: 9 games, won 11 %, deaths 7; 7+: 12 games, won 17 %, deaths 8
+  v23                                                 91 giant games of 270 (33.7 %), won  44 ( 48.4 %), deaths 34 (37.4 %), kills 15 (16.5 %), lost races 13; giants 2.16 a game; a giant on the board 39.0 turns; own towers lost to giants 4.26 a giant game, 1.97 a giant; no tower lost in 8 games; the first own tower lost 26 / 32 / 39 turns after the first giant's training (83 games); our gold at that training 41 (100 or more in 0 games); our knight releases 8.8, theirs 12.6; their income at turn 100 7.5, 150 7.2; HP to knights from turn 100 26.7, dealt from turn 100 11.6; own towers built 7.8; rating 23.08
+  v23                                                by the own towers lost to giants: 0: 8 games, won 100 %, deaths 0; 1-2: 23 games, won 65 %, deaths 5; 3-4: 23 games, won 65 %, deaths 6; 5-6: 17 games, won 24 %, deaths 8; 7+: 20 games, won 10 %, deaths 15
+    one giant,   the play:  55 games, won  54.5 %, deaths 19 (34.5 %), kills 12 (21.8 %); towers lost to giants 2.22 a game; our knight releases 8.9; our archer releases 0.00
+    one giant,   v22:       15 games, won  53.3 %, deaths  4 (26.7 %), kills  5 (33.3 %); towers lost to giants 2.20 a game; our knight releases 7.1; our archer releases 1.00
+    one giant,   v23:       26 games, won  46.2 %, deaths 11 (42.3 %), kills  6 (23.1 %); towers lost to giants 3.08 a game; our knight releases 7.9; our archer releases 0.00
+    two giants,  the play:  81 games, won  50.6 %, deaths 29 (35.8 %), kills 12 (14.8 %); towers lost to giants 4.16 a game; our knight releases 9.5; our archer releases 0.00
+    two giants,  v22:       29 games, won  27.6 %, deaths 19 (65.5 %), kills  3 (10.3 %); towers lost to giants 4.34 a game; our knight releases 6.1; our archer releases 1.38
+    two giants,  v23:       38 games, won  55.3 %, deaths 14 (36.8 %), kills  9 (23.7 %); towers lost to giants 3.97 a game; our knight releases 8.8; our archer releases 0.00
+    three or more, the play:  54 games, won  63.0 %, deaths  5 ( 9.3 %), kills  7 (13.0 %); towers lost to giants 5.43 a game; our knight releases 10.4; our archer releases 0.00
+    three or more, v22:       44 games, won  61.4 %, deaths  7 (15.9 %), kills  5 (11.4 %); towers lost to giants 3.20 a game; our knight releases 7.3; our archer releases 2.36
+    three or more, v23:       27 games, won  40.7 %, deaths  9 (33.3 %), kills  0 ( 0.0 %); towers lost to giants 5.81 a game; our knight releases 9.7; our archer releases 0.00
+  the play, giants a giant game: one 55 (29 %), two 81 (43 %), three or more 54 (28 %); the giant barracks at turn 54 / 69 / 94, the first giant's training at 68 / 84 / 113, the second 44 / 64 / 82 turns after the first (135 games); games that reach turn 250: 56 %
+  v22, giants a giant game: one 15 (17 %), two 29 (33 %), three or more 44 (50 %); the giant barracks at turn 54 / 66 / 72, the first giant's training at 68 / 82 / 100, the second 35 / 43 / 57 turns after the first (73 games); games that reach turn 250: 51 %
+  v23, giants a giant game: one 26 (29 %), two 38 (42 %), three or more 27 (30 %); the giant barracks at turn 55 / 69 / 87, the first giant's training at 68 / 80 / 112, the second 35 / 58 / 83 turns after the first (65 games); games that reach turn 250: 46 %
+  the giant users, games with a giant barracks (the play | v22 | v23): won/games, deaths, kills, towers lost to giants a game, giants a game
+    Nagatsuka_Akiya    26/52, 21,  8, 3.60, 1.83      |  8/17,  6,  1, 4.12, 2.53      |  4/15,  9,  2, 4.67, 1.60
+    ChuOkupai          29/46,  6,  3, 3.28, 2.28      |  9/13,  0,  0, 2.31, 3.00      |  8/17,  1,  0, 3.65, 2.41
+    yoyo_305           15/23,  6, 10, 5.04, 2.26      |  2/ 9,  6,  0, 3.67, 2.67      |  8/11,  3,  2, 4.55, 2.27
+    YALOKGAR           13/26,  3,  0, 2.62, 1.54      |  6/10,  0,  0, 0.70, 2.60      |  3/ 6,  1,  0, 3.50, 1.83
+    PACO_SponQy         9/16,  7,  7, 4.56, 1.94      |  8/19, 10,  5, 3.68, 2.16      |  6/14,  8,  4, 5.00, 2.00
+    Temba               3/ 6,  3,  2, 7.17, 2.50      |  6/10,  4,  5, 2.50, 3.40      |  3/ 8,  5,  3, 5.62, 2.62
+    IFleeXyZz           3/ 6,  3,  2, 5.33, 1.83      |  3/ 6,  2,  0, 5.00, 3.33      |  0/ 3,  3,  0, 6.67, 2.33
+    (the others)       24/36,  4,  5, 2.28, 1.28      |  4/ 7,  2,  3, 5.00, 2.00      | 15/21,  4,  5, 2.38, 1.90
+  v23's other opponents with a giant barracks: ArmandP 3, Bulgot 1, Cadmiom 1, Dingodino 1, Guan-Ying 1, Icebox 1, Kaunas 1, Nagatwin 1, PACO_Adel-Le-bogoss-du-59 1, Taohbi 1, USaGiSaIKoU 1, Yapix839 1, Yawp 1, cdurbin 2, eddernstein 1, gpoussel_ 1, rush123321 1, tashman01 1
+
+== 6. the enemy towers and the stand
+  the play: HP to enemy towers in 20 of 637 games (3.1 %), 219 HP in all (0.34 a game); lost races among them 10, of them lost by less than the towers took 8
+  v21: HP to enemy towers in 11 of 360 games (3.1 %), 58 HP in all (0.16 a game); lost races among them 4, of them lost by less than the towers took 4
+  v22: HP to enemy towers in 15 of 270 games (5.6 %), 114 HP in all (0.42 a game); lost races among them 3, of them lost by less than the towers took 0
+  v23: HP to enemy towers in 4 of 270 games (1.5 %), 133 HP in all (0.49 a game); lost races among them 1, of them lost by less than the towers took 1
+    the proxy on 925925900: v23 (its record) HP to enemy towers 0, to knights 0, its HP at the end 50; v21 there 7, 0, 43; v21's lines differ on 76 turns, the opponent's script off the record from turn 83
+    the proxy on 925926433: v23 (its record) HP to enemy towers 87, to knights 8, its HP at the end 0; v21 there 81, 16, 0; v21's lines differ on 17 turns, the opponent's script off the record from turn -1
+    the proxy on 925929359: v23 (its record) HP to enemy towers 23, to knights 68, its HP at the end 0; v21 there 11, 61, 18; v21's lines differ on 80 turns, the opponent's script off the record from turn 179
+    the proxy on 925935949: v23 (its record) HP to enemy towers 0, to knights 0, its HP at the end 100; v21 there 0, 0, 100; v21's lines differ on 10 turns, the opponent's script off the record from turn -1
+  the proxy on v23's 268 scripts: HP to enemy towers 133 (v23's record) against 122 (v21 in its seat); scripts where v21's lines differ from the record: 4
+
+== 7. per upload: games; won, kills, deaths, lost races (shares); at turn 250; lost races within 10 HP; HP to knights; giant barracks games (won); the opponent's rating (mean, median, players)
+  v22 upload 1:  90 games;  55.6 %, 11.1 %, 22.2 %, 22.2 %; 59 at turn 250, 31 before it; 14 of 20 lost races within 10 HP; 23.62; 39 (20); 22.70, 22.88, 30
+     seat 0: 26 of 41, seat 1: 24 of 49; rated 22 or more: 66 games (30 won), 24 or more: 30 (13), below 20: 8 (8); equal scores 2 (as player 1 1); removed players 1; kills 10, deaths 20
+  v22 upload 2:  90 games;  68.9 %, 17.8 %,  8.9 %, 22.2 %; 66 at turn 250, 24 before it; 12 of 20 lost races within 10 HP; 13.66; 20 (12); 22.13, 23.04, 40
+     seat 0: 38 of 49, seat 1: 24 of 41; rated 22 or more: 57 games (37 won), 24 or more: 27 (18), below 20: 21 (17); equal scores 3 (as player 1 2); removed players 0; kills 16, deaths 8
+  v22 upload 3:  90 games;  54.4 %, 14.4 %, 15.6 %, 30.0 %; 61 at turn 250, 29 before it; 13 of 27 lost races within 10 HP; 18.88; 32 (14); 22.16, 22.84, 40
+     seat 0: 27 of 46, seat 1: 22 of 44; rated 22 or more: 62 games (28 won), 24 or more: 24 (11), below 20: 18 (14); equal scores 2 (as player 1 2); removed players 2; kills 13, deaths 14
+  v23 upload 1:  90 games;  61.1 %, 13.3 %, 21.1 %, 17.8 %; 58 at turn 250, 32 before it; 11 of 16 lost races within 10 HP; 21.80; 33 (16); 22.15, 22.59, 42
+     seat 0: 26 of 38, seat 1: 29 of 52; rated 22 or more: 50 games (24 won), 24 or more: 24 (7), below 20: 12 (11); equal scores 6 (as player 1 4); removed players 1; kills 12, deaths 19
+     the archers' games 32 (16 won), the stand's 3 (1 won); with a giant barracks 33 (16 won), rating 23.19 +- 1.31; without 57 (39 won), rating 24.89 +- 1.09
+  v23 upload 2:  90 games;  60.0 %, 20.0 %, 15.6 %, 24.4 %; 57 at turn 250, 33 before it; 11 of 22 lost races within 10 HP; 21.49; 29 (14); 21.47, 21.90, 47
+     seat 0: 29 of 51, seat 1: 25 of 39; rated 22 or more: 44 games (17 won), 24 or more: 20 (7), below 20: 23 (19); equal scores 2 (as player 1 1); removed players 1; kills 18, deaths 14
+     the archers' games 29 (14 won), the stand's 1 (1 won); with a giant barracks 29 (14 won), rating 21.59 +- 1.43; without 61 (40 won), rating 24.36 +- 1.05
+  v23 upload 3:  90 games;  64.4 %, 18.9 %, 14.4 %, 21.1 %; 60 at turn 250, 30 before it; 10 of 19 lost races within 10 HP; 16.83; 33 (17); 22.86, 23.43, 33
+     seat 0: 32 of 43, seat 1: 26 of 47; rated 22 or more: 69 games (39 won), 24 or more: 37 (18), below 20: 13 (13); equal scores 1 (as player 1 1); removed players 0; kills 17, deaths 13
+     the archers' games 32 (16 won), the stand's 0 (0 won); with a giant barracks 33 (17 won), rating 23.95 +- 1.28; without 57 (41 won), rating 26.68 +- 1.13
+
+== 8. the races (games that reach turn 250) and their margins
+  the play: 466 races, 328 won (70.4 %); close (within 5 HP) 127: 74 won, 53 lost; lost within 2 HP 36; equal scores 20 (as player 1 11, all ranked losses; as player 0 9); standoffs 67 (won 38); HP lost to knights 11.33 and to towers 0.41, theirs 20.83 and 0.46
+  v21: 270 races, 196 won (72.6 %); close (within 5 HP) 78: 51 won, 27 lost; lost within 2 HP 21; equal scores 13 (as player 1 7, all ranked losses; as player 0 6); standoffs 51 (won 32); HP lost to knights 10.79 and to towers 0.13, theirs 20.39 and 0.34
+  v22: 186 races, 119 won (64.0 %); close (within 5 HP) 49: 29 won, 20 lost; lost within 2 HP 11; equal scores 7 (as player 1 5, all ranked losses; as player 0 2); standoffs 30 (won 18); HP lost to knights 11.55 and to towers 0.46, theirs 20.74 and 0.54
+  v23: 175 races, 118 won (67.4 %); close (within 5 HP) 46: 25 won, 21 lost; lost within 2 HP 12; equal scores 9 (as player 1 6, all ranked losses; as player 0 3); standoffs 24 (won 14); HP lost to knights 13.62 and to towers 0.02, theirs 22.00 and 0.43
+
+== 9. our queen's deaths
+  the play: 81 deaths of 637 games (12.7 %): with enemy giants 53 (of 190 such games), without 28 (of 447); a booming opponent 74 (of 271); before turn 100 2, on turns 100-149 18, 150-199 31, 200-249 30; with two own towers or fewer standing at the end 68; the opponent's rating 23.94
+  v21: 52 deaths of 360 games (14.4 %): with enemy giants 34 (of 117 such games), without 18 (of 243); a booming opponent 48 (of 159); before turn 100 2, on turns 100-149 10, 150-199 21, 200-249 19; with two own towers or fewer standing at the end 45; the opponent's rating 24.09
+  v22: 42 deaths of 270 games (15.6 %): with enemy giants 30 (of 88 such games), without 12 (of 182); a booming opponent 36 (of 122); before turn 100 2, on turns 100-149 6, 150-199 17, 200-249 17; with two own towers or fewer standing at the end 32; the opponent's rating 23.25
+  v23: 46 deaths of 270 games (17.0 %): with enemy giants 34 (of 91 such games), without 12 (of 179); a booming opponent 40 (of 127); before turn 100 3, on turns 100-149 7, 150-199 18, 200-249 18; with two own towers or fewer standing at the end 36; the opponent's rating 23.28
+  v23's deaths by opponent: Nagatsuka_Akiya 9, PACO_SponQy 8, Temba 5, TetraktysPhi 5, IFleeXyZz 3, 40R15T3 3, yoyo_305 3, ChuOkupai 2, daaskare 1, Cadmiom 1, YALOKGAR 1, USaGiSaIKoU 1, eddernstein 1, isoborneol 1, Icebox 1, Bulgot 1
+  v23's deaths: a giant barracks in 34 of 46; a giant in 34; the stand's games 2
+
+== 10. opponents met 5 times or more by v22 and by v23 (the same day): games, won, lost races, deaths, giant barracks games; the opponent's rating (v22 | v23)
+    ChuOkupai          16 games, 12 won,  4 lost races,  0 deaths, giant barracks 13, rated 24.08 | 22 games, 11 won,  9 lost races,  2 deaths, giant barracks 17, rated 24.51
+    TetraktysPhi       13 games,  4 won,  7 lost races,  2 deaths, giant barracks  0, rated 22.35 | 21 games, 10 won,  6 lost races,  5 deaths, giant barracks  0, rated 23.03
+    Nagatsuka_Akiya    18 games,  9 won,  3 lost races,  6 deaths, giant barracks 17, rated 25.96 | 16 games,  5 won,  2 lost races,  9 deaths, giant barracks 15, rated 26.31
+    (boss)             17 games,  7 won,  9 lost races,  1 deaths, giant barracks  0, rated 27.63 | 16 games,  7 won,  9 lost races,  0 deaths, giant barracks  0, rated 27.34
+    40R15T3            20 games,  8 won, 11 lost races,  1 deaths, giant barracks  0, rated 24.53 | 15 games,  5 won,  7 lost races,  3 deaths, giant barracks  0, rated 24.76
+    PACO_SponQy        24 games, 13 won,  1 lost races, 10 deaths, giant barracks 19, rated 22.87 | 15 games,  7 won,  0 lost races,  8 deaths, giant barracks 14, rated 23.37
+    YALOKGAR           16 games, 10 won,  6 lost races,  0 deaths, giant barracks 10, rated 23.44 | 13 games,  9 won,  3 lost races,  1 deaths, giant barracks  6, rated 23.52
+    NitMpez            17 games, 11 won,  6 lost races,  0 deaths, giant barracks  0, rated 24.61 | 12 games,  4 won,  8 lost races,  0 deaths, giant barracks  0, rated 24.65
+    yoyo_305            9 games,  2 won,  1 lost races,  6 deaths, giant barracks  9, rated 22.75 | 12 games,  9 won,  0 lost races,  3 deaths, giant barracks 11, rated 22.71
+    Petras             10 games,  5 won,  5 lost races,  0 deaths, giant barracks  0, rated 22.03 | 10 games,  9 won,  1 lost races,  0 deaths, giant barracks  0, rated 21.73
+    Temba              10 games,  6 won,  0 lost races,  4 deaths, giant barracks 10, rated 22.28 |  8 games,  3 won,  0 lost races,  5 deaths, giant barracks  8, rated 22.55
+    sayelr             18 games, 10 won,  2 lost races,  6 deaths, giant barracks  0, rated 23.50 |  7 games,  7 won,  0 lost races,  0 deaths, giant barracks  0, rated 23.01
+    IFleeXyZz           6 games,  3 won,  1 lost races,  2 deaths, giant barracks  6, rated 21.96 |  6 games,  3 won,  0 lost races,  3 deaths, giant barracks  3, rated 22.19
+    together: v22 194 games, 51.5 % won, 28.9 % lost races, 19.6 % deaths | v23 173 games, 51.4 % won, 26.0 % lost races, 22.5 % deaths
+    games with a giant barracks against these opponents (both sets have such games): v23 won 32 of 74, v22's rates at v23's mix expect 37.1
+    games without one against these opponents (both sets have such games): v23 won 53 of 95, v22's rates at v23's mix expect 47.4
+
+== 11. v23: opponents met 6 times or more, and the Gold boss (no pseudo)
+  ChuOkupai          22 games, won 11, lost races  9, deaths  2, rating 24.51; dealt 14.0, taken 18.5; a giant barracks in 17 (won 8), giants 1.86 a game, towers lost to them 2.82
+  TetraktysPhi       21 games, won 10, lost races  6, deaths  5, rating 23.03; dealt 27.6, taken 32.9; a giant barracks in 0 (won 0), giants 0.00 a game, towers lost to them 0.00
+  Nagatsuka_Akiya    16 games, won  5, lost races  2, deaths  9, rating 26.31; dealt 23.6, taken 34.9; a giant barracks in 15 (won 4), giants 1.50 a game, towers lost to them 4.38
+  (boss)             16 games, won  7, lost races  9, deaths  0, rating 27.34; dealt 10.8, taken 15.9; a giant barracks in 0 (won 0), giants 0.00 a game, towers lost to them 0.00
+  PACO_SponQy        15 games, won  7, lost races  0, deaths  8, rating 23.37; dealt 44.0, taken 51.1; a giant barracks in 14 (won 6), giants 1.87 a game, towers lost to them 4.67
+  40R15T3            15 games, won  5, lost races  7, deaths  3, rating 24.76; dealt 22.9, taken 29.5; a giant barracks in 0 (won 0), giants 0.00 a game, towers lost to them 0.00
+  YALOKGAR           13 games, won  9, lost races  3, deaths  1, rating 23.52; dealt 19.2, taken 15.5; a giant barracks in 6 (won 3), giants 0.85 a game, towers lost to them 1.62
+  yoyo_305           12 games, won  9, lost races  0, deaths  3, rating 22.71; dealt 52.7, taken 30.8; a giant barracks in 11 (won 8), giants 2.08 a game, towers lost to them 4.17
+  NitMpez            12 games, won  4, lost races  8, deaths  0, rating 24.65; dealt 3.4, taken 4.2; a giant barracks in 0 (won 0), giants 0.00 a game, towers lost to them 0.00
+  Petras             10 games, won  9, lost races  1, deaths  0, rating 21.73; dealt 23.1, taken 9.9; a giant barracks in 0 (won 0), giants 0.00 a game, towers lost to them 0.00
+  Temba               8 games, won  3, lost races  0, deaths  5, rating 22.55; dealt 44.6, taken 45.4; a giant barracks in 8 (won 3), giants 2.62 a game, towers lost to them 5.62
+  sayelr              7 games, won  7, lost races  0, deaths  0, rating 23.01; dealt 41.4, taken 2.7; a giant barracks in 0 (won 0), giants 0.00 a game, towers lost to them 0.00
+  IFleeXyZz           6 games, won  3, lost races  0, deaths  3, rating 22.19; dealt 47.2, taken 37.2; a giant barracks in 3 (won 0), giants 1.17 a game, towers lost to them 3.33
+  the boss: 16 games, 7 won (as player 0 5 of 8, as player 1 2 of 8); 16 at turn 250; our HP lost to knights 15.9 and to towers 0.0, its 10.8 and 0.1; rated 27.16-27.54
+    boss game 925930971 upload 1 seat 0: scores [83.0, 83.0], won, 250 turns, rating 27.26
+    boss game 925931548 upload 1 seat 0: scores [64.0, 78.0], lost, 250 turns, rating 27.31
+    boss game 925932616 upload 1 seat 1: scores [12.0, 1.0], lost, 250 turns, rating 27.37
+    boss game 925934279 upload 1 seat 1: scores [22.0, 22.0], lost, 250 turns, rating 27.37
+    boss game 925939664 upload 2 seat 0: scores [97.0, 97.0], won, 250 turns, rating 27.37
+    boss game 925940559 upload 2 seat 0: scores [76.0, 59.0], won, 250 turns, rating 27.29
+    boss game 925940903 upload 2 seat 1: scores [71.0, 37.0], lost, 250 turns, rating 27.29
+    boss game 925941162 upload 2 seat 0: scores [70.0, 80.0], lost, 250 turns, rating 27.40
+    boss game 925941237 upload 2 seat 0: scores [28.0, 32.0], lost, 250 turns, rating 27.40
+    boss game 925958062 upload 3 seat 1: scores [40.0, 28.0], lost, 250 turns, rating 27.47
+    boss game 925958394 upload 3 seat 1: scores [58.0, 2.0], lost, 250 turns, rating 27.54
+    boss game 925958439 upload 3 seat 0: scores [90.0, 74.0], won, 250 turns, rating 27.43
+    boss game 925959086 upload 3 seat 1: scores [74.0, 75.0], won, 250 turns, rating 27.31
+    boss game 925959883 upload 3 seat 0: scores [96.0, 83.0], won, 250 turns, rating 27.20
+    boss game 925960077 upload 3 seat 1: scores [60.0, 50.0], lost, 250 turns, rating 27.27
+    boss game 925960595 upload 3 seat 1: scores [4.0, 27.0], won, 250 turns, rating 27.16
+
+== 12. v23's games with equal scores (CG's ranks; docs/rules/inferred.md) and with a removed player
+  v23 925925905 upload 1 seat 1 vs schwarzahl: scores [89.0, 89.0], ranks [0, 1], lost, 250 turns
+  v23 925925910 upload 1 seat 0 vs R4N4R4M4: scores [75.0, -1.0], ranks [0, 1], won, 1 turns
+  v23 925928491 upload 1 seat 0 vs Donrico79: scores [21.0, 21.0], ranks [0, 1], won, 250 turns
+  v23 925929690 upload 1 seat 1 vs Neumann: scores [90.0, 90.0], ranks [0, 1], lost, 250 turns
+  v23 925930033 upload 1 seat 1 vs cdurbin: scores [50.0, 50.0], ranks [0, 1], lost, 250 turns
+  v23 925930971 upload 1 seat 0 vs None: scores [83.0, 83.0], ranks [0, 1], won, 250 turns
+  v23 925934279 upload 1 seat 1 vs None: scores [22.0, 22.0], ranks [0, 1], lost, 250 turns
+  v23 925935676 upload 2 seat 0 vs _Azke: scores [45.0, -1.0], ranks [0, 1], won, 1 turns
+  v23 925936936 upload 2 seat 1 vs Nagatwin: scores [63.0, 63.0], ranks [0, 1], lost, 250 turns
+  v23 925939664 upload 2 seat 0 vs None: scores [97.0, 97.0], ranks [0, 1], won, 250 turns
+  v23 925959235 upload 3 seat 1 vs NitMpez: scores [30.0, 30.0], ranks [0, 1], lost, 250 turns
+
+== 13. by the opponent's rating (the rating at the fetch): games, won (v21's four whole placements | v22 | v23)
+  below 17:   19 games, 100.0 % won ( 19), deaths  0, lost races  0 |  14 games,  92.9 % won ( 13), deaths  0, lost races  1 |  18 games,  88.9 % won ( 16), deaths  0, lost races  2
+  17-20:      28 games,  92.9 % won ( 26), deaths  2, lost races  0 |  33 games,  78.8 % won ( 26), deaths  0, lost races  7 |  30 games,  90.0 % won ( 27), deaths  3, lost races  0
+  20-22:      44 games,  72.7 % won ( 32), deaths  4, lost races  8 |  38 games,  71.1 % won ( 27), deaths  5, lost races  6 |  59 games,  74.6 % won ( 44), deaths  4, lost races 11
+  22-24:      94 games,  63.8 % won ( 60), deaths 17, lost races 17 | 104 games,  51.0 % won ( 53), deaths 29, lost races 22 |  82 games,  58.5 % won ( 48), deaths 25, lost races  9
+  24 and up: 175 games,  55.4 % won ( 97), deaths 29, lost races 49 |  81 games,  51.9 % won ( 42), deaths  8, lost races 31 |  81 games,  39.5 % won ( 32), deaths 14, lost races 35
+  v21: 360 games, 234 won (65.0 %), 52 deaths, 74 lost races, 37 kills; the opponents' mean rating 23.05; at 22 or more 75 % of the games, at 24 or more 49 %
+  v22: 270 games, 161 won (59.6 %), 42 deaths, 67 lost races, 39 kills; the opponents' mean rating 22.33; at 22 or more 69 % of the games, at 24 or more 30 %
+  v23: 270 games, 167 won (61.9 %), 46 deaths, 57 lost races, 47 kills; the opponents' mean rating 22.16; at 22 or more 60 % of the games, at 24 or more 30 %
+  expected wins from v23's field (270 games, 167 won): at v21's performance 25.83: 188.3; at the play's rating 25.53: 184.0; at v22's 24.18: 163.5; at v23's 24.40: 167.0
+
+== 14. v23's opponents: games with each (the first fourteen), distinct players by upload
+  ChuOkupai 22, TetraktysPhi 21, Nagatsuka_Akiya 16, (boss) 16, PACO_SponQy 15, 40R15T3 15, YALOKGAR 13, yoyo_305 12, NitMpez 12, Petras 10, Temba 8, sayelr 7, IFleeXyZz 6, Neumann 4; together 177 of 270 games; distinct players 82
+  v22, distinct players by upload: 1: 30, 2: 40, 3: 40; in all 78
+  v23, distinct players by upload: 1: 42, 2: 47, 3: 33; in all 82

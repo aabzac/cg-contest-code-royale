@@ -216,3 +216,82 @@ The user's "Да, v23" (2026-11-19). Before the freeze:
 - Files: `screen.sh`, `candidate.patch` (block 17's code) and `candidate-block-16.patch`, `block-16/` and `block-17/`
   (the pairings' summaries). Raw reports (gitignored; copied to the main checkout): `replays/bench/exp-2026-11-19-retire-archers/`
   (`screen-16/`, `screen-17/` with `quiet.txt` and the repeats, `dev-3/`, `proxy-dev-v2.csv` and `.txt`).
+
+## On the arena (2026-11-19)
+
+The user uploaded v23 three times in Gold (agents 6911039, 6911088 and 6911179), three whole placements: **24.31, 23.14
+and 25.51** (ranks 5, 8 and 2 of 349), mean 24.32 against v22's 24.00; performance 24.40 ± 0.48 against 24.18 ± 0.48
+(+0.22 ± 0.68). P1: not clearly worse (neither rollback condition holds), v23 selected, no gain shown
+(`docs/arena-uploads.md`, Twenty-first candidate). The expectation written above was 0..+0.4 points, inferred.
+
+`arena.sh` (cgCounter with v21, v22 and v23 for the forward check, the v13 study's probe on v23's 270 games,
+`cgAttribute -Pbot=v21` and `-Pbot=v22` on them), `arena.py` → `arena.txt`, `forward.json`.
+
+- **v23 printed v21's commands in 266 of the 270 games.** The safe stand acted in the other 4 (v21 would print
+  another line there on one or two turns, first at turns 79, 97, 185 and 238). So v23's three placements are the
+  play's (v20's and v21's seven) on another day: the ten placements average 24.87 (SD 0.99, from 23.14 to 26.09), and
+  v23's mean is 0.78 below the seven (−0.78 ± 0.63 by Gold's pooled SD, p 0.23). As one rating its 266 games with the
+  play's commands are 24.47 ± 0.48 against the play's 637 at 25.53 ± 0.32.
+- **The forward check (PV7) agrees**: on v23's own 268 scripts the recorded v23 less the proxy's v22 is **+0.000 HP**
+  to knights on turns 0-49 (+0.000..+0.000) against G6's +0.000; on turns 0-99 −0.17 (−0.39..+0.05); the covered share
+  of contact turns 100.00 % for both; v22's lines differ from the record in 97 scripts, and the opponent's script is
+  off the record by turn 50 in one of them (by turn 75 in 1.9 %). The archer rule's first command would have differed
+  at turn 74 (the median; quartiles 57 and 100, before turn 50 in 8 games), so the check, like G6, says only that the
+  opening is untouched.
+- **The archers retired, the same day.** An enemy giant barracks stood in 95 of v23's games, and v22's rule would have
+  acted in 93 of them (in none without one):
+
+  | games | v22 (archers), the morning | v23 (none), the evening | the play (none), 2026-11-17 and 18 |
+  | --- | --- | --- | --- |
+  | an enemy giant barracks | 91: 46 won (50.5 %), 30 deaths (33.0 %), rated 23.47 ± 0.77 | 95: 47 won (49.5 %), 34 deaths (35.8 %), rated 23.00 ± 0.78 | 211: 122 won (57.8 %), 53 deaths (25.1 %), rated 24.70 ± 0.52 |
+  | no giant barracks (the same commands but for the stand) | 179: 115 won (64.2 %), 12 deaths, rated 24.61 ± 0.61 | 175: 120 won (68.6 %), 12 deaths, rated 25.29 ± 0.63 | 426: 296 won (69.5 %), 28 deaths, rated 26.02 ± 0.41 |
+  | the giant class's gap less the other class's, v23 less | −1.14 ± 1.40 | | −0.97 ± 1.20 |
+
+  The opponents in the first row rated 23.39, 23.03 and 23.38. Against v22 the class split gives the archers +1.14 ±
+  1.40 rating points in the giant games (unresolved); against the play's other days the same split gives −0.97 ± 1.20
+  to the same commands, which is how far a day moves one class against the other. Neither way does the retirement
+  show the gain it was chosen for.
+- **The mechanism the study named moved as it said.** Giants a giant game 2.16 (v22 2.74, the play 2.08); three or more
+  in 30 % of the giant games (50 %, 28 %); the second giant 58 turns after the first (43, 64); a giant on the board 39.0
+  turns (27.7, 40.2), 1.97 own towers lost a giant (1.24, 1.90). In the games with a giant barracks against v22's: our
+  knight releases 8.88 a game against 7.02 (+1.86, +1.04..+2.68), the opponent's income at turn 100 7.38 against 8.54
+  (−1.16, −2.15..−0.10), its gold over the game 155 less (−303..−9), its knight releases from turn 100 on −1.28
+  (−2.76..+0.23), the enemy queen's HP to our knights from turn 100 on +3.2 (−0.3..+6.5).
+- **The outcome did not follow.** In the same games: won −1.1 points (−15.2..+13.9), our queen's deaths +2.8
+  (−11.1..+16.7), own towers lost to giants 4.08 a game against 3.30 (+0.79, −0.19..+1.70), HP to knights over the game
+  33.2 against 29.9 (+3.3, −5.2..+11.9), the final margin 0.2 against 2.6. More knights and fewer giants came with more
+  towers lost and as many deaths. **`gboomR`'s +9.34 pp (+7.68..+11.00) did not carry over**, as `gboom`'s +6.26 pp did
+  not for v22's archers: two calibrated giant users in a row read the archers question by more than the arena shows
+  in either direction.
+- Against the giant users, the games with a giant barracks (the play | v22 | v23, won of games, deaths): Nagatsuka_Akiya
+  26/52, 21 | 8/17, 6 | 4/15, 9 (rated 26.31 at v23's fetches, 25.96 at v22's); ChuOkupai 29/46, 6 | 9/13, 0 | 8/17, 1;
+  yoyo_305 15/23, 6 | 2/9, 6 | 8/11, 3; YALOKGAR 13/26, 3 | 6/10, 0 | 3/6, 1; PACO_SponQy 9/16, 7 | 8/19, 10 | 6/14, 8;
+  Temba 3/6, 3 | 6/10, 4 | 3/8, 5; IFleeXyZz 3/6, 3 | 3/6, 2 | 0/3, 3; the others 24/36, 4 | 4/7, 2 | 15/21, 4. Against
+  the thirteen opponents both versions met five times or more, at v23's mix, v22's rates expect 37.1 wins of the 74
+  games with a giant barracks (v23: 32) and 47.4 of the 95 without (v23: 53).
+- **The safe stand acted in 4 games** (1.5 %; the study's estimate on the play's games was 11 of 696, 1.6 %): 925925900
+  (Kirbiby, won 50:35; a tower on another site at turn 79), 925926433 (daaskare, lost, our queen dead at turn 228;
+  another tower site at turn 185 and once more), 925929359 (Temba, a giant user: the step off the range instead of a
+  top-up at turn 97; lost, dead at turn 185) and 925935949 (cleanrock, won 100:60; a tower where v21 walks, at turn
+  238). The proxy (v21 in v23's seat on those scripts against the opponent's recorded lines) puts v21's HP to enemy
+  towers at 7, 81, 11 and 0 against v23's recorded 0, 87, 23 and 0, and v21's queen alive at the end of 925929359 with
+  18 HP (the opponent's script off the record from turn 179): +11 HP to towers for the stand over the four games,
+  against the study's expected saving. Four games are too few to judge the rule; the arena does not support it either.
+- **The enemy towers**: our queen lost HP to them in 4 of v23's 270 games (133 HP: 87 in 925926433 and 23 in 925929359,
+  two of the stand's games and deaths; 19 in 925935982, a death at turn 240; 4 in 925958620, a race lost 13:16 against
+  NitMpez, by less than the towers took), v22 in 15 (114 HP), v21 in 11 of 360 (58 HP).
+- **The rest of the day**: v23 won 167 of 270 (61.9 %) against a field rated 22.16 (v22 22.33, v21's four placements
+  23.05); at the play's rating the model expects 184.0 wins from it, at v22's 163.5. Against players rated 24 or more
+  it won 32 of 81 (39.5 %; v22 42 of 81, v21 97 of 175). 47 kills (17.4 %; v22 14.4 %, v21 10.3 %), 46 deaths (17.0 %;
+  v22 15.6 %, v21 14.4 %; 34 of them in games with a giant barracks), 57 lost races (21.1 %; v22 24.8 %, v21 20.6 %).
+  Nine equal scores (three ranked wins as player 0, six losses as player 1; three against the Gold boss); two opponents
+  removed by the referee on the first turn; the Gold boss met 16 times, seven won.
+- **What follows is not decided here**: neither form of the giant answer shows a gain on the arena (the archers −0.08 ±
+  1.21 against the play in v22's round, the retirement −1.14 ± 1.40 against the archers on the same day), and the local
+  giant users have misread it twice. The archer code is still in the artifact (97,304 of 100,000 characters, 2,696
+  left).
+- **Files** (gitignored, `replays/study/gold-v23-2026-11-19/`, copied to the main checkout; sha256): `forward.csv`
+  `ba4a2cd5…e9db`, `probe-v23/events.csv` `d8533c8b…92f9`, `turns.csv` `f8e9aebf…db0b`, `waves.csv` `d395d03e…2f9d`,
+  `as-v21-upload-01.txt` to `-03.txt` `5c6f3ce9…`, `13b68313…` and `0669a166…`, `as-v22-upload-01.txt` to `-03.txt`
+  `ce764b94…`, `7ffcfa45…` and `b54754f8…`. In Git: `arena.txt` `a4fdf3f8…84c3`, `forward.json` `6fafb467…aba`. v22's
+  probe is the one of 2026-11-19 (`replays/study/gold-v22-2026-11-19/`), v21's of 2026-11-18, v20's of 2026-11-17.
