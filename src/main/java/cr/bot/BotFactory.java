@@ -84,6 +84,7 @@ public final class BotFactory {
             case "v21": return new cr.bot.v21.GreedyBot(new cr.bot.v21.Params().apply(params("v21")).apply(overrides));
             case "v22": return new cr.bot.v22.GreedyBot(new cr.bot.v22.Params().apply(params("v22")).apply(overrides));
             case "v23": return new cr.bot.v23.GreedyBot(new cr.bot.v23.Params().apply(params("v23")).apply(overrides));
+            case "v24": return new cr.bot.v24.GreedyBot(new cr.bot.v24.Params().apply(params("v24")).apply(overrides));
             case "current": return new MainBot(new cr.bot.current.Params().apply(overrides));
             case "field": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(overrides));
             case "rival": return new cr.bot.field.FieldBot(new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL).apply(overrides));
@@ -133,6 +134,7 @@ public final class BotFactory {
             case "v21": return "v21 " + new cr.bot.v21.Params().apply(params("v21")).apply(overrides);
             case "v22": return "v22 " + new cr.bot.v22.Params().apply(params("v22")).apply(overrides);
             case "v23": return "v23 " + new cr.bot.v23.Params().apply(params("v23")).apply(overrides);
+            case "v24": return "v24 " + new cr.bot.v24.Params().apply(params("v24")).apply(overrides);
             case "current": return "current " + new cr.bot.current.Params().apply(overrides);
             case "field": return "field " + new cr.bot.field.FieldParams().apply(overrides);
             case "rival": return "rival " + new cr.bot.field.FieldParams().apply(cr.bot.field.FieldParams.RIVAL).apply(overrides);

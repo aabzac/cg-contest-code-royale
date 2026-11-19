@@ -9,7 +9,7 @@
   "evaluation": "closed 2026-11-05 by PV3 (as the screen pool); was block k = seeds 400000 + 2000 k .. + 1999; its verdicts stand"
  },
  "next": {
-  "screen-pv3": 18,
+  "screen-pv3": 19,
   "evaluation-pv3": 6,
   "screen": null,
   "evaluation": null
@@ -476,6 +476,17 @@
    "control": "v22 (the local champion and the selected version)",
    "series": "direct and mirror on 2000 maps; candidate and v22 against boss on the first 500 maps (3 threads, 200 ms); candidate and v22 against field and rival1 (R1) on 2000 maps (G4 and G5, run as for a strategy candidate); G6 by cgCounter on v22's Gold games (not a block); beside the gates, candidate and v22 on 2000 maps each against the giant user that re-trains when its giant dies rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=0,GIANT_WAIT=1 (gboomR), the giant boomer rival1?TOWERS=2,INCOME=15,GIANT_TURN=50 (gboom) and the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15",
    "verdict": "pass as a targeted fix: S 0.5015 (CI 0.5003..0.5027) against v22, 23 of 2000 maps changed (1.1 %), all the stand's; G2 boss delta 0.0000, no game differs; G4 field delta 0.0000 (26 maps changed, the same score); G5 rival1 delta -0.0041 (CI -0.0157..+0.0075); G6 on v22's 267 Gold scripts: the HP to knights on turns 0-49 +0.000 (CI +0.000..+0.000) against the limit +0.5, the cover 100.00 % against 99.98 %, no script off the record before turn 50; the regression tests StrategyParamsTest.safeStandStepsAlongTheRingOffAnEnemyTowersRange, safeStandTakesTheHoldOutOfAnEnemyRange, archersBuildTheirBarracksOnceAGiantBarracksIsSeen and archersTrainBeforeTheKnightsAndTheirGoldIsKeptFromTheSighting; G0: no error, timeout or extra line in 25000 games, the slow turns at 8 threads (field 4, rival1 6, gboomR 15, gboom 17, flood 9) repeated at 2 threads with the same 20000 games and none; G3 skipped (no old). Beside the gates: gboomR delta +0.0934 (CI +0.0768..+0.1100), 0.6910 against 0.5976, the bar on its lower bound (above +0.03) holds; gboom delta -0.0535 (CI -0.0701..-0.0369), 0.7085 against 0.7620; the flood opponent delta 0.0000 (10 maps changed). One arm on the block: no final evaluation; the 0.60 upload recommendation does not apply to a fix that leaves the mirror almost alone. The block's number was read from this ledger before the run (block 16 held the candidate's first form) and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
+  },
+  {
+   "pool": "screen-pv3",
+   "k": 18,
+   "seeds": "1018000000 + 397 i, i < 2000",
+   "date": "2026-11-19",
+   "experiment": "docs/data/exp-2026-11-19-kite-fan",
+   "candidate": "current?KITE_SIM=2,KITE_SIM_TOP=24 (v17's kiting rollout with every heading that passes v08's binding, at most 24 against the 8 best by v08's static score, and standing still played out for two turns against three), screened as a strategy candidate",
+   "control": "v23 (the local champion and the selected version)",
+   "series": "direct and mirror on 2000 maps; candidate and v23 against rival1 (R1, G5) and field (G4) on 2000 maps; candidate and v23 against boss on the first 500 maps (3 threads, 200 ms); G6 by cgCounter on v23's Gold games (not a block); beside the gates, candidate and v23 on 2000 maps each against the flood opponent rival1?GIANTS=0,TOWERS=2,INCOME=15 and the giant user that re-trains when its giant dies rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=0,GIANT_WAIT=1 (gboomR)",
+   "verdict": "pass: S 0.5363 (CI 0.5218..0.5507) against v23, 1990 of 2000 maps changed; G2 boss delta 0.0000 (1.0000 against 1.0000); G4 field delta -0.0016 (CI -0.0035..+0.0002); G5 rival1 delta +0.0396 (CI +0.0265..+0.0528); G6 on v23's 268 Gold scripts: the HP to knights on turns 0-49 -0.985 (CI -1.315..-0.655) against the limit +0.5, 0-99 -1.302, the cover 99.97 % against 100.00 %, the opponent off the record by turn 50 in 3.0 % of the scripts; G0: no error, timeout or extra line in 21000 games, the slow turns at 8 threads (direct 10, field 3, rival1 36, flood 13, gboomR 11) repeated at 2 threads with the same 20000 games and none, but for one slow turn in a third game of the first field repeat, whose second repeat had none with the same games; G3 skipped (no old). Beside the gates: the flood opponent delta +0.0192 (CI +0.0064..+0.0321), gboomR delta -0.0060 (CI -0.0216..+0.0096). The time bar of the experiment: the artifact with the candidate's parameters in procCheck on 30 maps, the longest later turn 18.5 ms against v01, 17.3 against boss, 20.0 against rival1 (bar 25), no timeout. One arm on the block: the screen is the evaluation; below the 0.60 upload recommendation. The block's number was read from this ledger before the run and the entry written after it. The local champion by P2; the default and the freeze await the user's decision"
   }
  ]
 }

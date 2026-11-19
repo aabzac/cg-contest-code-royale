@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# The replay proxy on the third-party development scripts (the Gold games of v11-v19, 2,245 scripts): v23 and each arm of
+# `current` play our seat against the recorded opponents (cgCounter); the archers experiment's proxy_table.py pairs each
+# arm with v23 by script (proxy-table.txt). v20's, v21's and v23's scripts are the control's own play (v23 prints v21's
+# commands but for the safe stand) and v23's own 268 are G6's set for the next candidate; none of them is read here. Run
+# from the repository root of a worktree under .claude/worktrees (the replays live in the main checkout; relative paths,
+# because MSYS rewrites absolute ones in Gradle's -P arguments), with nothing else running:
+#   [OUT=<csv>] [VERSUS="A:B ..."] bash docs/data/study-2026-11-19-after-v23/proxy.sh ARM [ARM ...]
+# where an ARM is a parameter list such as GIANT_GUARD=500 (',' becomes ';' in the bot spec). A csv that exists is not
+# replayed.
+set -u
+R=${R:-../../../replays}
+OUT=${OUT:-replays/study/after-v23-2026-11-19/proxy-dev.csv}
+DOC=docs/data/study-2026-11-19-after-v23
+VERSUS=${VERSUS:-}
+mkdir -p "$(dirname "$OUT")"
+BOTS=v23
+for arm in "$@"; do BOTS="$BOTS,current?$(echo "$arm" | tr ',' ';')"; done
+REPLAYS=""
+for v in 11 12 13 14 15 16 17 18 19; do REPLAYS="$REPLAYS $R/arena/v$v/gold"; done
+start=$(date +%s)
+[ -f "$OUT" ] || { ./gradlew -q cgCounter "-Pout=$OUT" "-Pbots=$BOTS" -Pthreads=8 "-Preplays=${REPLAYS# }" > "${OUT%.csv}.log" 2>&1; echo "cgCounter exit $?, $(( $(date +%s) - start )) s"; }
+sha256sum "$OUT"
+python -B -I docs/data/exp-2026-11-18-archers/proxy_table.py "$OUT" "${TABLE:-$DOC/proxy-table.txt}" --control v23 ${VERSUS:+--versus $VERSUS}

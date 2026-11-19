@@ -1,0 +1,131 @@
+diff --git a/src/main/java/cr/bot/current/MainBot.java b/src/main/java/cr/bot/current/MainBot.java
+index 73113b4..8980fd4 100644
+--- a/src/main/java/cr/bot/current/MainBot.java
++++ b/src/main/java/cr/bot/current/MainBot.java
+@@ -111,6 +111,17 @@ public final class MainBot implements Bot {
+             }
+         }
+         if (cmd == null) cmd = p.KITE_SIM > 0 ? kiteSim(s, qx, qy, deadlineNanos) : kite(s, qx, qy);
++        // GIANT_GUARD: with no threat, the own tower a giant breaks (or is about to) gets her top-ups, before the touch rule.
++        boolean guard = false;
++        int idle = -1;
++        if (cmd == null && p.GIANT_GUARD > 0 && p.GIANT_DEAD == 0 && threat == 0 && clearOfKnights(s, qx, qy, p.GIANT_CLEAR)) {
++            int g = giantTower(s, qx, qy);
++            if (g >= 0) {
++                cmd = walkTo(s, Command.build(g, "TOWER"), g == touched, hx, hy, barracks, income, towers);
++                guard = true;
++                deadSite = -1;
++            }
++        }
+         // DEAD_MINE: she reaches the mine site chosen instead of a dead top-up: its mine before the touch rule's other builds.
+         if (cmd == null && p.DEAD_MINE > 0 && deadSite >= 0 && touched == deadSite && threat == 0 && free(s, touched) && s.sGold[touched] > 0
+             && !underEnemyTower(s, touched))
+@@ -183,14 +194,30 @@ public final class MainBot implements Bot {
+                 if (tw >= 0 && p.IDLE_OVERLAP == 1) {
+                     // IDLE_OVERLAP: the idle tower is the best-covered one; a planned walk.
+                     int it = idleTower(s, hx, hy, tw);
++                    idle = it;
+                     cmd = walkTo(s, Command.build(it, "TOWER"), it == touched, hx, hy, barracks, income, towers);
+-                } else cmd = tw >= 0 ? Command.build(tw, "TOWER") : Command.move((int) hx, (int) hy);
++                } else {
++                    idle = tw;
++                    cmd = tw >= 0 ? Command.build(tw, "TOWER") : Command.move((int) hx, (int) hy);
++                }
++            }
++        }
++        // GIANT_GUARD with GIANT_DEAD: a dead top-up (a BUILD TOWER on an own tower at TOWER_HP or more, touched or the idle
++        // walk's) gives way to the tower a giant breaks.
++        if (p.GIANT_GUARD > 0 && p.GIANT_DEAD == 1 && threat == 0 && clearOfKnights(s, qx, qy, p.GIANT_CLEAR)
++            && (idle >= 0 && s.towerHp[idle] >= p.TOWER_HP || cmd.queen == Command.BUILD && "TOWER".equals(cmd.structure)
++                && s.stType[cmd.site] == Const.TOWER && s.stOwner[cmd.site] == 0 && s.towerHp[cmd.site] >= p.TOWER_HP)) {
++            int g = giantTower(s, qx, qy);
++            if (g >= 0) {
++                cmd = walkTo(s, Command.build(g, "TOWER"), g == touched, hx, hy, barracks, income, towers);
++                guard = true;
++                deadSite = -1;
+             }
+         }
+         // DEAD_MINE: the rule in force tops up the tower she touches at DEAD_HP or more (100 HP at most, 10 or less from 790):
+         // with no threat and no knight within DEAD_CLEAR she sets out for a gold site or an own mine below its maximum under
+         // her towers' cover within DEAD_MINE instead, and the errand holds over the next turns (above).
+-        if (p.DEAD_MINE > 0 && deadSite < 0 && touched >= 0 && cmd.queen == Command.BUILD && cmd.site == touched && "TOWER".equals(cmd.structure)
++        if (p.DEAD_MINE > 0 && !guard && deadSite < 0 && touched >= 0 && cmd.queen == Command.BUILD && cmd.site == touched && "TOWER".equals(cmd.structure)
+             && s.stType[touched] == Const.TOWER && s.stOwner[touched] == 0 && s.towerHp[touched] >= p.DEAD_HP
+             && threat == 0 && clearOfKnights(s, qx, qy, p.DEAD_CLEAR, p.DEAD_CLEAR_HP)) {
+             int m = deadMineSite(s, qx, qy);
+@@ -213,6 +240,29 @@ public final class MainBot implements Bot {
+         return cmd.train(train(s));
+     }
+ 
++    /**
++     * GIANT_GUARD's tower: of the own towers that an enemy giant walks to (its nearest own tower, as the engine moves it) and
++     * touches or will touch within GIANT_LEAD, those within GIANT_GUARD of the queen, outside every enemy tower's range and with
++     * no enemy knight within THREAT_RANGE of the centre; the nearest to her. -1: none.
++     */
++    private int giantTower(GameState s, double qx, double qy) {
++        int best = -1;
++        double bd = (double) p.GIANT_GUARD * p.GIANT_GUARD;
++        for (int c = 0; c < s.nCreeps; c++) {
++            if (s.cOwner[c] != 1 || s.cType[c] != Const.GIANT) continue;
++            final double gx = s.cx[c], gy = s.cy[c];
++            int t = nearest(s, gx, gy, i -> s.stType[i] == Const.TOWER && s.stOwner[i] == 0);
++            if (t < 0) continue;
++            double gap = Math.sqrt(Physics.distSq(s.sx[t], s.sy[t], gx, gy)) - (s.sr[t] + Const.CREEP_RADIUS[Const.GIANT] + Const.TOUCHING_DELTA);
++            if (gap > p.GIANT_LEAD) continue;
++            double d = Physics.distSq(s.sx[t], s.sy[t], qx, qy);
++            if (d >= bd || underEnemyTower(s, t) || !clearOfKnights(s, s.sx[t], s.sy[t], p.THREAT_RANGE)) continue;
++            bd = d;
++            best = t;
++        }
++        return best;
++    }
++
+     /** SAFE_STAND: the margin outside every enemy tower's range that the target point keeps. */
+     private static final int SAFE_MARGIN = 30;
+ 
+@@ -499,7 +549,9 @@ public final class MainBot implements Bot {
+         if (n == 0) return null;
+         double bestScore = rollout(Double.NaN) + 5, bestTower = Double.MAX_VALUE;
+         Command best = null;
+-        for (int c = 0; c < Math.min(n, p.KITE_SIM_TOP); c++) {
++        // KITE_SIM_UNITS: a crowded plan (more creeps within its reach than that) plays out v17's 8 headings at most.
++        int top = p.KITE_SIM_UNITS > 0 && start.nCreeps > p.KITE_SIM_UNITS ? Math.min(p.KITE_SIM_TOP, 8) : p.KITE_SIM_TOP;
++        for (int c = 0; c < Math.min(n, top); c++) {
+             double score = rollout(candA[c]);
+             if (score > bestScore || score == bestScore && endTower < bestTower) { bestScore = score; bestTower = endTower; best = heading(qx, qy, candA[c]); }
+         }
+diff --git a/src/main/java/cr/bot/current/Params.java b/src/main/java/cr/bot/current/Params.java
+index a398076..bd62764 100644
+--- a/src/main/java/cr/bot/current/Params.java
++++ b/src/main/java/cr/bot/current/Params.java
+@@ -174,6 +174,30 @@ public final class Params {
+      * inside an enemy tower's range; the flight under a threat is v22's. 0: off (v22).
+      */
+     public int SAFE_STAND = 3;
++    /**
++     * GIANT_GUARD = R &gt; 0 (pilot, 2026-11-19, docs/data/study-2026-11-19-after-v23): the tower a giant breaks. With no enemy
++     * knight within THREAT_RANGE of her, an own tower that an enemy giant walks to (its nearest own tower) and touches or
++     * will touch within GIANT_LEAD, within R of the queen, outside every enemy tower's range and with no enemy knight within
++     * THREAT_RANGE of its centre, gets her: she walks to it and tops it up to the maximum (a top-up of 100 outpaces one
++     * giant's 80 a turn); the nearest such tower to her first. Before the touch rule, the DEAD_MINE errand and LADDER_CLEAR's
++     * hold; the errand ends, and DEAD_MINE does not take that top-up for a dead one. 0: off (v23).
++     */
++    public int GIANT_GUARD = 0;
++    public int GIANT_LEAD = 100;
++    /**
++     * GIANT_CLEAR = R &gt; 0 (pilot): GIANT_GUARD acts only with no enemy knight within R of her (500: LADDER_CLEAR's
++     * radius); 0: the threat check alone. GIANT_DEAD = 1 (pilot): GIANT_GUARD acts only in place of a dead top-up, after
++     * every other rule: the turn's command a BUILD TOWER on an own tower at TOWER_HP or more (the one she touches, or the
++     * idle walk's tower); 0: before the touch rule.
++     */
++    public int GIANT_CLEAR = 0;
++    public int GIANT_DEAD = 0;
++    /**
++     * KITE_SIM_UNITS = U &gt; 0 (pilot, 2026-11-19, docs/data/study-2026-11-19-after-v23): with more than U creeps left in
++     * KITE_SIM's plan (those within its reach), at most 8 headings are played out (v17's number), which bounds the work of a
++     * crowded turn when KITE_SIM_TOP is larger; 0: KITE_SIM_TOP always.
++     */
++    public int KITE_SIM_UNITS = 0;
+ 
+     public Params copy() {
+         Params p = new Params();

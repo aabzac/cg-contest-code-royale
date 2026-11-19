@@ -6875,3 +6875,104 @@ experiment had expected did not come).
 - **Not committed**: this round's records and data files. The main checkout holds the tool's own uncommitted data
   files (the registry, the manifests, the placements), the same bytes as the worktree's copies.
 - Next: the user's go-ahead for the next candidate.
+
+## 2026-11-19 — The next candidate after v23: the kiting rollout on two turns over the whole fan; the giant guard refuted (`docs/data/study-2026-11-19-after-v23/`)
+
+The user's "Да, выбирай" after v23's upload records (committed as a7dec08 and merged). A study, no P2 block; v23's own
+268 Gold scripts were read by no pilot arm; the bot's code in the tree is v23's (the pilot's flags are in the study's
+`pilot.patch`, sha256 `6aa3b1b9…`, which applies to a7dec08; the sources were checked out again and recompiled after
+the runs). Its README has the method, the tables and the limits; here the course of the work.
+
+- **The giants' towers** (`bust.py` → `bust.txt`): 1,140 own towers lost to giants in v20's, v21's and v23's Gold
+  games, 3.58 a game with an enemy giant barracks. In the 12 turns before the fall 27 % (0.96 a game) had the queen
+  within 300 of the tower with no knight within 250, topping up another tower (52 % of them at 700 HP or more) or
+  walking elsewhere; 21 % she had topped up and left (the kiting, or the touch rule's stop at 700 and the errands); 27 %
+  were under a threat. A top-up outpaces one giant by the rules.
+- **The giant guard** (`GIANT_GUARD`, `GIANT_LEAD`; the first sweep, set 1, 500 maps): with no threat, she walks to the
+  own tower a giant walks to and tops it up to 800. Every active form lost against `gboomR`, `gboom`, `gboom4` and
+  `rival1`, the more so the more it acts (−4.85 to −18.40 pp against `gboom4`); no map of the mirror or the flood
+  opponent changed; the no-op arm `GIANT_LEAD=150` changed nothing (current at its defaults is v23). The probe against
+  `gboom4` (`guard-profile.txt`): towers lost to giants 6.47 → 5.22 a giant game, but our income at turn 150 3.8 → 2.6,
+  deaths 23.2 → 31.2 %, won 0.736 → 0.639. The form in place of dead top-ups with no knight within 500
+  (`GIANT_DEAD=1,GIANT_CLEAR=500`) is nearly empty: `gboomR` +0.60 pp, 41 proxy scripts changed.
+- **The kiting rollout** (rounds 2-6, `round2.sh` … `round6.sh`; sets 1 and 2, 500 maps each): the fan of headings played
+  out (`KITE_SIM_TOP` 16 or 24 against 8), the horizon (`KITE_SIM` 1 or 2 against 3), a crowd bound on the fan
+  (`KITE_SIM_UNITS`, a pilot flag), the pull and the HP weight. `KITE_SIM=2,KITE_SIM_TOP=24` over both sets: the
+  mirror +3.73 pp (+1.66..+5.79; 0.5220 and 0.5525), `rival1` +1.73, the flood opponent +3.12 (+1.30..+4.95),
+  `gboomR` +0.25; on set 1 `gboom` +3.00, `gboom4` +1.75, `field` +0.15. The replay proxy (`proxy.sh`; 2,245
+  third-party scripts of v11-v19, three csv files): −0.83 ± 0.11 HP to knights on turns 0-49 (the 16-heading fan on
+  three turns −0.37, the 2-turn horizon alone −0.30, both with 16 headings −0.66), +1.13 HP at the scripts' end, 28
+  deaths against v23's 40. `KITE_SIM=1,KITE_SIM_TOP=24` is level with it locally (the mirror +4.28) at v23's work, but
+  reads −0.55 with 46 deaths on the proxy. The work of a kiting turn: 50 `Rules` turns at most against v23's 27;
+  LegScan's longest turn against the flood opponent (`legscan.txt`, 60 maps, 2 threads) has a median of 2.9 ms a game
+  against 1.9, its maxima noise (20.8 ms for v23, 37.5 for an arm with less work).
+- **The commands**, with `S=docs/data/study-2026-11-19-after-v23` and `D=replays/bench/study-2026-11-19-after-v23`: the
+  first sweep `OUT=$D/dev-1 BASE=1 bash $S/sweep.sh GIANT_LEAD=150 GIANT_GUARD=500 GIANT_GUARD=800
+  GIANT_GUARD=500,GIANT_LEAD=300 GIANT_GUARD=300,GIANT_LEAD=0`; the probe `OUT=$D/probe MAPS=200 BASE=1 bash
+  docs/data/study-2026-11-18-after-v21/probe.sh v23-gboom4 v23 "rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=4"
+  guard500-gboom4 "current?GIANT_GUARD=500" "rival1?TOWERS=2,INCOME=15,GIANT_TURN=50,GIANTS_MAX=4"` and `python -B -I
+  docs/data/study-2026-11-18-after-v21/oppprofile.py $S/guard-profile.txt "v23 vs gboom4=$D/probe/v23-gboom4"
+  "GIANT_GUARD=500 vs gboom4=$D/probe/guard500-gboom4"`; then `bash $S/round2.sh` … `bash $S/round6.sh` in turn (each
+  names its arms; the second compiles the pilot code). About 20-60 s a 500-map series at 8 threads (the guard's longer
+  giant fights the slower), 75 s a probe, 10-20 s a LegScan run, 2-3 min a proxy csv; nothing else Java ran meanwhile.
+- **The choice**: `KITE_SIM=2,KITE_SIM_TOP=24`, no new code, through P2 as a strategy change on PV3 screen block 18
+  (one arm, so the screen is the evaluation; G6 on v23's 268 scripts; the time read again on the artifact), then the
+  user's decisions on the freeze (v24) and the uploads. Expected (inferred) +0.3..+0.6 rating points, by the PV7 rate at
+  which v17's kiting step carried. Not chosen: the giant guard in any form, the crowd bound, the 16-heading fan on
+  three turns (the candidate on record since 2026-11-17), the halved pull, the doubled HP weight; the one-turn rollout
+  stays the fallback if the experiment's time checks fail.
+- **Records**: the study's README, `docs/STATUS.md` (Next step, Waiting on the user), `docs/SUMMARY.md`, `docs/PLAN.md`.
+  The raw reports, probes, LegScan runs, logs and the proxy's csv files are in
+  `replays/bench/study-2026-11-19-after-v23/` and `replays/study/after-v23-2026-11-19/` (gitignored; copied to the main
+  checkout, 176 files, identical). Nothing is committed.
+- Next: the user's word on the experiment.
+
+## 2026-11-20 — The kiting rollout on two turns over the whole fan passes the P2 screen on block 18 (`docs/data/exp-2026-11-19-kite-fan/`)
+
+The user's "Да, запускай" (2026-11-19) on the study after v23: `current?KITE_SIM=2,KITE_SIM_TOP=24` (two of v17's
+parameters, no new code) through P2 as a strategy candidate. Revision a7dec08 with the study's and this experiment's
+uncommitted records; the bot's sources are a7dec08's. The bars, the predictions and an experiment-own time bar were in
+the README before the run; the block's number was read from the seed ledger before it.
+
+- **The screen** (`K=18 bash docs/data/exp-2026-11-19-kite-fan/screen.sh`, 2026-11-19 23:43 to 2026-11-20 00:04):
+  - G1 direct against v23: S 0.5363 (0.5218..0.5507), 1,990 of 2,000 maps changed;
+  - G2 `boss`: 1.0000 against 1.0000; G4 `field`: Δ −0.16 pp (−0.35..+0.02); G5 `rival1`: Δ +3.96 pp (+2.65..+5.28);
+  - G6 on v23's 268 Gold scripts: −0.985 HP to knights on turns 0-49 (−1.315..−0.655) against the limit +0.5, 0-99
+    −1.30, the cover 99.97 % against 100.00 %, the opponents off the record by turn 50 in 3.0 %; on the 3,172 context
+    scripts of v11-v22 −0.88 on turns 0-49; the tool's expected rating step +0.87 (context);
+  - beside the gates: the flood opponent +1.92 pp (+0.64..+3.21), `gboomR` −0.60 (−2.16..+0.96);
+  - G0: no error, timeout or extra line in 21,000 games; the slow turns at 8 threads (direct 10, `field` 3, `rival1` 36,
+    flood 13, `gboomR` 11) repeated at 2 threads (`bash docs/data/exp-2026-11-15-wave-lead/quiet.sh` on the five
+    reports, 18 minutes): the same games and none, but for one slow turn in a third game of the `field` repeat; a second
+    repeat of that series at 2 threads (`./gradlew bench` with the report's arguments into `field-cand-quiet2.json`, 5
+    minutes) had the same games and none;
+  - G3 skipped (no old). One arm on the block: the screen is the evaluation; S below the 0.60 upload recommendation.
+- **The time bar** (`bash docs/data/exp-2026-11-19-kite-fan/time.sh`: procCheck of the artifact with the candidate's
+  parameters, 30 maps, 2 minutes): the longest later turn 18.5 ms against v01, 17.3 against `boss`, 20.0 against
+  `rival1` (bar 25; v23 9.1 against v01), the first turn at most 303 ms, no timeout, late or SLOW line,
+  `sameAsCurrent` 180/180; the artifact `4c9e2cdd…`, 97,330 characters, build `af1eab2e`, config `56b1d590` (a check
+  only).
+- The predictions held but for `rival1` (+3.96, above the predicted +0.5..+3) and the flood opponent (+1.92, just below
+  +2..+4).
+- **Pass: the local champion by P2.** Expected on the arena (inferred) +0.3..+0.9 rating points.
+- **Records**: the experiment's README, `docs/data/seed-ledger.json` (block 18; the next is 19), `docs/STATUS.md`,
+  `docs/SUMMARY.md`, `docs/PLAN.md`. The raw reports, the quiet repeats, the proxy's csv and the procCheck logs are in
+  `replays/bench/exp-2026-11-19-kite-fan/` (gitignored; copied to the main checkout). Nothing is committed; `current`'s
+  defaults are v23's.
+- Next: the user's word on the freeze (v24) and on the uploads (an exception: S 0.5363 is below 0.60).
+
+## 2026-11-20 — Freeze v24: the kiting rollout on two turns over the whole fan (every heading that passes v08's binding, at most 24 rather than the 8 best by v08's static score, and standing still played out for two turns rather than three) (KITE_SIM=2, KITE_SIM_TOP=24); frozen by `tools/freeze.py`
+
+The user's decision. `tools/freeze.py v24 "KITE_SIM=2,KITE_SIM_TOP=24" --block 18` (experiment
+  docs/data/exp-2026-11-19-kite-fan): the defaults in `cr.bot.current.Params`, the copy `cr.bot.v24` (GreedyBot,
+  RoutePlanner, Params, the diff against `current` that every frozen copy has), `versions/v24.properties` (the fields
+  of the new Params with their defaults; v23's chain through restricted()), `BotFactory`, `LocalGames` with the
+  visualizer's fallback and docs, the version ranges of `.ai/project.md` (`AGENTS.md` regenerated from
+  `.ai/project.md` by the kit's synchronizer), the version-chain tests (`withDefaultsCurrentPlaysAsV24`, v23's test
+  renamed, the old values appended to the older parameter strings, the chain in `BotFactoryTest`, `LocalGamesTest`).
+  the targeted tests pass. current at its defaults repeats v24's mirror game for game on the 100 development maps 1 +
+  397 k (0 of 200 games differ). `./gradlew submit`: 97305 characters of 100000, build `dbd44887`, config `4327692a`,
+  sha256 `f652c3f46a00ff6124f9ffbf7568dcf0701b383af8820e72e90bdfb0aebd4840`; procCheck against v01 on 30 maps: 60/60
+  identical to current, 60 wins, 0 timeouts, max first turn 246.7 ms, later 29.4 ms; playsAs v24: 6 of 6 games the
+  same, told from 24 other versions. The kept copy
+  `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/f652c3f4/Player.java`.

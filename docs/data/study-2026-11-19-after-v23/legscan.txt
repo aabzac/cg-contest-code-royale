@@ -1,0 +1,11 @@
+The worst turn of the kiting arms (docs/data/study-2026-11-19-after-v23/legscan_table.py): LegScan's longest play() after turn 0 a game, against the flood opponent, 2 threads; ms.
+label       games      max      p99      p95   median   > 20 ms   > 30 ms  spec
+ctrl          120     20.8     14.5     10.9      1.9      0.8%      0.0%  current-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks16          120     32.7     27.2      4.9      3.8      1.7%      0.8%  current_KITE_SIM_TOP_16-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks16u12       120     25.2     21.4      7.9      3.0      2.5%      0.0%  current_KITE_SIM_TOP_16_KITE_SIM_UNITS_12-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks16u8        120     27.3     25.7     11.8      3.8      1.7%      0.0%  current_KITE_SIM_TOP_16_KITE_SIM_UNITS_8-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks1t24        120     24.8     20.8      8.0      1.9      1.7%      0.0%  current_KITE_SIM_1_KITE_SIM_TOP_24-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks2           120     14.7     12.5      6.5      1.3      0.0%      0.0%  current_KITE_SIM_2-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks24u8        120     45.6     36.6     18.6      4.7      4.2%      2.5%  current_KITE_SIM_TOP_24_KITE_SIM_UNITS_8-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks2t16        120     37.5     34.8     15.1      2.0      4.2%      1.7%  current_KITE_SIM_2_KITE_SIM_TOP_16-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15
+ks2t24        120     24.0     20.9     14.6      2.9      2.5%      0.0%  current_KITE_SIM_2_KITE_SIM_TOP_24-vs-rival1_GIANTS_0_TOWERS_2_INCOME_15

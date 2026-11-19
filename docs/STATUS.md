@@ -5,7 +5,7 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-19. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+- Date: 2026-11-20. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
   1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
@@ -23,7 +23,22 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **the user's go-ahead for the next candidate** (P1 requires nothing: v23 is the selected version). v23 = v22
+- Next step: **the user's word on the uploads of v24, the kiting rollout on two turns over the whole fan** (frozen
+  2026-11-20 by the user's "Да, v24": `KITE_SIM=2,KITE_SIM_TOP=24`, two of v17's parameters, no new code: every heading
+  that passes v08's binding, at most 24 rather than the 8 best, and standing still played out for two turns rather than
+  three; `docs/data/exp-2026-11-19-kite-fan/`, chosen by `docs/data/study-2026-11-19-after-v23/`). An upload is an
+  exception (S 0.5363 is below 0.60), and the merge into master waits for the user's word too. On PV3
+  screen block 18 (2026-11-20): S **0.5363** (0.5218..0.5507) against v23, 1,990 of 2,000 maps changed; `boss` 1.0000
+  against 1.0000, `field` −0.16 pp, `rival1` **+3.96 pp** (+2.65..+5.28); G6 on v23's 268 Gold scripts **−0.985 HP to
+  knights on turns 0-49** (−1.315..−0.655; 0-99 −1.30); G0 by quiet repeats at 2 threads (the `field` series twice);
+  beside the gates the flood opponent +1.92 pp, `gboomR` −0.60. The artifact's longest later turn in procCheck 17.3-20.0
+  ms against v01, `boss` and `rival1` (the experiment's bar 25; v23's 9.1). One arm on the block, so the screen is the
+  evaluation; below the 0.60 upload recommendation, so an upload is an exception. Expected (inferred) +0.3..+0.9 rating
+  points. The study before it: in the pilot over two development sets the mirror +3.73 pp, `rival1` +1.73, the flood
+  opponent +3.12; on the replay proxy's 2,245 third-party scripts −0.83 ± 0.11 HP on turns 0-49, 28 deaths against
+  v23's 40; a kiting turn's work 1.85 × v23's. **The giant guard is refuted** there: the queen topping up the tower a giant breaks saves towers (6.47 → 5.22 a giant game against
+  `gboom4`) and loses the game (−1.9 to −18.4 pp against the giant users, income and deaths worse). P1 requires
+  nothing: v23 is the selected version. v23 = v22
   with the archers retired and the safe stand (`ARCHERS=0,SAFE_STAND=3`) placed three times in Gold on 2026-11-19, in the
   evening: 24.31, 23.14 and 25.51, mean 24.32 against v22's 24.00; P1 "not clearly worse" (+0.32 against −M −2.46;
   performance +0.22 ± 0.68 against −2 SE −1.35), so v23 is the selected version, with no gain shown
@@ -145,8 +160,8 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   candidates that change the opponents' early game. v17 = v16 + `KITE_SIM=3` was selected 2026-11-14 to 2026-11-16: three
   Gold placements on 2026-11-14, 22.49, 22.84 and 23.84 (rank 5/349, the best so far), mean 23.06 against v16's 21.66; P1
   "not clearly worse" (+1.39 against −M −2.46; performance +1.00 ± 0.59), about the size the proxy had put on it before the
-  upload (+1.2, an inference). The next P2 candidates are screened against v23; the next screen block is 18, the next
-  evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
+  upload (+1.2, an inference). The next P2 candidates are screened against v23 (until a freeze); the next screen block
+  is 19, the next evaluation block 6. The arena replay proxy `cgCounter` (2026-11-14, `docs/data/study-2026-11-14-replay-proxy/`): our bot
   live in its seat against the recorded commands of the real Gold opponents, 1,368 scripts of v11-v16, judged at H = 50;
   its five steps correlate −0.92 with the arena's (about 0.67 points per HP saved on turns 0-99); it cannot judge the
   deaths, the economy after turn 100, the giants or the offence. Candidates on record (`docs/PLAN.md`, phase 3; Waiting on
@@ -157,7 +172,17 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   the hold at her tower against the first wave (`docs/data/exp-2026-11-14-first-wave-hold/`, on the development seeds;
   the one variant not run then, `WAVE_TOWER_HP` triggered by the wave's distance, is v18's rule). The off flags left `current` and the
   artifact on 2026-11-14 (`docs/data/exp-2026-11-14-retire-flags/`); v20's artifact has 91,500 of 100,000 characters.
-- Local champion and `current` defaults: **v23** = v22 with the archers retired and the safe stand (v22's archer rule
+- Local champion and `current` defaults: **v24** = v23 with the kiting rollout on two turns over the whole fan (every
+  heading that passes v08's binding, at most 24 rather than the 8 best by v08's static score, and standing still
+  played out for two turns rather than three) (KITE_SIM=2, KITE_SIM_TOP=24), frozen 2026-11-20 by the user's decision
+  (`cr.bot.v24.GreedyBot`, `versions/v24.properties`; `MainBotTest.withDefaultsCurrentPlaysAsV24`). P2: S 0.5363
+  against v23 on screen block 18, boss 0, field -0.16 pp, rival1 +3.96 pp, G6 -0.985 HP to knights on turns 0-49
+  (docs/data/exp-2026-11-19-kite-fan). Artifact `f652c3f4…` (97305 chars of 100000, build `dbd44887`, config
+  `4327692a`; the kept copy `artifacts/f652c3f4/Player.java`); procCheck against v01 on 30 maps: 60/60 identical to
+  current, 60 wins, 0 timeouts, max first turn 246.7 ms, later 29.4 ms; playsAs v24: 6 of 6 games the same, told from
+  24 other versions. Frozen by `tools/freeze.py`; BOTS' version row and the architecture page follow the selection by
+  P1. The next P2 candidates are screened against v24.
+- Previous local champion: v23 (2026-11-19 to 2026-11-20) = v22 with the archers retired and the safe stand (v22's archer rule
   off, v21's play against the giant users; with no enemy knight near, the queen tops up an own tower at 700 HP or more
   from the nearest point of its touch ring outside every enemy tower's range, and LADDER_CLEAR's hold keeps no spot
   inside one) (ARCHERS=0, SAFE_STAND=3), frozen 2026-11-19 by the user's decision (`cr.bot.v23.GreedyBot`,
@@ -1017,7 +1042,8 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - Waiting on the user:
   - nothing P1 requires: v23 is the selected version (three placements, mean 24.32 against v22's 24.00: not clearly
     worse, +0.32), with no gain shown;
-  - the go-ahead for the next candidate (Next step above);
+  - the word on the merge of v24's freeze into master and on v24's uploads (an exception: S 0.5363 is below 0.60;
+    Next step above);
     whether `gboomR` joins the panel beside the gates (its `FieldBot` knob is in the code; it read the retirement at
     +9.34 pp, which the arena did not show); and
     whether the flood opponent joins

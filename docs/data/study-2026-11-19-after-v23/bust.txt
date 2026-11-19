@@ -1,0 +1,27 @@
+Own towers lost to enemy giants in the play's Gold games (docs/data/study-2026-11-19-after-v23/bust.py), the 12 turns before each fall.
+
+== 1. the classes (1140 towers; v20, v21 and v23)
+  pumped   240 (21.1 %); by version v20 49, v21 88, v23 103; enemy giants on the board at the fall: 1 193, 2+ 47
+  free     304 (26.7 %); by version v20 79, v21 123, v23 102; enemy giants on the board at the fall: 1 267, 2+ 37
+  threat   311 (27.3 %); by version v20 81, v21 127, v23 103; enemy giants on the board at the fall: 1 279, 2+ 32
+  far        9 ( 0.8 %); by version v20 4, v21 3, v23 2; enemy giants on the board at the fall: 1 8, 2+ 1
+  other    276 (24.2 %); by version v20 76, v21 122, v23 78; enemy giants on the board at the fall: 1 256, 2+ 20
+
+== 2. the free class: her commands on its near, unthreatened turns
+  B-TOWER                touching another site    892 (41.9 %)
+  B-TOWER                walking                  412 (19.4 %)
+  M                      walking                  237 (11.1 %)
+  B-MINE                 walking                  190 ( 8.9 %)
+  B-TOWER                on it                    187 ( 8.8 %)
+  B-MINE                 touching another site    160 ( 7.5 %)
+  B-BARRACKS-KNIGHT      walking                   36 ( 1.7 %)
+  B-BARRACKS-KNIGHT      touching another site     11 ( 0.5 %)
+  B-MINE                 on it                      2 ( 0.1 %)
+  the HP of the other own tower she topped up then (quartiles): 484 / 720 / 796; at 700 or more 52 %
+
+== 3. the games with an enemy giant barracks, by the towers lost to giants in the free class
+  free 0: 138 games, won  59.4 %, deaths  26.8 %, towers lost to giants 2.01 a game
+  free 1:  93 games, won  55.9 %, deaths  26.9 %, towers lost to giants 3.96 a game
+  free 2:  60 games, won  53.3 %, deaths  21.7 %, towers lost to giants 4.90 a game
+  free 3+:  27 games, won  37.0 %, deaths  44.4 %, towers lost to giants 7.41 a game
+  318 games with a giant barracks; towers lost to giants 3.58 a game, of them free 0.96, pumped 0.75, threat 0.98

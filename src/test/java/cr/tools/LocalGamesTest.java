@@ -53,9 +53,9 @@ class LocalGamesTest {
         try {
             String base = base(server);
             JsonObject choices = object(get(base + "/api/local/bots"));
-            assertEquals(26, choices.getAsJsonArray("bots").size());
+            assertEquals(27, choices.getAsJsonArray("bots").size());
             assertEquals("current", choices.getAsJsonObject("defaults").get("bot0").getAsString());
-            assertEquals("v23", choices.getAsJsonObject("defaults").get("bot1").getAsString());
+            assertEquals("v24", choices.getAsJsonObject("defaults").get("bot1").getAsString());
             JsonArray flags = choices.getAsJsonArray("bots").get(0).getAsJsonObject().getAsJsonArray("flags");
             assertEquals(List.of("ROUTE"), flags.asList().stream().map(f -> f.getAsJsonObject().get("id").getAsString()).toList(),
                 "since the retirement of 2026-11-14 current has one UI flag");

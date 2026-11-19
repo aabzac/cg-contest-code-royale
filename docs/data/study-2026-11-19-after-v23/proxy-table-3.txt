@@ -1,0 +1,21 @@
+The experiment's arms on the replay proxy (docs/data/exp-2026-11-18-archers/proxy_table.py): 2245 scripts, control v23.
+
+== current?KITE_SIM=2 less v23: 2245 scripts, 2102 changed (93.6 %)
+  all scripts: HP to knights on turns 0-49 -0.30 +- 0.11; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.95 %; deaths: control 40, arm 44; the opponent's script off the record before turn 50 with the arm: 373 (16.6 %)
+  the changed scripts (2102): the queen's HP at the script's end +0.28 +- 0.42; HP to knights on turns 50-99 -0.04 +- 0.12, from turn 100 +0.10 +- 0.37; dealt from turn 50 (biased) +0.86 +- 0.52; deaths: control 40, arm 44 (only the control 23, only the arm 27)
+    of them against the giant users (254): the queen's HP at the script's end +0.77 +- 1.91; HP to knights on turns 50-99 -0.19 +- 0.37, from turn 100 -0.33 +- 1.86; dealt from turn 50 (biased) +2.76 +- 1.66; deaths: control 13, arm 16 (only the control 6, only the arm 9)
+
+== current?KITE_SIM=2;KITE_SIM_TOP=16 less v23: 2245 scripts, 2107 changed (93.9 %)
+  all scripts: HP to knights on turns 0-49 -0.66 +- 0.11; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.95 %; deaths: control 40, arm 32; the opponent's script off the record before turn 50 with the arm: 378 (16.8 %)
+  the changed scripts (2107): the queen's HP at the script's end +1.15 +- 0.39; HP to knights on turns 50-99 -0.12 +- 0.13, from turn 100 -0.31 +- 0.33; dealt from turn 50 (biased) +1.12 +- 0.53; deaths: control 39, arm 31 (only the control 27, only the arm 19)
+    of them against the giant users (253): the queen's HP at the script's end +1.71 +- 1.81; HP to knights on turns 50-99 -0.32 +- 0.37, from turn 100 -0.58 +- 1.69; dealt from turn 50 (biased) +3.43 +- 1.73; deaths: control 13, arm 12 (only the control 10, only the arm 9)
+
+== current?KITE_SIM=2;KITE_SIM_TOP=24 less v23: 2245 scripts, 2118 changed (94.3 %)
+  all scripts: HP to knights on turns 0-49 -0.83 +- 0.11; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.95 %; deaths: control 40, arm 28; the opponent's script off the record before turn 50 with the arm: 376 (16.7 %)
+  the changed scripts (2118): the queen's HP at the script's end +1.13 +- 0.41; HP to knights on turns 50-99 -0.10 +- 0.13, from turn 100 -0.14 +- 0.35; dealt from turn 50 (biased) +0.93 +- 0.54; deaths: control 39, arm 27 (only the control 28, only the arm 16)
+    of them against the giant users (254): the queen's HP at the script's end +1.69 +- 1.93; HP to knights on turns 50-99 -0.18 +- 0.38, from turn 100 -0.62 +- 1.80; dealt from turn 50 (biased) +3.02 +- 1.68; deaths: control 13, arm 12 (only the control 9, only the arm 8)
+
+== current?KITE_SIM_TOP=16;KITE_PULL=50 less v23: 2245 scripts, 2079 changed (92.6 %)
+  all scripts: HP to knights on turns 0-49 -0.52 +- 0.11; contact turns of turns 0-99 under an own tower: control 99.97 %, arm 99.82 %; deaths: control 40, arm 38; the opponent's script off the record before turn 50 with the arm: 384 (17.1 %)
+  the changed scripts (2079): the queen's HP at the script's end +0.90 +- 0.43; HP to knights on turns 50-99 -0.04 +- 0.13, from turn 100 -0.34 +- 0.37; dealt from turn 50 (biased) +0.79 +- 0.52; deaths: control 40, arm 38 (only the control 26, only the arm 24)
+    of them against the giant users (253): the queen's HP at the script's end -0.12 +- 2.02; HP to knights on turns 50-99 +0.13 +- 0.39, from turn 100 +0.55 +- 1.93; dealt from turn 50 (biased) +3.31 +- 1.84; deaths: control 13, arm 16 (only the control 7, only the arm 10)

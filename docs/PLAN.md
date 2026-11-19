@@ -420,8 +420,18 @@
   the retirement did no better than v22's archers that morning, though the opponents trained fewer giants; the proxy's
   forward check agrees (`docs/arena-uploads.md`, `docs/data/exp-2026-11-19-retire-archers/`, On the arena); BOTS'
   version row and the architecture page written for v23
-- [ ] The next candidate after v23 (the user's go-ahead): neither form of the giant answer shows a gain on the arena,
-  and the local giant users (`gboom`, `gboomR`) misread both; the archer code is still in the artifact
+- [x] The next candidate after v23 (2026-11-19, the user's "Да, выбирай"; `docs/data/study-2026-11-19-after-v23/`):
+  the towers the giants take in the play's Gold games; the giant guard (the queen tops up the tower a giant breaks)
+  refuted in every active form against the giant users, its gentle form nearly empty; the kiting rollout's fan and
+  horizon swept on two development sets and the proxy; chosen: `KITE_SIM=2,KITE_SIM_TOP=24` (all headings on two turns)
+- [x] The kiting rollout on two turns over the whole fan through P2 (2026-11-19/20, the user's "Да, запускай";
+  `docs/data/exp-2026-11-19-kite-fan/`): PV3 screen block 18, S 0.5363 against v23, `rival1` +3.96 pp, `field` and
+  `boss` level, G6 −0.985 HP on turns 0-49, G0 by quiet repeats; the artifact's longest later turn 17-20 ms: the local
+  champion by P2, below the 0.60 upload recommendation
+- [x] `KITE_SIM=2,KITE_SIM_TOP=24` the `current` defaults and frozen as v24 (2026-11-20, the user's "Да, v24";
+  `tools/freeze.py`; `StrategyParamsTest.kiteSimPlaysThePlansOutOnBothSeats` spells out v17's rollout)
+- [ ] v24 in Gold (the user's decision; an exception, S 0.5363 below 0.60), after the merge into master. The archer code
+  is still in the artifact
 - [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the
   rule does not answer it; one opponent's games, decided by a point or by the seat; the standoffs of the study of
   2026-11-18 have no lever and no local opponent), the second mine's wait after the two towers stand

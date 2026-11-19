@@ -238,12 +238,15 @@ class StrategyParamsTest {
         assertEquals("BUILD 1 TOWER", far.queenLine(), "out of reach: the flight to the nearest own tower B");
     }
 
+    /** v17's kiting rollout (three turns over the 8 best headings), spelled out since the defaults are two turns over the whole fan. */
+    private static final String V17_KITE = "KITE_SIM=3,KITE_SIM_TOP=8";
+
     /**
      * KITE_SIM (experiment 2026-11-14): the position of the bound kiting, two knights 120-150 east of the queen at her tower A
-     * under the cover of A and B. v08 steps away; played out by Rules, the knights (100 a turn) catch her on any covered step
-     * while at A both towers fire on them, so standing loses least and the touch rule tops A up. The same on seat 1 (the
-     * position mirrored to the bottom-right corner, the relabelling used); under 15 ms left v08's step; out of every tower's
-     * reach the flight, as in v16.
+     * under the cover of A and B. v08 steps away; played out by Rules (v17's rollout, {@link #V17_KITE}), the knights (100 a
+     * turn) catch her on any covered step while at A both towers fire on them, so standing loses least and the touch rule
+     * tops A up. The same on seat 1 (the position mirrored to the bottom-right corner, the relabelling used); under 15 ms
+     * left v08's step; out of every tower's reach the flight, as in v16.
      */
     @Test
     void kiteSimPlaysThePlansOutOnBothSeats() {
@@ -256,13 +259,13 @@ class StrategyParamsTest {
         int touched = Protocol.touchedSite(s, 0);
         Command v08 = new MainBot(new Params().apply("KITE_SIM=0")).play(s, touched, Long.MAX_VALUE);
         assertEquals(Command.MOVE, v08.queen, "v08: a kiting MOVE");
-        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply("KITE_SIM=3")).play(s, touched, Long.MAX_VALUE).queenLine(), "played out: she stands");
-        assertEquals(v08.queenLine(), new MainBot(new Params().apply("KITE_SIM=3")).play(s, touched, System.nanoTime() + 1_000_000L).queenLine(),
+        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply(V17_KITE)).play(s, touched, Long.MAX_VALUE).queenLine(), "played out: she stands");
+        assertEquals(v08.queenLine(), new MainBot(new Params().apply(V17_KITE)).play(s, touched, System.nanoTime() + 1_000_000L).queenLine(),
             "under 15 ms left: v08's step");
 
         GameState m = mirrored(s);
         assertEquals(Command.MOVE, new MainBot(new Params().apply("KITE_SIM=0")).play(m.copy(), Protocol.touchedSite(m, 0), Long.MAX_VALUE).queen, "seat 1, v08");
-        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply("KITE_SIM=3")).play(m, Protocol.touchedSite(m, 0), Long.MAX_VALUE).queenLine(), "seat 1, played out");
+        assertEquals("BUILD 0 TOWER", new MainBot(new Params().apply(V17_KITE)).play(m, Protocol.touchedSite(m, 0), Long.MAX_VALUE).queenLine(), "seat 1, played out");
 
         s.qx[0] = 1100; s.qy[0] = 350;
         for (int i = 0; i < 2; i++) s.cx[i] = s.qx[0] + 120 + 30 * i;

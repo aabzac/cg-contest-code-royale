@@ -105,10 +105,10 @@ public final class Params {
      * step and stands. v08's binding and the margin of 5 over standing are kept; only the KITE_SIM_TOP headings best by v08's
      * static score are played out (the work of a turn bounded); under 15 ms left, v08's static step. 0: off.
      */
-    public int KITE_SIM = 3;
+    public int KITE_SIM = 2;
     public int KITE_SIM_W = 100;
     public int KITE_SIM_PLAN = 0;
-    public int KITE_SIM_TOP = 8;
+    public int KITE_SIM_TOP = 24;
     /**
      * H &gt; 0 (experiment 2026-11-15, docs/data/exp-2026-11-15-wave-lead/): while fewer than two own towers stand and the
      * wave condition holds, the own tower she touches is topped up only while its HP is below H instead of TOWER_HP, so she
