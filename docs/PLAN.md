@@ -430,8 +430,8 @@
   champion by P2, below the 0.60 upload recommendation
 - [x] `KITE_SIM=2,KITE_SIM_TOP=24` the `current` defaults and frozen as v24 (2026-11-20, the user's "Да, v24";
   `tools/freeze.py`; `StrategyParamsTest.kiteSimPlaysThePlansOutOnBothSeats` spells out v17's rollout)
-- [ ] v24 in Gold (the user's decision; an exception, S 0.5363 below 0.60), after the merge into master. The archer code
-  is still in the artifact
+- [ ] v24 in Gold (the user's decision; an exception, S 0.5363 below 0.60); the freeze is merged into master (2026-11-20).
+  The archer code is still in the artifact
 - [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the
   rule does not answer it; one opponent's games, decided by a point or by the seat; the standoffs of the study of
   2026-11-18 have no lever and no local opponent), the second mine's wait after the two towers stand

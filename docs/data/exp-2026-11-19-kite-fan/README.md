@@ -129,6 +129,17 @@ defaults by hand: besides the version chain the tool rewrites, one test assumed 
 `StrategyParamsTest.kiteSimPlaysThePlansOutOnBothSeats`, which now spells it out (`KITE_SIM=3,KITE_SIM_TOP=8`); with v23's
 defaults and the pin the suite is 184 tests, 0 failures, 0 skipped. The uploads are the user's decision (an exception).
 
+**The time again, after the freeze** (`./gradlew procCheck -Popp=v01 -Pgames=30 -PseedBase=5000`, the same 60 games each
+time; logs in the raw `time/`). The longest later turn of v24's artifact (`f652c3f4`) on an idle machine: 29.4 ms in
+the freeze tool's run, then 25.3, 20.4 and 15.7 ms (the experiment's own check before the freeze, with the artifact of
+the same play built by parameters: 18.5); v23's play built from the same sources (`-Pparams=KITE_SIM=3,KITE_SIM_TOP=8`)
+11.2 and 11.1 ms. So v24's worst turn is about twice v23's and varies more; two of its five idle readings are above the
+experiment's bar of 25 ms, which the check it was set for passed. Two runs right after the freeze commit, while the IDE
+was busy with the new sources (the first turn 825 and 678 ms against the usual 216-303), timed out 4 and 1 times in 60
+games (the longest later turn 93.9 and 68.6 ms); the runs on the idle machine had none. v23 was not run under that
+load. `kiteSim` checks the time once, at its start (the static step under 15 ms left of the runner's 40 ms budget), not
+between the plans it plays out.
+
 ## Files
 
 `screen.sh` (the screen), `time.sh` (the time bar), `block-18/` (`tools/bench_pair.py`'s and `tools/proxy_pair.py`'s

@@ -6976,3 +6976,33 @@ The user's decision. `tools/freeze.py v24 "KITE_SIM=2,KITE_SIM_TOP=24" --block 1
   identical to current, 60 wins, 0 timeouts, max first turn 246.7 ms, later 29.4 ms; playsAs v24: 6 of 6 games the
   same, told from 24 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/f652c3f4/Player.java`.
+
+## 2026-11-20 — After the v24 freeze: the rehearsal and the artifact's time again
+
+The freeze is commit e7f6e33 (tree `408536b0`, 51 files: the study after v23, the experiment, the freeze), with
+`--co-author` this session's model and `--no-merge`: master in the main checkout is still a7dec08.
+- **Before it**: the whole suite with the new defaults set by hand (9 failures: the version chain the tool rewrites and
+  `StrategyParamsTest.kiteSimPlaysThePlansOutOnBothSeats`, which applied `KITE_SIM=3` and meant v17's eight headings:
+  it now spells out `KITE_SIM=3,KITE_SIM_TOP=8`; with v23's defaults restored, 184 tests, 0 failures, 0 skipped); a
+  rehearsal on a snapshot of the tree (`KITE_SIM` changes its default a second time: the tool with `--no-commit
+  --no-merge`, 100 s; `./gradlew test` 185 tests, 0 failures; the tree restored to its id `0800b8db`). STATUS's
+  champion anchor ("- Local champion and `current` defaults: **v23**") had been reworded by the experiment's records and
+  was put back before the run: the tool finds that bullet by its exact start.
+- **The run**: 121 s (the targeted tests 40 s, the identity 22 s, the artifact with `procCheck` and `playsAs` 42 s, the
+  export and the commit 16 s).
+- **The artifact's time again** (`./gradlew procCheck -Popp=v01 -Pgames=30 -PseedBase=5000`, the same 60 games each
+  time; logs in `replays/bench/exp-2026-11-19-kite-fan/time/`): the longest later turn of `f652c3f4` on an idle machine
+  29.4 ms (the tool's run), 25.3, 20.4 and 15.7 ms; v23's play from the same sources (`-Pparams=KITE_SIM=3,KITE_SIM_TOP=8`)
+  11.2 and 11.1 ms. Two runs right after the commit, while the IDE was busy with the new sources (first turns 825 and
+  678 ms against the usual 216-303), had 4 and 1 timeouts in 60 games (the longest later turn 93.9 and 68.6 ms); every
+  idle run had none. v23 was not run under that load. The experiment's bar (under 25 ms) held on the check it was set
+  for (18.5 ms against v01, 17.3 against `boss`, 20.0 against `rival1`); two of five later idle readings against v01
+  are above it. `kiteSim` checks the time once, at its start, not between the plans it plays out.
+- **The merge** (the user's "Да, влить"): the main checkout was clean at a7dec08, an ancestor of e7f6e33; `git merge
+  --ff-only` fast-forwarded master to e7f6e33. `./gradlew -p <main checkout> test`: 185 tests, 0 failures, 0 skipped
+  (382 s). `./gradlew -p <main checkout> submit`: the main checkout's `build/submit/Player.java` and the kept copy
+  `artifacts/f652c3f4/Player.java` are the same bytes (sha256 `f652c3f4…`, 97,305 characters, build `dbd44887`, config
+  `4327692a`, `PARAMS = ""`).
+- Not committed: this entry, the experiment README's paragraph on the time, the STATUS note. For the upload the file to
+  paste is `artifacts/f652c3f4/Player.java`, after `python -B -I tools/arena.py follow v24 --selected v23` from the main
+  checkout. Next: the user's word on the uploads (an exception).

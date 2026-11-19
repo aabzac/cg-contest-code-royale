@@ -27,7 +27,11 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   2026-11-20 by the user's "Да, v24": `KITE_SIM=2,KITE_SIM_TOP=24`, two of v17's parameters, no new code: every heading
   that passes v08's binding, at most 24 rather than the 8 best, and standing still played out for two turns rather than
   three; `docs/data/exp-2026-11-19-kite-fan/`, chosen by `docs/data/study-2026-11-19-after-v23/`). An upload is an
-  exception (S 0.5363 is below 0.60), and the merge into master waits for the user's word too. On PV3
+  exception (S 0.5363 is below 0.60); the freeze is merged into master (the main checkout's suite 185 tests, 0
+  failures; its `submit` rebuilds `f652c3f4` byte for byte). **The time**: the
+  artifact's longest later turn against v01 on the same 60 games is 15.7-29.4 ms over five idle runs (v23's play 11.1-11.2);
+  two runs under the IDE's load after the commit timed out 4 and 1 times (DEVLOG, "After the v24 freeze"); `kiteSim`
+  checks the time only at its start. On PV3
   screen block 18 (2026-11-20): S **0.5363** (0.5218..0.5507) against v23, 1,990 of 2,000 maps changed; `boss` 1.0000
   against 1.0000, `field` −0.16 pp, `rival1` **+3.96 pp** (+2.65..+5.28); G6 on v23's 268 Gold scripts **−0.985 HP to
   knights on turns 0-49** (−1.315..−0.655; 0-99 −1.30); G0 by quiet repeats at 2 threads (the `field` series twice);
@@ -1042,8 +1046,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
 - Waiting on the user:
   - nothing P1 requires: v23 is the selected version (three placements, mean 24.32 against v22's 24.00: not clearly
     worse, +0.32), with no gain shown;
-  - the word on the merge of v24's freeze into master and on v24's uploads (an exception: S 0.5363 is below 0.60;
-    Next step above);
+  - the word on v24's uploads (an exception: S 0.5363 is below 0.60; Next step above): the freeze is merged into
+    master (e7f6e33, 2026-11-20), and the file to paste is `artifacts/f652c3f4/Player.java` after `python -B -I
+    tools/arena.py follow v24 --selected v23` from the main checkout;
     whether `gboomR` joins the panel beside the gates (its `FieldBot` knob is in the code; it read the retirement at
     +9.34 pp, which the arena did not show); and
     whether the flood opponent joins
