@@ -23,7 +23,9 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **v23's uploads in Gold, two under P1 against v22's three placements (the user's)**. v23 = v22 with the
+- Next step: **v23's uploads in Gold, two under P1 against v22's three placements (the user's)**: the file to paste is
+  `artifacts/db9904cb/Player.java` (build `9c243aa5`; master is at the freeze, f845fc8), after `python -B -I
+  tools/arena.py follow v23 --selected v22` from the main checkout. v23 = v22 with the
   archers retired and the safe stand (`ARCHERS=0,SAFE_STAND=3`), frozen on 2026-11-19 on the user's "Да, v23"; it
   passed P2 as a targeted fix on PV3 screen block 17 (`docs/data/exp-2026-11-19-retire-archers/`, on the user's "v23 с
   уходом от башен"; the candidate chosen by `docs/data/study-2026-11-19-after-v22/`). At the upload `playsAs` may not

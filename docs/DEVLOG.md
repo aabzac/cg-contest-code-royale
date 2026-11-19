@@ -6791,3 +6791,30 @@ The user's decision. `tools/freeze.py v23 "ARCHERS=0,SAFE_STAND=3" --block 17` (
   identical to current, 60 wins, 0 timeouts, max first turn 176.1 ms, later 9.1 ms; playsAs v23: 8 of 8 games the
   same, told from 23 other versions. The kept copy
   `C:/Disk_D/Programming/CG/cg-contest-code-royale/artifacts/db9904cb/Player.java`.
+
+
+## 2026-11-19 — After the v23 freeze: the rehearsal, the merge and the checks in the main checkout
+
+The freeze is commit f845fc8 (tree `806a3bd8`). The tool committed it as b541202 with its default co-author line ("Claude
+Fable 5.2", hardcoded in `tools/freeze.py`); the message was amended to this session's model, the tree unchanged.
+- **Before it**: a trial run of the whole suite with v23's defaults (1 failure of 183, the chain the tool rewrites;
+  `CgAttributeTest`'s artifact of v16's rules now spells out `SAFE_STAND=0`); a rehearsal on a snapshot of the tree
+  (`git ls-files -co --exclude-standard` into a tar and a tree id from a temporary index; the tool with `--no-commit
+  --no-merge`, 90 s; `./gradlew test` 184 tests, 0 failures; the tree restored to its id `59b1d7f8`), because
+  `ARCHERS` changes its default a second time and `SAFE_STAND` is new.
+- **The run** with `--no-merge`, 104 s: the targeted tests 27 s, the identity 16 s (current at its defaults repeats
+  v23's mirror on the 100 maps 1 + 397 k), the artifact with `procCheck` and `playsAs` 44 s (`playsAs v23`: 8 of 8
+  games the same, told from 23 other versions), the export and the commit 15 s.
+- **The merge** (the user's "Да, влить"): the main checkout held the follow tool's uncommitted records of v22's round
+  (the registry, v21 upload 5's games manifest, three placements and three games manifests), the same content as the
+  commit (the registry's working copy is CRLF under `core.autocrlf=true`; `git hash-object` gives the commit's blob).
+  Backed up to the session's scratchpad, the two tracked files checked out, the six untracked removed, `git merge
+  --ff-only` to f845fc8. The eight files are back with the same content (seven of them now CRLF, as Git checks them
+  out; all parse as JSON).
+- `./gradlew -p <main checkout> test`: 184 tests, 0 failures, 0 skipped (290 s).
+- `./gradlew -p <main checkout> submit`: the main checkout's `build/submit/Player.java` and the kept copy
+  `artifacts/db9904cb/Player.java` are the same bytes (sha256 `db9904cb…c9e0`, 97,304 characters, build `9c243aa5`,
+  config `6828023e`, `PARAMS = ""`).
+- This entry is not in the freeze commit: a commit of its own waits for the user's request.
+- For the upload the file to paste is `artifacts/db9904cb/Player.java`, after `python -B -I tools/arena.py follow v23
+  --selected v22` from the main checkout.
