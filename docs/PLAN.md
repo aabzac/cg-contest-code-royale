@@ -430,8 +430,13 @@
   champion by P2, below the 0.60 upload recommendation
 - [x] `KITE_SIM=2,KITE_SIM_TOP=24` the `current` defaults and frozen as v24 (2026-11-20, the user's "Да, v24";
   `tools/freeze.py`; `StrategyParamsTest.kiteSimPlaysThePlansOutOnBothSeats` spells out v17's rollout)
-- [ ] v24 in Gold (the user's decision; an exception, S 0.5363 below 0.60); the freeze is merged into master (2026-11-20).
-  The archer code is still in the artifact
+- [x] v24 in Gold (2026-11-20, the user's exception): two pastes while CG's queue stalled, the second promoted to
+  **Legend**; P1 keeps the promoted candidate, **v24 selected**; the Gold games recovered from the opponents' battle
+  lists after the promotion had emptied ours (`docs/arena-uploads.md`, Twenty-second candidate)
+- [ ] v24's Legend baseline: a second placement in Legend (the user's decision); the noise margin Legend's verdicts use
+  (the user's decision); the archer code is still in the artifact
+- [ ] The proxy for Legend (PV8, the user's decision): PV1-PV7 lapsed with the promotion; until a revision P2's
+  candidates are developed and screened but not promoted
 - [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the
   rule does not answer it; one opponent's games, decided by a point or by the seat; the standoffs of the study of
   2026-11-18 have no lever and no local opponent), the second mine's wait after the two towers stand

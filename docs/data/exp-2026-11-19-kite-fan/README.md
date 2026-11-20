@@ -140,6 +140,15 @@ games (the longest later turn 93.9 and 68.6 ms); the runs on the idle machine ha
 load. `kiteSim` checks the time once, at its start (the static step under 15 ms left of the runner's 40 ms budget), not
 between the plans it plays out.
 
+## On the arena (2026-11-20/21)
+
+v24 was uploaded twice in Gold while CG's queue stalled; CG promoted the second upload to Legend, where it placed 23.44,
+rank 76 of 129, and P1 keeps it as the selected version (`docs/arena-uploads.md`, Twenty-second candidate). On the 90 Gold
+games recovered after the promotion its performance is 27.89 ± 0.93 against v23's 24.41 ± 0.48 (it may lean high), beyond
+the +0.3..+0.9 inferred above; the referee never removed it in 200 games. The proxy's forward check is not readable by its
+rule (88 Gold scripts of v24, 100 needed); as context it agrees with G6 (Gold −0.26 HP on turns 0-49, Legend −0.49), the
+numbers in `docs/arena-uploads.md`.
+
 ## Files
 
 `screen.sh` (the screen), `time.sh` (the time bar), `block-18/` (`tools/bench_pair.py`'s and `tools/proxy_pair.py`'s

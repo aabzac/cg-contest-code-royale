@@ -7006,3 +7006,52 @@ The freeze is commit e7f6e33 (tree `408536b0`, 51 files: the study after v23, th
 - Not committed: this entry, the experiment README's paragraph on the time, the STATUS note. For the upload the file to
   paste is `artifacts/f652c3f4/Player.java`, after `python -B -I tools/arena.py follow v24 --selected v23` from the main
   checkout. Next: the user's word on the uploads (an exception).
+
+## 2026-11-21 — v24 promoted to Legend: two Gold pastes while CG's queue stalled, the Gold games recovered from the opponents' battle lists, P1 keeps v24
+
+The user's report ("апнулись в легенду"; the games had hung during the upload and could not be fetched, and after the
+promotion they seemed gone). The worktree on 3e04289; the follow tool's files in the main checkout.
+
+- **What happened** (v23 upload 3's `checks/arena.log` in the main checkout and the agents' creation times):
+  `tools/arena.py follow v24 --selected v23` at 2026-11-20 01:00 found the main checkout's `build/submit/Player.java`
+  playing as v24, saved v23 upload 3 (90 games) and named the file; the paste made agent 6911840 (01:02, submission
+  41763628). No game finished in 10 minutes and the command stopped at 01:12. A second paste made agent 6911844 (01:14:53,
+  submission 41763686); the command, started again, stopped at 01:25 for the same reason, with nothing registered (the
+  tool registers an agent by the build marker of its first finished game). CG promoted 6911844 at 05:55: agent 6912091
+  in Legend with the same submission, whose placement completed by 07:46 at 23.44, rank 76 of 129.
+- **The state on 2026-11-21**: `tools/arena.py status` showed 6912091 in Legend, unregistered; CG's battle lists
+  (`findLastBattlesByAgentId`) gave 0 battles for 6911840 and 6911844 and 110 finished for 6912091.
+- **The recovery**: the global leaderboard's first 1,000 rows hold all 351 Gold agents; their battle lists, one call a
+  second (6 minutes), held our Gold games in 31 lists (the lists hold 11 / 14 / 21 battles as quartiles, at most 234):
+  10 games of 6911840 and 80 of 6911844, our submission ids 41763628 and 41763686. The rows went into the agents'
+  snapshots as battle lists (`battles-recovered-from-opponents-20261121-004255.json`), and the script, its inputs
+  (the leaderboard, the coverage, the agents' empty lists) and the registration script are kept in
+  `replays/arena/v24/gold/upload-02/checks/recovery-2026-11-21/` (the main checkout; gitignored).
+- **The registration** (a driver calling `tools/arena.py`'s own `register()` and `update_entry()`, after a dry run and a
+  backup of the registry): v24 upload 1 (gold, 6911840, replaced by upload 2), upload 2 (gold, 6911844, `promotedTo`
+  legend, no placement score, a note that it was never observed), upload 3 (legend, 6912091, CG's promotion of upload 2
+  with the same submission); v23 upload 3 replaced by upload 1. Then `tools/arena.py fetch --agent 6911840` and
+  `--agent 6911844` (10 and 80 games, `cgAttribute` SAME 10/10 and 80/80) and `tools/arena.py follow v24`, which
+  resumed upload 3: the placement recorded (23.44, rank 76 of 129, 110 battles), 110 games fetched, SAME 110/110,
+  marker `dbd44887` in all 200 games. The referee never removed our bot.
+- **P1** (`python -B -I tools/arena_compare.py --candidate v24 --selected v23`): Gold "promoted: keep the candidate (v24/upload-2
+  was promoted to legend during its placement; rebuild the baseline there)": **v24 is the selected version**; its Gold
+  performance on the 90 games 27.89 ± 0.93 against v23's 24.41 ± 0.48 (the recovered games leave out the opponents who
+  moved up or resubmitted, so it may lean high); Legend "no data": v24's first Legend placement 23.44, performance
+  23.53 ± 0.53 at Legend's scale 2.62 fitted on that one upload; no noise margin of Legend's own (0 df).
+- **The proxy's forward check (PV7)**: `cgCounter` with v23 and v24 on v24's Gold games (88 scripts) and Legend games
+  (104 scripts), `replays/study/gold-v24-2026-11-21/` (`forward.csv` sha256 `2055cd61…`, `forward-legend.csv`
+  `309a1f20…`); `tools/proxy_pair.py forward` refuses the Gold csv by its rule (88 scripts of v24, fewer than 100). As
+  context with `--min-scripts 80`: −0.26 HP to knights on turns 0-49 (−0.83..+0.30) and −0.94 on 0-99 in Gold; −0.49
+  (−0.99..+0.01) and −0.89 in Legend; both intervals overlap G6's −0.985 (−1.315..−0.655).
+- **The league change**: PV1-PV7 lapse (`.ai/project.md`, P2), so P2's candidates are developed and screened but not
+  promoted until the proxy is revised for Legend; `.ai/project.md`'s current league is Legend (the synchronizer rewrote
+  `AGENTS.md` and `.ai/kit.lock.json`).
+- **Other facts**: nine equal scores (six in Gold, three in Legend), each ranked with player 0 first while the battle
+  list gives both players position 0 (ninety-three such games known); Legend: 16 deaths, 4 kills, 6 opponents removed.
+- **Records**: `docs/arena-uploads.md` (Twenty-second candidate), `docs/BOTS.md` (v24's version row, `current`'s row,
+  three upload rows, the artifact row), `docs/rules/inferred.md`, `docs/local-screen.md` (v24's row), `docs/STATUS.md`,
+  `docs/SUMMARY.md`, `docs/PLAN.md`, `.ai/project.md`, `docs/bot-architecture.html` (v24's rules); the registry and the
+  manifests are the tool's, copied from the main checkout byte for byte. Nothing is committed.
+- Next, the user's calls: a second v24 placement in Legend (P1's baseline there), the noise margin of Legend's
+  verdicts, a revision of the proxy for Legend (PV8).

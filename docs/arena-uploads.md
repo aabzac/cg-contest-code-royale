@@ -2720,3 +2720,64 @@ thirty-five); at it v22's pooled rating is 24.18 ± 0.48, v21's 25.83 ± 0.42 an
   files for 6911088 and 6911179, the registry's entries; v22 upload 3's manifest re-fetched at 17:23 (90 games,
   unchanged); the probe, the proxy's csv and v21's and v22's answers in `replays/study/gold-v23-2026-11-19/` (`arena.sh`,
   sha256 in the experiment's README).
+
+## Twenty-second candidate: v24 (the kiting rollout on two turns over the whole fan), promoted to Legend (2026-11-20): v24 kept; the first Legend placement 23.44
+
+v24 = v23 with `KITE_SIM=2,KITE_SIM_TOP=24` (`docs/data/exp-2026-11-19-kite-fan/`), the artifact `f652c3f4`, build
+`dbd44887`, config `4327692a`. P2 passed it as a strategy candidate (S 0.5363 against v23 on screen block 18), below the
+0.60 upload recommendation; the uploads were the user's exception.
+
+- **The pastes** (2026-11-20, `tools/arena.py follow v24 --selected v23` in the main checkout; its log is in v23
+  upload 3's `checks/arena.log`): at 01:00 the tool found `build/submit/Player.java` playing as v24 in 6 of 6 games,
+  saved v23 upload 3 (90 games) and named the file. The paste made agent 6911840 (01:02, submission 41763628). CG's
+  queue was slow: no game finished in 10 minutes, and the command stopped at 01:12 ("the same command goes on"). A
+  second paste made agent 6911844 (01:14:53, submission 41763686); the command, started again at 01:15, stopped at 01:25
+  for the same reason. Nobody watched after that. CG promoted 6911844 at 05:55: agent 6912091 in **Legend** with the
+  same submission 41763686, whose placement completed by 07:46 (the leaderboard's last update): **23.44, rank 76 of
+  129**.
+- **The Gold games, recovered** (2026-11-21): after the promotion the battle lists of 6911840 and 6911844 were empty.
+  Their game ids were collected from the battle lists of the 351 Gold agents on the leaderboard (one call a second, the
+  rows holding our agents kept; the script, its inputs and its coverage in
+  `replays/arena/v24/gold/upload-02/checks/recovery-2026-11-21/`): 31 lists held our games, and the lists hold 11 / 14 /
+  21 battles (quartiles), so the games against opponents who played on, resubmitted or moved up are lost. Found: 10 games
+  of 6911840 and 80 of 6911844 (the Gold placements had 90 games each lately), saved as battle lists in the uploads'
+  snapshots. The three agents were registered with `tools/arena.py`'s own `register()` (upload 1 replaced by upload 2,
+  upload 2 `promotedTo` Legend, upload 3 CG's promotion of upload 2 with the same submission; whether upload 2's
+  placement had ended before the promotion is not known), then `tools/arena.py fetch --agent` for the two Gold uploads
+  and `tools/arena.py follow v24`, which resumed upload 3, recorded its placement and fetched its 110 games.
+- **The code**: `cgAttribute` against the kept copy `artifacts/f652c3f4/Player.java` SAME in 10 of 10, 80 of 80 and 110 of
+  110 games; the marker `dbd44887` in all 200. **The referee never removed our bot**: no timeout in the 200 games,
+  although the artifact's worst turn locally is about twice v23's (the experiment's README, After the screen).
+
+| upload | league | agent | placement | games | win % | seat 0 | seat 1 | opp. median | performance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v24/upload-1 | Gold | 6911840 | cut short by the second paste | 10 | 90.0 ± 9.5 | 5 of 5 | 4 of 5 | 16.99 | 26.04 ± 3.97 |
+| v24/upload-2 | Gold | 6911844 | promoted to Legend (never observed) | 80 (recovered) | 75.0 ± 4.8 | 30 of 40 | 30 of 40 | 24.44 | 27.98 ± 0.96 |
+| v24/upload-3 | Legend | 6912091 | **23.44**, rank 76 of 129 | 110 | 52.7 ± 4.8 | 33 of 53 | 25 of 57 | 23.91 | 23.53 ± 0.53 |
+
+From `python -B -I tools/arena_compare.py --candidate v24 --selected v23` (Gold's logistic scale 3.62 on the Gold
+uploads; Legend's 2.62, fitted on this one upload).
+- **P1**: in Gold "promoted: keep the candidate (v24/upload-2 was promoted to legend during its placement; rebuild the
+  baseline there)"; in Legend "no data" (one placement of v24, none of v23). **v24 is the selected version**: it passed
+  Gold's boss (item 8). Its Gold performance over the 90 games is 27.89 ± 0.93 against v23's 24.41 ± 0.48 (+3.48 ±
+  1.05), but the recovered games leave out the opponents who moved up, resubmitted or played many games since, so that
+  number may lean high. In Legend the selected version's baseline needs a second placement before the next candidate is
+  judged there (item 9). Legend has no noise margin of its own yet (0 df); which M its verdicts use is the user's
+  decision, as it was for Silver and Gold.
+- **The proxy's forward check (PV7)** is not readable by its rule: 88 scripts of v24 in Gold (two games end in a removal),
+  and `tools/proxy_pair.py forward` needs 100. As context, on the 88: −0.26 HP to knights on turns 0-49 (−0.83..+0.30),
+  −0.94 on turns 0-99 (−1.88..−0.01); on the 104 Legend scripts −0.49 (−0.99..+0.01) and −0.89 (−1.69..−0.10); both
+  intervals overlap G6's −0.985 (−1.315..−0.655). The proxy's validation (PV1-PV7) lapses with the change of league (P2,
+  `.ai/project.md`): until it is revised for Legend, candidates are developed and screened but not promoted.
+- **Other facts**: Gold upload 2: 6 deaths, 10 kills, 6 equal scores (3 ranked wins, 3 ranked losses), one opponent
+  removed by the referee; upload 1: 1 death, 2 kills, one opponent removed. Legend: 16 deaths (14.5 %), 4
+  kills, 3 equal scores (1 ranked win), 6 opponents removed by the referee (counted like any game).
+- **Placement speed**: in Gold not observed (no game finished in the first 10 minutes after either paste; the promotion
+  came 4 h 40 min after the second paste); in Legend 1 h 51 min from the agent's creation to the leaderboard's last
+  update.
+- **The arena entry** is agent 6912091, v24 upload 3 (Legend): the selected version.
+- **Files**: `replays/arena/v24/gold/upload-01`, `upload-02` and `replays/arena/v24/legend/upload-03`
+  (`games`, `snapshots`, `checks`; the main checkout), `docs/data/arena-6911840-games-2026-11-21.json`,
+  `arena-6911844-games-2026-11-21.json`, `arena-6912091-games-2026-11-21.json`, `arena-6912091-placement-2026-11-21.json`,
+  the registry's entries; v23 upload 3's manifest re-fetched at 01:00 and 01:15 (90 games, unchanged); the proxy's csv
+  files in `replays/study/gold-v24-2026-11-21/` (`forward.csv` sha256 `2055cd61…`, `forward-legend.csv` `309a1f20…`).

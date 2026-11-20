@@ -1924,7 +1924,85 @@
    "snapshots": "docs/data/arena-6911179-placement-2026-11-19.json",
    "games": "docs/data/arena-6911179-games-2026-11-19.json",
    "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
-   "attribution": "cgAttribute against the kept copy artifacts/db9904cb/Player.java: SAME in 90 of 90 games, 19,326 turns; markers {9c243aa5=90} (tools/arena.py, 2026-11-19)"
+   "attribution": "cgAttribute against the kept copy artifacts/db9904cb/Player.java: SAME in 90 of 90 games, 19,326 turns; markers {9c243aa5=90} (tools/arena.py, 2026-11-19)",
+   "replaced": "2026-11-20T01:02:00+02:00 by v24 upload 1"
+  },
+  {
+   "label": "v24",
+   "upload": 1,
+   "agent": 6911840,
+   "submission": 41763628,
+   "league": "gold",
+   "artifact": {
+    "sha256": "f652c3f46a00ff6124f9ffbf7568dcf0701b383af8820e72e90bdfb0aebd4840",
+    "build": "dbd44887",
+    "config": "4327692a",
+    "source": "artifacts/f652c3f4/Player.java, 97305 chars, PARAMS \"\"; kept copy artifacts/f652c3f4/Player.java"
+   },
+   "created": "2026-11-20T01:02:00+02:00",
+   "placement": {
+    "score": null,
+    "note": "replaced by the second paste (upload 2) 13 minutes after its creation; the follow command saw no finished game; its 10 games were recovered on 2026-11-21 from the Gold opponents' battle lists"
+   },
+   "snapshots": "docs/data/arena-6911840-placement-2026-11-21.json",
+   "games": "docs/data/arena-6911840-games-2026-11-21.json",
+   "submittedBy": "the user in the IDE (the first paste at 01:02; registered on 2026-11-21 by tools/arena.py register() after the follow command had stopped)",
+   "replaced": "2026-11-20T01:14:53+02:00 by v24 upload 2",
+   "attribution": "cgAttribute against the kept copy artifacts/f652c3f4/Player.java: SAME in 10 of 10 games, 1,907 turns; markers {dbd44887=10} (tools/arena.py, 2026-11-21)"
+  },
+  {
+   "label": "v24",
+   "upload": 2,
+   "agent": 6911844,
+   "submission": 41763686,
+   "league": "gold",
+   "artifact": {
+    "sha256": "f652c3f46a00ff6124f9ffbf7568dcf0701b383af8820e72e90bdfb0aebd4840",
+    "build": "dbd44887",
+    "config": "4327692a",
+    "source": "artifacts/f652c3f4/Player.java, 97305 chars, PARAMS \"\"; kept copy artifacts/f652c3f4/Player.java"
+   },
+   "created": "2026-11-20T01:14:53+02:00",
+   "placement": {
+    "score": null,
+    "note": "never observed: the follow command stopped at 01:25 with no finished game, and CG promoted the agent at 05:55 (upload 3); whether its placement had ended is not known; its battle list was empty afterwards, and 80 games were recovered on 2026-11-21 from the Gold opponents' battle lists"
+   },
+   "snapshots": "docs/data/arena-6911844-placement-2026-11-21.json",
+   "games": "docs/data/arena-6911844-games-2026-11-21.json",
+   "submittedBy": "the user in the IDE (the second paste at 01:15; registered on 2026-11-21 by tools/arena.py register() after the follow command had stopped)",
+   "promotedTo": "legend",
+   "replaced": "2026-11-20T05:55:01+02:00 by v24 upload 3 in Legend",
+   "attribution": "cgAttribute against the kept copy artifacts/f652c3f4/Player.java: SAME in 80 of 80 games, 18,338 turns; markers {dbd44887=80} (tools/arena.py, 2026-11-21)"
+  },
+  {
+   "label": "v24",
+   "upload": 3,
+   "agent": 6912091,
+   "submission": 41763686,
+   "league": "legend",
+   "artifact": {
+    "sha256": "f652c3f46a00ff6124f9ffbf7568dcf0701b383af8820e72e90bdfb0aebd4840",
+    "build": "dbd44887",
+    "config": "4327692a",
+    "source": "the same artifact as v24 upload 2"
+   },
+   "created": "2026-11-20T05:55:01+02:00",
+   "placement": {
+    "score": 23.44,
+    "rank": 76,
+    "agents": 129,
+    "games": 110,
+    "firstCompleteSnapshot": "2026-11-21T00:45:50+02:00",
+    "watched": false,
+    "lastUpdate": "2026-11-20T07:46:32+02:00 (leaderboard updateTime)",
+    "globalRank": 76,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-21T00:45:50+02:00 at 100 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6912091-placement-2026-11-21.json",
+   "games": "docs/data/arena-6912091-games-2026-11-21.json",
+   "submittedBy": "CG's promotion of v24 upload 2 (the same submission 41763686), registered on 2026-11-21 by tools/arena.py's register() after the follow command had stopped",
+   "attribution": "cgAttribute against the kept copy artifacts/f652c3f4/Player.java: SAME in 110 of 110 games, 25,261 turns; markers {dbd44887=110} (tools/arena.py, 2026-11-21)"
   }
  ],
  "legacyUploads": [

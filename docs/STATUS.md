@@ -5,9 +5,14 @@ artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-upload
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
 `docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
-- Date: 2026-11-20. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
-  no deadline. League: **Gold** since 2026-11-07 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
-  1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with this league change; **PV5**
+- Date: 2026-11-21. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
+  no deadline. League: **Legend** since 2026-11-20 05:55 (CG promoted v24 upload 2, agent 6911844, from Gold; CG's
+  Legend agent 6912091 has the same submission; its placement 23.44, rank 76 of 129; `docs/arena-uploads.md`,
+  Twenty-second candidate). **PV1-PV7 lapse with this league change**: P2's candidates are developed and screened but
+  not promoted until the proxy is revised for Legend (a PV8: the panel's coverage of Legend, the user's decision), and
+  Legend has no noise margin of its own (which M its verdicts use is the user's decision). Gold, 2026-11-07 to
+  2026-11-20 (CG promoted v11 upload 2 after its Silver placement, 21.74, rank
+  1/200; CG's Gold agent 6857463 was made at 03:48). PV3 and PV4 lapsed with that league change; **PV5**
   (2026-11-07, the user's decision on `docs/data/study-2026-11-07-gold/`) renews the proxy for Gold with the panel and
   gates unchanged, so P2 candidates can be promoted again. v11's Gold baseline:
   18.13 and 16.03 (ranks 119 and 256 of 351), mean 17.08, performance 16.92 ± 0.50 (Gold's scale 3.10). Gold's
@@ -23,15 +28,19 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   **PV7** (2026-11-15, the user's decision) adds gate G6: the arena replay proxy on the selected version's Gold games,
   the candidate's HP to knights on turns 0-49 at most 0.5 above the control's (`docs/local-screen.md`, `tools/proxy_pair.py`,
   `docs/data/pv7-2026-11-15/`).
-- Next step: **the user's word on the uploads of v24, the kiting rollout on two turns over the whole fan** (frozen
-  2026-11-20 by the user's "Да, v24": `KITE_SIM=2,KITE_SIM_TOP=24`, two of v17's parameters, no new code: every heading
-  that passes v08's binding, at most 24 rather than the 8 best, and standing still played out for two turns rather than
-  three; `docs/data/exp-2026-11-19-kite-fan/`, chosen by `docs/data/study-2026-11-19-after-v23/`). An upload is an
-  exception (S 0.5363 is below 0.60); the freeze is merged into master (the main checkout's suite 185 tests, 0
-  failures; its `submit` rebuilds `f652c3f4` byte for byte). **The time**: the
-  artifact's longest later turn against v01 on the same 60 games is 15.7-29.4 ms over five idle runs (v23's play 11.1-11.2);
-  two runs under the IDE's load after the commit timed out 4 and 1 times (DEVLOG, "After the v24 freeze"); `kiteSim`
-  checks the time only at its start. On PV3
+- Next step: **v24's Legend baseline and the proxy for Legend**, the user's calls: a second placement of v24 in Legend
+  (P1 needs two before the next candidate is judged there; the file to paste is `artifacts/f652c3f4/Player.java`
+  after `python -B -I tools/arena.py follow v24` from the main checkout), the noise margin Legend's verdicts use, and a
+  revision of the proxy for Legend (PV8) before any P2 candidate is promoted. **v24 is the selected version by
+  promotion** (2026-11-20; P1 item 8): its second Gold paste was promoted to Legend, and the Legend agent placed 23.44,
+  rank 76 of 129 (performance 23.53 ± 0.53; `docs/arena-uploads.md`, Twenty-second candidate). In Gold, on the 90 games
+  recovered from the opponents' battle lists after the promotion had emptied ours, it won 69 (performance 27.89 ± 0.93
+  against v23's 24.41 ± 0.48, which may lean high); the code SAME in all 200 games; **no timeout of ours** in them,
+  though the artifact's longest later turn locally is 15.7-29.4 ms over five idle runs against v23's 11.1-11.2 (DEVLOG,
+  "After the v24 freeze"). The proxy's forward check is not readable by its rule (88 Gold scripts, 100 needed); as
+  context it agrees with G6 in Gold and in Legend. v24 = v23 with the kiting rollout on two turns over the whole fan
+  (`KITE_SIM=2,KITE_SIM_TOP=24`; `docs/data/exp-2026-11-19-kite-fan/`, chosen by
+  `docs/data/study-2026-11-19-after-v23/`). On PV3
   screen block 18 (2026-11-20): S **0.5363** (0.5218..0.5507) against v23, 1,990 of 2,000 maps changed; `boss` 1.0000
   against 1.0000, `field` −0.16 pp, `rival1` **+3.96 pp** (+2.65..+5.28); G6 on v23's 268 Gold scripts **−0.985 HP to
   knights on turns 0-49** (−1.315..−0.655; 0-99 −1.30); G0 by quiet repeats at 2 threads (the `field` series twice);
@@ -380,7 +389,20 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   upload"; `cr.bot.v09.GreedyBot`, `versions/v09.properties`; `MainBotTest.withV09ParamsCurrentPlaysAsV09`). P2
   screen on PV3 block 0: S 0.5269 against v08, +1.46 pp against `field` (`docs/data/exp-2026-11-05-late-hold/`).
   Not uploaded, no final evaluation, no artifact checked.
-- Selected version (the arena's): **v23** since 2026-11-19 (the evening), by P1 on three Gold placements, 24.31, 23.14
+- Selected version (the arena's): **v24** since 2026-11-20, **by promotion to Legend** (P1 item 8: a candidate CG
+  promotes is kept; `tools/arena_compare.py`: "promoted: keep the candidate ... rebuild the baseline there"). Gold:
+  upload 1 (6911840) cut short by the second paste, upload 2 (6911844) promoted at 05:55, neither with a placement
+  score (the follow command stopped twice while CG's queue was stalled, and the promotion emptied the agents' battle
+  lists; 10 and 80 games recovered from the Gold opponents' lists on 2026-11-21: 9 and 60 won, performance 27.89 ± 0.93
+  over the 90 against v23's 24.41 ± 0.48, a number that may lean high, since the games against opponents who moved up or
+  resubmitted are lost). Legend: upload 3 (6912091, the promotion, the same submission 41763686), **23.44, rank 76 of
+  129**, 110 games, 58 won, opponents' median 23.91, performance 23.53 ± 0.53 (Legend's scale 2.62 on this one upload);
+  16 deaths, 4 kills, 3 equal scores. The code SAME in all 200 games (`cgAttribute` against `artifacts/f652c3f4`), no
+  timeout of ours. Artifact `f652c3f4…` (97,305 chars, build `dbd44887`, config `4327692a`; commit e7f6e33; kept copy
+  `artifacts/f652c3f4/Player.java`): the rollback artifact. The live agent is 6912091 (upload 3; the arena entry,
+  below). P2 had passed it as a strategy candidate (S 0.5363 against v23, `rival1` +3.96 pp, G6 −0.985 HP), below the
+  0.60 recommendation; the uploads were the user's exception.
+- Previous selected version: **v23** 2026-11-19 (the evening) to 2026-11-20, by P1 on three Gold placements, 24.31, 23.14
   and 25.51 (mean 24.32, SD 1.19; ranks 5, 8 and 2 of 349), against v22's Gold 23.41, 25.65 and 22.93 (mean 24.00): "not
   clearly worse" (+0.32 against −M −2.46; performance 24.40 ± 0.48 against 24.18 ± 0.48 at Gold's scale refitted at
   3.61 on thirty-eight uploads, +0.22 against −2 SE −1.35; `docs/arena-uploads.md`). The second placement already gave
@@ -663,14 +685,18 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   `docs/arena-uploads.md`); artifact `13b3ec0c…` (commit 496bcc5, kept in `artifacts/13b3ec0c/`;
   `docs/BOTS.md`, Artifacts). The rollback artifact for the next candidate is `13b3ec0c`. Previous: v04 (the
   `route` configuration, artifact `da914c4c…`), selected 2026-11-02 to 2026-11-03; v03, 2026-10-30 to 2026-11-02.
-- Arena entry: `aabzac`, agent 6911179 = **v23 upload 3**, **Gold**, pasted 2026-11-19 19:04:02 local (the artifact `db9904cb`
-  a third time, the kept copy named by `tools/arena.py follow v23 --selected v22` before the paste; submission 41761283,
-  registered at 19:04:43 at 11 %): **the placement completed at 19:27:46: score 25.51, local rank 2/349 (global 130)**,
-  `eligibleForPromotion` false; 90 games, 58 wins (seat 0 32 of 43, seat 1 26 of 47), opponents' median 23.43, 13 deaths
-  and 19 lost races, one equal score (a ranked loss as player 1), no referee removal, the Gold boss met seven times and
-  beaten four times; every game identical to the artifact (`cgAttribute` SAME 90/90, marker `9c243aa5` in all);
-  performance 25.53 ± 0.84 at Gold's scale 3.61. The selected version's agent (above).
-- Previous arena entries: agent 6911088 = **v23 upload 2** (pasted 17:57:32; complete 18:20:41: **23.14**, rank 8/349; 90
+- Arena entry: `aabzac`, agent 6912091 = **v24 upload 3**, **Legend**, made by CG's promotion of v24 upload 2 at
+  2026-11-20 05:55:01 local (the same submission 41763686, no paste): **the placement completed by 07:46: score 23.44,
+  local rank 76/129 (global 76)**, `eligibleForPromotion` false; 110 games, 58 wins (seat 0 33 of 53, seat 1 25 of 57),
+  opponents' median 23.91, 16 deaths, 4 kills, 3 equal scores (one ranked win), 6 opponents removed by the referee;
+  every game identical to the artifact (`cgAttribute` SAME 110/110, marker `dbd44887` in all); performance 23.53 ±
+  0.53. Registered on 2026-11-21 with `tools/arena.py`'s `register()` and recorded by `tools/arena.py follow v24`. The
+  selected version's agent (above).
+- Previous arena entries: agent 6911844 = **v24 upload 2** (Gold, pasted 2026-11-20 at about 01:14; promoted at 05:55; its
+  placement never observed; 80 games recovered, 60 won, SAME 80/80) and agent 6911840 = **v24 upload 1** (Gold, pasted at
+  01:02, replaced by the second paste at 01:14; 10 games recovered, 9 won, SAME 10/10). Before them agent 6911179 =
+  **v23 upload 3** (Gold, pasted 2026-11-19 19:04:02; complete 19:27:46: **25.51**, rank 2/349; 90 games, 58 wins, SAME
+  90/90; the arena entry until 2026-11-20 01:02), agent 6911088 = **v23 upload 2** (pasted 17:57:32; complete 18:20:41: **23.14**, rank 8/349; 90
   games, 54 wins, opponents' median 21.90, two wins in five games against the Gold boss, SAME 90/90; the arena entry
   17:57-19:04) and agent 6911039 = **v23 upload 1** (pasted 17:25:06; complete 17:52:04: **24.31**, rank 5/349; 90 games,
   55 wins, opponents' median 22.59, one win in four games against the Gold boss, SAME 90/90; the arena entry
@@ -1044,11 +1070,10 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   - `SITE_COVER` left `current` with the retirement of 2026-11-14 (its record stays in `cr.bot.Params`). The next screen block is 10, the
     next evaluation block 6 (`docs/data/seed-ledger.json`).
 - Waiting on the user:
-  - nothing P1 requires: v23 is the selected version (three placements, mean 24.32 against v22's 24.00: not clearly
-    worse, +0.32), with no gain shown;
-  - the word on v24's uploads (an exception: S 0.5363 is below 0.60; Next step above): the freeze is merged into
-    master (e7f6e33, 2026-11-20), and the file to paste is `artifacts/f652c3f4/Player.java` after `python -B -I
-    tools/arena.py follow v24 --selected v23` from the main checkout;
+  - a second placement of v24 in Legend, which P1 needs for the selected version's Legend baseline (the file is
+    `artifacts/f652c3f4/Player.java`, after `python -B -I tools/arena.py follow v24` from the main checkout);
+  - which noise margin Legend's verdicts use (Legend has none of its own yet; Silver and Gold borrowed Bronze's 2.46);
+  - a revision of the proxy for Legend (PV8): PV1-PV7 lapsed with the promotion, so no P2 candidate is promoted before;
     whether `gboomR` joins the panel beside the gates (its `FieldBot` knob is in the code; it read the retirement at
     +9.34 pp, which the arena did not show); and
     whether the flood opponent joins
