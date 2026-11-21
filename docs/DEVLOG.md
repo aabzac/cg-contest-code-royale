@@ -7055,3 +7055,68 @@ promotion they seemed gone). The worktree on 3e04289; the follow tool's files in
   manifests are the tool's, copied from the main checkout byte for byte. Nothing is committed.
 - Next, the user's calls: a second v24 placement in Legend (P1's baseline there), the noise margin of Legend's
   verdicts, a revision of the proxy for Legend (PV8).
+
+## 2026-11-21 — v24's second Legend upload: the Legend baseline (22.19; mean 22.82)
+
+The user asked for the second v24 placement in Legend ("Вторая загрузка v24"), then reported it finished ("2я загрузка
+завершилась").
+- **The runs** (upload 3's and upload 4's `checks/arena.log` in the main checkout): `python -B -I tools/arena.py follow
+  v24`, started from this session at 11:15:31, saved upload 3 (110 games, none since its placement), named
+  `artifacts/f652c3f4/Player.java` and waited 30 minutes; no agent came, and it stopped at 11:45:38 with nothing written.
+  The same command ran again from 11:49:20 (not from this session). It saved upload 3 again, named the file at 11:49:25,
+  saw the old agent's battle list empty at 11:50:32 and the new agent 6916421 (created 11:50:12, submission 41775401) at
+  11:50:53. It registered the agent as v24 upload 4 in Legend at 11:51:41, once game 926815752 showed build `dbd44887`.
+  It followed the placement from 1 % to its end at 15:14:15: **22.19, rank 83 of 129**. Then it fetched the 110 games
+  and ran `cgAttribute` against the kept copy: SAME 110/110, 23,910 turns, marker `dbd44887` in all.
+- **P1** (`python -B -I tools/arena_compare.py --candidate v24 --selected v23` from the branch, after copying the
+  tool's four `docs/data` files byte for byte; it prints what upload 4's `checks/arena-compare.json` holds):
+  - Gold still reads "promoted: keep the candidate"; Legend reads "no data", since v23 has no Legend placement.
+  - v24 in Legend: 23.44 and 22.19, mean 22.82 (SD 0.88), performance 22.69 ± 0.43 over 220 games, at the scale 2.96
+    refitted on the two uploads (upload 3 moves from 23.53 ± 0.53 to 23.55 ± 0.59; upload 4 21.77 ± 0.61).
+  - P1's item 9 is met. Legend's own M is 1.77 on 1 df; the registry has no borrowed margin for Legend, so the tool
+    uses it until the user decides (Silver and Gold borrowed Bronze's 2.46, 11 df).
+- **The facts** (from the two manifests, `cgAttribute`'s turn counts for the removals, and the saved battle lists for
+  the equal scores):
+  - The field: opponents' median 21.07 against upload 3's 23.91; 62 won, 75 games at turn 250 (29 lost races), 6
+    kills, 19 deaths.
+  - Losses to weak players: 9 of the 33 games against players below 20 were lost, 7 of them deaths.
+  - The spread: the performance gap to upload 3 is 1.78 ± 0.85 (2.1 SE), with the same code; v11's Gold pair was
+    2.13.
+  - Ten opponents were removed by the referee, one on turn 0 and nine in mid-game. In Legend 15 of 16 such removals
+    came in mid-game, against 9 of 36 in Gold.
+  - Nine equal scores (three ranked wins as player 0, six ranked losses as player 1; five against FrancoisB, whose
+    eight games with us were all decided by 3 HP or less). In every saved list that holds the finished game, both
+    players have position 0 (285 down to 28 lists).
+- **The proxy on Legend's games** (context; PV1-PV7 lapsed with the league change):
+  - `./gradlew cgCounter -Pbots=v23,v24` on both Legend uploads' games (relative paths into the main checkout's
+    replays): 220 files, 204 games, 16 removals skipped, 8 s. The output is
+    `replays/study/gold-v24-2026-11-21/forward-legend-2.csv` (sha256 `616a35c8…`, with its log).
+  - `tools/proxy_pair.py forward --candidate v24 --control v23 --g6 docs/data/exp-2026-11-19-kite-fan/block-18/g6.json`
+    reads −0.83 HP to knights on turns 0-49 (−1.21..−0.45) and −1.25 on 0-99: "agrees" with G6's −0.985
+    (−1.315..−0.655).
+  - The csv split by upload: upload 4 reads −1.18 (−1.76..−0.60) at the control's 4.23 HP; upload 3 reads −0.49 at
+    2.59.
+- **Records**: `docs/arena-uploads.md` (v24 in Legend, upload 4), `docs/BOTS.md` (v24's version row, upload 3's row,
+  upload 4's row, the artifact row), `docs/rules/inferred.md` (a hundred and two equal scores), `docs/local-screen.md`
+  (v24's row), `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, the experiment README (On the arena),
+  `docs/bot-architecture.html` (the Legend figures). The registry and the manifests are the tool's, copied from the main
+  checkout byte for byte; the main checkout keeps the same uncommitted files until the merge. Nothing is committed.
+- Next, the user's calls: the noise margin of Legend's verdicts (its own 1.77 or Bronze's 2.46), and a revision of the
+  proxy for Legend (PV8).
+
+## 2026-11-21 — Legend's noise margin: Bronze's 2.46
+
+The user's decision ("Порог Bronze 2.46"): Legend's P1 verdicts borrow Bronze's M, as Silver's and Gold's do.
+- The registry gains `noiseMargins.legend` (from bronze, M 2.46, decided 2026-11-21), written by `tools/arena.py`'s
+  `write_registry`: six lines added, nothing else changed.
+- `python -B -I tools/arena_compare.py --candidate v24 --selected v23` prints for Legend: "verdicts use M = 2.46 from
+  bronze (the user's decision of 2026-11-21; this league's own M is context)". Legend's own M is 1.77 on 1 df. The run
+  exits 0, and the verdicts stay "promoted: keep the candidate" in Gold and "no data" in Legend.
+- The next Legend candidate rolls back if its mean is below v24's 22.82 by more than 2.46 and its rating below 22.69 by
+  more than 2 SE of the difference; it rolls back early if its first placement is below 17.89. P2 promotes no candidate
+  before the proxy's revision for Legend (PV8).
+- Records: `docs/arena-uploads.md` (Legend noise margin; upload 4's noise bullet says the decision came the same day),
+  `docs/STATUS.md`, `docs/SUMMARY.md`, `docs/PLAN.md`, `docs/BOTS.md` (upload 4's row), `.ai/project.md` (the noise row;
+  `AGENTS.md` and `.ai/kit.lock.json` resynced by `python -B -I .ai/sync.py sync . --source
+  C:/Disk_D/Programming/CG/cg-agent-kit`), `docs/bot-architecture.html` (the directions paragraph, whose P2 control was
+  still v23 and selected version v22). Nothing is committed.

@@ -433,8 +433,11 @@
 - [x] v24 in Gold (2026-11-20, the user's exception): two pastes while CG's queue stalled, the second promoted to
   **Legend**; P1 keeps the promoted candidate, **v24 selected**; the Gold games recovered from the opponents' battle
   lists after the promotion had emptied ours (`docs/arena-uploads.md`, Twenty-second candidate)
-- [ ] v24's Legend baseline: a second placement in Legend (the user's decision); the noise margin Legend's verdicts use
-  (the user's decision); the archer code is still in the artifact
+- [x] v24's Legend baseline: the second placement in Legend (2026-11-21, the user's paste; `docs/arena-uploads.md`,
+  v24 in Legend, upload 4)
+- [x] The noise margin Legend's verdicts use: Bronze's, as in Silver and Gold (2026-11-21, the user's decision;
+  `docs/arena-uploads.md`, Legend noise margin)
+- [ ] The archer code is still in the artifact
 - [ ] The proxy for Legend (PV8, the user's decision): PV1-PV7 lapsed with the promotion; until a revision P2's
   candidates are developed and screened but not promoted
 - [ ] From v21's Gold games, still open: the knight barracks of turns 2-5 that stands after our second mine (the

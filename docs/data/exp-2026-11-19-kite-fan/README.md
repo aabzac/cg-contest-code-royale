@@ -149,6 +149,12 @@ the +0.3..+0.9 inferred above; the referee never removed it in 200 games. The pr
 rule (88 Gold scripts of v24, 100 needed); as context it agrees with G6 (Gold −0.26 HP on turns 0-49, Legend −0.49), the
 numbers in `docs/arena-uploads.md`.
 
+The second Legend placement (2026-11-21, the user's paste of the same artifact) scored 22.19, rank 83 of 129, against a
+weaker field (opponents' median 21.07 against 23.91): v24's Legend baseline is 22.82 on two placements, performance
+22.69 ± 0.43 over 220 games (`docs/arena-uploads.md`, v24 in Legend, upload 4). On the 204 Legend scripts of both
+placements the replay proxy reads v24 less v23 at −0.83 HP to knights on turns 0-49 (−1.21..−0.45), overlapping G6's
+−0.985 (−1.315..−0.655): the step this experiment measured on v23's Gold scripts repeats on Legend's.
+
 ## Files
 
 `screen.sh` (the screen), `time.sh` (the time bar), `block-18/` (`tools/bench_pair.py`'s and `tools/proxy_pair.py`'s

@@ -2781,3 +2781,116 @@ uploads; Legend's 2.62, fitted on this one upload).
   `arena-6911844-games-2026-11-21.json`, `arena-6912091-games-2026-11-21.json`, `arena-6912091-placement-2026-11-21.json`,
   the registry's entries; v23 upload 3's manifest re-fetched at 01:00 and 01:15 (90 games, unchanged); the proxy's csv
   files in `replays/study/gold-v24-2026-11-21/` (`forward.csv` sha256 `2055cd61…`, `forward-legend.csv` `309a1f20…`).
+
+## v24 in Legend, upload 4: the Legend baseline (2026-11-21)
+
+The user pasted the kept copy `artifacts/f652c3f4/Player.java` a second time in Legend. `python -B -I tools/arena.py
+follow v24` ran twice in the main checkout (upload 3's `checks/arena.log`):
+- the first run, from 11:15:31, saved upload 3 (110 games, none since its placement) and named the file; no agent came
+  in 30 minutes, and it stopped at 11:45:38 with nothing written;
+- the second run, from 11:49:20, saved upload 3 again (the same 110 games) and named the file at 11:49:25. The paste
+  came at 11:50:12 (the agent's creation time), and the old agent's battle list was empty at 11:50:32. The new agent
+  6916421 (submission 41775401) was on the leaderboard at 11:50:53 (0 %) and was registered as v24 upload 4 at 11:51:41,
+  once game 926815752 showed build `dbd44887`. The command followed the placement from 1 % to its end at 15:14:15 and
+  ran `cgAttribute`.
+
+| upload | agent | placement score | games | win % | seat 0 | seat 1 | opp. median | performance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v24/upload-3 (Legend) | 6912091 | 23.44, rank 76/129 | 110 | 52.7 ± 4.8 | 33 of 53 | 25 of 57 | 23.91 | 23.55 ± 0.59 |
+| v24/upload-4 (Legend) | 6916421 | 22.19, rank 83/129 | 110 | 56.4 ± 4.7 | 34 of 52 | 28 of 58 | 21.07 | 21.77 ± 0.61 |
+| v24 in Legend, both | | mean 22.82, SD 0.88 | 220 | | | | | 22.69 ± 0.43 |
+
+The figures come from `arena_compare.py` as `tools/arena.py` ran it (upload 4's `checks/arena-compare.json`).
+`python -B -I tools/arena_compare.py --candidate v24 --selected v23` on the branch prints the same, with the verdicts
+of 2026-11-21 unchanged: Gold "promoted: keep the candidate", Legend "no data" (v23 has no Legend placement). Legend's
+logistic scale is refitted at 2.96 on the two uploads (2.62 on one). That moves upload 3's rating from 23.53 ± 0.53 to
+23.55 ± 0.59.
+- **The placement:** 22.19, rank 83 of 129 (global 83), `eligibleForPromotion` false; followed from 1 %.
+- **Same code:** SAME 110/110 (23,910 turns), marker `dbd44887` in all 110. **The referee never removed our bot** in
+  Legend's 220 games.
+- **The referee removed the opponent in ten games**, all of them wins for us, which CG and these numbers count like any
+  game.
+  - One came on turn 0: 926818050 (Toster256).
+  - Nine came in mid-game, between turns 27 and 201: 926818743, 926821258, 926834817, 926839874, 926843517, 926861578,
+    926885352, 926892522 and 926897332. wlesavo and EricSMSO were removed twice each.
+  - Upload 3's six all came in mid-game, at turns 12 to 192.
+  - In Gold, 27 of the 36 opponent removals in our uploads came on turn 0. In Legend, 15 of 16 came in mid-game: the
+    bots there run out of time later in the game.
+- **Equal scores:** nine games end at turn 250 with equal scores, more than any earlier placement of ours.
+  - As player 0, ranked wins: 926815752 (DaNinja, 43:43), 926853762 (FrancoisB, 25:25), 926895796 (FrancoisB, 90:90).
+  - As player 1, ranked losses: 926854594 (FrancoisB, 30:30), 926860764 (wlesavo, 75:75), 926862534 (FrancoisB, 45:45),
+    926864641 (wlesavo, 68:68), 926881440 (FrancoisB, 100:100, neither queen lost HP), 926891885 (Oussama_Siharde,
+    20:20).
+  - Five of the nine are against FrancoisB. All eight of FrancoisB's games with us were decided by 3 HP or less, and we
+    won four. NitMpez's games in v21's Gold uploads looked the same.
+  - Each finished game sits in 285, 170, 169, 150, 144, 137, 84, 46 and 28 saved battle lists, and every one of those
+    lists gives both players position 0. This brings the known such games to a hundred and two
+    (`docs/rules/inferred.md`).
+- **The field was weaker than upload 3's.** The opponents' median was 21.07 (44 players), against 23.91 (42 players).
+  - Ratings: 33 games against players rated 22 or more (14 won), 5 of them at 24 or more (none won); 33 games against
+    players below 20 (24 won). Upload 3 had 13 games below 20 (12 won).
+  - Game ends: 75 games reached turn 250, with 29 lost races, 22 of them within 10 HP. 35 ended before it: 6 kills, 19
+    deaths and 10 removals.
+  - Upload 3 for comparison: 85 games reached turn 250, with 36 lost races. 25 ended before it: 4 kills, 16 deaths and
+    6 removals.
+  - Against players below 20 we lost 9 games: 7 deaths (_SERGE_ and morph twice each, BlueGhost31, ValGrowth, Gabbek)
+    and two races lost by 1 and 3 HP. These nine losses weigh most in the lower rating.
+- **By the opponents' rating** (the rating at the fetch):
+
+  | opponents rated | upload 3: games, won | upload 4: games, won | both |
+  | --- | --- | --- | --- |
+  | below 20 | 13, 92 % | 33, 73 % | 46, 78 % |
+  | 20-22 | 13, 54 % | 44, 55 % | 57, 54 % |
+  | 22-24 | 39, 51 % | 28, 50 % | 67, 51 % |
+  | 24 and up | 45, 42 % | 5, 0 % | 50, 38 % |
+
+- **The spread:** the two placements of the same code differ by 1.25 points, and their performance ratings by 1.78
+  (2.1 SE of the difference, 0.85). v11's Gold pair spread the same way: 2.10 and 2.13. Against the 22 players both
+  uploads met, upload 3 won 61.5 % of 52 games and upload 4 57.8 % of 64: stratified +6.1 ± 10.1 pp (context).
+- **v24's Legend baseline:** mean 22.82 (SD 0.88), performance 22.69 ± 0.43 over 220 games. P1's item 9 is met, so the
+  next candidate can be judged in Legend.
+- **Legend's noise margin:**
+  - Legend's own M is 1.77 on 1 df, from this pair. `arena_compare.py` used it until the decision below, since the
+    registry had no borrowed margin for Legend.
+  - Silver and Gold borrowed Bronze's M by the user's decision. Bronze's M is still 2.46 on 11 df; Gold's own is 1.84
+    on 24 df.
+  - Which M Legend uses was the user's decision. With Bronze's M, the next candidate's first placement rolls back early
+    below 17.89 (22.82 − 4.93); with Legend's own M, it would roll back early below 19.28 (− 3.54). The user chose
+    Bronze's the same day (Legend noise margin, below).
+- **The proxy on Legend's games** (context: PV1-PV7 lapsed with the league change). `cgCounter` ran with v23 and v24 on
+  the 220 Legend games: 204 scripts, with the 16 removal games skipped. The output is
+  `replays/study/gold-v24-2026-11-21/forward-legend-2.csv` (sha256 `616a35c8…`). `tools/proxy_pair.py forward` then
+  compared it with v24's G6 summary.
+  - v24 less v23 on all 204 scripts: HP to knights on turns 0-49 **−0.83** (−1.21..−0.45), on 0-99 −1.25
+    (−1.90..−0.61). The contact turns on 0-99 differ by −0.13 (−0.77..+0.52), and our towers covered 99.98 % of them
+    against 99.83 %.
+  - Upload 4's 100 scripts alone: −1.18 (−1.76..−0.60), with the control losing 4.23 HP on turns 0-49. Upload 3's 104:
+    −0.49 (−0.99..+0.01), with the control losing 2.59. Upload 4's opponents pressed harder in the first wave.
+  - G6 on v23's 268 Gold scripts read −0.985 (−1.315..−0.655). The intervals overlap ("agrees"): the step G6 measured
+    on Gold's scripts repeats on Legend's.
+  - This is evidence for the proxy's revision (PV8), not a gate. The opponent's script diverged by turn 50 in 2.0 % of
+    the control's games.
+- **Placement speed:** 3 h 24 min from the agent's creation to the leaderboard's last update (15:14:03), the slowest of
+  ours (upload 3: 1 h 51 min).
+- **The arena entry** is agent 6916421, v24 upload 4 (Legend): the selected version.
+- **Files**:
+  - `replays/arena/v24/legend/upload-04` (`games`, `snapshots`, `checks`; the main checkout);
+  - `docs/data/arena-6916421-games-2026-11-21.json` and `arena-6916421-placement-2026-11-21.json`;
+  - the registry's entry, and upload 3's `replaced`;
+  - upload 3's manifest, re-fetched at 11:15 and 11:49 (110 games, unchanged).
+
+## Legend noise margin: Bronze's M (2026-11-21)
+
+The user's decision ("Порог Bronze 2.46"): P1 verdicts in Legend use Bronze's pooled M, 2.46 (SD 1.23 on 11 df), as
+Silver's and Gold's do, until they decide otherwise.
+- Legend's own M is 1.77 on 1 df, from v24's two Legend placements (23.44, 22.19). It is printed beside the verdict as
+  context.
+- The registry records it as `noiseMargins.legend` (from bronze, M 2.46, decided 2026-11-21), written with
+  `tools/arena.py`'s `write_registry`. `tools/arena_compare.py` then prints "verdicts use M = 2.46 from bronze (the
+  user's decision of 2026-11-21; this league's own M is context)" for Legend. Like Silver's and Gold's, the rule refuses
+  (exit code 2) if Bronze's M moves more than 0.005 from 2.46.
+- **The next candidate in Legend** is judged against v24's Legend mean 22.82 and rating 22.69 ± 0.43 (scale 2.96):
+  - rollback: the candidate's mean is below by more than 2.46 and its rating below by more than 2 SE of the difference;
+  - early rollback: its first placement is below 17.89 (22.82 − 2M, 2M = 4.93).
+- P2 promotes no candidate before the proxy is revised for Legend (PV8, the user's decision), so no candidate reaches
+  this verdict yet.

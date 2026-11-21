@@ -35,7 +35,7 @@ Result in strict mode (no corrections): **97/98 and 137/138 games match on every
 
 ## Not explained
 
-1. **Tie-break.** Ninety-three games end with equal scores:
+1. **Tie-break.** A hundred and two games end with equal scores:
    - 911493205 (turn 250, 11:11);
    - 908057307 (both queens die on turn 72, 0:0);
    - 913398184 (v02 upload 1, 2026-10-30, both queens die on turn 38, 0:0);
@@ -126,19 +126,24 @@ Result in strict mode (no corrections): **97/98 and 137/138 games match on every
      the opponent; recovered after the promotion);
    - 926069353, 926073110 and 926087694 (v24 upload 2, Gold, 2026-11-20, turn 250, 60:60, 66:66, 50:50; player 0 was us);
    - 926149454 (v24 upload 3, Legend, 2026-11-20, turn 250, 50:50; player 0 was us);
-   - 926171603 and 926171778 (v24 upload 3, Legend, 2026-11-20, turn 250, 80:80 and 45:45; player 0 was the opponent).
+   - 926171603 and 926171778 (v24 upload 3, Legend, 2026-11-20, turn 250, 80:80 and 45:45; player 0 was the opponent);
+   - 926815752, 926853762 and 926895796 (v24 upload 4, Legend, 2026-11-21, turn 250, 43:43, 25:25, 90:90; player 0 was
+     us);
+   - 926854594, 926860764, 926862534, 926864641, 926881440 and 926891885 (v24 upload 4, Legend, 2026-11-21, turn 250,
+     30:30, 75:75, 45:45, 68:68, 100:100 with neither queen losing HP, and 20:20; player 0 was the opponent).
 
-   The game result (`gameResult/findByGameId`) ranks player 0 first in all ninety-three, while the simulator
-   calls a draw (`winner 0 vs -1`). A tie-break by seat would fit all ninety-three; it is not adopted on ninety-three
-   samples. No game of v01's 180 placement games had equal scores; v18's 286 Gold games have nine (v17's 270 one): six
+   The game result (`gameResult/findByGameId`) ranks player 0 first in all hundred and two, while the simulator
+   calls a draw (`winner 0 vs -1`). A tie-break by seat would fit all hundred and two; it is not adopted on a hundred and
+   two samples. No game of v01's 180 placement games had equal scores; v18's 286 Gold games have nine (v17's 270 one): six
    count as wins of ours as player 0 and three as losses as player 1; v19's 270 have six, three wins as player 0 and
    three losses as player 1, two of the losses against the Gold boss (a seventh, a win as player 0, came in the games its
    third upload played afterwards); v20's 295 have eleven, four wins as player 0 and seven losses as player 1; v21's 371 have thirteen, six wins as
    player 0 and seven losses as player 1, nine of the thirteen against one opponent, NitMpez, whose games deal and take
    a point or two of knight damage; v22's 270 have seven, two wins as player 0 and five losses as player 1; v23's 270
-   have nine, three wins as player 0 (two of them against the Gold boss) and six losses as player 1 (one against it); v24's 200 (90 of them
-   Gold games recovered after the promotion) have nine, four wins as player 0 and five losses as player 1: three and
-   three in Gold, one and two in its first Legend placement.
+   have nine, three wins as player 0 (two of them against the Gold boss) and six losses as player 1 (one against it); v24's 310 (90 of them
+   Gold games recovered after the promotion) have eighteen, seven wins as player 0 and eleven losses as player 1: three
+   and three in Gold, one and two in its first Legend placement, three and six in its second (five of those nine against
+   FrancoisB, whose eight games with us were all decided by 3 HP or less).
 
    The battle list (`findLastBattlesByAgentId`) says otherwise: it gives both players position 0, a draw,
    in each of our eighty-two such games with saved lists. That is every saved list that holds the finished game:
@@ -151,7 +156,9 @@ Result in strict mode (no corrections): **97/98 and 137/138 games match on every
    923895120, 923895461, 923895685, 924297937, 924299872, 924429765, 924512500, 924528047, 924529140, 924567163,
    924584022, 924591763, 924605226, 925177973, 925181260, 925184614, 925185719, 925187802, 925416182, 925433145,
    925925905, 925928491, 925929690, 925930033, 925930971, 925934279, 925936936, 925939664 and 925959235; v24's nine show the same in the rows recovered from the Gold opponents' lists (six) and in
-   upload 3's own Legend list (three). Which of the
+   upload 3's own Legend list (three), and v24 upload 4's nine in every saved list of its own that holds the finished
+   game: 285, 170, 169, 150, 144, 137, 84, 46 and 28 lists for 926815752, 926853762, 926854594, 926860764, 926862534,
+   926864641, 926881440, 926891885 and 926895796. Which of the
    two CG's rating uses is not known. The manifests and `arena_compare.py` count by the game result's
    ranks, so such a game is a win for player 0. The battle-list summaries of `arena_snapshot.py` count it as
    neither: 47 wins against the manifest's 48 in v08 upload 5.

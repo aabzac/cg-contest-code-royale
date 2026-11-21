@@ -12,6 +12,12 @@
    "M": 2.46,
    "decided": "2026-11-07",
    "why": "v11's two Gold placements (18.13, 16.03) give Gold's own M 2.97 on 1 df; the user chose Bronze's M (2.46, 11 df), as Silver does, until they decide otherwise. Gold's own M is printed as context."
+  },
+  "legend": {
+   "from": "bronze",
+   "M": 2.46,
+   "decided": "2026-11-21",
+   "why": "v24's two Legend placements (23.44, 22.19) give Legend's own M 1.77 on 1 df; the user chose Bronze's M (2.46, 11 df), as Silver and Gold do, until they decide otherwise. Legend's own M is printed as context."
   }
  },
  "uploads": [
@@ -2002,7 +2008,38 @@
    "snapshots": "docs/data/arena-6912091-placement-2026-11-21.json",
    "games": "docs/data/arena-6912091-games-2026-11-21.json",
    "submittedBy": "CG's promotion of v24 upload 2 (the same submission 41763686), registered on 2026-11-21 by tools/arena.py's register() after the follow command had stopped",
-   "attribution": "cgAttribute against the kept copy artifacts/f652c3f4/Player.java: SAME in 110 of 110 games, 25,261 turns; markers {dbd44887=110} (tools/arena.py, 2026-11-21)"
+   "attribution": "cgAttribute against the kept copy artifacts/f652c3f4/Player.java: SAME in 110 of 110 games, 25,261 turns; markers {dbd44887=110} (tools/arena.py, 2026-11-21)",
+   "replaced": "2026-11-21T11:50:12+02:00 by v24 upload 4"
+  },
+  {
+   "label": "v24",
+   "upload": 4,
+   "agent": 6916421,
+   "submission": 41775401,
+   "league": "legend",
+   "artifact": {
+    "sha256": "f652c3f46a00ff6124f9ffbf7568dcf0701b383af8820e72e90bdfb0aebd4840",
+    "build": "dbd44887",
+    "config": "4327692a",
+    "source": "the same bytes as v24 upload 1; kept copy artifacts/f652c3f4/Player.java"
+   },
+   "created": "2026-11-21T11:50:12+02:00",
+   "placement": {
+    "score": 22.19,
+    "rank": 83,
+    "agents": 129,
+    "games": 110,
+    "firstCompleteSnapshot": "2026-11-21T15:14:12+02:00",
+    "watched": true,
+    "lastUpdate": "2026-11-21T15:14:03+02:00 (leaderboard updateTime)",
+    "globalRank": 83,
+    "eligibleForPromotion": false,
+    "note": "followed by tools/arena.py from 2026-11-21T11:51:41+02:00 at 1 %; every snapshot in checks/arena.log"
+   },
+   "snapshots": "docs/data/arena-6916421-placement-2026-11-21.json",
+   "games": "docs/data/arena-6916421-games-2026-11-21.json",
+   "submittedBy": "the user in the IDE (registered by tools/arena.py follow)",
+   "attribution": "cgAttribute against the kept copy artifacts/f652c3f4/Player.java: SAME in 110 of 110 games, 23,910 turns; markers {dbd44887=110} (tools/arena.py, 2026-11-21)"
   }
  ],
  "legacyUploads": [
