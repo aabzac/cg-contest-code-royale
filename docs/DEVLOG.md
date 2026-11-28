@@ -7120,3 +7120,53 @@ The user's decision ("Порог Bronze 2.46"): Legend's P1 verdicts borrow Bron
   `AGENTS.md` and `.ai/kit.lock.json` resynced by `python -B -I .ai/sync.py sync . --source
   C:/Disk_D/Programming/CG/cg-agent-kit`), `docs/bot-architecture.html` (the directions paragraph, whose P2 control was
   still v23 and selected version v22). Nothing is committed.
+
+## 2026-11-28 — The road to Legend page; the architecture page compacted to v24's rules
+
+The user's request: a digest of how the strategies moved to Legend, version by version, with charts and schemes, and a
+more compact, current `docs/bot-architecture.html`. No bot code changed.
+- **`docs/road-to-legend.html`** (new; Russian, standalone, 75 thousand characters): the placements by league (one panel
+  a league: a dot a placement, a tick the version's mean, the league boss's rating as a reference line), the loop of one
+  step, a card a version v01-v24 (where the idea came from, the rule, local S, the arena change), a matrix of levers and
+  methods by version, the rule layers by version, local S against the arena change with the noise margin's band, what
+  judged a candidate by date, the ideas that did not work, the conclusions. The charts are drawn by an inline script
+  from the registry's 68 uploads embedded in the page (`docs/data/arena-uploads.json` as of 2026-11-21) and 24 version
+  rows; hovering gives the values and a table view repeats them. The series colours are the first three slots of the
+  dataviz skill's categorical palette, validated on the page's surfaces in both themes (`validate_palette.js` with
+  `--pairs all`: all checks pass; aqua's 2.82 contrast on white is relieved by the direct labels and the table view).
+- The arena change of a version on that page is the difference of the means of all its placements, in the league of
+  its first placement, against its control's: v03 +4.62, v05 +2.89, v12 +3.45, v13 +1.27, where P1's verdicts, on the
+  uploads of their day, had +4.15, +2.70, +3.28 and +1.44; the page says so under its sources. Local S per version is
+  `docs/local-screen.md`'s (Local results against the arena); v10's is the evaluation against v08, v09's the screen.
+- **`docs/bot-architecture.html`** rewritten from the code of `cr.bot.current` (MainBot, RoutePlanner, Params and
+  CGRunner read whole): 50 thousand characters for 178 thousand. It holds v24's rules only: the per-version layers, the
+  24-row version table, the closed directions and the history section left for the new page; the decision flowchart and
+  the two priority lists became one cascade of question and command; the pseudo-code is v24's alone, folded; the 40
+  parameters stand in one table by group. Two statements of the old page corrected on the way: `cr/bot/Params.java` is
+  not in the artifact (`FileMerger`'s SHIP list), and `current` reproduces the snapshots from v08 on (`MainBotTest`),
+  not from v01.
+- Both pages are self-contained: the mermaid script from the CDN is gone (the app's file preview has no network and
+  showed the diagram sources as text). The fonts still come from Google Fonts and fall back to the system's.
+- Checked in the app's browser pane: no console message; the three charts, the matrix (16 rows) and the table view (25
+  rows) built; the tooltips answer on every hit area; the dark theme by `data-theme`; the desktop layout at 1280 and
+  the single column at 668 with no overflowing box.
+- A slip while writing this entry: its first form went through `python -c` inside a double-quoted bash string, so bash
+  took the backticks of the Markdown as command substitutions and ran the named paths as scripts (`docs/STATUS.md` and
+  `docs/SUMMARY.md` name each other, hence an endless recursion of shells). Stopped after two minutes; 364 leftover
+  `bash.exe` processes ended by their command line. What ran: "command not found" lines, Windows' `replace.exe` with
+  the words of STATUS' header ("Invalid switch"), and once `python -B -I .ai/sync.py sync .` without `--source`, the
+  kit's tracked sync (its output was not kept; the lock still names commit f4a5bd63 and differs from HEAD only in
+  `AGENTS.md`'s hash, as after the intended sync). `git status` shows the intended files only, and the entry was then
+  written with the Edit tool.
+- Records: `.ai/project.md` (the records row names the new page and says the architecture page holds the rules in force
+  only; the current-state pointer; `AGENTS.md` and `.ai/kit.lock.json` resynced by `python -B -I .ai/sync.py sync .
+  --source C:/Disk_D/Programming/CG/cg-agent-kit`), `docs/BOTS.md` (the pointer under the title; the `current` row's
+  stale "v23's" note), `docs/STATUS.md` (the header's list; the deferred army candidate's pointer), `docs/SUMMARY.md`.
+  Not touched: the javadoc of `cr/bot/Params.java`, which still names the architecture page's directions section for the
+  army direction of 2026-11-03 (now `docs/road-to-legend.html`, v06, and `docs/data/exp-2026-11-03-army/`).
+- Checks before the commit: `python -B -I .ai/sync.py check .` with the local kit as source says the generated files
+  match kit f4a5bd63; the tools tests (92) pass. No Gradle test was run: no code changed.
+- Committed on the user's "Закомить и запуш" of the same day, and the branch
+  `claude/legend-strategies-evolution-f8f2c7` goes to `origin` with this commit. `.ai/project.md` keeps "push — не
+  делать" as the standing rule: this push is the user's explicit request and covers this branch only. master is not
+  moved: it stays at b144fb5, 18 commits ahead of `origin/master` by the last fetch.

@@ -3,7 +3,8 @@
 The current state only; replace lines here, do not append history. Where the rest lives: uploads and
 artifacts `docs/BOTS.md`, P1 comparisons and the noise margin `docs/arena-uploads.md`, history and
 evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary for the user
-`docs/SUMMARY.md`. The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
+`docs/SUMMARY.md`, the current bot's rules `docs/bot-architecture.html`, the steps from v01 to Legend
+`docs/road-to-legend.html` (both Russian pages). The history this page held until 2026-10-30: `git show 60f0b59:docs/STATUS.md`.
 
 - Date: 2026-11-21. Phase 3 (strength). Game: Code Royale, permanent multiplayer arena (`code-royale`),
   no deadline. League: **Legend** since 2026-11-20 05:55 (CG promoted v24 upload 2, agent 6911844, from Gold; CG's
@@ -902,7 +903,7 @@ evidence `docs/DEVLOG.md`, the backlog `docs/PLAN.md`, a short Russian summary f
   stands: mean +2.89 against −M −2.61, rating +2.87 against −2 SE −0.97. The arena agrees with the local direction
   (P2: S 0.76 against v04, about +1.7 head-to-head) and exceeds its size. The earlier
   judgements (`route` 2026-11-02, v03 2026-10-30) are in `docs/arena-uploads.md`.
-- Deferred candidate (2026-11-03, the army direction of `docs/bot-architecture.html`):
+- Deferred candidate (2026-11-03, the army direction; `docs/road-to-legend.html`, v06):
   `current?BARRACKS=2,BARRACKS_AFTER_TOWERS=4,TRAIN_SYNC=1,MAX_TOWERS=6` (a second knight barracks once 4
   towers stand, both released together, 6 towers). P2 screen on block 6 (212000-213999) passed: S 0.5473
   (CI 0.5331-0.5614) against v05, Δ 0.0000 against `boss` (its games end before the flags act), G0 on the
