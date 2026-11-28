@@ -7176,3 +7176,9 @@ more compact, current `docs/bot-architecture.html`. No bot code changed.
 - Merged on the user's "Влей" of the same day: master in the main checkout (clean, at b144fb5, no Java process
   running) fast-forwards to this branch's head, the records commit that follows 8ff29dc. Nothing else is pushed:
   `origin/master` stays at 206ae15 and the branch on `origin` at 8ff29dc; pushing master is the user's call.
+- master pushed on the user's "Да, отправить" of the same day (the answer to "Отправить master на GitHub?"): by a
+  fetch just before, `origin/master` was still at 206ae15, with master 20 commits ahead and none behind, so the push is
+  a fast-forward. master and this session's branch go to `origin` with the records commit that holds this line, one
+  hash for both. In content GitHub gains two records commits only (ae74259 and this one): the other 19 were there under
+  the branch's name since 15:54. `.ai/project.md` keeps "push — не делать" as the standing rule; this push is one
+  explicit answer and covers these two refs.
