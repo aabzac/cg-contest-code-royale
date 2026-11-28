@@ -7170,3 +7170,9 @@ more compact, current `docs/bot-architecture.html`. No bot code changed.
   `claude/legend-strategies-evolution-f8f2c7` goes to `origin` with this commit. `.ai/project.md` keeps "push — не
   делать" as the standing rule: this push is the user's explicit request and covers this branch only. master is not
   moved: it stays at b144fb5, 18 commits ahead of `origin/master` by the last fetch.
+- The push (15:54): commit 8ff29dc, the same hash on `origin` by `git ls-remote`. The branch grows from master, so the
+  push also put master's 18 commits since 206ae15 (v18 to v24) on GitHub under this branch's name; their file names and
+  added lines were scanned for secrets before it, with no hit.
+- Merged on the user's "Влей" of the same day: master in the main checkout (clean, at b144fb5, no Java process
+  running) fast-forwards to this branch's head, the records commit that follows 8ff29dc. Nothing else is pushed:
+  `origin/master` stays at 206ae15 and the branch on `origin` at 8ff29dc; pushing master is the user's call.
